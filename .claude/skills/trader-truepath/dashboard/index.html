@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TruePath ORB Dashboard</title>
+<title>True Path Collective · ORB Dashboard</title>
 <style>
 /* Plan
    1. One finding up top: the ORB's net result for the shown market and where the trades come from (replay or forward test).
@@ -43,7 +43,7 @@ tr:last-child td { border-bottom: none; }
 </head>
 <body>
 <main>
-  <h1 id="headline">TruePath ORB</h1>
+  <h1 id="headline">True Path Collective</h1>
   <p class="sub" id="sub"></p>
   <div class="row">
     <div class="seg" role="group" aria-label="Market">
@@ -114,8 +114,8 @@ tr:last-child td { border-bottom: none; }
     document.getElementById('t-win').textContent = n ? Math.round(100 * wins / n) + '%' : '—';
     document.getElementById('t-last').textContent = last ? `${last.date.slice(5)} ${usd(last.pnl)}` : '—';
     document.getElementById('headline').textContent = n
-      ? `TruePath ORB on ${sym}: ${usd(M.net)} over ${n} trades (${D.source})`
-      : `TruePath ORB on ${sym}: no trades yet (${D.source})`;
+      ? `True Path Collective · ORB on ${sym}: ${usd(M.net)} over ${n} trades (${D.source})`
+      : `True Path Collective · ORB on ${sym}: no trades yet (${D.source})`;
     const tb = document.getElementById('rows'); tb.replaceChildren();
     for (const t of [...M.trades].reverse()) {
       const tr = tb.insertRow();

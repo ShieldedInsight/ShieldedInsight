@@ -10,7 +10,7 @@ description: >-
   the market doing", or "brief me before the open".
 ---
 
-# morning-brief
+# morning-brief (True Path Collective)
 
 Done when one prompt gives a brief the user would read before the open (guide, Project 1).
 

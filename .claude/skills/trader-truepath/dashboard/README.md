@@ -1,4 +1,4 @@
-# TruePath dashboard (Trading Network guide, Project 4)
+# True Path Collective dashboard (Trading Network guide, Project 4)
 
 Lightweight Charts v5.3.0 page: 15-minute MES / MNQ candles, ORB entry and exit markers, the last
 trade's stop and target, cumulative P&L in a lower pane, and a trade table. Published privately
