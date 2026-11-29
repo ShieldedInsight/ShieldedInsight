@@ -2,7 +2,7 @@
 
 Lets Claude Code on your Mac run strategy optimizations in TradingView: it sets
 your strategy's inputs, exports the Strategy Tester report, and scores every run
-(in-sample vs out-of-sample, overnight holds, fragility, Tradeify pass / payout
+(in-sample vs out-of-sample, holds through the 16:59–17:59 ET break or a weekend, fragility, Tradeify pass / payout
 simulation). Personal use only. Nothing here places trades.
 
 ```

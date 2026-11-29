@@ -144,7 +144,7 @@ server.registerTool("tv_set_inputs", {
 
 server.registerTool("tv_export_and_score", {
   title: "Export the Strategy Tester report and score it",
-  description: "Clicks the Strategy Tester's export, waits for the file in Downloads, saves a copy under ~/.tv-optimizer/runs, and scores it: per-position stats, in-sample vs out-of-sample split, longs/shorts, overnight holds, top-10 fragility, monthly P&L and a Tradeify evaluation + payout simulation. Logs the run with its inputs.",
+  description: "Clicks the Strategy Tester's export, waits for the file in Downloads, saves a copy under ~/.tv-optimizer/runs, and scores it: per-position stats, in-sample vs out-of-sample split, longs/shorts, holds through the 16:59-17:59 ET break or a weekend, top-10 fragility, monthly P&L and a Tradeify evaluation + payout simulation. Logs the run with its inputs.",
   inputSchema: {
     split: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Out-of-sample start date (default 2026-01-01)"),
     plan: z.enum(planKeys).optional().describe("Tradeify plan for the simulation (default select50)"),

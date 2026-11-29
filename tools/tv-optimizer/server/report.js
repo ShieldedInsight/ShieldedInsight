@@ -1,5 +1,5 @@
 // Parse a TradingView Strategy Tester export (.xlsx or .csv) and score it the
-// TruePath way: per-position stats, in-sample / out-of-sample split, overnight
+// TruePath way: per-position stats, in-sample / out-of-sample split, holds through the daily break
 // holds, fragility, and a Tradeify evaluation + payout simulation.
 import fs from "node:fs";
 import path from "node:path";
@@ -197,6 +197,19 @@ function properties(sheets) {
   return out;
 }
 
+// Holding rule (CME futures prop accounts): overnight is allowed, but every position must be flat
+// during the 16:59-17:59 ET daily break and over the weekend, i.e. it must close before the first
+// 17:00 after its entry. Export stamps are "YYYY-MM-DD HH:MM" in the chart's time zone (use New York).
+function heldThroughBreak(p) {
+  if (!p.exit) return false;
+  const [d, t] = p.entry.split(" ");
+  const e = new Date(`${d}T${t || "00:00"}:00Z`);
+  const b = new Date(`${d}T17:00:00Z`);
+  if (e >= b) b.setUTCDate(b.getUTCDate() + 1);
+  const [xd, xt] = p.exit.split(" ");
+  return new Date(`${xd}T${xt || "00:00"}:00Z`) >= b;
+}
+
 export async function scoreExport(file, { split = "2026-01-01", plan = "select50" } = {}) {
   const sheets = await readSheets(file);
   const tradeSheet = sheets.Trades || sheets["List of Trades"] || Object.values(sheets).find((r) => r[0] && col(r[0], "Trade number", "Trade #") >= 0);
@@ -205,7 +218,7 @@ export async function scoreExport(file, { split = "2026-01-01", plan = "select50
   const props = properties(sheets);
   const isP = ps.filter((p) => p.entry < split);
   const oosP = ps.filter((p) => p.entry >= split);
-  const overnight = ps.filter((p) => p.exit && p.exit.slice(0, 10) !== p.entry.slice(0, 10));
+  const overnight = ps.filter(heldThroughBreak);
   const sorted = ps.map((p) => p.pnl).sort((a, b) => b - a);
   const net = sorted.reduce((a, b) => a + b, 0);
   const top10 = sorted.slice(0, 10).reduce((a, b) => a + b, 0);
@@ -214,7 +227,7 @@ export async function scoreExport(file, { split = "2026-01-01", plan = "select50
   const daily = dailySeries(ps);
   const warnings = [];
   if (!isP.length) warnings.push(`No trades before ${split}: every trade is out-of-sample, nothing was validated. Extend the backtest (Deep Backtesting) or move the split.`);
-  if (overnight.length) warnings.push(`${overnight.length} position(s) held past the trade date (check EOD flatten / contract data).`);
+  if (overnight.length) warnings.push(`${overnight.length} position(s) held through the 16:59-17:59 ET break or a weekend (not allowed; check the flatten time / chart time zone).`);
   if (ps.length < 100) warnings.push(`Only ${ps.length} positions: too few to trust a difference between settings.`);
   if (net > 0 && top10 > net) warnings.push(`The 10 best trades made more than the whole net (${Math.round(top10)} vs ${Math.round(net)}): fragile.`);
   return {
@@ -222,7 +235,7 @@ export async function scoreExport(file, { split = "2026-01-01", plan = "select50
     symbol: props.Symbol || null, timeframe: props.Timeframe || null, range: props["Trading range"] || null,
     split, all: stats(ps), inSample: stats(isP), outOfSample: stats(oosP),
     longs: stats(ps.filter((p) => p.side === "long")), shorts: stats(ps.filter((p) => p.side === "short")),
-    overnightHolds: overnight.length, top10ShareOfNet: net > 0 ? Math.round((100 * top10) / net) : null,
+    breakHolds: overnight.length, top10ShareOfNet: net > 0 ? Math.round((100 * top10) / net) : null,
     profitableMonths: `${Object.values(byMonth).filter((v) => v > 0).length}/${Object.keys(byMonth).length}`,
     byMonth, prop: propSim(daily, plan),
     propInSample: propSim(daily.filter((d) => d.date < split), plan),

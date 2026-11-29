@@ -4,7 +4,7 @@ description: >-
   Runs a strategy optimization in TradingView through the TruePath TV
   Optimizer (Chrome extension + tv-optimizer MCP server): reads the
   strategy's inputs, sets each candidate, exports the Strategy Tester report,
-  scores it (in-sample vs out-of-sample, overnight holds, fragility, Tradeify
+  scores it (in-sample vs out-of-sample, holds through the 16:59–17:59 break or a weekend, fragility, Tradeify
   pass / payout simulation) and picks settings on in-sample data only. Use
   when the user says "optimize", "run the optimizer", "test these settings in
   TradingView", "sweep the inputs", "backtest variants", or "tv-optimize".
@@ -32,7 +32,7 @@ than no filter. So:
 3. **Few, meaningful runs.** At most ~30 runs per session, varying 1–3 inputs
    over ranges the user agrees to. No input gets a value just because it scored
    best once.
-4. **Stop on warnings.** Overnight holds, under 100 positions, no in-sample
+4. **Stop on warnings.** Positions held through the 16:59–17:59 ET break or a weekend (overnight is fine), under 100 positions, no in-sample
    trades, or the 10 best trades exceeding the net: report them before going on.
 5. **The verdict is out-of-sample:** profit factor ≥ 1.3, positive per-trade
    result, at least 100 out-of-sample positions, and `propOutOfSample` no worse

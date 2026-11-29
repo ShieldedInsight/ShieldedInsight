@@ -103,6 +103,14 @@ strategy("TruePath_Bot_v1.5",
 //   $500 77%/11% → 83%/0%; net about −20%. The §10.3 contrarian (weekly
 //   reversal, as a filter or as an intraday MES/MNQ pair) failed and is not used.
 //
+// HOLDING RULE (prop accounts): overnight holds are allowed, but positions must be
+//   flat during the 16:59–17:59 ET daily break and over the weekend. The ORB
+//   flattens at 15:55 (holding to 16:59 tested no better: MES slightly worse in
+//   every period, MNQ mixed). Never set the flatten time past 16:55.
+//   CME early-close days (~13:00–13:15 ET: holiday Mondays, day after Thanksgiving,
+//   Christmas Eve…) are NOT traded — the rule was only tested on full sessions —
+//   and any open position is closed on the session's last bar as a safety net.
+//
 // LIMITS  The tested range starts 30 min before the cash open (hourly data).
 //         Rule figures for Tradeify come from third-party summaries; verify.
 //         Past results do not guarantee future results.
@@ -183,6 +191,9 @@ string i_gcEntWin = input.session("1000-1200", "Gold (MGC): Entry Window (NY)", 
      tooltip = "Gold profile is automatic on MGC / GC charts. EXPERIMENTAL: confirm with Deep Backtesting before live use.")
 int    i_gcFlH    = input.int(13, "Gold: Flat at (H : M)", minval = 0, maxval = 23, group = G_ORB, inline = "gfl")
 int    i_gcFlM    = input.int(0, "", minval = 0, maxval = 59, group = G_ORB, inline = "gfl")
+string i_early    = input.text_area("2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-11-27 2026-12-24 2026-12-31 2027-01-18 2027-02-15 2027-05-31 2027-06-18 2027-07-02 2027-09-06 2027-11-25 2027-11-26 2027-12-23 2027-12-24 2027-12-30 2027-12-31",
+     "CME early-close / holiday days (no trading)", group = G_ORB,
+     tooltip = "Days the equity futures session ends early (about 13:00–13:15 ET) or is a holiday. No new orders; anything open is flattened by 12:55. Check the CME holiday calendar each year and edit this list.")
 
 bool   i_showLv  = input.bool(true, "Show Range & Orders", group = G_OUT)
 bool   i_showPanel = input.bool(true, "Show Dashboard", group = G_OUT)
@@ -204,10 +215,12 @@ bool  tested = syminfo.root == "MES" or syminfo.root == "MNQ" or syminfo.root ==
 // ══════════════════════════════════════════════════════════════════════════════
 float tfMin    = timeframe.in_seconds() / 60.0
 int   closeMin = hour(time_close, NY) * 60 + minute(time_close, NY)
-int   flatMin  = isGold ? i_gcFlH * 60 + i_gcFlM : i_flatH * 60 + i_flatM
+int   flatMin  = math.min(isGold ? i_gcFlH * 60 + i_gcFlM : i_flatH * 60 + i_flatM, 16 * 60 + 55)   // never into the 16:59 break
 bool  inOR     = not na(time(timeframe.period, i_orSes, NY))
 bool  inEnt    = not na(time(timeframe.period, isGold ? i_gcEntWin : i_entWin, NY))
-bool  flatBar  = closeMin < 18 * 60 and closeMin + tfMin > flatMin
+string todayStr = str.format_time(time, "yyyy-MM-dd", NY)
+bool  earlyDay = str.contains(i_early, todayStr)
+bool  flatBar  = (closeMin < 18 * 60 and closeMin + tfMin > flatMin) or session.islastbar or (earlyDay and closeMin + tfMin > 12 * 60 + 55)
 bool  inBT     = not i_useWin or (time >= i_start and time <= i_end)
 bool  newDay   = timeframe.change("D")
 var int dayId = 0
@@ -405,7 +418,7 @@ if newDay
 if i_firstBrk and orDone and not orJustDone and not inPos and not tradedToday and not voidDay
     if (allowDir == 1 and low <= orL) or (allowDir == -1 and high >= orH)
         voidDay := true
-bool  armed  = orDone and (inEnt or orJustDone) and not flatBar and inBT and not tradedToday and not inPos and propOK and qty >= 1 and barstate.isconfirmed and not voidDay and not skipWide
+bool  armed  = orDone and (inEnt or orJustDone) and not flatBar and inBT and not tradedToday and not inPos and propOK and qty >= 1 and barstate.isconfirmed and not voidDay and not skipWide and not earlyDay
 
 var int   nDays = 0
 var int   nSkipSize = 0

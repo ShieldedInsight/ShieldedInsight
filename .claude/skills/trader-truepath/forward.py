@@ -274,9 +274,11 @@ def cmd_settle():
         for d in todo:
             r = settle_day(bars, d, m, mom5(dly, d))
             if r is None:
-                have = any(x[0].date() == d for x in bars)
-                if not have and (now.date() - d).days >= 3:
+                dayb = [x for x in bars if x[0].date() == d]
+                if not dayb and (now.date() - d).days >= 3:
                     r = dict(date=d.isoformat(), result="no session", note="no bars (holiday or data gap)")
+                elif dayb and (now.date() - d).days >= 1 and hm(dayb[-1][0]) < 15 * 60 + 50:
+                    r = dict(date=d.isoformat(), result="no trade", note=f"early close (last bar {dayb[-1][0]:%H:%M}); short sessions are not traded")
                 else:
                     waiting.append(f"{sym} {d}")
                     continue

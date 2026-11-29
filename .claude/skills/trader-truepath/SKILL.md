@@ -81,7 +81,22 @@ in H2 2024, 2025 and 2026 on both markets. `backtest` Select 50K: MES $400 81% /
 Also tested from the same chapter and rejected: §10.3 contrarian (weekly cross-sectional
 reversal on 14 futures, −2% to −3% a year; as an ORB filter, worse in 2026; as an
 intraday MES/MNQ pair, −3.4 bp a day after costs, t −5.2) and §10.4 cross-sectional
-momentum as a portfolio (best: 52-week, +3.6% a year, t 1.4; needs overnight holds).
+momentum as a portfolio (best: 52-week, +3.6% a year, t 1.4; weekly holds cross the daily
+break). Re-run with one-session holds (enter at the 18:00 open, exit by 16:59), Nov 29: on
+14 futures contrarian −9.4% and momentum −10.4% a year after costs; on MES / MNQ alone,
+5/20/60-day trend and 5-day contrarian sessions did not beat being long (ES 5-day trend
+t −2.3).
+
+## Holding rule
+
+Positions may be held overnight but must be flat during the 16:59–17:59 ET CME break and
+over the weekend (every trade opens and closes inside one 18:00 → 16:59 session). The
+ORB flattens at 15:55: holding to 16:59 tested no better (MES slightly worse in every
+period, MNQ mixed). CME early-close days are not traded (the rule was tested on full
+sessions only); bot v1.5 has an editable early-close list and also flattens on the
+session's last bar. Your other TradingView strategies need the same guard: the KL Builder
+export held 40 positions through the break on holiday early closes (flatten time never
+reached).
 
 - It is SLOW: a small edge at a safe size takes 3–6 months to pass. Bigger size
   passes faster and fails far more often. Never raise risk to hurry it.
