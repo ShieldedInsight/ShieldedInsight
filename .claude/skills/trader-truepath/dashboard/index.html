@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruePath ORB Dashboard</title>
+<style>
+/* Plan
+   1. One finding up top: the ORB's net result for the shown market and where the trades come from (replay or forward test).
+   2. Tiles: net, trades, win rate, last trade. Then the candle chart (15-min) with entry/exit markers, equity in a lower pane.
+   3. Market toggle (MES account / MNQ shadow) in one row above the chart; trade table below.
+   4. Colors: long/up teal, short/down coral, equity blue; text in text tokens only.
+   5. Fits 400px: tiles wrap, chart sized from its box, table scrolls sideways.
+   6. Light and dark via light-dark(); chart colors read from CSS on each draw. */
+:root { color-scheme: light dark;
+  --bg: light-dark(#ffffff, #131722); --panel: light-dark(#f6f7f9, #1c2030); --fg: light-dark(#1d1f24, #e6e8ee);
+  --muted: light-dark(#5f6672, #9aa1ad); --line: light-dark(#e3e6eb, #2a2f3e);
+  --up: light-dark(#13896f, #2bb594); --down: light-dark(#d1495b, #ef6a77); --eq: light-dark(#2463d1, #5b95f5); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 22px; line-height: 1.25; margin: 0 0 4px; font-weight: 650; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+.seg button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+.seg button:first-child { border-radius: 8px 0 0 8px; } .seg button:last-child { border-radius: 0 8px 8px 0; border-left: none; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.tile .k { color: var(--muted); font-size: 12px; } .tile .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#chart { position: relative; height: min(70vh, 560px); min-height: 380px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin: 8px 2px 18px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; background: var(--panel); position: sticky; top: 0; }
+th:nth-child(-n+3), td:nth-child(-n+3) { text-align: left; }
+tr:last-child td { border-bottom: none; }
+.pos { color: var(--up); } .neg { color: var(--down); }
+.note { color: var(--muted); font-size: 12px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="headline">TruePath ORB</h1>
+  <p class="sub" id="sub"></p>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Market">
+      <button data-m="MES" aria-pressed="true">MES · account</button><button data-m="MNQ" aria-pressed="false">MNQ · shadow</button>
+    </div>
+  </div>
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><div class="k">Net P&amp;L</div><div class="v" id="t-net">—</div></div>
+    <div class="tile"><div class="k">Trades</div><div class="v" id="t-n">—</div></div>
+    <div class="tile"><div class="k">Win rate</div><div class="v" id="t-win">—</div></div>
+    <div class="tile"><div class="k">Last trade</div><div class="v" id="t-last">—</div></div>
+  </section>
+  <div id="chart" role="img" aria-label="15-minute candles with ORB entries and exits, equity in the lower pane"></div>
+  <div class="legend"><span><i style="background:var(--up)"></i>long entry / up candle</span><span><i style="background:var(--down)"></i>short entry / down candle</span><span><i style="background:var(--eq)"></i>cumulative P&amp;L (lower pane)</span><span>● exit</span></div>
+  <div class="tablewrap"><table aria-label="Trades">
+    <thead><tr><th>Date</th><th>Side</th><th>Result</th><th>Qty</th><th>Entry</th><th>Stop</th><th>Target</th><th>Exit</th><th>P&amp;L</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="note" id="note"></p>
+</main>
+<script src="lightweight-charts.standalone.production.js"></script>
+<script>
+(async () => {
+  const D = await (await fetch('data.json')).json();
+  const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+  const css = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };   // resolves light-dark() to rgb()
+  const usd = (x) => (x < 0 ? '−$' : '+$') + Math.abs(x).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  const el = document.getElementById('chart');
+  const chart = LightweightCharts.createChart(el, {
+    autoSize: true,
+    layout: { background: { color: css('--bg') }, textColor: css('--muted'), attributionLogo: true, panes: { separatorColor: css('--line') } },
+    grid: { vertLines: { color: css('--line') }, horzLines: { color: css('--line') } },
+    timeScale: { timeVisible: true, secondsVisible: false, borderColor: css('--line'), minBarSpacing: 0.05 },
+    rightPriceScale: { borderColor: css('--line') },
+    localization: { timeFormatter: (t) => new Date(t * 1000).toISOString().slice(5, 16).replace('T', ' ') + ' ET' },
+  });
+  const candles = chart.addSeries(LightweightCharts.CandlestickSeries, {
+    upColor: css('--up'), downColor: css('--down'), wickUpColor: css('--up'), wickDownColor: css('--down'), borderVisible: false });
+  const equity = chart.addSeries(LightweightCharts.LineSeries, { color: css('--eq'), lineWidth: 2, priceFormat: { type: 'price', precision: 0, minMove: 1 } }, 1);
+  chart.panes()[1]?.setHeight(110);
+  const markers = LightweightCharts.createSeriesMarkers(candles, []);
+  let lines = [];
+
+  function show(sym) {
+    const M = D.markets[sym];
+    document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === sym)));
+    candles.setData(M.candles);
+    equity.setData(M.equity);
+    const mk = [];
+    for (const t of M.trades) {
+      const long = t.side === 'long';
+      mk.push({ time: t.t_in, position: long ? 'belowBar' : 'aboveBar', color: long ? css('--up') : css('--down'), shape: long ? 'arrowUp' : 'arrowDown', text: `${long ? 'L' : 'S'} ${t.qty}` });
+      mk.push({ time: t.t_out, position: 'inBar', color: t.pnl >= 0 ? css('--up') : css('--down'), shape: 'circle', text: usd(t.pnl) });
+    }
+    mk.sort((a, b) => a.time - b.time);
+    markers.setMarkers(mk);
+    lines.forEach((l) => candles.removePriceLine(l)); lines = [];
+    const last = M.trades[M.trades.length - 1];
+    if (last) {
+      lines.push(candles.createPriceLine({ price: last.stop, color: css('--down'), lineStyle: 2, lineWidth: 1, title: 'last stop' }));
+      lines.push(candles.createPriceLine({ price: last.target, color: css('--up'), lineStyle: 2, lineWidth: 1, title: 'last target' }));
+    }
+    chart.timeScale().fitContent();
+    const n = M.trades.length, wins = M.trades.filter((t) => t.pnl > 0).length;
+    document.getElementById('t-net').textContent = n ? usd(M.net) : '—';
+    document.getElementById('t-net').className = 'v ' + (M.net >= 0 ? 'pos' : 'neg');
+    document.getElementById('t-n').textContent = n;
+    document.getElementById('t-win').textContent = n ? Math.round(100 * wins / n) + '%' : '—';
+    document.getElementById('t-last').textContent = last ? `${last.date.slice(5)} ${usd(last.pnl)}` : '—';
+    document.getElementById('headline').textContent = n
+      ? `TruePath ORB on ${sym}: ${usd(M.net)} over ${n} trades (${D.source})`
+      : `TruePath ORB on ${sym}: no trades yet (${D.source})`;
+    const tb = document.getElementById('rows'); tb.replaceChildren();
+    for (const t of [...M.trades].reverse()) {
+      const tr = tb.insertRow();
+      for (const [v, cls] of [[t.date, ''], [t.side, ''], [t.result, ''], [t.qty, ''], [t.entry.toFixed(2), ''], [t.stop.toFixed(2), ''], [t.target.toFixed(2), ''], [t.exit.toFixed(2), ''], [usd(t.pnl), t.pnl >= 0 ? 'pos' : 'neg']]) {
+        const td = tr.insertCell(); td.textContent = v; if (cls) td.className = cls;
+      }
+    }
+  }
+  document.getElementById('sub').textContent =
+    `${D.rules} · 15-minute candles, New York time · ${D.source === 'replay' ? 'replay of recent sessions until the forward test (from Nov 30) has trades' : 'forward paper test'} · built ${D.built}`;
+  document.getElementById('note').textContent =
+    'Yahoo continuous futures (ES=F, NQ=F) as the data source; 1 contract = 1 micro. MES is the simulated prop account, MNQ a shadow. History, not advice. Charts by TradingView Lightweight Charts™.';
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => show(b.dataset.m)));
+  show('MES');
+})();
+</script>
+</body>
+</html>
