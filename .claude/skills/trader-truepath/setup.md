@@ -11,7 +11,15 @@ trader-truepath (this skill): daily plan, P&L log, floor / payout tracking, mont
 
 ## 1. TradingView (signal)
 
-1. A plan with webhook alerts (TradingView Essential or higher).
+1. A plan with webhook alerts (TradingView Essential or higher) **plus the CME Group real-time
+   data package** (CME, CBOT, COMEX, NYMEX; non-professional, ~$9.95/month as reported in late
+   2026). Without it CME data is 10 minutes delayed, so the bot would place the 10:00 order at
+   ~10:10 and miss breaks in between (about half of past entries filled 10:00–10:10).
+   Buy it in TradingView: profile → Account and billing → Market data subscriptions → CME Group
+   bundle, and sign the exchange agreement as a **non-professional**. Check it worked: on the
+   MNQ1! chart the delayed "D" marker next to the symbol is gone and the last bar updates live.
+   The subscription covers your TradingView account only; the free Yahoo data used by the
+   forward test and morning brief stays delayed, which is fine for after-close work.
 2. Chart: `CME_MINI:MNQ1!`, 5-minute, **extended hours ON** (the range starts at 09:00 ET).
 3. Pine Editor → paste `TruePath_Bot_v1.pine` (in this folder) → Add to chart.
 4. Inputs: Account Plan = your Tradeify plan · Account Phase = Evaluation ·
