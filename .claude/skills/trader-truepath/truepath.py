@@ -380,7 +380,7 @@ def stable_bars(sym_yahoo):
     return a
 
 
-def hourly_trades(spec, vix_hourly, vix_daily, bars=None):
+def hourly_trades(spec, vix_hourly, vix_daily, bars=None, whipsaw="loss"):
     sym_yahoo, pv, last_hr = spec["yahoo"], spec["pv"], spec["last_hr"]
     last_entry_hr = spec["entry_end"] // 60 - 1
     if bars is None:
@@ -413,6 +413,10 @@ def hourly_trades(spec, vix_hourly, vix_daily, bars=None):
             b = g[hr]
             up, dn = b[2] >= hi, b[3] <= lo
             if up and dn:
+                # both edges inside one hourly bar: the order is unknown. On 5-minute data (TradingView,
+                # Nov 2026) most such days filled on the side and then hit the stop, so count a loss.
+                if whipsaw == "loss" and vside:
+                    res = (vside, -w)
                 break
             if not (up or dn):
                 continue
@@ -504,7 +508,7 @@ def cmd_backtest(a):
     for sym in syms:
         spec = SPECS[sym]
         print(f"\nChecking {spec['yahoo']} data...")
-        tr = hourly_trades(spec, vh, vd, bars=stable_bars(spec["yahoo"]))
+        tr = hourly_trades(spec, vh, vd, bars=stable_bars(spec["yahoo"]), whipsaw=a.whipsaw)
         if spec["side"] == "candle" or not a.no_vix:      # gold always trades the candle's side
             tr = [t for t in tr if t["vix_ok"]]
         allt[sym] = (tr, spec)
@@ -543,7 +547,7 @@ def cmd_backtest(a):
         daily = daily_for(names)
         for plan in ("select50", "growth50"):
             payout_sim(daily, plan)
-    print("\nHourly bars hide the order of events inside a bar; every ambiguity counts against the trade.")
+    print("\nHourly bars hide the order of events inside a bar; every ambiguity counts against the trade" + (" (an hour touching both edges = a loss)." if a.whipsaw == "loss" else " EXCEPT hours touching both edges, which are skipped (optimistic)."))
 
 
 def main(argv=None):
@@ -569,6 +573,8 @@ def main(argv=None):
     p.add_argument("--no-mom", action="store_true", help="plain sizing (no half size against the 5-day trend)")
     p.add_argument("--split", default="2026-01-01")
     p.add_argument("--no-vix", action="store_true")
+    p.add_argument("--whipsaw", default="loss", choices=["loss", "skip"],
+                   help="an hour that touches both range edges: count a loss (default, matches 5-minute data) or skip it (old, optimistic)")
     p.set_defaults(fn=cmd_backtest)
     a = ap.parse_args(argv)
     if a.cmd == "account" and a.action == "log" and a.pnl is None:

@@ -61,7 +61,19 @@ and `trader/truepath/account.json`.
 
 ## What the evidence says (tell the user plainly)
 
-Hourly NQ / ES, Jul 2024 – Nov 25 2026, costs in (`backtest`, Nov 29 2026):
+**CORRECTION (Nov 29 2026, from the user's TradingView export of v1.5 on MES1! 5m, Dec 2025 – Nov
+2026):** the hourly test below skipped every day where one hourly bar touched BOTH range edges. On
+5-minute data most of those days fill on the side and then hit the stop (27 of the 35 in that year,
+all losses: −$3,842 per contract). On the days both tests traded, TradingView matched or beat the
+hourly test, so the rules are coded right; the edge was overstated. Real 5m result for that year:
+158 trades, PF 1.07 per contract (shorts PF 1.30, longs 0.86). `backtest` now counts those hours as
+losses (`--whipsaw skip` gives the old numbers): MES PF 0.98, MNQ PF 1.10 (2026: 1.00), Select 50K
+MES $400 17% passed / 81% failed, MNQ $500 55% / 33%. That is a lower bound; the truth lies between
+it and the old table, roughly MES PF ~1.1 and MNQ ~1.2. Until a 5-minute Deep Backtest from 2019
+shows PF ≥ 1.2 on unseen years, do not buy an evaluation on this rule. The tables below are the old,
+optimistic numbers.
+
+Hourly NQ / ES, Jul 2024 – Nov 25 2026, costs in (`backtest --whipsaw skip`, Nov 29 2026):
 
 | Market | Trades | Per trade | Profit factor | t | 2024 / 2025 / 2026 PF |
 | --- | --- | --- | --- | --- | --- |
