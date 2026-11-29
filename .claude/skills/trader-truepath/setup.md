@@ -37,7 +37,8 @@ TradersPost (or PickMyTrade) connects to Tradovate with your Tradeify login.
    start with the **paper** (simulated) connection.
 2. Map the ticker: the bot sends `"ticker":"MNQ"` (the chart's root; override
    with the Bridge Ticker input). Point it at the front-month contract.
-3. Bridge risk settings: max position 2 contracts, flatten at session end.
+3. Bridge risk settings: max position 4 MES / 2 MNQ (the bot sizes by risk: MES $400 is
+   1–4 contracts), flatten at session end.
 4. Check that the bridge accepts a stop entry with an attached stop-loss and
    take-profit in this shape (TradersPost's documented JSON format; confirm in
    their docs before going live):
@@ -48,8 +49,61 @@ TradersPost (or PickMyTrade) connects to Tradovate with your Tradeify login.
 ```
 
 The bot also sends `{"ticker":"MNQ","action":"cancel"}` at 15:00 if the order
-did not trigger, and `{"ticker":"MNQ","action":"exit"}` at 15:55 or when the
-prop guard trips.
+did not trigger, or at once when price breaks the other edge first (the first-break
+rule), and `{"ticker":"MNQ","action":"exit"}` at 15:55, on an early-close day's last bar
+or when the prop guard trips.
+
+## 2b. TradersPost step by step (one bot → one or more accounts)
+
+TradersPost's screens change; if a label below differs, follow their docs
+(docs.traderspost.io) and keep the order of the steps.
+
+**A. Create the strategy (once per market)**
+1. TradersPost → Strategies → New strategy, asset class **futures**, one strategy per
+   chart: "True Path Collective · MES ORB" (and "· MNQ ORB" if you run the shadow live).
+2. Copy the strategy's **webhook URL**. It is a secret: it goes only into the TradingView
+   alert (section 3), never into chat, screenshots, git or these files.
+3. Strategy settings: allow **stop** entry orders with attached stop-loss and take-profit
+   (the bot sends one bracket), accept **cancel** and **exit** actions, and do not let
+   TradersPost add its own stop or target on top of the bot's.
+
+**B. Paper subscription first (free, no firm rules)**
+4. Subscribe a **TradersPost paper** account (or a Tradovate demo account) to the strategy.
+   TradersPost documents that its Tradovate paper fills come without market data, so
+   judge the path (alert → order → cancel / exit), not paper P&L.
+5. Run it with the forward test (Nov 30 – Dec 11) and the trade journal (section 3b).
+   Each day compare: the bot's panel, TradersPost's order log, the paper fill, and
+   `trader/truepath/forward/README.md`. Write down every missed alert, rejected order or
+   cancel that did not reach the broker.
+
+**C. Real accounts (after 20 clean paper sessions)**
+6. Connect the broker login once (Tradovate for Tradeify; ProjectX for TopstepX), then
+   **one subscription per account**. Check TradersPost's pricing: their pages disagree on
+   whether they bill per subscription or per strategy.
+7. Per-subscription quantity: the bot sends a quantity sized for MES $400 risk. For a
+   second account of a different size, set that subscription's own quantity or multiplier
+   instead of changing the bot. Never exceed the firm's contract limit.
+8. Turn each subscription off from TradersPost to pause one account without touching the
+   TradingView alert.
+
+**D. Two accounts: the rules that decide it** (third-party summaries of Tradeify's policy,
+Nov 2026; get the firm's answer in writing before going live)
+- **Same firm** (e.g. two Tradeify accounts): group / copy trading between accounts you own
+  is reported as allowed (up to 5 accounts). **Never hedge**: both accounts must take the
+  same side, so subscribe both to the same strategy and never mix the MES and an opposite
+  signal across them.
+- **Different firms** (e.g. Tradeify + Topstep): **do not run this bot at both.** Tradeify's
+  bot policy is reported to forbid using a bot across firms, to scan for matching orders on
+  other accounts, and to ask for a live video of you starting your own code.
+- Two accounts on identical signals are not two tests: they win and lose on the same days
+  and fail together. Pass one evaluation first; add a second only for capacity.
+
+**E. Go-live checklist**
+- [ ] 20+ paper sessions with every entry, cancel and exit reaching the broker
+- [ ] CME real-time data active on the TradingView chart (section 1)
+- [ ] Webhook URL only in the TradingView alert; alert set to "alert() function calls only"
+- [ ] Per-account quantity checked against each firm's limit; no opposite sides across accounts
+- [ ] The firm's written OK on automation (and on multiple accounts, if used)
 
 ## 3. TradingView alert (the switch)
 
