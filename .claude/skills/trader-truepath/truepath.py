@@ -19,7 +19,8 @@ THE RULES (TruePath_Bot_v1.pine v1.4, the same on every surface; tested Nov 2026
           20 ranges.
   Stop    the other side of the range. Target 3R. Flat at 15:55 ET.
   Size    contracts = risk / (range x point value + round-trip costs), rounded down.
-          Default risk: MES $400 (prop account), MNQ $500.
+          Default risk: MES $400 (prop account), MNQ $500; HALF that when the side is
+          against the sign of the last 5 sessions' return (momentum sizing, K&S 10.4).
 
 Data: Yahoo Finance chart API (free, delayed, unofficial): ES=F for MES, NQ=F for
 MNQ. Never place an order from these numbers without checking your
@@ -132,7 +133,16 @@ def median_or_width(bars, day, n=20):
     return (ws[n // 2 - 1] + ws[n // 2]) / 2
 
 
-def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes, med_width=None):
+def mom5(daily, day):
+    """Sign of the last 5 sessions' return, from daily closes before `day` (0 if unknown)."""
+    prev = [b for b in daily if b[0].date() < day]
+    if len(prev) < 6:
+        return 0
+    r = prev[-1][4] - prev[-6][4]
+    return 1 if r > 0 else -1 if r < 0 else 0
+
+
+def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes, med_width=None, mom=0):
     """Range, side, order and (if the day has run) what happened. bars = that day's bars."""
     rng = [b for b in bars if OR_START <= mins(b[0]) and mins(b[0]) + bar_minutes <= OR_END]
     if not rng:
@@ -166,6 +176,11 @@ def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes, med_width=N
             plan["status"] = f"no trade: range {w:.2f} > {spec['wide']}x the 20-day median {med_width:.2f}"
             return plan
     per = w * spec["pv"] + cost_per_ct(spec)
+    if mom:
+        plan["trend_5d"] = "up" if mom > 0 else "down"
+        if mom != side:
+            risk = risk * 0.5
+            plan["size_note"] = "half size: side is against the 5-day trend"
     qty = int(math.floor(risk / per)) if w > 0 else 0
     entry, stop = (hi, lo) if side == 1 else (lo, hi)
     target = entry + side * TARGET_R * w
@@ -243,7 +258,8 @@ def cmd_plan(a):
         allb = fetch_bars(spec["yahoo"], "5m", "60d" if spec.get("wide") or (dt.datetime.now(NY).date() - day).days > 4 else "5d")
         bars = [b for b in allb if b[0].date() == day and b[0] + dt.timedelta(minutes=5) <= now]
         med = median_or_width(allb, day) if spec.get("wide") else None
-        p = day_plan(bars, day, vix_at10, vix_prev, spec, risk, 5, med)
+        mom = 0 if a.no_mom else mom5(fetch_bars(spec["yahoo"], "1d", "3mo"), day)
+        p = day_plan(bars, day, vix_at10, vix_prev, spec, risk, 5, med, mom)
         out["orders"][sym] = p
         print(f"\n{sym}  ({spec['yahoo']} as proxy) · risk ${risk:.0f}")
         if "range_high" in p:
@@ -251,7 +267,8 @@ def cmd_plan(a):
         if "side" in p and p.get("side_rule") == "VIX direction":
             print(f"  VIX at 10:00 {p['vix_10']:.2f} vs prior close {p['vix_prev_close']:.2f}  ->  {p['side'].upper()} side only")
         elif "side" in p:
-            print(f"  09:00-10:00 candle {p['range_open']:.2f} -> {p['range_close']:.2f}  ->  {p['side'].upper()} side only")
+            print(f"  09:00-10:00 candle {p['range_open']:.2f} -> {p['range_close']:.2f}  ->  {p['side'].upper()} side only"
+                  + (f" · 5-day trend {p['trend_5d']}" if "trend_5d" in p else "") + (f" · {p['size_note']}" if "size_note" in p else ""))
         if p.get("qty", 0) >= 1:
             print(f"  order: {p['side']} {p['qty']} {sym} on a stop at {p['entry']:.2f} · stop {p['stop']:.2f} · target {p['target']:.2f} (3R)")
             e, fl = spec["entry_end"], spec["flat"]
@@ -499,6 +516,8 @@ def cmd_backtest(a):
         years = sorted({t["date"].year for t in tr})
         for y in years:
             stats([t for t in tr if t["date"].year == y], str(y))
+    dailies = {n: fetch_bars(SPECS[n]["yahoo"], "1d", "5y") for n in syms}
+
     def daily_for(names):
         days = sorted({t["date"] for n in names for t in allt[n][0]})
         out = []
@@ -509,7 +528,9 @@ def cmd_backtest(a):
                 risk = a.risk if a.risk else DEFAULT_RISK[n]
                 for t in tr:
                     if t["date"] == d:
-                        qty = math.floor(risk / (t["w"] * spec["pv"] + cost_per_ct(spec)))
+                        m = 0 if a.no_mom else mom5(dailies[n], d)
+                        r_eff = risk * (0.5 if m and m != t["d"] else 1.0)
+                        qty = math.floor(r_eff / (t["w"] * spec["pv"] + cost_per_ct(spec)))
                         usd = qty * t["pts"] * spec["pv"]
                         pnl += usd
                         worst += min(usd, 0.0)
@@ -518,7 +539,7 @@ def cmd_backtest(a):
     combos = [[s] for s in syms] + ([syms] if len(syms) > 1 else [])
     for names in combos:
         risks = " + ".join(f"{n} ${a.risk if a.risk else DEFAULT_RISK[n]:.0f}" for n in names)
-        print(f"\nProp simulation · {risks} (whole contracts) · an evaluation started on every trade day")
+        print(f"\nProp simulation · {risks} (whole contracts{', plain sizing' if a.no_mom else ', half size against the 5-day trend'}) · an evaluation started on every trade day")
         daily = daily_for(names)
         for plan in ("select50", "growth50"):
             payout_sim(daily, plan)
@@ -531,6 +552,7 @@ def main(argv=None):
     p = sub.add_parser("plan", help="today's MES / MNQ orders")
     p.add_argument("--risk", type=float, default=0, help="risk per trade per instrument ($); default MNQ $500, MES $400, MGC $250")
     p.add_argument("--symbols", default="MES,MNQ", help="MES (prop account), MNQ, MGC (experimental) - comma-separated")
+    p.add_argument("--no-mom", action="store_true", help="plain sizing (no half size against the 5-day trend)")
     p.add_argument("--now", help='pin the clock, New York time, e.g. "2026-11-25 10:05"')
     p.set_defaults(fn=cmd_plan)
     p = sub.add_parser("account", help="evaluation / funded tracker")
@@ -544,6 +566,7 @@ def main(argv=None):
     p = sub.add_parser("backtest", help="re-test the rules on Yahoo hourly data + prop simulation")
     p.add_argument("--risk", type=float, default=0, help="default MNQ $500, MES $400, MGC $250")
     p.add_argument("--symbols", default="MES,MNQ", help="MES (prop account), MNQ, MGC (experimental) - comma-separated")
+    p.add_argument("--no-mom", action="store_true", help="plain sizing (no half size against the 5-day trend)")
     p.add_argument("--split", default="2026-01-01")
     p.add_argument("--no-vix", action="store_true")
     p.set_defaults(fn=cmd_backtest)

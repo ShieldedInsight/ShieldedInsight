@@ -31,6 +31,8 @@ the only one positive in H2 2024, 2025 and 2026 on both markets:
 5. **Stop:** the other side of the range. **Target:** 3R. **Flat:** 15:55 ET.
 6. **Size:** contracts = risk ÷ (range × point value + costs), rounded down; skip the day at 0.
    Default risk: MES $400 (the prop account), MNQ $500.
+7. **Momentum sizing:** HALF the risk when the side is against the sign of the last 5
+   sessions' return (Kakushadze & Serur 2018 §10.4 trend following, used as a size filter).
 
 The first-break rule matters: without it the same $10,000 test lost 51% instead of
 gaining. The VIX side rule (the bot's old default) tested weaker than the candle.
@@ -72,6 +74,15 @@ Hourly NQ / ES, Jul 2024 – Nov 25 2026, costs in (`backtest`, Nov 29 2026):
 | MNQ $500 | 87% | 11% | 75% |
 | MES $400 + MNQ $500 | 78% | 22% | 61% |
 
+Momentum sizing (rule 7, Nov 29): avg R per trade with the 5-day trend beat the plain rule
+in H2 2024, 2025 and 2026 on both markets. `backtest` Select 50K: MES $400 81% / 19% →
+**100% passed / 0% failed** (payout 72% → 91%); MNQ $500 87% / 11% → 96% / 0%; net about
+−20% because the trades against the trend are halved. `--no-mom` gives plain sizing.
+Also tested from the same chapter and rejected: §10.3 contrarian (weekly cross-sectional
+reversal on 14 futures, −2% to −3% a year; as an ORB filter, worse in 2026; as an
+intraday MES/MNQ pair, −3.4 bp a day after costs, t −5.2) and §10.4 cross-sectional
+momentum as a portfolio (best: 52-week, +3.6% a year, t 1.4; needs overnight holds).
+
 - It is SLOW: a small edge at a safe size takes 3–6 months to pass. Bigger size
   passes faster and fails far more often. Never raise risk to hurry it.
 - Rejected after testing: MA Cross RTH (SMA 7) lost on 50 new sessions even
@@ -103,7 +114,7 @@ reliably out of sample; the 3% step is a modest bet, not an edge. MCL had no edg
 
 ## Forward test (Nov 30 – Dec 11, 2026)
 
-`forward.py` paper-trades the frozen rule (TP-ORB-forward-3: 09:00–10:00 range, candle side, first
+`forward.py` paper-trades the frozen rule (TP-ORB-forward-4, adds momentum sizing: 09:00–10:00 range, candle side, first
 break must be on that side, stop at the other edge, 3R, flat 15:55) on a simulated Tradeify Select 50K
 account: **MES $400 risk (about 3 contracts) in the account, skipping days whose range is wider than 1.5× its 20-session
 median**; MNQ $500 (no filter) logged as a shadow. A scheduled task runs `python3 forward.py settle`

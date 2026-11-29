@@ -1,7 +1,7 @@
 // This work is licensed under a Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
 // © MoMoney8
 //@version=6
-strategy("TruePath_Bot_v1.4",
+strategy("TruePath_Bot_v1.5",
      shorttitle              = "TP Bot",
      overlay                 = true,
      initial_capital         = 10000,
@@ -95,6 +95,14 @@ strategy("TruePath_Bot_v1.4",
 //     20 ranges (adopted on ES only: it beat the plain rule in every period).
 //   · Fixed $ risk defaults: MNQ $500, MES $400 (Select 50K sim: 84% pass).
 //
+// v1.5 MOMENTUM SIZING (Kakushadze & Serur 2018 §10.4, trend following, as a
+//   size filter on the ORB): full size when the ORB side agrees with the sign
+//   of the last 5 sessions' return (daily closes to yesterday), HALF size when
+//   it is against it. Avg R beat the plain ORB in H2 2024, 2025 and 2026 on
+//   both markets; Select 50K sim: MES $400 84%/12% → 87% pass / 0% fail, MNQ
+//   $500 77%/11% → 83%/0%; net about −20%. The §10.3 contrarian (weekly
+//   reversal, as a filter or as an intraday MES/MNQ pair) failed and is not used.
+//
 // LIMITS  The tested range starts 30 min before the cash open (hourly data).
 //         Rule figures for Tradeify come from third-party summaries; verify.
 //         Past results do not guarantee future results.
@@ -156,6 +164,8 @@ bool   i_firstBrk = input.bool(true, "First break must be on the side (tested)",
      tooltip = "If price touches the opposite edge of the range before the entry fills, cancel the order for the day. All research results assume this.")
 float  i_wideK   = input.float(-1, "Skip if range > × 20-day median (-1 = auto, 0 = off)", minval = -1, step = 0.25, group = G_VIX,
      tooltip = "Auto: 1.5 on MES / ES (tested), off on MNQ / NQ and gold (not adopted there).")
+bool   i_momSz   = input.bool(true, "Half size against the 5-day trend (tested)", group = G_VIX,
+     tooltip = "Full size when the side agrees with the sign of the last 5 sessions' return, half size when against. Cut prop-sim failures to 0% at about −20% net.")
 string i_vixSym  = input.symbol("CBOE:VIX", "VIX Symbol", group = G_VIX)
 
 string i_exitM   = input.string("3R", "Profit Exit", options = ["3R", "2R", "Close only"], group = G_EXT)
@@ -375,7 +385,10 @@ float perCt  = orW * syminfo.pointvalue + ctCost
 bool  dynOn  = i_sizeMode != "Fixed $ risk"
 float eqBase = i_acct > 0 ? i_acct : strategy.equity
 float riskPct = not na(gScore) and gScore >= 3 ? i_pctA : i_pctB
-float allow  = dynOn ? eqBase * riskPct / 100.0 : i_riskUSD
+float mom5    = request.security(syminfo.tickerid, "D", math.sign(close[1] - close[6]), lookahead = barmerge.lookahead_on)
+bool  momAgree = na(mom5) or mom5 == 0 or (allowDir != 1 and allowDir != -1) or mom5 == allowDir
+float momMult  = i_momSz and not momAgree ? 0.5 : 1.0
+float allow  = (dynOn ? eqBase * riskPct / 100.0 : i_riskUSD) * momMult
 float dayMrg = i_mrgIn > 0 ? i_mrgIn : syminfo.root == "MNQ" ? 161.08 : syminfo.root == "MES" ? 100.10 : syminfo.root == "MGC" ? 540.54 : syminfo.root == "MCL" ? 307.18 : na
 int   mrgCap = dynOn and not na(dayMrg) ? int(math.floor(eqBase * i_mrgPct / 100.0 / dayMrg)) : i_maxCt
 if propOn
@@ -525,7 +538,7 @@ bgcolor(propOn and (dayHalt or tgtDone or evFailFlag) and inEnt ? color.new(#FF6
 plot(vix, "VIX", color.new(color.gray, 100), display = display.data_window)
 plot(vixPrev, "VIX prior close", color.new(color.gray, 100), display = display.data_window)
 
-var table tb = table.new(position.bottom_right, 3, 14, bgcolor = color.new(#0e1117, 10), border_width = 1, border_color = color.new(color.gray, 70))
+var table tb = table.new(position.bottom_right, 3, 15, bgcolor = color.new(#0e1117, 10), border_width = 1, border_color = color.new(color.gray, 70))
 
 f_cell(int c, int r, string t, color col) =>
     table.cell(tb, c, r, t, text_color = col, text_size = size.tiny)
@@ -538,7 +551,7 @@ f_line(int k) =>
 
 if i_showPanel and barstate.islast
     color hd = color.new(color.silver, 0)
-    f_cell(0, 0, "TRUEPATH BOT v1.4", color.white)
+    f_cell(0, 0, "TRUEPATH BOT v1.5", color.white)
     f_cell(1, 0, syminfo.ticker + (isGold ? " (gold: EXPERIMENTAL)" : tested ? "" : " (untested)"), tested and not isGold ? color.white : color.orange)
     f_cell(2, 0, i_journal ? "JOURNAL · no orders" : i_live ? "LIVE · webhooks on" : "backtest / paper", i_journal ? color.aqua : i_live ? color.lime : color.white)
     f_cell(0, 1, "Range · size", hd)
@@ -585,3 +598,6 @@ if i_showPanel and barstate.islast
     f_cell(0, 13, "Grade (trend·range·VIX·calendar)", hd)
     f_cell(1, 13, gName + (na(gScore) ? "" : " · " + str.tostring(gScore) + "/4"), gName == "A+" ? color.lime : gName == "A" ? color.aqua : color.white)
     f_cell(2, 13, na(gScore) ? "after 10:00" : str.tostring(gTrend) + " · " + str.tostring(gComp) + " · " + str.tostring(gReg) + " · " + str.tostring(gCal), color.white)
+    f_cell(0, 14, "5-day trend · size", hd)
+    f_cell(1, 14, na(mom5) ? "—" : mom5 > 0 ? "UP" : mom5 < 0 ? "DOWN" : "flat", na(mom5) ? color.white : mom5 > 0 ? color.lime : color.red)
+    f_cell(2, 14, not i_momSz ? "sizing off" : momMult < 1 ? "against → HALF size" : "agrees → full size", momMult < 1 ? color.orange : color.white)

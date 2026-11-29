@@ -11,6 +11,14 @@
   "status": "in evaluation",
   "days": [],
   "scaled": {
+    "Plain sizing (no momentum half-size)": {
+      "balance": 50000.0,
+      "floor": 48000.0,
+      "room": 2000.0,
+      "contracts_last_trade": null,
+      "next_extra_at": null,
+      "status": "in evaluation"
+    },
     "A: +1 micro per $500 profit": {
       "balance": 50000.0,
       "floor": 48000.0,

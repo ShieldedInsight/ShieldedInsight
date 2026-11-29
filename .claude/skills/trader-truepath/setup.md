@@ -17,7 +17,7 @@ trader-truepath (this skill): daily plan, P&L log, floor / payout tracking, mont
 4. Inputs: Account Plan = your Tradeify plan · Account Phase = Evaluation ·
    Sizing Mode = Fixed $ risk · Risk = 0 (auto: MES $400, MNQ $500) ·
    Side Rule = Opening candle (tested) · First break must be on the side = on ·
-   Skip-wide = -1 (auto) · Live Mode = **off**.
+   Skip-wide = -1 (auto) · Half size against the 5-day trend = on · Live Mode = **off**.
 5. Check the panel: range, side today (or VOID / SKIP), contracts. Run the Strategy Tester and
    compare with the evidence table in `SKILL.md`.
 

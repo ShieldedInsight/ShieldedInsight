@@ -23,6 +23,9 @@ Rules (MES in the account, MNQ logged alongside as a shadow, not in the account)
           stop; the entry bar can only stop out
   filter  MES only: skip the day if the range is wider than 1.5x the median range of the prior 20 sessions
   size    contracts = floor(risk / (range x point value + costs)); MES $400, MNQ $500; 0 -> skip
+  momentum  HALF the risk when the side is against the sign of the last 5 sessions' return
+          (K&S 2018 10.4 as a size filter; adopted Nov 29, before the first session). Plain
+          sizing is logged alongside as a shadow account.
   costs   $1.55 commission + 1 tick slippage per side
 """
 import csv
@@ -33,9 +36,9 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from truepath import fetch_bars, PLANS, NY  # noqa: E402
+from truepath import fetch_bars, PLANS, NY, mom5  # noqa: E402
 
-RULES_VERSION = "TP-ORB-forward-3 (frozen 2026-11-28)"
+RULES_VERSION = "TP-ORB-forward-4 (frozen 2026-11-29)"
 START, END = dt.date(2026, 11, 30), dt.date(2026, 12, 11)
 PLAN = "select50"
 MARKETS = {  # role: account = counts toward the prop account; shadow = logged only
@@ -47,7 +50,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OUT = os.path.join(ROOT, "trader", "truepath", "forward")
 LEDGER = os.path.join(OUT, "ledger.csv")
 FIELDS = ["date", "sym", "role", "or_high", "or_low", "width", "side", "result", "entry_time", "entry",
-          "stop", "target", "exit_time", "exit", "qty", "pts", "pnl", "R", "note", "rules", "code", "settled_at"]
+          "stop", "target", "exit_time", "exit", "qty", "qty_full", "trend_5d", "pts", "pnl1", "pnl", "R", "note", "rules", "code", "settled_at"]
 
 
 def hm(t):
@@ -68,7 +71,7 @@ def prior_median_width(bars, day, n=20):
     return (w[n // 2 - 1] + w[n // 2]) / 2
 
 
-def settle_day(bars, day, m):
+def settle_day(bars, day, m, mom=0):
     """One session from 5-minute bars -> ledger row (dict), or None if the data is incomplete."""
     b = [x for x in bars if x[0].date() == day and 9 * 60 <= hm(x[0]) < 15 * 60 + 55]
     orb = [x for x in b if hm(x[0]) < 10 * 60]
@@ -80,9 +83,12 @@ def settle_day(bars, day, m):
     side = 1 if orb[-1][4] > orb[0][1] else -1 if orb[-1][4] < orb[0][1] else 0
     cost = 2 * (COMM + SLIP * m["tick"] * m["pv"])
     per_ct = w * m["pv"] + cost
-    qty = int(m["risk"] // per_ct) if w > 0 else 0
+    qty_full = int(m["risk"] // per_ct) if w > 0 else 0
+    half = bool(mom) and side != 0 and mom != side
+    qty = int(m["risk"] * (0.5 if half else 1.0) // per_ct) if w > 0 else 0
     row = dict(date=day.isoformat(), or_high=hi, or_low=lo, width=round(w, 2),
-               side={1: "long", -1: "short", 0: "none"}[side], qty=qty, pts=0, pnl=0.0, R=0.0, note="")
+               side={1: "long", -1: "short", 0: "none"}[side], qty=qty, qty_full=qty_full,
+               trend_5d={1: "up", -1: "down", 0: ""}[mom], pts=0, pnl1=0.0, pnl=0.0, R=0.0, note="")
     if side == 0 or w <= 0:
         return {**row, "result": "no trade", "note": "flat opening candle"}
     if m.get("max_width"):
@@ -111,7 +117,7 @@ def settle_day(bars, day, m):
         break
     if entry is None:
         return {**row, "result": "no trade", "note": "no break before 15:00"}
-    if qty == 0:
+    if qty_full == 0:
         return {**row, "result": "skipped", "note": f"range {w:.2f} pts: 1 contract would risk ${per_ct:.0f} > ${m['risk']:.0f}",
                 "entry_time": f"{after[i_fill][0]:%H:%M}", "entry": entry, "stop": stop, "target": tgt}
     x_px = x_t = outcome = None
@@ -129,10 +135,12 @@ def settle_day(bars, day, m):
     if outcome is None:
         x_px, x_t, outcome = after[-1][4], after[-1][0], "end of day"
     pts = side * (x_px - entry)
-    pnl = qty * (pts * m["pv"] - cost)
-    return {**row, "result": outcome, "entry_time": f"{after[i_fill][0]:%H:%M}", "entry": round(entry, 2), "stop": round(stop, 2),
+    pnl1 = pts * m["pv"] - cost
+    pnl = qty * pnl1
+    note = ("half size: against the 5-day trend" if half else "") + ("; half size rounds to 0 contracts (no trade)" if half and qty == 0 else "")
+    return {**row, "result": outcome if qty > 0 else "skipped", "note": note, "pnl1": round(pnl1, 2), "entry_time": f"{after[i_fill][0]:%H:%M}", "entry": round(entry, 2), "stop": round(stop, 2),
             "target": round(tgt, 2), "exit_time": f"{x_t:%H:%M}", "exit": round(x_px, 2), "pts": round(pts, 2),
-            "pnl": round(pnl, 2), "R": round(pnl / (qty * per_ct), 2)}
+            "pnl": round(pnl, 2), "R": round(pnl1 / per_ct, 2)}
 
 
 def read_ledger():
@@ -185,6 +193,19 @@ def scaled_accounts(rows):
     (pass 84% / fail 12% vs A 56% / 32%, B 70% / 15%)."""
     p = PLANS[PLAN]
     out = {}
+    bal = peak = best = 0.0
+    status = "in evaluation"
+    for r in sorted((r for r in rows if r["role"] == "account"), key=lambda r: r["date"]):
+        day = int(r.get("qty_full") or 0) * float(r.get("pnl1") or 0)
+        bal += day; best = max(best, day); peak = max(peak, bal)
+        if status == "in evaluation":
+            if bal <= min(peak - p["dd"], 0.0):
+                status = f"FAILED on {r['date']}"
+            elif bal >= p["target"] and best <= p["cons"] * bal:
+                status = f"PASSED on {r['date']}"
+    fl = min(peak - p["dd"], 0.0)
+    out["Plain sizing (no momentum half-size)"] = dict(balance=round(50000 + bal, 2), floor=round(50000 + fl, 2), room=round(bal - fl, 2),
+                                                        contracts_last_trade=None, next_extra_at=None, status=status)
     for name, step in SCALING.items():
         bal = peak = best = 0.0
         status, last_q = "in evaluation", None
@@ -212,7 +233,7 @@ def scaled_accounts(rows):
 def write_report(rows, acc):
     trades = [r for r in rows if r["result"] in ("target", "stop", "end of day")]
     lines = [f"# TruePath forward test · {START:%b %-d} – {END:%b %-d, %Y}", "",
-             f"Rules: {RULES_VERSION} · account: {acc['plan']} · MES $400 risk (1.5x range filter) in the account, MNQ $500 logged as a shadow.", "",
+             f"Rules: {RULES_VERSION} · account: {acc['plan']} · MES $400 risk (1.5x range filter, half size against the 5-day trend) in the account, MNQ $500 logged as a shadow.", "",
              f"**Account:** ${acc['balance']:,.2f} ({acc['profit']:+,.2f}) · floor ${acc['floor']:,.2f} · room ${acc['room']:,.2f} · "
              f"target +${acc['target']:,} · best day ${acc['best_day']:,.2f} · **{acc['status']}**", ""]
     for sym in MARKETS:
@@ -221,7 +242,7 @@ def write_report(rows, acc):
             pn = sum(float(r["pnl"]) for r in t)
             w = sum(float(r["pnl"]) > 0 for r in t)
             lines.append(f"- {sym} ({MARKETS[sym]['role']}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
-    lines += ["", "**Scaling ladders (shadow accounts, same trades, base contracts + 1 per step of profit, max 10):**", ""]
+    lines += ["", "**Shadow accounts (same trades): plain sizing, and scaling ladders (base contracts + 1 per step of profit, max 10):**", ""]
     for name, a in acc.get("scaled", {}).items():
         lines.append(f"- {name}: ${a['balance']:,.2f} · floor ${a['floor']:,.2f} · room ${a['room']:,.2f} · last trade {a['contracts_last_trade'] or '–'} contracts · **{a['status']}**")
     lines += ["", "| Date | Mkt | Side | Result | Entry | Stop | Target | Exit | Qty | P&L | R | Note |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -249,8 +270,9 @@ def cmd_settle():
         if not todo:
             continue
         bars = fetch_bars(m["yahoo"], "5m", "60d")
+        dly = fetch_bars(m["yahoo"], "1d", "3mo")
         for d in todo:
-            r = settle_day(bars, d, m)
+            r = settle_day(bars, d, m, mom5(dly, d))
             if r is None:
                 have = any(x[0].date() == d for x in bars)
                 if not have and (now.date() - d).days >= 3:
