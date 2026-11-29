@@ -8,17 +8,21 @@
     python3 truepath.py account show
     python3 truepath.py account payout --amount 900
     python3 truepath.py account funded               # passed: start the funded phase
-    python3 truepath.py backtest [--symbols MNQ] [--split 2026-01-01] [--no-vix]
+    python3 truepath.py backtest [--symbols MNQ,MES] [--split 2026-01-01]
 
-THE RULES (TruePath_Bot_v1.pine, the same on every surface)
+THE RULES (TruePath_Bot_v1.pine v1.4, the same on every surface; tested Nov 2026)
   Range   high / low of the 09:00-10:00 ET bars.
-  Side    VIX at 10:00 below yesterday's close -> long only; above -> short only.
+  Side    the 09:00-10:00 candle: close above its open -> long only; below -> short only.
   Entry   one stop order at the range high (long) or low (short), 10:00-15:00 ET.
+          FIRST BREAK: if price touches the other edge before the fill, cancel for the day.
+  Filter  MES only: skip the day if the range is wider than 1.5x the median of the last
+          20 ranges.
   Stop    the other side of the range. Target 3R. Flat at 15:55 ET.
   Size    contracts = risk / (range x point value + round-trip costs), rounded down.
+          Default risk: MES $400 (prop account), MNQ $500.
 
 Data: Yahoo Finance chart API (free, delayed, unofficial): ES=F for MES, NQ=F for
-MNQ, ^VIX. Never place an order from these numbers without checking your
+MNQ. Never place an order from these numbers without checking your
 platform's chart: Yahoo can lag and its continuous contract is not your contract.
 """
 import argparse
@@ -42,12 +46,12 @@ ACCOUNT = os.path.join(STATE_DIR, "account.json")
 # side: "vix" = VIX at 10:00 vs prior close (index futures); "candle" = the 09:00-10:00
 # hour's direction (gold). Entries until entry_end, flat at flat (minutes after midnight ET).
 SPECS = {
-    "MES": dict(yahoo="ES=F", pv=5.0, tick=0.25, side="vix", entry_end=15 * 60, flat=15 * 60 + 55, last_hr=15),
-    "MNQ": dict(yahoo="NQ=F", pv=2.0, tick=0.25, side="vix", entry_end=15 * 60, flat=15 * 60 + 55, last_hr=15),
+    "MES": dict(yahoo="ES=F", pv=5.0, tick=0.25, side="candle", entry_end=15 * 60, flat=15 * 60 + 55, last_hr=15, wide=1.5),
+    "MNQ": dict(yahoo="NQ=F", pv=2.0, tick=0.25, side="candle", entry_end=15 * 60, flat=15 * 60 + 55, last_hr=15, wide=None),
     "MGC": dict(yahoo="GC=F", pv=10.0, tick=0.10, side="candle", entry_end=12 * 60, flat=13 * 60, last_hr=12),
 }
 # Default risk per trade: the "safe" profile (one instrument) from the prop simulation.
-DEFAULT_RISK = {"MES": 300.0, "MNQ": 500.0, "MGC": 250.0}
+DEFAULT_RISK = {"MES": 400.0, "MNQ": 500.0, "MGC": 250.0}
 COMM_PER_SIDE = 1.55
 SLIP_TICKS = 1
 TARGET_R = 3.0
@@ -114,7 +118,21 @@ def mins(t):
     return t.hour * 60 + t.minute
 
 
-def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes):
+def median_or_width(bars, day, n=20):
+    """Median 09:00-10:00 range of the n sessions before `day` (5-minute bars)."""
+    ws = []
+    for d in sorted({b[0].date() for b in bars if b[0].date() < day and b[0].weekday() < 5}):
+        r = [b for b in bars if b[0].date() == d and OR_START <= mins(b[0]) < OR_END]
+        if len(r) >= 12:
+            ws.append(max(b[2] for b in r) - min(b[3] for b in r))
+    ws = ws[-n:]
+    if len(ws) < n:
+        return None
+    ws.sort()
+    return (ws[n // 2 - 1] + ws[n // 2]) / 2
+
+
+def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes, med_width=None):
     """Range, side, order and (if the day has run) what happened. bars = that day's bars."""
     rng = [b for b in bars if OR_START <= mins(b[0]) and mins(b[0]) + bar_minutes <= OR_END]
     if not rng:
@@ -142,6 +160,11 @@ def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes):
             plan["status"] = "no trade: VIX unchanged or no VIX data"
             return plan
     w = hi - lo
+    if spec.get("wide") and med_width:
+        plan["median_range_20d"] = round(med_width, 2)
+        if w > spec["wide"] * med_width:
+            plan["status"] = f"no trade: range {w:.2f} > {spec['wide']}x the 20-day median {med_width:.2f}"
+            return plan
     per = w * spec["pv"] + cost_per_ct(spec)
     qty = int(math.floor(risk / per)) if w > 0 else 0
     entry, stop = (hi, lo) if side == 1 else (lo, hi)
@@ -159,6 +182,9 @@ def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes):
         if filled is None:
             if m >= spec["entry_end"]:
                 break
+            if (side == 1 and b[3] <= stop) or (side == -1 and b[2] >= stop):
+                plan["status"] = f"void: price broke the other side first ({b[0]:%H:%M}); order cancelled for the day"
+                return plan
             if (side == 1 and b[2] >= entry) or (side == -1 and b[3] <= entry):
                 filled = b[0]
                 if (side == 1 and b[3] <= stop) or (side == -1 and b[2] >= stop):
@@ -202,18 +228,22 @@ def webhook(sym, plan):
 def cmd_plan(a):
     now = dt.datetime.strptime(a.now, "%Y-%m-%d %H:%M").replace(tzinfo=NY) if a.now else dt.datetime.now(NY)
     day = now.date()
-    vix5 = fetch_bars("^VIX", "5m", "5d")
-    vixd = fetch_bars("^VIX", "1d", "1mo")
-    v10 = [b for b in vix5 if b[0].date() == day and mins(b[0]) + 5 <= OR_END and b[0] <= now]
-    vix_at10 = v10[-1][4] if v10 and mins(v10[-1][0]) + 5 >= OR_END else None
-    vix_prev = day_close(vixd, day)
+    vix_at10 = vix_prev = None
+    if any(SPECS[s]["side"] == "vix" for s in a.symbols.split(",")):
+        vix5 = fetch_bars("^VIX", "5m", "5d")
+        vixd = fetch_bars("^VIX", "1d", "1mo")
+        v10 = [b for b in vix5 if b[0].date() == day and mins(b[0]) + 5 <= OR_END and b[0] <= now]
+        vix_at10 = v10[-1][4] if v10 and mins(v10[-1][0]) + 5 >= OR_END else None
+        vix_prev = day_close(vixd, day)
     out = {"date": day.isoformat(), "as_of": now.strftime("%Y-%m-%d %H:%M"), "orders": {}}
     print(f"TruePath Bot plan · {day} · as of {now:%H:%M} ET (Yahoo, delayed)")
     for sym in a.symbols.split(","):
         spec = SPECS[sym]
         risk = a.risk if a.risk else DEFAULT_RISK[sym]
-        bars = [b for b in fetch_bars(spec["yahoo"], "5m", "5d") if b[0].date() == day and b[0] + dt.timedelta(minutes=5) <= now]
-        p = day_plan(bars, day, vix_at10, vix_prev, spec, risk, 5)
+        allb = fetch_bars(spec["yahoo"], "5m", "60d" if spec.get("wide") or (dt.datetime.now(NY).date() - day).days > 4 else "5d")
+        bars = [b for b in allb if b[0].date() == day and b[0] + dt.timedelta(minutes=5) <= now]
+        med = median_or_width(allb, day) if spec.get("wide") else None
+        p = day_plan(bars, day, vix_at10, vix_prev, spec, risk, 5, med)
         out["orders"][sym] = p
         print(f"\n{sym}  ({spec['yahoo']} as proxy) · risk ${risk:.0f}")
         if "range_high" in p:
@@ -225,7 +255,8 @@ def cmd_plan(a):
         if p.get("qty", 0) >= 1:
             print(f"  order: {p['side']} {p['qty']} {sym} on a stop at {p['entry']:.2f} · stop {p['stop']:.2f} · target {p['target']:.2f} (3R)")
             e, fl = spec["entry_end"], spec["flat"]
-            print(f"         risk ${p['risk_usd']:.0f} + costs ${p['cost_usd']:.0f} · cancel at {e // 60}:{e % 60:02d} if untriggered · flat {fl // 60}:{fl % 60:02d}")
+            print(f"         risk ${p['risk_usd']:.0f} + costs ${p['cost_usd']:.0f} · cancel at {e // 60}:{e % 60:02d} if untriggered, or at once if "
+                  f"{p['stop']:.2f} trades first · flat {fl // 60}:{fl % 60:02d}")
             print("  webhook: " + json.dumps(webhook(sym, p)))
         print(f"  status: {p['status']}" + (f" · open {p['open_pts']:+.2f} pts (${p['open_usd']:+.0f})" if "open_pts" in p else "")
               + (f" · {p['result_pts']:+.2f} pts (${p['result_usd']:+.0f} after costs)" if "result_pts" in p else ""))
@@ -343,12 +374,17 @@ def hourly_trades(spec, vix_hourly, vix_daily, bars=None):
             by_day.setdefault(b[0].date(), {})[b[0].hour] = b
     v9 = {b[0].date(): b[4] for b in vix_hourly if b[0].hour == 9}
     trades = []
+    widths = []
     for day in sorted(by_day):
         g = by_day[day]
         if any(h not in g for h in range(9, last_hr + 1)):
             continue
         hi, lo = g[9][2], g[9][3]
         w = hi - lo
+        prior = sorted(widths[-20:])
+        widths.append(w)
+        if spec.get("wide") and (len(prior) < 20 or w > spec["wide"] * (prior[9] + prior[10]) / 2):
+            continue
         if spec["side"] == "candle":
             vside = 1 if g[9][4] > g[9][1] else -1 if g[9][4] < g[9][1] else 0
         else:
@@ -443,7 +479,7 @@ def payout_sim(daily, plan):
 
 def cmd_backtest(a):
     split = dt.date.fromisoformat(a.split)
-    print("Fetching ~2 years of hourly bars from Yahoo (ES=F, NQ=F, ^VIX)...")
+    print("Fetching ~2 years of hourly bars from Yahoo (ES=F, NQ=F, ^VIX)...  rules: candle side, first break, MES 1.5x range filter")
     vh = fetch_bars("^VIX", "60m", "730d")
     vd = fetch_bars("^VIX", "1d", "5y")
     allt = {}
@@ -455,7 +491,7 @@ def cmd_backtest(a):
         if spec["side"] == "candle" or not a.no_vix:      # gold always trades the candle's side
             tr = [t for t in tr if t["vix_ok"]]
         allt[sym] = (tr, spec)
-        rule = "opening-candle side" if spec["side"] == "candle" else f"VIX filter {'off' if a.no_vix else 'on'}"
+        rule = ("opening-candle side, first break" + (f", skip range > {spec['wide']}x 20-day median" if spec.get("wide") else "")) if spec["side"] == "candle" else f"VIX filter {'off' if a.no_vix else 'on'}"
         print(f"\n{sym} ({spec['yahoo']}, 09:00-10:00 range, 3R, costs in, {rule})")
         stats(tr, "all")
         stats([t for t in tr if t["date"] < split], f"before {split}")
@@ -463,23 +499,29 @@ def cmd_backtest(a):
         years = sorted({t["date"].year for t in tr})
         for y in years:
             stats([t for t in tr if t["date"].year == y], str(y))
-    days = sorted({t["date"] for tr, _ in allt.values() for t in tr})
-    daily = []
-    for d in days:
-        pnl = worst = 0.0
-        for sym, (tr, spec) in allt.items():
-            risk = a.risk if a.risk else DEFAULT_RISK[sym]
-            for t in tr:
-                if t["date"] == d:
-                    qty = math.floor(risk / (t["w"] * spec["pv"] + cost_per_ct(spec)))
-                    usd = qty * t["pts"] * spec["pv"]
-                    pnl += usd
-                    worst += min(usd, 0.0)
-        daily.append((pnl, worst))
-    risks = ", ".join(f"{s} ${a.risk if a.risk else DEFAULT_RISK[s]:.0f}" for s in syms)
-    print(f"\nProp simulation · {risks} (whole contracts) · an evaluation started on every trade day")
-    for plan in ("select50", "growth50"):
-        payout_sim(daily, plan)
+    def daily_for(names):
+        days = sorted({t["date"] for n in names for t in allt[n][0]})
+        out = []
+        for d in days:
+            pnl = worst = 0.0
+            for n in names:
+                tr, spec = allt[n]
+                risk = a.risk if a.risk else DEFAULT_RISK[n]
+                for t in tr:
+                    if t["date"] == d:
+                        qty = math.floor(risk / (t["w"] * spec["pv"] + cost_per_ct(spec)))
+                        usd = qty * t["pts"] * spec["pv"]
+                        pnl += usd
+                        worst += min(usd, 0.0)
+            out.append((pnl, worst))
+        return out
+    combos = [[s] for s in syms] + ([syms] if len(syms) > 1 else [])
+    for names in combos:
+        risks = " + ".join(f"{n} ${a.risk if a.risk else DEFAULT_RISK[n]:.0f}" for n in names)
+        print(f"\nProp simulation · {risks} (whole contracts) · an evaluation started on every trade day")
+        daily = daily_for(names)
+        for plan in ("select50", "growth50"):
+            payout_sim(daily, plan)
     print("\nHourly bars hide the order of events inside a bar; every ambiguity counts against the trade.")
 
 
@@ -487,8 +529,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="truepath.py", description="TruePath Bot companion")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan", help="today's MES / MNQ orders")
-    p.add_argument("--risk", type=float, default=0, help="risk per trade per instrument ($); default MNQ $500, MGC $250, MES $300")
-    p.add_argument("--symbols", default="MNQ", help="MNQ (default), MES, MGC (experimental) - comma-separated")
+    p.add_argument("--risk", type=float, default=0, help="risk per trade per instrument ($); default MNQ $500, MES $400, MGC $250")
+    p.add_argument("--symbols", default="MES,MNQ", help="MES (prop account), MNQ, MGC (experimental) - comma-separated")
     p.add_argument("--now", help='pin the clock, New York time, e.g. "2026-11-25 10:05"')
     p.set_defaults(fn=cmd_plan)
     p = sub.add_parser("account", help="evaluation / funded tracker")
@@ -500,8 +542,8 @@ def main(argv=None):
     p.add_argument("--amount", type=float)
     p.set_defaults(fn=cmd_account)
     p = sub.add_parser("backtest", help="re-test the rules on Yahoo hourly data + prop simulation")
-    p.add_argument("--risk", type=float, default=0, help="default MNQ $500, MGC $250, MES $300")
-    p.add_argument("--symbols", default="MNQ", help="MNQ (default), MES, MGC (experimental) - comma-separated")
+    p.add_argument("--risk", type=float, default=0, help="default MNQ $500, MES $400, MGC $250")
+    p.add_argument("--symbols", default="MES,MNQ", help="MES (prop account), MNQ, MGC (experimental) - comma-separated")
     p.add_argument("--split", default="2026-01-01")
     p.add_argument("--no-vix", action="store_true")
     p.set_defaults(fn=cmd_backtest)

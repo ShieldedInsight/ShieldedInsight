@@ -15,8 +15,10 @@ trader-truepath (this skill): daily plan, P&L log, floor / payout tracking, mont
 2. Chart: `CME_MINI:MNQ1!`, 5-minute, **extended hours ON** (the range starts at 09:00 ET).
 3. Pine Editor → paste `TruePath_Bot_v1.pine` (in this folder) → Add to chart.
 4. Inputs: Account Plan = your Tradeify plan · Account Phase = Evaluation ·
-   Risk = 0 (auto: MNQ $500) · VIX Direction Filter = on · Live Mode = **off**.
-5. Check the panel: range, VIX side, contracts. Run the Strategy Tester and
+   Sizing Mode = Fixed $ risk · Risk = 0 (auto: MES $400, MNQ $500) ·
+   Side Rule = Opening candle (tested) · First break must be on the side = on ·
+   Skip-wide = -1 (auto) · Live Mode = **off**.
+5. Check the panel: range, side today (or VOID / SKIP), contracts. Run the Strategy Tester and
    compare with the evidence table in `SKILL.md`.
 
 ## 2. Bridge (forwarding)
@@ -47,8 +49,9 @@ prop guard trips.
 2. Create Alert → Condition: `TruePath_Bot_v1` → **"alert() function calls only"**.
 3. Notifications → Webhook URL = the bridge's URL for this strategy. Leave the
    message box empty (the bot writes the JSON). Expiration: open-ended.
-4. In live mode the bot only trades when the VIX gives one side, so it sends a
-   single bracket order — no one-cancels-other needed.
+4. The bot trades only the opening candle's side, so it sends a single bracket
+   order — no one-cancels-other needed. If price breaks the other edge first, it
+   sends a "cancel" message; check that the bridge cancels the working order.
 
 ## 3b. Trade journal screenshots (optional, recommended)
 

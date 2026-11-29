@@ -3,8 +3,9 @@ name: trader-truepath
 description: >-
   TruePath Bot. Runs and tracks the automated opening-range breakout bot for
   MNQ / MES futures on a Tradeify prop account. Builds today's order after
-  10:00 ET (range 09:00–10:00, VIX-direction side, one bracket stop order,
-  stop at the other side, 3R target, flat 15:55, whole-contract sizing), shows
+  10:00 ET (range 09:00–10:00, opening-candle side, first break must be on
+  that side, MES wide-range filter, one bracket stop order, stop at the other
+  side, 3R target, flat 15:55, whole-contract sizing), shows
   the TradersPost webhook JSON the TradingView bot sends, tracks the
   evaluation and the funded account (trailing floor, room, target, 40%
   consistency, winning days toward a Select Flex payout), and re-tests the
@@ -17,15 +18,22 @@ argument-hint: "[plan | account | backtest]"
 
 # trader-truepath
 
-The TruePath Bot trades ONE rule on futures, the only design that held up when
-168,064 variants were tested on 2.4 years of ES and NQ data (in-sample
-2024–25, out-of-sample 2026, costs included):
+The TruePath Bot trades ONE rule on futures. It was re-tested in Nov 2026 against
+four literature candidates on hourly NQ / ES, Jul 2024 – Nov 2026 (costs in), and was
+the only one positive in H2 2024, 2025 and 2026 on both markets:
 
 1. **Range:** high and low of 09:00–10:00 ET.
-2. **Side:** VIX at 10:00 below yesterday's close → long only; above → short only.
+2. **Side:** the 09:00–10:00 candle: close above its open → long only; below → short only.
 3. **Entry:** one stop order at the range high (long) or low (short), live 10:00–15:00 ET.
-4. **Stop:** the other side of the range. **Target:** 3R. **Flat:** 15:55 ET.
-5. **Size:** contracts = risk ÷ (range × point value + costs), rounded down; skip the day at 0.
+   **First break:** if price touches the other edge before the fill, cancel for the day.
+4. **Filter (MES only):** skip the day if the range is wider than 1.5× the median of the
+   last 20 ranges.
+5. **Stop:** the other side of the range. **Target:** 3R. **Flat:** 15:55 ET.
+6. **Size:** contracts = risk ÷ (range × point value + costs), rounded down; skip the day at 0.
+   Default risk: MES $400 (the prop account), MNQ $500.
+
+The first-break rule matters: without it the same $10,000 test lost 51% instead of
+gaining. The VIX side rule (the bot's old default) tested weaker than the candle.
 
 Execution is `TruePath_Bot_v1.pine` on a TradingView 5-minute MNQ1! chart,
 sending webhook alerts to a bridge (TradersPost or PickMyTrade) connected to
@@ -35,8 +43,8 @@ places nothing.
 `${CLAUDE_SKILL_DIR}` below is this skill's folder.
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/truepath.py" plan                       # MNQ order for today (after 10:00 ET)
-python3 "${CLAUDE_SKILL_DIR}/truepath.py" plan --symbols MNQ,MES
+python3 "${CLAUDE_SKILL_DIR}/truepath.py" plan                       # MES + MNQ orders for today (after 10:00 ET)
+python3 "${CLAUDE_SKILL_DIR}/truepath.py" plan --symbols MES --now "2026-11-17 16:30"   # replay a past day
 python3 "${CLAUDE_SKILL_DIR}/truepath.py" account init --plan select50 --phase eval
 python3 "${CLAUDE_SKILL_DIR}/truepath.py" account log --pnl 230      # today's closed P&L from the broker
 python3 "${CLAUDE_SKILL_DIR}/truepath.py" account show
@@ -46,19 +54,24 @@ python3 "${CLAUDE_SKILL_DIR}/truepath.py" backtest                   # re-test o
 ```
 
 Plans: `select50` (default), `select100`, `growth50`, `growth100`. Default risk:
-MNQ $500, MES $300 (`--risk` overrides). Writes `trader/truepath/plan-<date>.json`
+MES $400, MNQ $500 (`--risk` overrides). Writes `trader/truepath/plan-<date>.json`
 and `trader/truepath/account.json`.
 
 ## What the evidence says (tell the user plainly)
 
-| Setup, VIX filter on, Select 50K sim | Passed | Failed | Unfinished | Median days to pass | Reached a payout |
-| --- | --- | --- | --- | --- | --- |
-| MNQ $500 only (default) | 83% | 0% | 17% | 72 | 77% |
-| MES $300 only | 80% | 0% | 20% | 118 | 75% |
-| MES $400 + MNQ $500 | 62% | 38% | 0% | 39 | 52% |
+Hourly NQ / ES, Jul 2024 – Nov 25 2026, costs in (`backtest`, Nov 29 2026):
 
-- Per trade: ES +4.3 pts (PF 1.40, all half-years positive); NQ +20.9 pts
-  in-sample (PF 1.42), +16.5 out-of-sample (PF 1.25).
+| Market | Trades | Per trade | Profit factor | t | 2024 / 2025 / 2026 PF |
+| --- | --- | --- | --- | --- | --- |
+| MNQ | 401 | +28.5 pts · +0.18 R | 1.54 | 3.09 | 1.65 / 1.55 / 1.50 |
+| MES (1.5× filter) | 280 | +5.1 pts · +0.26 R | 1.58 | 2.98 | 2.15 / 1.35 / 1.69 |
+
+| Tradeify Select 50K sim (start on every trade day) | Passed | Failed | Reached a payout |
+| --- | --- | --- | --- |
+| MES $400 (forward-test account) | 86% | 14% | 78% |
+| MNQ $500 | 87% | 11% | 75% |
+| MES $400 + MNQ $500 | 78% | 22% | 61% |
+
 - It is SLOW: a small edge at a safe size takes 3–6 months to pass. Bigger size
   passes faster and fails far more often. Never raise risk to hurry it.
 - Rejected after testing: MA Cross RTH (SMA 7) lost on 50 new sessions even
@@ -84,9 +97,8 @@ and `trader/truepath/account.json`.
 
 $10,000 test, Jul 2024 – Nov 2026, MNQ + MES: +147%/yr, max drawdown −21%, worst day
 −5.7%; 2026 alone from $10,000: +82%, drawdown −13%. That test used the candle side
-rule and took a trade only when the range's FIRST break was on the chosen side; the bot
-still uses the VIX side and a resting stop order, which lost money in the same test
-(−51%). Align the bot's entry before trading it live. The grade did not sort trades
+rule and took a trade only when the range's FIRST break was on the chosen side; bot v1.4
+and `truepath.py` now do the same (the old VIX side + resting stop lost 51% in that test). The grade did not sort trades
 reliably out of sample; the 3% step is a modest bet, not an edge. MCL had no edge.
 
 ## Forward test (Nov 30 – Dec 11, 2026)
