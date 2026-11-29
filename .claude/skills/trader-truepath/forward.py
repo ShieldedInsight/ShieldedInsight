@@ -159,9 +159,11 @@ def settle_overnight(bars, daily_bars, day, risk=200.0, pv=5.0, tick=0.25):
     night = [x for x in bars if (x[0].date() == pd_ and hm(x[0]) >= 18 * 60) or
              (pd_ < x[0].date() < day) or (x[0].date() == day and hm(x[0]) < 9 * 60)]
     nine = [x for x in bars if x[0].date() == day and hm(x[0]) == 9 * 60]
+    row = dict(date=day.isoformat(), sym="MES-ON", role="shadow", side="long", qty=0, pts=0, pnl1=0.0, pnl=0.0, R=0.0)
+    if cash and len(cash) < 70 and nine:
+        return {**row, "side": "none", "result": "no trade", "note": f"cash session {pd_} was an early close (last bar {cash[-1][0]:%H:%M})"}
     if len(cash) < 70 or not night or not nine:
         return None
-    row = dict(date=day.isoformat(), sym="MES-ON", role="shadow", side="long", qty=0, pts=0, pnl1=0.0, pnl=0.0, R=0.0)
     if cash[-1][4] >= cash[0][1]:
         return {**row, "side": "none", "result": "no trade", "note": f"cash session {pd_} closed up"}
     dl = [b for b in daily_bars if b[0].date() < day][-15:]
