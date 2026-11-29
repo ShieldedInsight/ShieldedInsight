@@ -87,6 +87,22 @@ break). Re-run with one-session holds (enter at the 18:00 open, exit by 16:59), 
 5/20/60-day trend and 5-day contrarian sessions did not beat being long (ES 5-day trend
 t −2.3).
 
+## Mean reversion and momentum (Nov 29 research)
+
+Candidates fixed in advance, one-session holds (18:00 open → by 16:55), ES / NQ:
+- **Momentum:** 20-day breakout and 20-day trend sessions lost or were flat in every block
+  (2016–20, 2021–23, 2024–26). Momentum is used only as the ORB's half-size rule.
+- **Mean reversion:** RSI(2) (Connors) and buy-after-a-down-day failed in at least one
+  block. **Overnight reversal passed:** after the cash session (09:30–16:00) closes down,
+  long from the 18:00 open to the 09:00 open: ES +4.9 pts (t 2.07), NQ +24.3 pts (t 1.81),
+  positive in 2024, 2025 and 2026 on both (after an UP cash day: nothing). With a 0.5 ×
+  daily-ATR stop: MES +$20 per contract (t 1.78). Hourly data only, 2.4 years.
+- Combined with the ORB (they never overlap: 18:00–09:00 vs 10:00–15:55), Select 50K sim:
+  MES ORB $400 87% / 0% → + MES overnight $200 89% / 0% (net +$2.3K, same max drawdown);
+  at $300 it starts failing (82% / 7%).
+- Status: **forward-test shadow only** (`MES-ON` in the ledger, 1 MES minimum so every signal
+  is recorded). Not in the account or the bot until it holds up on unseen data.
+
 ## Holding rule
 
 Positions may be held overnight but must be flat during the 16:59–17:59 ET CME break and

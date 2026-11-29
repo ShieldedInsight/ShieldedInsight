@@ -27,6 +27,12 @@ Rules (MES in the account, MNQ logged alongside as a shadow, not in the account)
           (K&S 2018 10.4 as a size filter; adopted Nov 29, before the first session). Plain
           sizing is logged alongside as a shadow account.
   costs   $1.55 commission + 1 tick slippage per side
+
+Overnight mean reversion (MES-ON, logged as a shadow, not in the account; added Nov 29):
+  if the prior cash session (09:30-16:00 ET) closed below its open -> long MES at the 18:00
+  open, stop 0.5 x daily ATR(14) below entry, exit at the 09:00 open; risk $200 per trade, but
+  never less than 1 MES (in high volatility 1 contract risks more; the note shows the real risk).
+  Research: hourly ES/NQ Jul 2024 - Nov 2026, positive every year on both markets.
 """
 import csv
 import datetime as dt
@@ -143,6 +149,43 @@ def settle_day(bars, day, m, mom=0):
             "pnl": round(pnl, 2), "R": round(pnl1 / per_ct, 2)}
 
 
+def settle_overnight(bars, daily_bars, day, risk=200.0, pv=5.0, tick=0.25):
+    """MES-ON for the night ending at 09:00 on `day`; None if data is incomplete."""
+    prev = sorted({x[0].date() for x in bars if x[0].date() < day and x[0].weekday() < 5})
+    if not prev:
+        return None
+    pd_ = prev[-1]
+    cash = [x for x in bars if x[0].date() == pd_ and 9 * 60 + 30 <= hm(x[0]) < 16 * 60]
+    night = [x for x in bars if (x[0].date() == pd_ and hm(x[0]) >= 18 * 60) or
+             (pd_ < x[0].date() < day) or (x[0].date() == day and hm(x[0]) < 9 * 60)]
+    nine = [x for x in bars if x[0].date() == day and hm(x[0]) == 9 * 60]
+    if len(cash) < 70 or not night or not nine:
+        return None
+    row = dict(date=day.isoformat(), sym="MES-ON", role="shadow", side="long", qty=0, pts=0, pnl1=0.0, pnl=0.0, R=0.0)
+    if cash[-1][4] >= cash[0][1]:
+        return {**row, "side": "none", "result": "no trade", "note": f"cash session {pd_} closed up"}
+    dl = [b for b in daily_bars if b[0].date() < day][-15:]
+    if len(dl) < 15:
+        return None
+    trs = [max(dl[i][2] - dl[i][3], abs(dl[i][2] - dl[i - 1][4]), abs(dl[i][3] - dl[i - 1][4])) for i in range(1, 15)]
+    stop_d = 0.5 * sum(trs) / len(trs)
+    cost = 2 * (COMM + SLIP * tick * pv)
+    per = stop_d * pv + cost
+    qty = max(1, int(risk // per))        # shadow leg: always at least 1 MES so every signal is recorded
+    e = night[0][1]
+    stop = e - stop_d
+    x_px, why, xt = nine[0][1], "09:00 exit", nine[0][0]
+    for b in night:
+        if b[3] <= stop:
+            x_px, why, xt = min(stop, b[1]), "stop", b[0]
+            break
+    pnl1 = (x_px - e) * pv - cost
+    return {**row, "result": why, "entry_time": f"{night[0][0]:%a %H:%M}", "entry": round(e, 2),
+            "stop": round(stop, 2), "exit_time": f"{xt:%a %H:%M}", "exit": round(x_px, 2), "qty": qty, "qty_full": qty,
+            "pts": round(x_px - e, 2), "pnl1": round(pnl1, 2), "pnl": round(qty * pnl1, 2), "R": round(pnl1 / per, 2),
+            "note": f"cash {pd_} closed down; risk ${qty * per:.0f}" + (f" (1 contract is over the ${risk:.0f} target)" if per > risk else "")}
+
+
 def read_ledger():
     if not os.path.exists(LEDGER):
         return []
@@ -231,17 +274,17 @@ def scaled_accounts(rows):
 
 
 def write_report(rows, acc):
-    trades = [r for r in rows if r["result"] in ("target", "stop", "end of day")]
+    trades = [r for r in rows if r["result"] in ("target", "stop", "end of day", "09:00 exit")]
     lines = [f"# TruePath forward test · {START:%b %-d} – {END:%b %-d, %Y}", "",
              f"Rules: {RULES_VERSION} · account: {acc['plan']} · MES $400 risk (1.5x range filter, half size against the 5-day trend) in the account, MNQ $500 logged as a shadow.", "",
              f"**Account:** ${acc['balance']:,.2f} ({acc['profit']:+,.2f}) · floor ${acc['floor']:,.2f} · room ${acc['room']:,.2f} · "
              f"target +${acc['target']:,} · best day ${acc['best_day']:,.2f} · **{acc['status']}**", ""]
-    for sym in MARKETS:
+    for sym in list(MARKETS) + ["MES-ON"]:
         t = [r for r in trades if r["sym"] == sym]
         if t:
             pn = sum(float(r["pnl"]) for r in t)
             w = sum(float(r["pnl"]) > 0 for r in t)
-            lines.append(f"- {sym} ({MARKETS[sym]['role']}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
+            lines.append(f"- {sym} ({MARKETS[sym]['role'] if sym in MARKETS else 'shadow, overnight mean reversion, $200 risk or 1 MES'}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
     lines += ["", "**Shadow accounts (same trades): plain sizing, and scaling ladders (base contracts + 1 per step of profit, max 10):**", ""]
     for name, a in acc.get("scaled", {}).items():
         lines.append(f"- {name}: ${a['balance']:,.2f} · floor ${a['floor']:,.2f} · room ${a['room']:,.2f} · last trade {a['contracts_last_trade'] or '–'} contracts · **{a['status']}**")
@@ -283,6 +326,19 @@ def cmd_settle():
                     waiting.append(f"{sym} {d}")
                     continue
             r.update(sym=sym, role=m["role"], rules=RULES_VERSION, code=code, settled_at=now.isoformat(timespec="minutes"))
+            rows.append(r)
+            added.append(r)
+    # overnight mean-reversion shadow leg (MES-ON)
+    todo = [d for d in days if (d.isoformat(), "MES-ON") not in done]
+    if todo:
+        bars = fetch_bars("ES=F", "5m", "60d")
+        dly = fetch_bars("ES=F", "1d", "3mo")
+        for d in todo:
+            r = settle_overnight(bars, dly, d)
+            if r is None:
+                waiting.append(f"MES-ON {d}")
+                continue
+            r.update(rules=RULES_VERSION, code=code, settled_at=now.isoformat(timespec="minutes"))
             rows.append(r)
             added.append(r)
     rows.sort(key=lambda r: (r["date"], r["sym"]))
