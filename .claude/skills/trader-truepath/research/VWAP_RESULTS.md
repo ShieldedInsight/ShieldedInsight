@@ -37,3 +37,24 @@ Limits:
 - Yahoo data, and hourly bars for the multi-year test (a 1h "candle" is a slow version of these
   setups).
 - The 5-minute check covers only ~50 sessions.
+
+## Optimization · reclaim / trap (Nov 30) · `vwap_opt.py`
+
+Grid fixed in advance: filter {none, weekly, weekly + monthly} × target {1, 1.5, 2, 3}R × max
+trades a day {1, 3}, so 24 runs per market. Chosen on Jul 2024 – Dec 2025 only.
+
+- MES: all 24 settings lost in-sample (best PF 0.98). Rejected.
+- MNQ in-sample: plateau with no filter, 1.5–3R: PF 1.46–1.54, t 1.6–1.7, both years ≥ 1.4. The
+  weekly + monthly filter that led the first run was the WORST in-sample (PF 1.01–1.29). Its earlier
+  lead was luck.
+- Shortlist, then out-of-sample:
+
+| Setting | In-sample PF | 2026 1h | 5m Sep–Nov |
+|---|---|---|---|
+| no filter · 2R · 1 a day | 1.54 (t 1.72) | 66 tr · PF 1.19 · t 0.52 | 15 tr · PF 1.80 |
+| no filter · 2R · 3 a day | 1.49 | 77 tr · PF 1.06 | 25 tr · PF 1.73 |
+| weekly · 2R · 3 a day | 1.56 | 61 tr · PF 1.06 | 16 tr · PF 2.57 |
+
+Verdict: it fails the out-of-sample rule (PF ≥ 1.3 with 100+ trades). PF 1.54 → 1.19 is the usual
+in-sample shrink. Best candidate for a 5-minute Deep Backtest from 2019 (TruePath_VWAP_Lab.pine:
+"3 Reclaim / trap", R 2, max trades a day 1, weekly/monthly switch off). Not for the account.

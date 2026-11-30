@@ -160,14 +160,14 @@ VARIANTS = [
 ]
 
 
-def run(B, P, sig):
+def run(B, P, sig, max_day=3):
     trades, state = [], {}
     i, n = 0, len(B)
     per_day = {}
     while i < n - 1:
         s = sig(B, i, P, state)
         nb = B[i + 1]
-        if not s or nb["sid"] != B[i]["sid"] or not (10 * 60 <= mins(nb["t"]) < 15 * 60) or per_day.get(nb["sid"], 0) >= 3:
+        if not s or nb["sid"] != B[i]["sid"] or not (10 * 60 <= mins(nb["t"]) < 15 * 60) or per_day.get(nb["sid"], 0) >= max_day:
             i += 1
             continue
         d, stop, kind, val = s
