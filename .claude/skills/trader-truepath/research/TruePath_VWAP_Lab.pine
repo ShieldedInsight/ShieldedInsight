@@ -1,0 +1,138 @@
+// True Path Collective · VWAP Lab (research only, not the account bot)
+//@version=6
+strategy("TruePath VWAP Lab", shorttitle = "TP VWAP", overlay = true,
+     initial_capital = 50000, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 1.55,
+     slippage = 1, pyramiding = 0, use_bar_magnifier = true, margin_long = 0, margin_short = 0,
+     process_orders_on_close = false)
+
+// Same rules as research/vwap_lab.py, for a TradingView Deep Backtest on MES1! / MNQ1! 5-minute
+// from 2019 (Yahoo only has 60 days of 5-minute history). Pick ONE strategy per run.
+// Signals on the bar's close, market entry on the next bar's open, 10:00-15:00 ET; stop and target
+// as brackets; flat 15:55 ET (or the session's last bar); at most 3 trades a day; session VWAP
+// anchored at the CME session start (18:00 ET). R targets are measured from the signal close.
+
+string G1 = "Strategy"
+string i_strat = input.string("3 Reclaim / trap", "Strategy", group = G1,
+     options = ["1 Pullback", "2 Breakout & flip", "3 Reclaim / trap", "4 Band fade"])
+string i_tgt   = input.string("2R", "Pullback target", options = ["2R", "Day high / low"], group = G1)
+bool   i_mtf   = input.bool(false, "5 · Only with weekly AND monthly VWAP agreeing (pullback / trap)", group = G1)
+float  i_R     = input.float(2.0, "R multiple (pullback · flip · trap)", minval = 0.5, step = 0.5, group = G1)
+int    i_flipN = input.int(6, "Flip: bars allowed for the retest", minval = 1, group = G1)
+float  i_volK  = input.float(1.5, "Flip: breakout volume ≥ × 20-bar average", minval = 1, step = 0.1, group = G1)
+float  i_bandK = input.float(2.0, "Band fade: fade beyond ± k σ (stop one σ further)", minval = 1, step = 0.5, group = G1)
+bool   i_flat  = input.bool(false, "Band fade: only when VWAP is flat (moved < 0.5σ in 6 bars)", group = G1)
+
+string G2 = "Risk & time"
+float  i_risk  = input.float(400, "Risk per trade ($)", minval = 25, step = 25, group = G2)
+int    i_maxQ  = input.int(10, "Max contracts", minval = 1, group = G2)
+int    i_maxN  = input.int(3, "Max trades a day", minval = 1, group = G2)
+int    i_flatM = input.int(15 * 60 + 55, "Flat at (minutes after midnight ET, 955 = 15:55)", minval = 0, maxval = 1019, group = G2)
+
+string TZ = "America/New_York"
+int    tfMin  = int(timeframe.in_seconds() / 60)
+int    m      = hour(time, TZ) * 60 + minute(time, TZ)      // bar open, minutes ET
+int    mNext  = m + tfMin                                     // next bar's open
+bool   newSes = timeframe.change("1D")
+
+[vw, vwUp, vwLo] = ta.vwap(hlc3, newSes, 1.0)
+float  sd     = vwUp - vw
+float  wvw    = ta.vwap(hlc3, timeframe.change("1W"))
+float  mvw    = ta.vwap(hlc3, timeframe.change("1M"))
+
+var int nInSes = 0
+var int nToday = 0
+if newSes
+    nInSes := 0
+    nToday := 0
+nInSes += 1
+
+// day high / low so far (this session)
+var float sesH = na
+var float sesL = na
+sesH := newSes ? high : math.max(nz(sesH, high), high)
+sesL := newSes ? low : math.min(nz(sesL, low), low)
+
+// ── signals: sigDir (1 / -1 / 0), sigStop, sigTgt ─────────────────────────────
+int   sigDir  = 0
+float sigStop = na
+float sigTgt  = na
+float lo3  = ta.lowest(low, 3)
+float hi3  = ta.highest(high, 3)
+float avgV = ta.sma(volume, 20)[1]
+mtfOK(int d) => not i_mtf or (d * (close - wvw) > 0 and d * (close - mvw) > 0)
+
+if i_strat == "1 Pullback" and nInSes >= 5
+    for d in array.from(1, -1)
+        bool trend = d * (close[1] - vw[1]) > 0 and d * (close[2] - vw[2]) > 0 and d * (close[3] - vw[3]) > 0 and d * (vw - vw[3]) > 0
+        bool touch = d == 1 ? low <= vw : high >= vw
+        bool hold  = d * (close - vw) > 0 and d * (close - open) > 0
+        if sigDir == 0 and trend and touch and hold and mtfOK(d)
+            float swing = d == 1 ? lo3 : hi3
+            sigDir  := d
+            sigStop := swing - d * syminfo.mintick
+            sigTgt  := i_tgt == "2R" ? close + d * i_R * math.abs(close - sigStop) : (d == 1 ? sesH : sesL)
+
+// flip: breakout on volume, then a retest that holds
+var int armDir = 0
+var int armBar = 0
+if i_strat == "2 Breakout & flip"
+    if newSes
+        armDir := 0
+    if armDir != 0
+        if bar_index - armBar > i_flipN or armDir * (close - vw) <= 0
+            armDir := 0
+        else if (armDir == 1 and low <= vw) or (armDir == -1 and high >= vw)
+            sigDir  := armDir
+            sigStop := (armDir == 1 ? low : high) - armDir * syminfo.mintick
+            sigTgt  := close + armDir * i_R * math.abs(close - sigStop)
+            armDir  := 0
+    if nInSes >= 2 and avgV > 0 and volume >= i_volK * avgV
+        if close[1] < vw[1] and close > vw
+            armDir := 1
+            armBar := bar_index
+        else if close[1] > vw[1] and close < vw
+            armDir := -1
+            armBar := bar_index
+
+if i_strat == "3 Reclaim / trap" and nInSes >= 3
+    for d in array.from(1, -1)
+        if sigDir == 0 and d * (close[2] - vw[2]) > 0 and d * (close[1] - vw[1]) < 0 and d * (close - vw) > 0 and mtfOK(d)
+            float ext = d == 1 ? math.min(low[1], low) : math.max(high[1], high)
+            sigDir  := d
+            sigStop := ext - d * syminfo.mintick
+            sigTgt  := close + d * i_R * math.abs(close - sigStop)
+
+if i_strat == "4 Band fade" and nInSes >= 7 and sd > 0
+    bool flatOK = not i_flat or math.abs(vw - vw[6]) <= 0.5 * sd
+    if flatOK and close < vw - i_bandK * sd
+        sigDir  := 1
+        sigStop := vw - (i_bandK + 1) * sd
+        sigTgt  := vw
+    else if flatOK and close > vw + i_bandK * sd
+        sigDir  := -1
+        sigStop := vw + (i_bandK + 1) * sd
+        sigTgt  := vw
+
+// ── orders ────────────────────────────────────────────────────────────────────
+bool  flatBar = mNext >= i_flatM or session.islastbar
+bool  inWin   = mNext >= 10 * 60 and mNext < 15 * 60 and not newSes
+float cost    = 2 * (1.55 + syminfo.mintick * syminfo.pointvalue)
+float riskPts = sigDir != 0 ? sigDir * (close - sigStop) : na
+int   qty     = sigDir != 0 and riskPts > syminfo.mintick ? math.min(i_maxQ, int(math.floor(i_risk / (riskPts * syminfo.pointvalue + cost)))) : 0
+bool  tgtOK   = sigDir != 0 and sigDir * (sigTgt - close) > 0
+
+if sigDir != 0 and inWin and not flatBar and strategy.position_size == 0 and nToday < i_maxN and qty >= 1 and tgtOK and barstate.isconfirmed
+    string id = sigDir == 1 ? "VL" : "VS"
+    strategy.entry(id, sigDir == 1 ? strategy.long : strategy.short, qty = qty)
+    strategy.exit(id + "x", id, stop = sigStop, limit = sigTgt)
+    nToday += 1
+
+if flatBar and strategy.position_size != 0
+    strategy.close_all(comment = "EOD")
+
+plot(vw, "Session VWAP", color.orange, 2)
+plot(i_strat == "4 Band fade" ? vw + i_bandK * sd : na, "Upper band", color.new(color.gray, 40))
+plot(i_strat == "4 Band fade" ? vw - i_bandK * sd : na, "Lower band", color.new(color.gray, 40))
+plot(i_mtf ? wvw : na, "Weekly VWAP", color.new(color.aqua, 30))
+plot(i_mtf ? mvw : na, "Monthly VWAP", color.new(color.purple, 30))
