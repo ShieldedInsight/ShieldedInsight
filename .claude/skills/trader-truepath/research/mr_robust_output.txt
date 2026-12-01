@@ -1,0 +1,39 @@
+
+MES · 1h · 2024-07-11 – 2026-12-01
+  family          window configs   IS>1  IS med  OOS>1  OOS med  rank r  best-IS → OOS · median PF by side IS / OOS
+  RSI extreme     RTH        45     0%    0.72     0%     0.78   +0.37  RSI5<20/atr2/eod 0.98 (288) → 0.80 (173) · L 0.69/0.81 S 0.71/0.76
+  RSI extreme     full       45     4%    0.79     9%     0.84   +0.78  RSI3<15/atr2/eod 1.06 (624) → 1.19 (360) · L 0.81/0.92 S 0.75/0.75
+  Bollinger       RTH        45     0%    0.74     0%     0.75   +0.38  BB3.0/atr2/pclose 0.93 (102) → 0.64 (52) · L 0.75/0.56 S 0.56/1.09
+  Bollinger       full       45     2%    0.69     0%     0.81   +0.71  BB2.0/atr2/eod 1.03 (558) → 0.91 (328) · L 0.80/0.66 S 0.62/0.96
+  Gap fade        RTH        30    60%    1.07     3%     0.71   +0.07  g0.5/atr1/pclose 1.58 (89) → 0.49 (64) · L 1.05/0.76 S 0.96/0.70
+  Extreme move    RTH        30    47%    1.00    27%     0.92   +0.40  k1.0/atr2/eod 1.69 (47) → 0.90 (33) · L 0.87/1.22 S 1.64/0.51
+  Extreme move    full       30    43%    0.90     3%     0.82   +0.57  k1.0/atr2/eod 1.48 (65) → 1.05 (47) · L 0.87/0.82 S 0.85/0.50
+  Spike bar       RTH        45     2%    0.65     0%     0.49   +0.53  m2.0/atr2/pclose 1.04 (333) → 0.69 (174) · L 0.61/0.39 S 0.72/0.76
+  Spike bar       full       45     0%    0.70     0%     0.52   +0.62  m2.0/atr2/pclose 0.95 (459) → 0.72 (242) · L 0.69/0.41 S 0.69/0.75
+  Overnight rev.  ON         18    56%    1.05    72%     1.25   +0.09  x0.0/bar/eod 1.34 (143) → 1.18 (89) · L 1.14/1.41 S 1.00/1.00
+
+MNQ · 1h · 2024-07-11 – 2026-12-01
+  family          window configs   IS>1  IS med  OOS>1  OOS med  rank r  best-IS → OOS · median PF by side IS / OOS
+  RSI extreme     RTH        45     0%    0.79     0%     0.80   +0.22  RSI2<10/atr1/eod 0.89 (500) → 0.93 (277) · L 0.79/0.79 S 0.75/0.77
+  RSI extreme     full       45     9%    0.84    13%     0.86   +0.81  RSI3<15/bar/eod 1.10 (904) → 1.14 (575) · L 0.84/0.86 S 0.84/0.84
+  Bollinger       RTH        45     0%    0.79    20%     0.77   +0.03  BB2.0/atr2/1R 0.95 (359) → 0.74 (200) · L 0.84/0.64 S 0.70/0.99
+  Bollinger       full       45     4%    0.81    24%     0.88   +0.07  BB2.0/atr2/eod 1.11 (560) → 1.00 (314) · L 0.87/0.82 S 0.71/0.94
+  Gap fade        RTH        30    37%    0.93    13%     0.70   -0.30  g0.5/atr1/eod 1.33 (100) → 0.70 (78) · L 0.86/0.86 S 1.10/0.59
+  Extreme move    RTH        30    30%    0.92    47%     1.00   -0.06  k0.75/atr1/pclose 1.49 (104) → 1.02 (82) · L 0.84/1.21 S 1.12/0.56
+  Extreme move    full       30    40%    0.88    47%     0.83   +0.10  k1.0/atr2/eod 1.53 (64) → 1.41 (51) · L 0.74/1.03 S 1.00/0.57
+  Spike bar       RTH        45     0%    0.78     2%     0.60   +0.26  m3.0/atr2/1R 0.98 (135) → 0.30 (58) · L 0.73/0.58 S 0.83/0.65
+  Spike bar       full       45     2%    0.82     2%     0.65   +0.57  m2.0/atr2/pclose 1.03 (450) → 0.86 (231) · L 0.84/0.65 S 0.78/0.64
+  Overnight rev.  ON         18    78%    1.23    83%     1.29   +0.40  x0.0/bar/eod 1.94 (148) → 1.68 (91) · L 1.35/1.49 S 1.00/1.00
+
+MBT · 1h · 2024-07-11 – 2026-12-01
+  family          window configs   IS>1  IS med  OOS>1  OOS med  rank r  best-IS → OOS · median PF by side IS / OOS
+  RSI extreme     RTH        45     0%    0.66     0%     0.58   +0.71  RSI2<10/atr2/pclose 0.77 (325) → 0.67 (218) · L 0.51/0.55 S 0.79/0.63
+  RSI extreme     full       45     0%    0.69     0%     0.73   +0.82  RSI5<20/atr2/1R 0.82 (522) → 0.78 (324) · L 0.62/0.68 S 0.76/0.77
+  Bollinger       RTH        45     4%    0.70     0%     0.55   +0.49  BB3.0/atr2/eod 1.02 (47) → 0.55 (35) · L 0.55/0.54 S 0.86/0.68
+  Bollinger       full       45     0%    0.69     0%     0.64   +0.56  BB3.0/atr2/eod 0.85 (99) → 0.60 (75) · L 0.55/0.59 S 0.83/0.67
+  Gap fade        RTH        30    17%    0.85     0%     0.67   +0.59  g0.5/bar/eod 1.25 (117) → 0.85 (86) · L 0.86/0.69 S 0.81/0.66
+  Extreme move    RTH        30    37%    0.88     0%     0.41   -0.27  k1.0/bar/eod 1.51 (57) → 0.38 (46) · L 1.15/0.57 S 0.69/0.41
+  Extreme move    full       30     3%    0.67     0%     0.56   +0.77  k0.75/atr2/vwap 1.04 (144) → 0.85 (97) · L 0.59/0.66 S 0.85/0.46
+  Spike bar       RTH        45    22%    0.83     9%     0.63   +0.64  m3.0/atr2/pclose 1.15 (51) → 1.08 (36) · L 0.67/0.62 S 0.99/0.49
+  Spike bar       full       45     4%    0.73    13%     0.69   +0.41  m2.0/atr2/eod 1.10 (338) → 0.62 (229) · L 0.67/0.71 S 0.72/0.64
+  Overnight rev.  ON         18    17%    0.90    33%     0.94   -0.23  x0.0/atr2/2R 1.07 (178) → 0.51 (126) · L 0.89/0.53 S 1.00/1.55
