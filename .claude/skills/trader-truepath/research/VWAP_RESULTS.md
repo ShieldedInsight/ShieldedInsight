@@ -77,3 +77,26 @@ original stop as the target, the original target as the stop). Mirror net = −g
   97 trades, t 0.85. It does NOT hold on MNQ (2.71 / 0.72 / 0.61) or MBT (0.74).
 - Tries so far on VWAP: 40 (first run) + 48 (optimization) + 60 (this table). Nothing has t ≥ 2
   over a full sample. Treat every number here as a lead, not an edge.
+
+## Robustness grid (Dec 1) · `vwap_robust.py` · full output in `vwap_robust_output.txt`
+
+Every setup × 6 stops × 7 targets × 3 filters (band fade: 4 entries × 3 stops × 3 targets) × 2
+windows (RTH 10:00–15:00 / full session 18:00–16:30), on MES, MNQ, MBT: about 2,200 configurations.
+
+| Setup · window | MES: % of configs profitable IS / OOS · median PF IS / OOS | MNQ | MBT |
+|---|---|---|---|
+| Reclaim / trap · RTH | **51% / 66% · 1.01 / 1.17** (IS→OOS r +0.64) | **63% / 68% · 1.10 / 1.09** (r −0.20) | 19% / 2% · 0.80 / 0.58 |
+| Reclaim / trap · full | 7% / 37% · 0.79 / 0.90 | 10% / 76% · 0.83 / 1.10 | 25% / 1% · 0.82 / 0.70 |
+| Pullback (both windows) | ≤ 5% / ≤ 25% · ~0.8 | 13–23% / 54–60% · ~0.9 / 1.05 | ≤ 3% / ≤ 30% |
+| Breakout & flip | 0% / ≤ 4% | 27–40% / ≤ 1% | 48–68% IS → **0% OOS** (overfit) |
+| Band fade | ≤ 15% / ≤ 22% | ≤ 33% / ≤ 14% | ≤ 3% / ≤ 6% |
+
+- The only plateau is the reclaim / trap in RTH on MES and MNQ, with a structural stop (the
+  pierce bar's extreme or a 3-bar swing) and a 2R, 3R or end-of-day exit:
+  - MES: IS 1.12–1.27, OOS 1.17–1.34
+  - MNQ: IS 1.46–1.52, OOS 1.01–1.13
+- ATR stops, VWAP ± σ stops and the 1σ-band target are worse almost everywhere.
+- On MNQ the best in-sample cell does NOT predict out-of-sample (rank r −0.20), so pick from the
+  plateau, never the peak.
+- MBT: no VWAP setup holds out-of-sample. The full session (overnight entries) hurts the trap on all
+  three markets.
