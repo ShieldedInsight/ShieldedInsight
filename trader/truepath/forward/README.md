@@ -4,6 +4,7 @@ Rules: TP-ORB-forward-4 (frozen 2026-11-29) · account: Tradeify Select 50K · M
 
 **Account:** $50,000.00 (+0.00) · floor $48,000.00 · room $2,000.00 · target +$3,000 · best day $0.00 · **in evaluation**
 
+- MNQ (shadow): 1 trades, 1 winners, P&L $165.90, avg R +0.38
 
 **Shadow accounts (same trades): plain sizing, and scaling ladders (base contracts + 1 per step of profit, max 10):**
 
@@ -13,6 +14,10 @@ Rules: TP-ORB-forward-4 (frozen 2026-11-29) · account: Tradeify Select 50K · M
 
 | Date | Mkt | Side | Result | Entry | Stop | Target | Exit | Qty | P&L | R | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | MES | long | no trade |   |  |  |   | 2 | 0.0 | 0.0 | first break down at 10:10, against the side |
+| 2026-11-30 | MES-ON | none | no trade |   |  |  |   | 0 | 0.0 | 0.0 | cash session 2026-11-27 was an early close (last bar 13:00) |
+| 2026-11-30 | MNQ | long | end of day | 11:15 27100.0 | 26886.25 | 27741.25 | 15:50 27185.0 | 1 | 165.9 | 0.38 |  |
+| 2026-11-30 | MNQ-ON | none | no trade |   |  |  |   | 0 | 0.0 | 0.0 | cash session 2026-11-27 was an early close (last bar 13:00) |
 
 Backtest expectation per trade (hourly, Jul 2024 – Nov 2026): MES with the filter win ≈ 55%, avg ≈ +0.24 R; MNQ win ≈ 56%, avg ≈ +0.18 R. Ten sessions is far too few to confirm or reject the edge;
 this log checks that the rules run as designed on unseen data. Yahoo 5-minute futures data; history, not advice.

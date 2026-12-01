@@ -114,6 +114,10 @@ Candidates fixed in advance, one-session holds (18:00 open → by 16:55), ES / N
   at $300 it starts failing (82% / 7%).
 - Status: **forward-test shadow only** (`MES-ON` in the ledger, 1 MES minimum so every signal
   is recorded). Not in the account or the bot until it holds up on unseen data.
+- Dec 1 robustness grid (`research/MR_RESULTS.md`): MNQ is the stronger market (2 ATR stop, exit
+  09:00: PF 2.00 / 1.13 / 1.34 in 2024 / 2025 / 2026, ~105 trades a year). Logged as `MNQ-ON`
+  (1 MNQ, stop 2 × hourly ATR) from Dec 1. Classic intraday mean reversion (RSI, Bollinger,
+  spike and gap fades) lost on MES, MNQ and MBT.
 
 ## Holding rule
 

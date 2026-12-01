@@ -9,7 +9,14 @@
   "best_day": 0.0,
   "consistency_needs_profit_of": 0,
   "status": "in evaluation",
-  "days": [],
+  "days": [
+    {
+      "date": "2026-11-30",
+      "pnl": 0.0,
+      "balance": 50000.0,
+      "floor": 48000.0
+    }
+  ],
   "scaled": {
     "Plain sizing (no momentum half-size)": {
       "balance": 50000.0,

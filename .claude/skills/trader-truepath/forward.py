@@ -33,6 +33,11 @@ Overnight mean reversion (MES-ON, logged as a shadow, not in the account; added 
   open, stop 0.5 x daily ATR(14) below entry, exit at the 09:00 open; risk $200 per trade, but
   never less than 1 MES (in high volatility 1 contract risks more; the note shows the real risk).
   Research: hourly ES/NQ Jul 2024 - Nov 2026, positive every year on both markets.
+
+Overnight reversal on MNQ (MNQ-ON, shadow, 1 MNQ; added Dec 1 after the mean-reversion grid,
+research/MR_RESULTS.md): if the prior cash session closed down (16:00 close below the 09:00 open)
+-> long 1 MNQ at the 18:00 open, stop 2 x ATR(14) of hourly bars before the entry, exit at the
+09:00 open. Hourly research PF 2.00 / 1.13 / 1.34 in 2024 / 2025 / 2026, ~105 trades a year.
 """
 import csv
 import datetime as dt
@@ -188,6 +193,44 @@ def settle_overnight(bars, daily_bars, day, risk=200.0, pv=5.0, tick=0.25):
             "note": f"cash {pd_} closed down; risk ${qty * per:.0f}" + (f" (1 contract is over the ${risk:.0f} target)" if per > risk else "")}
 
 
+def settle_overnight_mnq(bars, hourly, day, pv=2.0, tick=0.25):
+    """MNQ-ON for the night ending at 09:00 on `day` (1 MNQ); None if data is incomplete."""
+    prev = sorted({x[0].date() for x in bars if x[0].date() < day and x[0].weekday() < 5})
+    if not prev:
+        return None
+    pd_ = prev[-1]
+    cash = [x for x in bars if x[0].date() == pd_ and 9 * 60 <= hm(x[0]) < 16 * 60]
+    night = [x for x in bars if (x[0].date() == pd_ and hm(x[0]) >= 18 * 60) or
+             (pd_ < x[0].date() < day) or (x[0].date() == day and hm(x[0]) < 9 * 60)]
+    nine = [x for x in bars if x[0].date() == day and hm(x[0]) == 9 * 60]
+    row = dict(date=day.isoformat(), sym="MNQ-ON", role="shadow", side="long", qty=0, pts=0, pnl1=0.0, pnl=0.0, R=0.0)
+    if cash and len(cash) < 80 and nine:
+        return {**row, "side": "none", "result": "no trade", "note": f"cash session {pd_} was an early close (last bar {cash[-1][0]:%H:%M})"}
+    if len(cash) < 80 or not night or not nine:
+        return None
+    if cash[-1][4] >= cash[0][1]:
+        return {**row, "side": "none", "result": "no trade", "note": f"cash session {pd_} closed up (09:00 open {cash[0][1]:.2f}, 16:00 close {cash[-1][4]:.2f})"}
+    e, t0 = night[0][1], night[0][0]
+    hb = [b for b in hourly if b[0] < t0][-15:]
+    if len(hb) < 15:
+        return None
+    trs = [max(hb[i][2] - hb[i][3], abs(hb[i][2] - hb[i - 1][4]), abs(hb[i][3] - hb[i - 1][4])) for i in range(1, 15)]
+    stop_d = 2 * sum(trs) / len(trs)
+    cost = 2 * (COMM + SLIP * tick * pv)
+    per = stop_d * pv + cost
+    stop = e - stop_d
+    x_px, why, xt = nine[0][1], "09:00 exit", nine[0][0]
+    for b in night:
+        if b[3] <= stop:
+            x_px, why, xt = min(stop, b[1]), "stop", b[0]
+            break
+    pnl1 = (x_px - e) * pv - cost
+    return {**row, "result": why, "entry_time": f"{t0:%a %H:%M}", "entry": round(e, 2), "stop": round(stop, 2),
+            "exit_time": f"{xt:%a %H:%M}", "exit": round(x_px, 2), "qty": 1, "qty_full": 1, "pts": round(x_px - e, 2),
+            "pnl1": round(pnl1, 2), "pnl": round(pnl1, 2), "R": round(pnl1 / per, 2),
+            "note": f"cash {pd_} closed down; stop 2 x hourly ATR = {stop_d:.2f} pts, risk ${per:.0f}"}
+
+
 def read_ledger():
     if not os.path.exists(LEDGER):
         return []
@@ -281,12 +324,12 @@ def write_report(rows, acc):
              f"Rules: {RULES_VERSION} · account: {acc['plan']} · MES $400 risk (1.5x range filter, half size against the 5-day trend) in the account, MNQ $500 logged as a shadow.", "",
              f"**Account:** ${acc['balance']:,.2f} ({acc['profit']:+,.2f}) · floor ${acc['floor']:,.2f} · room ${acc['room']:,.2f} · "
              f"target +${acc['target']:,} · best day ${acc['best_day']:,.2f} · **{acc['status']}**", ""]
-    for sym in list(MARKETS) + ["MES-ON"]:
+    for sym in list(MARKETS) + ["MES-ON", "MNQ-ON"]:
         t = [r for r in trades if r["sym"] == sym]
         if t:
             pn = sum(float(r["pnl"]) for r in t)
             w = sum(float(r["pnl"]) > 0 for r in t)
-            lines.append(f"- {sym} ({MARKETS[sym]['role'] if sym in MARKETS else 'shadow, overnight mean reversion, $200 risk or 1 MES'}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
+            lines.append(f"- {sym} ({MARKETS[sym]['role'] if sym in MARKETS else {'MES-ON': 'shadow, overnight mean reversion, $200 risk or 1 MES', 'MNQ-ON': 'shadow, overnight reversal, 1 MNQ, 2 x hourly ATR stop'}[sym]}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
     lines += ["", "**Shadow accounts (same trades): plain sizing, and scaling ladders (base contracts + 1 per step of profit, max 10):**", ""]
     for name, a in acc.get("scaled", {}).items():
         lines.append(f"- {name}: ${a['balance']:,.2f} · floor ${a['floor']:,.2f} · room ${a['room']:,.2f} · last trade {a['contracts_last_trade'] or '–'} contracts · **{a['status']}**")
@@ -341,6 +384,19 @@ def cmd_settle():
                 waiting.append(f"MES-ON {d}")
                 continue
             r.update(rules=RULES_VERSION, code=code, settled_at=now.isoformat(timespec="minutes"))
+            rows.append(r)
+            added.append(r)
+    # overnight reversal shadow on MNQ (MNQ-ON, added Dec 1)
+    todo = [d for d in days if (d.isoformat(), "MNQ-ON") not in done]
+    if todo:
+        bars = fetch_bars("NQ=F", "5m", "60d")
+        hourly = fetch_bars("NQ=F", "60m", "60d")
+        for d in todo:
+            r = settle_overnight_mnq(bars, hourly, d)
+            if r is None:
+                waiting.append(f"MNQ-ON {d}")
+                continue
+            r.update(rules="MNQ-ON (added 2026-12-01)", code=code, settled_at=now.isoformat(timespec="minutes"))
             rows.append(r)
             added.append(r)
     rows.sort(key=lambda r: (r["date"], r["sym"]))
