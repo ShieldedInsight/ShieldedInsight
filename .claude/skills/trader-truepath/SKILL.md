@@ -61,6 +61,15 @@ and `trader/truepath/account.json`.
 
 ## What the evidence says (tell the user plainly)
 
+**15-YEAR CHECK (Dec 1 2026, `research/RESULTS_15Y.md`):** on 1-minute NQ 2010–2026 and ES 2011–2026,
+the locked rules unchanged:
+- ORB on MNQ was positive in every year 2018–2026 (PF 1.04–1.55; 9 of 16 years overall, pooled PF
+  1.17, t 2.5) and negative in 2011–2017.
+- ORB on MES lost in 11 of 15 years (pooled 0.91).
+- VWAP trap, Supertrend-short and overnight reversal FAIL over 15 years (see the file).
+
+Judge the bot on MNQ. MES is the weaker market.
+
 **CORRECTION (Nov 29 2026, from the user's TradingView export of v1.5 on MES1! 5m, Dec 2025 – Nov
 2026):** the hourly test below skipped every day where one hourly bar touched BOTH range edges. On
 5-minute data most of those days fill on the side and then hit the stop (27 of the 35 in that year,
