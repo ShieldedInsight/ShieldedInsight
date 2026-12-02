@@ -45,3 +45,18 @@ Goal tested: frequent Tradeify Select 50K payouts (5 winning days of $250+). 45 
 - Verdict: none of these simple intraday rules gives frequent payouts on 15 years of data. The MNQ ORB
   (3R) is still the only rule with evidence: post-2018, payouts every ~20–40 trading days.
 - Tries: 90 more configurations.
+
+## 1:1–1:1.5 lab and order-flow lab (Dec 2) · `rr_lab.py`, `orderflow_lab.py`
+
+- R:R lab (144 configs: ORB / confirmed retest / 3-shot reversal × stops × 1–1.5R × VIX filters, MNQ +
+  MES, design 2010–2021): 6 of 72 MNQ and 0 of 72 MES configs have PF > 1. None is positive in 8+
+  of 11 years. FAIL.
+- Order-flow lab (34 configs on NQ aggressor delta, design 2020-01 → 2025-07-09, check → 2026-11-24):
+  - Delta filters do not improve the ORB: agree PF 1.33 vs none 1.31.
+  - Breakout-bar delta confirmation is weaker (≤ 1.12). Absorption fades lose (0.66–0.87).
+  - In 2020–25 the plain ORB with a 1R / 1.5R target was as good as 3R (win 55% / 52%, PF 1.23 /
+    1.27, 6 of 6 years positive).
+  - In the CHECK period (Jul 2025 – Nov 2026) every shortlisted version was flat: PF 0.97–1.06,
+    t ≈ 0.
+- **Warning:** the ORB's edge has been about break-even for the last ~16 months. Go live small, and
+  let the forward test and the 60-trade pause rule decide.

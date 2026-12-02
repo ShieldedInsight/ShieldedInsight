@@ -1,0 +1,50 @@
+/home/user/ShieldedInsight/.claude/skills/trader-truepath/research/orderflow_lab.py:37: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  d = d[(m >= 9 * 60) & (m < 16 * 60) & (d.index.dayofweek < 5)]
+MNQ order-flow lab · NQ 1-minute with delta · DESIGN 2020-01-02 – 2025-07-09 · CHECK 2025-07-10 – 2026-11-24 · 34 configs
+
+DESIGN period, all configs ranked by t:
+  F1 · none · stop edge · 3.0R        998 tr · win  50% · avg +0.101R ·  +26.57 $/ct · PF 1.31 · t +3.23 · years + 6/6
+  F1 · none · stop edge · 1.5R        998 tr · win  52% · avg +0.079R ·  +22.74 $/ct · PF 1.27 · t +3.04 · years + 6/6
+  F1 · agree · stop edge · 3.0R       774 tr · win  50% · avg +0.098R ·  +28.42 $/ct · PF 1.33 · t +3.00 · years + 6/6
+  F1 · none · stop edge · 1.0R        998 tr · win  55% · avg +0.056R ·  +18.32 $/ct · PF 1.23 · t +2.78 · years + 6/6
+  F1 · agree · stop edge · 1.5R       774 tr · win  51% · avg +0.069R ·  +21.30 $/ct · PF 1.25 · t +2.56 · years + 6/6
+  F1 · agree · stop edge · 1.0R       774 tr · win  54% · avg +0.056R ·  +18.23 $/ct · PF 1.23 · t +2.42 · years + 6/6
+  F1 · agree+big · stop edge · 3.0R   462 tr · win  51% · avg +0.096R ·  +25.34 $/ct · PF 1.29 · t +2.14 · years + 5/6
+  F1 · agree+big · stop edge · 1.5R   462 tr · win  52% · avg +0.086R ·  +22.70 $/ct · PF 1.26 · t +2.04 · years + 5/6
+  F1 · agree+big · stop edge · 1.0R   462 tr · win  55% · avg +0.076R ·  +19.80 $/ct · PF 1.24 · t +1.96 · years + 4/6
+  F1 · agree+big · stop mid · 3.0R    462 tr · win  38% · avg +0.101R ·  +17.04 $/ct · PF 1.24 · t +1.84 · years + 5/6
+  F1 · agree · stop mid · 3.0R        774 tr · win  36% · avg +0.050R ·  +11.92 $/ct · PF 1.17 · t +1.76 · years + 4/6
+  F1 · none · stop mid · 3.0R         998 tr · win  36% · avg +0.048R ·  +10.18 $/ct · PF 1.15 · t +1.68 · years + 5/6
+  F2 · 1.0 · stop edge · 3.0R         988 tr · win  50% · avg +0.043R ·  +10.60 $/ct · PF 1.12 · t +1.32 · years + 5/6
+  F1 · none · stop mid · 1.0R         998 tr · win  52% · avg -0.012R ·   +4.68 $/ct · PF 1.09 · t +1.20 · years + 4/6
+  F1 · none · stop mid · 1.5R         998 tr · win  43% · avg -0.002R ·   +5.47 $/ct · PF 1.09 · t +1.15 · years + 5/6
+  F2 · 1.0 · stop edge · 1.0R         988 tr · win  53% · avg +0.031R ·   +7.17 $/ct · PF 1.09 · t +1.09 · years + 5/6
+  F1 · agree+big · stop mid · 1.5R    462 tr · win  44% · avg +0.019R ·   +6.33 $/ct · PF 1.10 · t +0.87 · years + 4/6
+  F2 · 1.0 · stop edge · 1.5R         988 tr · win  51% · avg +0.023R ·   +5.88 $/ct · PF 1.07 · t +0.82 · years + 4/6
+  F2 · 1.0 · stop mid · 3.0R          988 tr · win  40% · avg +0.020R ·   +4.89 $/ct · PF 1.07 · t +0.77 · years + 4/6
+  F1 · agree · stop mid · 1.5R        774 tr · win  42% · avg -0.023R ·   +3.58 $/ct · PF 1.06 · t +0.67 · years + 5/6
+  F2 · 2.0 · stop edge · 3.0R         651 tr · win  48% · avg +0.015R ·   +4.82 $/ct · PF 1.05 · t +0.46 · years + 3/6
+  F2 · 1.0 · stop mid · 1.5R          988 tr · win  45% · avg +0.002R ·   +2.27 $/ct · PF 1.03 · t +0.43 · years + 1/6
+  F2 · 1.0 · stop mid · 1.0R          988 tr · win  51% · avg -0.019R ·   +1.34 $/ct · PF 1.02 · t +0.29 · years + 3/6
+  F1 · agree+big · stop mid · 1.0R    462 tr · win  50% · avg -0.040R ·   +0.60 $/ct · PF 1.01 · t +0.10 · years + 4/6
+  F1 · agree · stop mid · 1.0R        774 tr · win  49% · avg -0.052R ·   -0.08 $/ct · PF 1.00 · t -0.02 · years + 3/6
+  F2 · 2.0 · stop edge · 1.0R         651 tr · win  51% · avg -0.006R ·   -1.06 $/ct · PF 0.99 · t -0.13 · years + 4/6
+  F2 · 2.0 · stop edge · 1.5R         651 tr · win  48% · avg -0.016R ·   -3.03 $/ct · PF 0.97 · t -0.33 · years + 3/6
+  F2 · 2.0 · stop mid · 3.0R          651 tr · win  37% · avg -0.052R ·   -3.10 $/ct · PF 0.96 · t -0.38 · years + 3/6
+  F3 · 1.0 · stop bar · 1.5R          106 tr · win  44% · avg -0.019R ·   -4.89 $/ct · PF 0.87 · t -0.62 · years + 1/6
+  F3 · 1.0 · stop bar · 1.0R          106 tr · win  52% · avg -0.057R ·   -4.74 $/ct · PF 0.85 · t -0.71 · years + 3/6
+  F2 · 2.0 · stop mid · 1.0R          651 tr · win  49% · avg -0.058R ·   -4.72 $/ct · PF 0.93 · t -0.80 · years + 2/6
+  F2 · 2.0 · stop mid · 1.5R          651 tr · win  42% · avg -0.058R ·   -5.76 $/ct · PF 0.92 · t -0.85 · years + 1/6
+  F3 · 0.0 · stop bar · 1.5R          263 tr · win  35% · avg -0.266R ·  -11.28 $/ct · PF 0.69 · t -2.55 · years + 1/6
+  F3 · 0.0 · stop bar · 1.0R          263 tr · win  42% · avg -0.292R ·  -10.75 $/ct · PF 0.66 · t -2.83 · years + 0/6
+
+SHORTLIST (top 3 by design t with PF > 1 and 4+ of 6 years positive) → CHECK period, looked at once:
+  F1 · none · stop edge · 3.0R       design:  998 tr · win  50% · avg +0.101R ·  +26.57 $/ct · PF 1.31 · t +3.23
+                                     check:   263 tr · win  51% · avg +0.040R ·   +2.14 $/ct · PF 1.02 · t +0.10
+  F1 · none · stop edge · 1.5R       design:  998 tr · win  52% · avg +0.079R ·  +22.74 $/ct · PF 1.27 · t +3.04
+                                     check:   263 tr · win  52% · avg +0.019R ·   -4.13 $/ct · PF 0.97 · t -0.20
+  F1 · agree · stop edge · 3.0R      design:  774 tr · win  50% · avg +0.098R ·  +28.42 $/ct · PF 1.33 · t +3.00
+                                     check:   215 tr · win  50% · avg +0.024R ·   +8.78 $/ct · PF 1.06 · t +0.34
+
+Reference, the bot as is (F1 · none · edge · 3R): design  998 tr · win  50% · avg +0.101R ·  +26.57 $/ct · PF 1.31 · t +3.23
+                                                      check   263 tr · win  51% · avg +0.040R ·   +2.14 $/ct · PF 1.02 · t +0.10
