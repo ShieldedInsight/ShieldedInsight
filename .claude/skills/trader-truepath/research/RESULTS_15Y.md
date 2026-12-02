@@ -27,3 +27,21 @@ What this means:
    is the one to judge.
 3. ORB 2011–2017 lost on NQ too. The edge may depend on the higher-volatility, more retail /
    algorithmic regime since 2018. A return to 2013–2017-style quiet markets would likely hurt it.
+
+## Payout lab (Dec 2) · `payout_lab.py` · output `payout_lab_output.txt`
+
+Goal tested: frequent Tradeify Select 50K payouts (5 winning days of $250+). 45 configurations × MNQ / MES.
+- 7 families: ORB, IB breakout, 30-min momentum, prior-day H/L, gap, NR7, turn of month.
+- Targets from 0.5R to 3R, $300–500 risk.
+- Chosen on evaluations started 2011–2021.
+
+- No configuration has an edge in-sample (2010–2021): the best PF is 1.07 (MNQ NR7 3R); every MES
+  configuration is below 1.01.
+- High win-rate shapes (0.5–0.75R targets, 55–65% win rate) lose on both markets (PF 0.4–0.9) and
+  pass 0–11% of evaluations. Costs and the 1:2 payoff eat the win rate.
+- The in-sample "$ per start" ranking comes from lucky paths, not edge. The out-of-sample check of
+  the shortlist is inconsistent: MNQ NR7 1.5R $1,092 → $108; MNQ ORB 1R $766 → $2,917, driven by
+  the 2022–25 regime.
+- Verdict: none of these simple intraday rules gives frequent payouts on 15 years of data. The MNQ ORB
+  (3R) is still the only rule with evidence: post-2018, payouts every ~20–40 trading days.
+- Tries: 90 more configurations.

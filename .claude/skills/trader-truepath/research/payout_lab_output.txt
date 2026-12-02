@@ -1,0 +1,106 @@
+
+===== MNQ · 2010-06-07 – 2026-11-24 · 45 configs · ranked by IN-SAMPLE $ withdrawn per 50K evaluation =====
+  config                               tr/yr  win%  PF IS  IS (starts 2011-21) at best risk                                 plateau $300/$400/$500
+  6 NR7 break · 1.5R                      41    43   1.04  $300: pass  42% fail  58% · $ 1,092/start · pay gap  162d     1,092/   172/   226
+  6 NR7 break · 3.0R                      41    41   1.07  $300: pass  26% fail  74% · $   784/start · pay gap  183d       784/   371/   320
+  1 ORB · stop edge · 1.0R               191    49   0.95  $300: pass  11% fail  89% · $   766/start · pay gap   95d       766/     7/    37
+  6 NR7 break · 1.0R                      41    50   1.02  $300: pass  46% fail  54% · $   708/start · pay gap  247d       708/   516/     3
+  4 Prior-day H/L · stop 0.5 ATR · 1.5R   124    46   0.92  $300: pass  22% fail  78% · $   614/start · pay gap   65d       614/   332/   116
+  2 IB break · stop other · 1.5R         246    45   0.92  $300: pass  22% fail  78% · $   536/start · pay gap   55d       536/   340/   492
+  2 IB break · stop mid · 1.5R           246    43   0.91  $300: pass   9% fail  91% · $   514/start · pay gap   18d       514/   260/   326
+  7 Turn of month · 1.0 ATR · 1R          50    47   0.98  $500: pass  25% fail  75% · $   440/start · pay gap  168d         0/     0/   440
+  1 ORB · stop edge · 3.0R               191    43   0.99  $300: pass  18% fail  82% · $   431/start · pay gap   35d       431/   159/    42
+  4 Prior-day H/L · stop 0.5 ATR · 1.0R   124    49   0.91  $300: pass  19% fail  81% · $   369/start · pay gap  123d       369/   140/    38
+  2 IB break · stop other · 1.0R         246    48   0.90  $500: pass  13% fail  87% · $   346/start · pay gap   14d       129/   226/   346
+  2 IB break · stop other · 0.75R        246    51   0.88  $400: pass   9% fail  91% · $   324/start · pay gap   50d         0/   324/   272
+  7 Turn of month · 1.0 ATR · EOD         50    47   0.96  $500: pass  22% fail  78% · $   303/start · pay gap  171d         0/     0/   303
+  1 ORB · stop edge · 1.5R               191    45   0.95  $300: pass  13% fail  87% · $   280/start · pay gap   34d       280/    21/    22
+  2 IB break · stop mid · 1.0R           246    51   0.90  $500: pass  10% fail  90% · $   211/start · pay gap    8d       124/   140/   211
+  7 Turn of month · 0.5 ATR · EOD         50    41   0.99  $300: pass  18% fail  82% · $   190/start · pay gap  145d       190/    64/    36
+  3 30m momentum · EOD                   259    36   0.93  $300: pass  10% fail  90% · $   151/start · pay gap   24d       151/    12/    15
+  1 ORB · stop mid · 3.0R                191    32   0.93  $500: pass  18% fail  82% · $    75/start · pay gap   18d        30/    45/    75
+  1 ORB · stop mid · 1.5R                191    40   0.88  $500: pass  13% fail  87% · $    59/start · pay gap   13d        20/    20/    59
+  2 IB break · stop mid · 0.75R          246    57   0.89  $500: pass   6% fail  94% · $    57/start · pay gap    9d         0/    38/    57
+  5 Gap fade > 0.1 ATR · 1R              208    50   0.91  $500: pass  12% fail  88% · $    56/start · pay gap   15d         1/    24/    56
+  1 ORB · stop mid · 1.0R                191    49   0.86  $400: pass   4% fail  96% · $    54/start · pay gap   13d        18/    54/    51
+  3 30m momentum · 1.5R                  259    43   0.87  $300: pass   5% fail  95% · $    50/start · pay gap   24d        50/    19/    13
+  7 Turn of month · 0.5 ATR · 1R          50    46   0.83  $300: pass   3% fail  97% · $    41/start · pay gap  392d        41/     0/     0
+  5 Gap go > 0.3 ATR · fill              124    48   0.91  $500: pass   7% fail  93% · $    27/start · pay gap   16d         0/     0/    27
+  5 Gap go > 0.3 ATR · 1R                124    48   0.91  $500: pass   7% fail  93% · $    27/start · pay gap   16d         0/     0/    27
+  4 Prior-day H/L · stop 0.25 ATR · 1.5R   124    41   0.77  $500: pass  10% fail  90% · $    24/start · pay gap   25d         0/     3/    24
+  3 30m momentum · 1.0R                  259    49   0.87  $300: pass   4% fail  96% · $    22/start · pay gap   26d        22/     5/     6
+  1 ORB · stop mid · 0.75R               191    55   0.81  $500: pass   5% fail  95% · $    18/start · pay gap   11d         0/     0/    18
+  5 Gap fade > 0.3 ATR · 1R              124    49   0.86  $500: pass   6% fail  94% · $    14/start · pay gap   20d         0/     3/    14
+  5 Gap go > 0.1 ATR · fill              208    47   0.85  $500: pass   5% fail  95% · $    14/start · pay gap   15d         0/     3/    14
+  5 Gap go > 0.1 ATR · 1R                208    47   0.85  $500: pass   5% fail  95% · $    14/start · pay gap   15d         0/     3/    14
+  5 Gap fade > 0.3 ATR · fill            124    49   0.83  $400: pass  10% fail  90% · $    11/start · pay gap   70d         1/    11/     8
+  5 Gap fade > 0.1 ATR · fill            201    55   0.83  $400: pass   7% fail  93% · $     5/start · pay gap   63d         0/     5/     3
+  3 30m momentum · 0.75R                 259    55   0.86  $500: pass   4% fail  96% · $     4/start · pay gap   17d         0/     0/     4
+  1 ORB · stop edge · 0.75R              191    53   0.90  $400: pass   6% fail  94% · $     3/start · pay gap   84d         0/     3/     3
+  4 Prior-day H/L · stop 0.25 ATR · 1.0R   124    48   0.74  $500: pass   7% fail  93% · $     2/start · pay gap   16d         0/     0/     2
+  1 ORB · stop edge · 0.5R               191    63   0.91  $300: pass  10% fail  90% · $     0/start · pay gap  nand         0/     0/     0
+  1 ORB · stop mid · 0.5R                191    62   0.74  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  2 IB break · stop other · 0.5R         246    59   0.89  $300: pass  11% fail  89% · $     0/start · pay gap  nand         0/     0/     0
+  2 IB break · stop mid · 0.5R           246    65   0.80  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  3 30m momentum · 0.5R                  259    64   0.82  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  4 Prior-day H/L · stop 0.25 ATR · 0.5R   124    62   0.61  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  4 Prior-day H/L · stop 0.5 ATR · 0.5R   124    61   0.90  $300: pass   1% fail  93% · $     0/start · pay gap  nand         0/     0/     0
+  6 NR7 break · 0.5R                      41    64   0.81  $300: pass   0% fail  54% · $     0/start · pay gap  nand         0/     0/     0
+
+  SHORTLIST (top 3 by in-sample $/start) → OUT-OF-SAMPLE starts 2022-2026, risk fixed from in-sample:
+   6 NR7 break · 1.5R                   PF 1.04 → 1.14 · win 49% · $300: pass 60% fail 0% · 608 days to pass · $108/start · payout every 170 trading days ($250 days) / 108 ($150 days)
+   6 NR7 break · 3.0R                   PF 1.07 → 1.23 · win 47% · $300: pass 67% fail 0% · 553 days to pass · $78/start · payout every 321 trading days ($250 days) / 170 ($150 days)
+   1 ORB · stop edge · 1.0R             PF 0.95 → 1.21 · win 55% · $300: pass 71% fail 0% · 216 days to pass · $2,917/start · payout every 100 trading days ($250 days) / 32 ($150 days)
+
+===== MES · 2011-12-12 – 2026-07-31 · 45 configs · ranked by IN-SAMPLE $ withdrawn per 50K evaluation =====
+  config                               tr/yr  win%  PF IS  IS (starts 2011-21) at best risk                                 plateau $300/$400/$500
+  6 NR7 break · 3.0R                      37    38   0.75  $400: pass  16% fail  84% · $   421/start · pay gap   84d       237/   421/   120
+  1 ORB · stop edge · 3.0R               170    39   0.79  $500: pass  12% fail  88% · $   259/start · pay gap   23d       129/   226/   259
+  7 Turn of month · 0.5 ATR · EOD         44    41   0.85  $300: pass  18% fail  82% · $   212/start · pay gap  124d       212/    24/    57
+  4 Prior-day H/L · stop 0.5 ATR · 1.5R    99    43   0.78  $400: pass  12% fail  88% · $   130/start · pay gap   38d        10/   130/   105
+  5 Gap go > 0.3 ATR · fill              113    51   1.01  $500: pass  19% fail  81% · $    65/start · pay gap   21d         5/    47/    65
+  5 Gap go > 0.3 ATR · 1R                113    51   1.01  $500: pass  19% fail  81% · $    65/start · pay gap   21d         5/    47/    65
+  7 Turn of month · 1.0 ATR · 1R          44    47   0.87  $400: pass  12% fail  76% · $    62/start · pay gap  188d         0/    62/    11
+  2 IB break · stop other · 1.5R         220    43   0.78  $400: pass   4% fail  96% · $    56/start · pay gap   27d        46/    56/    36
+  7 Turn of month · 1.0 ATR · EOD         44    47   0.89  $400: pass  12% fail  80% · $    52/start · pay gap  248d         0/    52/    15
+  4 Prior-day H/L · stop 0.5 ATR · 1.0R    99    48   0.79  $500: pass  15% fail  85% · $    49/start · pay gap   33d         0/    11/    49
+  2 IB break · stop mid · 1.5R           220    40   0.75  $400: pass   5% fail  95% · $    45/start · pay gap   10d        18/    45/    32
+  3 30m momentum · 1.0R                  224    51   0.81  $500: pass   8% fail  92% · $    42/start · pay gap    7d         0/    18/    42
+  3 30m momentum · 0.75R                 224    58   0.80  $500: pass   7% fail  93% · $    39/start · pay gap   11d         0/     0/    39
+  1 ORB · stop edge · 0.75R              170    52   0.74  $500: pass   3% fail  97% · $    25/start · pay gap   13d         0/     0/    25
+  3 30m momentum · EOD                   224    33   0.82  $500: pass   5% fail  95% · $    25/start · pay gap   18d        22/    20/    25
+  3 30m momentum · 1.5R                  224    43   0.81  $500: pass   7% fail  93% · $    21/start · pay gap   12d         7/    11/    21
+  6 NR7 break · 1.5R                      37    41   0.75  $300: pass   8% fail  92% · $    21/start · pay gap   80d        21/     8/     1
+  1 ORB · stop edge · 1.5R               170    42   0.79  $400: pass   6% fail  94% · $    20/start · pay gap   37d         0/    20/     3
+  2 IB break · stop other · 1.0R         220    46   0.76  $500: pass   3% fail  97% · $    16/start · pay gap   14d        12/     4/    16
+  2 IB break · stop mid · 1.0R           220    49   0.74  $500: pass   4% fail  96% · $    12/start · pay gap    9d         0/     2/    12
+  1 ORB · stop mid · 3.0R                170    28   0.71  $500: pass   7% fail  93% · $    11/start · pay gap   19d         0/     5/    11
+  5 Gap go > 0.1 ATR · fill              187    48   0.87  $500: pass   6% fail  94% · $    10/start · pay gap   19d         0/     2/    10
+  5 Gap go > 0.1 ATR · 1R                187    48   0.87  $500: pass   6% fail  94% · $    10/start · pay gap   19d         0/     2/    10
+  1 ORB · stop mid · 1.5R                170    36   0.65  $500: pass   2% fail  98% · $     4/start · pay gap   11d         0/     1/     4
+  5 Gap fade > 0.3 ATR · 1R              113    44   0.63  $500: pass   2% fail  98% · $     2/start · pay gap   55d         0/     0/     2
+  5 Gap fade > 0.1 ATR · 1R              187    46   0.73  $500: pass   3% fail  97% · $     2/start · pay gap   16d         0/     0/     2
+  5 Gap fade > 0.3 ATR · fill            113    45   0.64  $500: pass   3% fail  97% · $     1/start · pay gap   35d         0/     0/     1
+  6 NR7 break · 1.0R                      37    45   0.65  $500: pass   0% fail 100% · $     1/start · pay gap   65d         0/     0/     1
+  2 IB break · stop other · 0.75R        220    50   0.75  $500: pass   1% fail  99% · $     0/start · pay gap   33d         0/     0/     0
+  1 ORB · stop edge · 1.0R               170    46   0.76  $500: pass   3% fail  97% · $     0/start · pay gap    9d         0/     0/     0
+  7 Turn of month · 0.5 ATR · 1R          44    46   0.76  $500: pass   2% fail  98% · $     0/start · pay gap   62d         0/     0/     0
+  4 Prior-day H/L · stop 0.25 ATR · 1.5R    99    37   0.62  $500: pass   2% fail  98% · $     0/start · pay gap   41d         0/     0/     0
+  1 ORB · stop edge · 0.5R               170    62   0.70  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  1 ORB · stop mid · 0.5R                170    53   0.40  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  1 ORB · stop mid · 0.75R               170    50   0.52  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  1 ORB · stop mid · 1.0R                170    44   0.58  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  2 IB break · stop other · 0.5R         220    60   0.75  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  2 IB break · stop mid · 0.5R           220    62   0.58  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  2 IB break · stop mid · 0.75R          220    55   0.68  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  3 30m momentum · 0.5R                  224    65   0.70  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  4 Prior-day H/L · stop 0.25 ATR · 0.5R    99    59   0.39  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  4 Prior-day H/L · stop 0.25 ATR · 1.0R    99    45   0.57  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  4 Prior-day H/L · stop 0.5 ATR · 0.5R    99    62   0.77  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+  5 Gap fade > 0.1 ATR · fill            182    52   0.67  $300: pass   1% fail  99% · $     0/start · pay gap  nand         0/     0/     0
+  6 NR7 break · 0.5R                      37    63   0.60  $300: pass   0% fail 100% · $     0/start · pay gap  nand         0/     0/     0
+
+  SHORTLIST (top 3 by in-sample $/start) → OUT-OF-SAMPLE starts 2022-2026, risk fixed from in-sample:
+   6 NR7 break · 3.0R                   PF 0.75 → 1.61 · win 49% · $400: pass 67% fail 23% · 137 days to pass · $1,139/start · payout every 76 trading days ($250 days) / 74 ($150 days)
+   1 ORB · stop edge · 3.0R             PF 0.79 → 1.16 · win 46% · $500: pass 48% fail 49% · 37 days to pass · $1,704/start · payout every 19 trading days ($250 days) / 16 ($150 days)
+   7 Turn of month · 0.5 ATR · EOD      PF 0.85 → 1.35 · win 48% · $300: pass 64% fail 0% · 650 days to pass · $227/start · payout every 123 trading days ($250 days) / 100 ($150 days)
