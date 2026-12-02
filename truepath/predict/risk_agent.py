@@ -218,7 +218,12 @@ def main() -> None:
                 log({"at": now, "action": "fill_failed", "id": prop["id"], "note": str(e), "checks": r["checks"]})
             acct = load()
         elif a.auto:
-            log({"at": now, "action": "held", "id": prop["id"], "checks": r["checks"]})
+            # log a hold once per proposal, and again only if the set of failing checks changes
+            failing = sorted(k for k, v in r["checks"].items() if not v["ok"])
+            prev = [json.loads(x) for x in LOG.read_text().splitlines()] if LOG.exists() else []
+            last = next((d for d in reversed(prev) if d.get("id") == prop["id"]), None)
+            if not (last and last.get("action") == "held" and last.get("failing") == failing):
+                log({"at": now, "action": "held", "id": prop["id"], "failing": failing, "checks": r["checks"]})
 
 
 if __name__ == "__main__":
