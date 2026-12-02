@@ -188,7 +188,8 @@ def propose(edge: dict, budget: float) -> str:
     for p in load()["proposals"]:
         if p.get("basket") and p["status"] == "pending" and sorted((l["venue"], l["market"], l["side"]) for l in p["legs"]) == want:
             return f"already pending as {p['id']}; not filed again"
-    sets = max(1, math.floor(budget / max(edge["cost_per_set"], 0.01)))
+    # 2% headroom: the fill walks the book and adds fees, so the best-quote cost runs a little low
+    sets = max(1, math.floor(0.98 * budget / max(edge["cost_per_set"], 0.01)))
     legs = [{"venue": l["venue"], "market": l["market"], "side": l["side"], "limit": round(min(0.999, l["price"] + 0.005), 4)} for l in edge["legs"]]
     spec = {"kind": edge["kind"], "sets": sets, "payout_per_set": edge["payout_per_set"], "legs": legs,
             "verified": edge.get("verified", True), "source": edge.get("source", "edges.py")}
@@ -203,10 +204,10 @@ def propose(edge: dict, budget: float) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--min-edge", type=float, default=0.005, help="guaranteed profit per $1 set after fees (0.005 = half a cent)")
-    ap.add_argument("--pm-events", type=int, default=500)
-    ap.add_argument("--kalshi-pages", type=int, default=5)
+    ap.add_argument("--pm-events", type=int, default=1000)
+    ap.add_argument("--kalshi-pages", type=int, default=12)
     ap.add_argument("--propose", action="store_true")
-    ap.add_argument("--budget", type=float, default=50.0, help="max paper dollars per proposal")
+    ap.add_argument("--budget", type=float, default=100.0, help="max paper dollars per proposal")
     a = ap.parse_args()
 
     events, errors = [], []

@@ -3,7 +3,7 @@
     python truepath/predict/pair_finder.py              # write trader/predict/pair_candidates.json
     python truepath/predict/pair_finder.py --propose    # also file paper proposals for candidates with a gap (UNVERIFIED)
 
-Both sides: open, non-sports markets closing within 60 days. A candidate pair needs every number in
+Both sides: open, non-sports markets closing within --days (120). A candidate pair needs every number in
 the two questions equal (thresholds, dates, dollar amounts), closing dates within 3 days, and near-identical wording: word overlap
 (Jaccard, after common synonyms such as Federal Reserve -> fed, hike -> increase) >= --min-sim (0.85). Questions
 worded with different numbers for the same thing (Polymarket "50+ bps" vs Kalshi ">25bps") are not
@@ -73,7 +73,7 @@ def day(iso: str | None):
         return None
 
 
-def polymarket_markets(n_events: int) -> list[dict]:
+def polymarket_markets(n_events: int, days: int = 60) -> list[dict]:
     out = []
     for offset in range(0, n_events, 100):
         page = get(f"{GAMMA}/events", {"limit": 100, "offset": offset, "active": "true", "closed": "false",
@@ -86,7 +86,7 @@ def polymarket_markets(n_events: int) -> list[dict]:
                 if m.get("closed") or not m.get("active", True) or SPORTY.search(q) or SPORTY.search(e.get("title") or ""):
                     continue
                 c = day(m.get("endDate"))
-                if not c or (c - datetime.now(timezone.utc).date()).days > 60:
+                if not c or (c - datetime.now(timezone.utc).date()).days > days:
                     continue
                 bid, ask = f(m.get("bestBid")), f(m.get("bestAsk"))
                 if bid is None or ask is None:
@@ -97,34 +97,43 @@ def polymarket_markets(n_events: int) -> list[dict]:
 
 SPORT_TICKERS = ("KXNBA", "KXWNBA", "KXNFL", "KXNHL", "KXMLB", "KXNCAA", "KXUFC", "KXEPL", "KXUCL", "KXLALIGA", "KXSERIEA",
                  "KXBUNDES", "KXLIGUE", "KXMLS", "KXATP", "KXWTA", "KXPGA", "KXF1", "KXNASCAR", "KXCS2", "KXLOL", "KXVAL", "KXDOTA",
-                 "KXBOX", "KXCFB", "KXCBB", "KXSOCCER", "KXTENNIS", "KXGOLF", "KXMVE")
+                 "KXBOX", "KXCFB", "KXCBB", "KXSOCCER", "KXTENNIS", "KXGOLF", "KXMVE", "KXDPW", "KXITF", "KXLPGA", "KXDARTS",
+                 "KXCRICKET", "KXRUGBY", "KXNBL", "KXKBL", "KXEURO", "KXCHESS")
 
 
-def kalshi_markets(pages: int, days: int = 60) -> list[dict]:
-    """Open single (non-parlay) markets closing within `days`, sports left out."""
-    out, cursor = [], None
+def kalshi_markets(pages: int, days: int = 60, chunk: int = 30) -> list[dict]:
+    """Open single (non-parlay) markets closing within `days`, sports left out. Fetched in 30-day slices:
+    one wide window comes back cut short."""
+    out, seen = [], set()
     now = int(time.time())
-    for _ in range(pages):
-        params = {"status": "open", "limit": 1000, "mve_filter": "exclude", "min_close_ts": now, "max_close_ts": now + days * 86400}
-        if cursor:
-            params["cursor"] = cursor
-        page = get(f"{KALSHI}/markets", params, tries=8)
-        for m in page.get("markets", []):
-            title = " ".join(x for x in [m.get("title"), m.get("yes_sub_title")] if x)
-            if m["ticker"].startswith(SPORT_TICKERS) or SPORTY.search(title):
-                continue
-            bid, ask = f(m.get("yes_bid_dollars")), f(m.get("yes_ask_dollars"))
-            if not bid or not ask:
-                continue
-            out.append({"id": m["ticker"], "title": title, "close": day(m.get("close_time")), "bid": bid, "ask": ask})
-        cursor = page.get("cursor")
-        if not cursor:
-            break
-        time.sleep(1.0)
+    for lo in range(0, days, chunk):
+        cursor = None
+        for _ in range(pages):
+            params = {"status": "open", "limit": 1000, "mve_filter": "exclude",
+                      "min_close_ts": now + lo * 86400, "max_close_ts": now + min(days, lo + chunk) * 86400}
+            if cursor:
+                params["cursor"] = cursor
+            page = get(f"{KALSHI}/markets", params, tries=8)
+            for m in page.get("markets", []):
+                title = " ".join(x for x in [m.get("title"), m.get("yes_sub_title")] if x)
+                if m["ticker"] in seen or m["ticker"].startswith(SPORT_TICKERS) or SPORTY.search(title):
+                    continue
+                seen.add(m["ticker"])
+                bid, ask = f(m.get("yes_bid_dollars")), f(m.get("yes_ask_dollars"))
+                if not bid or not ask:
+                    continue
+                out.append({"id": m["ticker"], "title": title, "close": day(m.get("close_time")), "bid": bid, "ask": ask})
+            cursor = page.get("cursor")
+            if not cursor:
+                break
+            time.sleep(1.0)
     return out
 
 
 def match(pm: list[dict], ka: list[dict], min_sim: float) -> list[dict]:
+    if PAIRS.exists():
+        _rej = tuple(json.loads(PAIRS.read_text()).get("rejected_series", {}))
+        ka = [k for k in ka if not k["id"].startswith(_rej)] if _rej else ka
     index = defaultdict(list)
     df = defaultdict(int)                          # how many questions (both venues) use each word
     for x in pm + ka:
@@ -135,9 +144,11 @@ def match(pm: list[dict], ka: list[dict], min_sim: float) -> list[dict]:
         k["w"], k["n"] = words(k["title"]), numbers(k["title"])
         for w in k["w"]:
             index[w].append(i)
-    known = set()
+    known, rejected = set(), ()
     if PAIRS.exists():
-        known = {(p["polymarket"], p["kalshi"]) for p in json.loads(PAIRS.read_text()).get("pairs", [])}
+        pj = json.loads(PAIRS.read_text())
+        known = {(p["polymarket"], p["kalshi"]) for p in pj.get("pairs", [])}
+        rejected = tuple(pj.get("rejected_series", {}))      # Kalshi series whose rules differ: never matched
     found = []
     for p in pm:
         pw, pn = words(p["title"]), numbers(p["title"])
@@ -176,10 +187,11 @@ def main() -> None:
     ap.add_argument("--min-edge", type=float, default=0.005)
     ap.add_argument("--pm-events", type=int, default=500)
     ap.add_argument("--kalshi-pages", type=int, default=15)
+    ap.add_argument("--days", type=int, default=120, help="only questions closing within this many days")
     ap.add_argument("--propose", action="store_true")
-    ap.add_argument("--budget", type=float, default=50.0)
+    ap.add_argument("--budget", type=float, default=100.0)
     a = ap.parse_args()
-    pm, ka = polymarket_markets(a.pm_events), kalshi_markets(a.kalshi_pages)
+    pm, ka = polymarket_markets(a.pm_events, a.days), kalshi_markets(a.kalshi_pages, a.days)
     cands = match(pm, ka, a.min_sim)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.write_text(json.dumps({"checked": stamp, "polymarket_markets": len(pm), "kalshi_markets": len(ka), "candidates": cands}, indent=2))

@@ -1,38 +1,137 @@
 {
-  "checked": "2026-12-02T21:08:42Z",
-  "polymarket_markets": 1453,
-  "kalshi_markets": 5380,
+  "checked": "2026-12-02T21:18:17Z",
+  "polymarket_markets": 4240,
+  "kalshi_markets": 12359,
   "candidates": [
     {
-      "polymarket": "0xf08461cb076abdf86d096a5e4a45af8ca142f5eade2625d9f04528b42ad534b5",
-      "kalshi": "KXTIME-26-ABD",
-      "pm_title": "Will Abdul El-Sayed be TIME Person of the Year 2026?",
-      "kalshi_title": "Will Abdul El-Sayed be Time Person of the Year in 2026? Abdul El-Sayed",
-      "pm_close": "2027-01-01",
+      "polymarket": "0xbf97a4643151b6eaab647a112be686a52133a5f6af3e1bbe2190ef94e38651ed",
+      "kalshi": "KXALBUMRELEASE-26-KEN",
+      "pm_title": "Will Kendrick Lamar release an album in 2026?",
+      "kalshi_title": "Will Kendrick Lamar release a new album in 2026? Kendrick Lamar",
+      "pm_close": "2027-01-02",
       "kalshi_close": "2027-01-01",
-      "similarity": 1.0,
+      "similarity": 0.8,
       "known_pair": false,
       "pm_yes_bid_ask": [
-        0.19,
-        0.2
+        0.011,
+        0.029
       ],
       "kalshi_yes_bid_ask": [
-        0.22,
-        0.23
+        0.04,
+        0.05
       ],
       "best": "yes@polymarket+no@kalshi",
-      "cost_per_set": 0.994,
-      "gap_per_set": 0.006,
+      "cost_per_set": 0.9917,
+      "gap_per_set": 0.0083,
       "legs": [
         {
           "venue": "polymarket",
           "side": "yes",
-          "price": 0.202
+          "price": 0.029
         },
         {
           "venue": "kalshi",
           "side": "no",
-          "price": 0.792
+          "price": 0.9627
+        }
+      ]
+    },
+    {
+      "polymarket": "0xc3d229efc876fce37afbaf3e467b50ab64a4747ea8c5224bc7cf7e8acf465ffc",
+      "kalshi": "KXTRUMPOUT27-27-DJT",
+      "pm_title": "Will Donald Trump be the next leader out before 2027?",
+      "kalshi_title": "Donald Trump out before 2027? Before 2027",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.667,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.002,
+        0.003
+      ],
+      "kalshi_yes_bid_ask": [
+        0.012,
+        0.013
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 0.9918,
+      "gap_per_set": 0.0082,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.003
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9888
+        }
+      ]
+    },
+    {
+      "polymarket": "0x9d4b05bf105b6ac1b67427e5b336680507aee28753ac0930333ebb3215eb1ce0",
+      "kalshi": "KXALBUMRELEASE-26-PLA",
+      "pm_title": "Will Playboi Carti release an album in 2026?",
+      "kalshi_title": "Will Playboi Carti release a new album in 2026? Playboi Carti",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.03,
+        0.031
+      ],
+      "kalshi_yes_bid_ask": [
+        0.04,
+        0.05
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 0.9937,
+      "gap_per_set": 0.0063,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.031
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9627
+        }
+      ]
+    },
+    {
+      "polymarket": "0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d",
+      "kalshi": "KXTIME-26-DT",
+      "pm_title": "Will Donald Trump be TIME Person of the Year 2026?",
+      "kalshi_title": "Will Donald Trump be Time Person of the Year in 2026? Donald Trump",
+      "pm_close": "2026-12-31",
+      "kalshi_close": "2027-01-01",
+      "similarity": 1.0,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.059,
+        0.06
+      ],
+      "kalshi_yes_bid_ask": [
+        0.07,
+        0.08
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 0.9952,
+      "gap_per_set": 0.0048,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0606
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9346
         }
       ]
     },
@@ -47,7 +146,7 @@
       "known_pair": false,
       "pm_yes_bid_ask": [
         0.025,
-        0.03
+        0.029
       ],
       "kalshi_yes_bid_ask": [
         0.01,
@@ -80,20 +179,20 @@
       "known_pair": false,
       "pm_yes_bid_ask": [
         0.038,
-        0.044
+        0.043
       ],
       "kalshi_yes_bid_ask": [
         0.05,
         0.06
       ],
       "best": "yes@polymarket+no@kalshi",
-      "cost_per_set": 0.9978,
-      "gap_per_set": 0.0022,
+      "cost_per_set": 0.9968,
+      "gap_per_set": 0.0032,
       "legs": [
         {
           "venue": "polymarket",
           "side": "yes",
-          "price": 0.0444
+          "price": 0.0434
         },
         {
           "venue": "kalshi",
@@ -103,35 +202,35 @@
       ]
     },
     {
-      "polymarket": "0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d",
-      "kalshi": "KXTIME-26-DT",
-      "pm_title": "Will Donald Trump be TIME Person of the Year 2026?",
-      "kalshi_title": "Will Donald Trump be Time Person of the Year in 2026? Donald Trump",
+      "polymarket": "0xe4044a81d532d3994fe8fd1d0ea0534843b2d0cc721565d5b35cb87c0c9f5fd1",
+      "kalshi": "KXVENEZDEFACTO-27JAN01-MMAC",
+      "pm_title": "Will Mar\u00eda Corina Machado be the de facto leader of Venezuela at the end of 2026?",
+      "kalshi_title": "Will Mar\u00eda Corina Machado de facto hold head of state of Venezuela at the end of 2026? Mar\u00eda Corina Machado",
       "pm_close": "2026-12-31",
-      "kalshi_close": "2027-01-01",
-      "similarity": 1.0,
+      "kalshi_close": "2027-01-02",
+      "similarity": 0.6,
       "known_pair": false,
       "pm_yes_bid_ask": [
-        0.06,
-        0.063
+        0.003,
+        0.007
       ],
       "kalshi_yes_bid_ask": [
-        0.07,
-        0.08
+        0.01,
+        0.02
       ],
       "best": "yes@polymarket+no@kalshi",
-      "cost_per_set": 0.9982,
-      "gap_per_set": 0.0018,
+      "cost_per_set": 0.9978,
+      "gap_per_set": 0.0022,
       "legs": [
         {
           "venue": "polymarket",
           "side": "yes",
-          "price": 0.0636
+          "price": 0.0071
         },
         {
           "venue": "kalshi",
           "side": "no",
-          "price": 0.9346
+          "price": 0.9907
         }
       ]
     },
@@ -165,6 +264,39 @@
           "venue": "polymarket",
           "side": "no",
           "price": 0.9772
+        }
+      ]
+    },
+    {
+      "polymarket": "0x293a15dc69de092ea5f669af2a0207d7b9dbf32b8e53eae53cdea7785d915747",
+      "kalshi": "KXARREST-27JAN-JZAP",
+      "pm_title": "Will Jos\u00e9 Luis Rodr\u00edguez Zapatero be arrested before 2027?",
+      "kalshi_title": "Will Jos\u00e9 Luis Rodr\u00edguez Zapatero be arrested before Jan 2027? Jos\u00e9 Luis Rodr\u00edguez Zapatero",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.875,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.007,
+        0.009
+      ],
+      "kalshi_yes_bid_ask": [
+        0.011,
+        0.016
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 0.9989,
+      "gap_per_set": 0.0011,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0091
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9898
         }
       ]
     },
@@ -231,6 +363,72 @@
           "venue": "kalshi",
           "side": "no",
           "price": 0.8684
+        }
+      ]
+    },
+    {
+      "polymarket": "0x2cfc4c6d577109270352159a5ea834e706b4434e27e0fee45cc40bbdf238c78f",
+      "kalshi": "KXALBUMRELEASE-26-BAD",
+      "pm_title": "Will Bad Bunny release an album in 2026?",
+      "kalshi_title": "Will Bad Bunny release a new album in 2026? Bad Bunny",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.009,
+        0.037
+      ],
+      "kalshi_yes_bid_ask": [
+        0.04,
+        0.07
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 0.9997,
+      "gap_per_set": 0.0003,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.037
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9627
+        }
+      ]
+    },
+    {
+      "polymarket": "0x862c6d9cb806315fe626d37e8b9f21585710a98ada2fb9338061574fb9a5f453",
+      "kalshi": "KXARREST-27JAN-HCLIN",
+      "pm_title": "Will Hillary Clinton be arrested before 2027?",
+      "kalshi_title": "Will Hillary Clinton be arrested before Jan 2027? Hillary Clinton",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.007,
+        0.011
+      ],
+      "kalshi_yes_bid_ask": [
+        0.012,
+        0.018
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 0.9999,
+      "gap_per_set": 0.0001,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0111
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9888
         }
       ]
     },
@@ -367,6 +565,237 @@
       ]
     },
     {
+      "polymarket": "0x48b0b0bca515f68fccf95af4793dbd0edbfec1f8ec6e8df2c0f69ba74f8c4722",
+      "kalshi": "KXTRUMPOUT27-27-DJT",
+      "pm_title": "Trump out as President before 2027?",
+      "kalshi_title": "Donald Trump out before 2027? Before 2027",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.6,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.013,
+        0.014
+      ],
+      "kalshi_yes_bid_ask": [
+        0.012,
+        0.013
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0009,
+      "gap_per_set": -0.0009,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0139
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.987
+        }
+      ]
+    },
+    {
+      "polymarket": "0xcecf072e20347bb9bc5325b0bf23111add4d3700513d847bb6169d795a037ad0",
+      "kalshi": "KXARREST-27JAN-PBON",
+      "pm_title": "Will Pam Bondi be arrested before 2027?",
+      "kalshi_title": "Will Pam Bondi be arrested before Jan 2027? Pam Bondi",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.013,
+        0.024
+      ],
+      "kalshi_yes_bid_ask": [
+        0.002,
+        0.013
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.001,
+      "gap_per_set": -0.001,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0139
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9871
+        }
+      ]
+    },
+    {
+      "polymarket": "0x22215d1b4337eb3bf7dc9778e934e8b81622ee452eec229ecaa00c8f7d2b209c",
+      "kalshi": "KXTIME-26-VIC",
+      "pm_title": "Will Victor Glover be TIME Person of the Year 2026?",
+      "kalshi_title": "Will Victor Glover be Time Person of the Year in 2026? Victor Glover",
+      "pm_close": "2026-12-31",
+      "kalshi_close": "2027-01-01",
+      "similarity": 1.0,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.031,
+        0.038
+      ],
+      "kalshi_yes_bid_ask": [
+        0.04,
+        0.05
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0011,
+      "gap_per_set": -0.0011,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0384
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9627
+        }
+      ]
+    },
+    {
+      "polymarket": "0x1b5f6d557381c9d5e5c8b9cb3aff3396c721fe6fc65c647e9d859adaa15747ce",
+      "kalshi": "KXARREST-27JAN-LJAM",
+      "pm_title": "Will Letitia James be arrested before 2027?",
+      "kalshi_title": "Will Letitia James be arrested before Jan 2027? Letitia James",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.013,
+        0.017
+      ],
+      "kalshi_yes_bid_ask": [
+        0.017,
+        0.022
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0013,
+      "gap_per_set": -0.0013,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0172
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9842
+        }
+      ]
+    },
+    {
+      "polymarket": "0x354c604439d7aa5d000d17a7afe94c3bc0bc1840b2ba92068b6978ee1f782478",
+      "kalshi": "KXVENEZDEFACTO-27JAN01-DROD",
+      "pm_title": "Will Delcy Rodr\u00edguez be the de facto leader of Venezuela at the end of 2026?",
+      "kalshi_title": "Will Delcy Rodr\u00edguez de facto hold head of state of Venezuela at the end of 2026? Delcy Rodr\u00edguez",
+      "pm_close": "2026-12-31",
+      "kalshi_close": "2027-01-02",
+      "similarity": 0.6,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.989,
+        0.994
+      ],
+      "kalshi_yes_bid_ask": [
+        0.97,
+        0.99
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0018,
+      "gap_per_set": -0.0018,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.9907
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.0111
+        }
+      ]
+    },
+    {
+      "polymarket": "0x8d16da2d9c02f19254048af42560846ceb0f0bf5da071a0a312df1c58e2b8dd9",
+      "kalshi": "KXALBUMRELEASE-26-JUS",
+      "pm_title": "Will Justin Bieber release an album in 2026?",
+      "kalshi_title": "Will Justin Bieber release a new album in 2026? Justin Bieber",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.004,
+        0.03
+      ],
+      "kalshi_yes_bid_ask": [
+        0.03,
+        0.05
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.002,
+      "gap_per_set": -0.002,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.03
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.972
+        }
+      ]
+    },
+    {
+      "polymarket": "0xbe555c50fc49ae7f1a970fbe13f226d179c192d87daa71c7ca082464b71fb8f6",
+      "kalshi": "KXARREST-27JAN-THOM",
+      "pm_title": "Will Tom Homan be arrested before 2027?",
+      "kalshi_title": "Will Tom Homan be arrested before Jan 2027? Tom Homan",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.012,
+        0.021
+      ],
+      "kalshi_yes_bid_ask": [
+        0.011,
+        0.013
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.002,
+      "gap_per_set": -0.002,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0139
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9881
+        }
+      ]
+    },
+    {
       "polymarket": "0x44bec47228dbab8e0a04621bb46311ca732cabb461979bad372c7ad6e87ac667",
       "kalshi": "KXTIME-26-JEN",
       "pm_title": "Will Jensen Huang be TIME Person of the Year 2026?",
@@ -396,39 +825,6 @@
           "venue": "polymarket",
           "side": "no",
           "price": 0.9495
-        }
-      ]
-    },
-    {
-      "polymarket": "0x22215d1b4337eb3bf7dc9778e934e8b81622ee452eec229ecaa00c8f7d2b209c",
-      "kalshi": "KXTIME-26-VIC",
-      "pm_title": "Will Victor Glover be TIME Person of the Year 2026?",
-      "kalshi_title": "Will Victor Glover be Time Person of the Year in 2026? Victor Glover",
-      "pm_close": "2026-12-31",
-      "kalshi_close": "2027-01-01",
-      "similarity": 1.0,
-      "known_pair": false,
-      "pm_yes_bid_ask": [
-        0.031,
-        0.04
-      ],
-      "kalshi_yes_bid_ask": [
-        0.04,
-        0.05
-      ],
-      "best": "yes@polymarket+no@kalshi",
-      "cost_per_set": 1.0031,
-      "gap_per_set": -0.0031,
-      "legs": [
-        {
-          "venue": "polymarket",
-          "side": "yes",
-          "price": 0.0404
-        },
-        {
-          "venue": "kalshi",
-          "side": "no",
-          "price": 0.9627
         }
       ]
     },
@@ -466,6 +862,105 @@
       ]
     },
     {
+      "polymarket": "0x3585de6c677867fb0e3b405c92da51b09a968781a0b66a8de6c98e46c789535e",
+      "kalshi": "KXARREST-27JAN-JKER",
+      "pm_title": "Will John Kerry be arrested before 2027?",
+      "kalshi_title": "Will John Kerry be arrested before Jan 2027? John Kerry",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.012,
+        0.017
+      ],
+      "kalshi_yes_bid_ask": [
+        0.01,
+        0.014
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0031,
+      "gap_per_set": -0.0031,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.015
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9881
+        }
+      ]
+    },
+    {
+      "polymarket": "0x1a975c8210f5aa11c76d645a4dd746764799310898445689b17fb500a8925c80",
+      "kalshi": "KXARREST-27JAN-AFAU",
+      "pm_title": "Will Anthony Fauci be arrested before 2027?",
+      "kalshi_title": "Will Anthony Fauci be arrested before Jan 2027? Anthony Fauci",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.012,
+        0.019
+      ],
+      "kalshi_yes_bid_ask": [
+        0.017,
+        0.018
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0034,
+      "gap_per_set": -0.0034,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0192
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9842
+        }
+      ]
+    },
+    {
+      "polymarket": "0xf08461cb076abdf86d096a5e4a45af8ca142f5eade2625d9f04528b42ad534b5",
+      "kalshi": "KXTIME-26-ABD",
+      "pm_title": "Will Abdul El-Sayed be TIME Person of the Year 2026?",
+      "kalshi_title": "Will Abdul El-Sayed be Time Person of the Year in 2026? Abdul El-Sayed",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 1.0,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.18,
+        0.2
+      ],
+      "kalshi_yes_bid_ask": [
+        0.21,
+        0.22
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0036,
+      "gap_per_set": -0.0036,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.202
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.8016
+        }
+      ]
+    },
+    {
       "polymarket": "0x123c033dbe13e595474c09464d7e5bbfb9147884d64780b9c337a768a1628393",
       "kalshi": "KXTIME-26-SCO",
       "pm_title": "Will Scott Colom be TIME Person of the Year 2026?",
@@ -495,6 +990,105 @@
           "venue": "kalshi",
           "side": "no",
           "price": 0.8016
+        }
+      ]
+    },
+    {
+      "polymarket": "0x80689a62869f77d8bc45b306e781a026cf40280863da66e205799ed01f142868",
+      "kalshi": "KXARREST-27JAN-JBID",
+      "pm_title": "Will Joe Biden be arrested before 2027?",
+      "kalshi_title": "Will Joe Biden be arrested before Jan 2027? Joe Biden",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.008,
+        0.041
+      ],
+      "kalshi_yes_bid_ask": [
+        0.003,
+        0.011
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0038,
+      "gap_per_set": -0.0038,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0118
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9921
+        }
+      ]
+    },
+    {
+      "polymarket": "0x6a07dfa017ff96c5502d8c2e64cb00b0bdeb8a8426eccae80f2a64e06366ffdd",
+      "kalshi": "KXALBUMRELEASE-26-RIH",
+      "pm_title": "Will Rihanna release an album in 2026?",
+      "kalshi_title": "Will Rihanna release a new album in 2026? Rihanna",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.75,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.013,
+        0.032
+      ],
+      "kalshi_yes_bid_ask": [
+        0.03,
+        0.05
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.004,
+      "gap_per_set": -0.004,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.032
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.972
+        }
+      ]
+    },
+    {
+      "polymarket": "0x47027f725e288491ebd5c0fff82b13cd590c643ba955caaf8802f4a5b492562a",
+      "kalshi": "KXARREST-27JAN-BNET",
+      "pm_title": "Will Benjamin Netanyahu be arrested before 2027?",
+      "kalshi_title": "Will Benjamin Netanyahu be arrested before Jan 2027? Benjamin Netanyahu",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.012,
+        0.019
+      ],
+      "kalshi_yes_bid_ask": [
+        0.016,
+        0.023
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0043,
+      "gap_per_set": -0.0043,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0192
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9851
         }
       ]
     },
@@ -697,6 +1291,39 @@
       ]
     },
     {
+      "polymarket": "0xf0f06f10ca905fa971609b18ea337047068e80e8fed592886edf1716a71fe389",
+      "kalshi": "KXARREST-27JAN-BOM",
+      "pm_title": "Will Barack Obama be arrested before 2027?",
+      "kalshi_title": "Will Barack Obama be arrested before Jan 2027? Barack Obama",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.007,
+        0.015
+      ],
+      "kalshi_yes_bid_ask": [
+        0.007,
+        0.018
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0086,
+      "gap_per_set": -0.0086,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0152
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9935
+        }
+      ]
+    },
+    {
       "polymarket": "0x8c22beccaf5dd8d898570039f70d332bc993d8cb1edcb19dd24647a010fec557",
       "kalshi": "KXTIME-26-REI",
       "pm_title": "Will Reid Wiseman be TIME Person of the Year 2026?",
@@ -730,6 +1357,39 @@
       ]
     },
     {
+      "polymarket": "0x30f0732734e61902d81cf2d3e37e531de8883b6a2c4cabd8ba3e4035977de1ed",
+      "kalshi": "KXARREST-27JAN-GNEW",
+      "pm_title": "Will Gavin Newsom be arrested before 2027?",
+      "kalshi_title": "Will Gavin Newsom be arrested before Jan 2027? Gavin Newsom",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.005,
+        0.017
+      ],
+      "kalshi_yes_bid_ask": [
+        0.009,
+        0.019
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0088,
+      "gap_per_set": -0.0088,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0172
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9916
+        }
+      ]
+    },
+    {
       "polymarket": "0x78dec188011aa0e913ad017a4e377f2f832ca63e14d2adefa5011c3dd3f78cb2",
       "kalshi": "KXTIME-26-MOJ",
       "pm_title": "Will Mojtaba Khamenei be TIME Person of the Year 2026?",
@@ -759,6 +1419,39 @@
           "venue": "kalshi",
           "side": "no",
           "price": 0.9627
+        }
+      ]
+    },
+    {
+      "polymarket": "0x950ae84dd0900bc6995ff8463c5ce8a373b7b2d8b5831b0f70896c324a97bd07",
+      "kalshi": "KXARREST-27JAN-BJOH",
+      "pm_title": "Will Brandon Johnson be arrested before 2027?",
+      "kalshi_title": "Will Brandon Johnson be arrested before Jan 2027? Brandon Johnson",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.006,
+        0.028
+      ],
+      "kalshi_yes_bid_ask": [
+        0.02,
+        0.021
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0097,
+      "gap_per_set": -0.0097,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0283
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9814
         }
       ]
     },
@@ -829,6 +1522,72 @@
       ]
     },
     {
+      "polymarket": "0x19d90e579cbc01149eb72ddc05fe412f7afbe16abc6d599456a7232fde511ffa",
+      "kalshi": "KXARREST-27JAN-BCLIN",
+      "pm_title": "Will Bill Clinton be arrested before 2027?",
+      "kalshi_title": "Will Bill Clinton be arrested before Jan 2027? Bill Clinton",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.007,
+        0.015
+      ],
+      "kalshi_yes_bid_ask": [
+        0.001,
+        0.016
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0102,
+      "gap_per_set": -0.0102,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0171
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9931
+        }
+      ]
+    },
+    {
+      "polymarket": "0x087d55571a3847d92cab41c9aa6e05d6111dcbf2b95559627d3cf88fc53d22fe",
+      "kalshi": "KXARREST-27JAN-JBRE",
+      "pm_title": "Will John Brennan be arrested before 2027?",
+      "kalshi_title": "Will John Brennan be arrested before Jan 2027? John Brennan",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.06,
+        0.08
+      ],
+      "kalshi_yes_bid_ask": [
+        0.054,
+        0.066
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0109,
+      "gap_per_set": -0.0109,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0703
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9406
+        }
+      ]
+    },
+    {
       "polymarket": "0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5",
       "kalshi": "KXTIME-26-ZOH",
       "pm_title": "Will Zohran Mamdani be TIME Person of the Year 2026?",
@@ -891,6 +1650,72 @@
           "venue": "kalshi",
           "side": "no",
           "price": 0.8494
+        }
+      ]
+    },
+    {
+      "polymarket": "0x67c568e14e9691872d6f893fe3fc1e5560d792c066357d1d54f644c26ac36457",
+      "kalshi": "KXARREST-27JAN-LLYN",
+      "pm_title": "Will Loretta Lynch be arrested before 2027?",
+      "kalshi_title": "Will Loretta Lynch be arrested before Jan 2027? Loretta Lynch",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.012,
+        0.021
+      ],
+      "kalshi_yes_bid_ask": [
+        0.011,
+        0.03
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.011,
+      "gap_per_set": -0.011,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0212
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9898
+        }
+      ]
+    },
+    {
+      "polymarket": "0xa996ddae9ea35ff0c110e5cc04f116714ec5d4013119088f347b27920017e590",
+      "kalshi": "KXARREST-27JAN-ASCH",
+      "pm_title": "Will Adam Schiff be arrested before 2027?",
+      "kalshi_title": "Will Adam Schiff be arrested before Jan 2027? Adam Schiff",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.012,
+        0.016
+      ],
+      "kalshi_yes_bid_ask": [
+        0.005,
+        0.022
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0115,
+      "gap_per_set": -0.0115,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0162
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9953
         }
       ]
     },
@@ -961,6 +1786,39 @@
       ]
     },
     {
+      "polymarket": "0xc7f679982ec869e043a54456aa4c5003adf265ab96d8c96e09875c9284ed681c",
+      "kalshi": "KXALBUMRELEASE-26-EMI",
+      "pm_title": "Will Eminem release an album in 2026?",
+      "kalshi_title": "Will Eminem release a new album in 2026? Eminem",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.75,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.027,
+        0.06
+      ],
+      "kalshi_yes_bid_ask": [
+        0.05,
+        0.06
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0133,
+      "gap_per_set": -0.0133,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.06
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9533
+        }
+      ]
+    },
+    {
       "polymarket": "0xa55aba6f5c78f51112da71f57888efba75e85840a9afafe42ab9f3dedf8fc338",
       "kalshi": "KXTIME-26-JAM",
       "pm_title": "Will James Talarico be TIME Person of the Year 2026?",
@@ -990,6 +1848,72 @@
           "venue": "polymarket",
           "side": "no",
           "price": 0.7505
+        }
+      ]
+    },
+    {
+      "polymarket": "0x33f4b3a76fc6adb0f0f705808bfa133bd48ca1b79b9a7f952182555206351913",
+      "kalshi": "KXTIME-26-SHE",
+      "pm_title": "Will Shehbaz Sharif be TIME Person of the Year 2026?",
+      "kalshi_title": "Will Shehbaz Sharif be Time Person of the Year in 2026? Shehbaz Sharif",
+      "pm_close": "2026-12-31",
+      "kalshi_close": "2027-01-01",
+      "similarity": 1.0,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.016,
+        0.032
+      ],
+      "kalshi_yes_bid_ask": [
+        0.02,
+        0.03
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0137,
+      "gap_per_set": -0.0137,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0323
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9814
+        }
+      ]
+    },
+    {
+      "polymarket": "0x9bab81d09284255c1e27fe291c05f096e666a998af69c06c1368addb5eb760b4",
+      "kalshi": "KXARREST-27JAN-LCOO",
+      "pm_title": "Will Lisa Cook be arrested before 2027?",
+      "kalshi_title": "Will Lisa Cook be arrested before Jan 2027? Lisa Cook",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.012,
+        0.025
+      ],
+      "kalshi_yes_bid_ask": [
+        0.01,
+        0.025
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0148,
+      "gap_per_set": -0.0148,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0267
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9881
         }
       ]
     },
@@ -1027,6 +1951,105 @@
       ]
     },
     {
+      "polymarket": "0x61cb5d4218aae1f7203575a84a78d3055dd2d530bc0de203b7776e4696870af1",
+      "kalshi": "KXARREST-27JAN-KPAT",
+      "pm_title": "Will Kash Patel be arrested before 2027?",
+      "kalshi_title": "Will Kash Patel be arrested before Jan 2027? Kash Patel",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.008,
+        0.029
+      ],
+      "kalshi_yes_bid_ask": [
+        0.007,
+        0.022
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0156,
+      "gap_per_set": -0.0156,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0235
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9921
+        }
+      ]
+    },
+    {
+      "polymarket": "0x44cd8b15befa5d0ce8e20dcefc25b91bf44907d6f83d148c7b600336d990085b",
+      "kalshi": "KXARREST-27JAN-JCLA",
+      "pm_title": "Will James Clapper be arrested before 2027?",
+      "kalshi_title": "Will James Clapper be arrested before Jan 2027? James Clapper",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.024,
+        0.047
+      ],
+      "kalshi_yes_bid_ask": [
+        0.034,
+        0.043
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0158,
+      "gap_per_set": -0.0158,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.0475
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9683
+        }
+      ]
+    },
+    {
+      "polymarket": "0x6947d1e419f570b92a6aa509cbb2eaf137fa9a0a1618b669b87a0bb354af3bd4",
+      "kalshi": "KXALBUMRELEASE-26-LAN",
+      "pm_title": "Will Lana Del Rey release an album in 2026?",
+      "kalshi_title": "Will Lana Del Rey release a new album in 2026? Lana Del Rey",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.833,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.1,
+        0.13
+      ],
+      "kalshi_yes_bid_ask": [
+        0.09,
+        0.11
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0169,
+      "gap_per_set": -0.0169,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.1169
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9
+        }
+      ]
+    },
+    {
       "polymarket": "0xab7081796629558979a40115a0870f0fb746779ee0d0bbbed534bb0c1907653b",
       "kalshi": "KXTIME-26-SA",
       "pm_title": "Will Sam Altman be TIME Person of the Year 2026?",
@@ -1060,30 +2083,129 @@
       ]
     },
     {
-      "polymarket": "0x33f4b3a76fc6adb0f0f705808bfa133bd48ca1b79b9a7f952182555206351913",
-      "kalshi": "KXTIME-26-SHE",
-      "pm_title": "Will Shehbaz Sharif be TIME Person of the Year 2026?",
-      "kalshi_title": "Will Shehbaz Sharif be Time Person of the Year in 2026? Shehbaz Sharif",
-      "pm_close": "2026-12-31",
+      "polymarket": "0x6f79a739c0694af2f9047acc2d88311911ff7def34a03b5dcc9e9e816e9e2e29",
+      "kalshi": "KXARREST-27JAN-MKHA",
+      "pm_title": "Will Mahmoud Khalil be arrested before 2027?",
+      "kalshi_title": "Will Mahmoud Khalil be arrested before Jan 2027? Mahmoud Khalil",
+      "pm_close": "2027-01-01",
       "kalshi_close": "2027-01-01",
-      "similarity": 1.0,
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.04,
+        0.07
+      ],
+      "kalshi_yes_bid_ask": [
+        0.022,
+        0.055
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.019,
+      "gap_per_set": -0.019,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0586
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9604
+        }
+      ]
+    },
+    {
+      "polymarket": "0x0a08a2869ad15387b7e557ddad43d6973129cae2c0bdbe6740531cc8c2c912cd",
+      "kalshi": "KXARREST-27JAN-SRIC",
+      "pm_title": "Will Susan Rice be arrested before 2027?",
+      "kalshi_title": "Will Susan Rice be arrested before Jan 2027? Susan Rice",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.005,
+        0.04
+      ],
+      "kalshi_yes_bid_ask": [
+        0.014,
+        0.023
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0196,
+      "gap_per_set": -0.0196,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0246
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.995
+        }
+      ]
+    },
+    {
+      "polymarket": "0x2a09bfbfa26749d75fd57506d752bc4101d4a6aac8ddba9c8f869976885beee0",
+      "kalshi": "KXARREST-27JAN-COWE",
+      "pm_title": "Will Candace Owens be arrested before 2027?",
+      "kalshi_title": "Will Candace Owens be arrested before Jan 2027? Candace Owens",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.005,
+        0.036
+      ],
+      "kalshi_yes_bid_ask": [
+        0.011,
+        0.023
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0196,
+      "gap_per_set": -0.0196,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0246
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.995
+        }
+      ]
+    },
+    {
+      "polymarket": "0x8cec1aad1e97c1905dc42d46781c6b9fefeb8438ea5215e70aa55948cc3d4c96",
+      "kalshi": "KXALBUMRELEASE-26-SAB",
+      "pm_title": "Will Sabrina Carpenter release an album in 2026?",
+      "kalshi_title": "Will Sabrina Carpenter release a new album in 2026? Sabrina Carpenter",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
       "known_pair": false,
       "pm_yes_bid_ask": [
         0.011,
-        0.038
+        0.04
       ],
       "kalshi_yes_bid_ask": [
         0.02,
-        0.03
+        0.06
       ],
       "best": "yes@polymarket+no@kalshi",
-      "cost_per_set": 1.0198,
-      "gap_per_set": -0.0198,
+      "cost_per_set": 1.0214,
+      "gap_per_set": -0.0214,
       "legs": [
         {
           "venue": "polymarket",
           "side": "yes",
-          "price": 0.0384
+          "price": 0.04
         },
         {
           "venue": "kalshi",
@@ -1122,6 +2244,171 @@
           "venue": "kalshi",
           "side": "no",
           "price": 0.9627
+        }
+      ]
+    },
+    {
+      "polymarket": "0x0078d4162ef6aa7afe41df7cd973d031d34113029c8adea2321d7da0b7801bcb",
+      "kalshi": "KXARREST-27JAN-LJUN",
+      "pm_title": "Will Lee Jun-seok be arrested before 2027?",
+      "kalshi_title": "Will Lee Jun-seok be arrested before Jan 2027? Lee Jun-seok",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.833,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.023,
+        0.051
+      ],
+      "kalshi_yes_bid_ask": [
+        0.018,
+        0.049
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0295,
+      "gap_per_set": -0.0295,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0523
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.9772
+        }
+      ]
+    },
+    {
+      "polymarket": "0xca634275e74cabcc22dfc4b3528f9d195869aa4827c63005fa817f459dd19ee5",
+      "kalshi": "KXALBUMRELEASE-26-TRA",
+      "pm_title": "Will Travis Scott release an album in 2026?",
+      "kalshi_title": "Will Travis Scott release a new album in 2026? Travis Scott",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.06,
+        0.1
+      ],
+      "kalshi_yes_bid_ask": [
+        0.04,
+        0.09
+      ],
+      "best": "yes@kalshi+no@polymarket",
+      "cost_per_set": 1.0357,
+      "gap_per_set": -0.0357,
+      "legs": [
+        {
+          "venue": "kalshi",
+          "side": "yes",
+          "price": 0.0957
+        },
+        {
+          "venue": "polymarket",
+          "side": "no",
+          "price": 0.94
+        }
+      ]
+    },
+    {
+      "polymarket": "0x8cb3fdbb7faef87d3ce2b0663fe150524029d8ea2fbe07e87f30804208072558",
+      "kalshi": "KXALBUMRELEASE-26-JAY",
+      "pm_title": "Will Jay Z release an album in 2026?",
+      "kalshi_title": "Will Jay-Z release a new album in 2026? Jay-Z",
+      "pm_close": "2027-01-01",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.75,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.09,
+        0.13
+      ],
+      "kalshi_yes_bid_ask": [
+        0.09,
+        0.14
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0457,
+      "gap_per_set": -0.0457,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.13
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9157
+        }
+      ]
+    },
+    {
+      "polymarket": "0xc5b751a3ead913be1a0fa6f1f587a52dd1b7fb3a8f15288e43c430d54b6e8d52",
+      "kalshi": "KXALBUMRELEASEDATEFRANK-JAN01-27",
+      "pm_title": "Will Frank Ocean release an album in 2026?",
+      "kalshi_title": "Will Frank Ocean release a new album in 2026? 2026",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.102,
+        0.181
+      ],
+      "kalshi_yes_bid_ask": [
+        0.13,
+        0.2
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0589,
+      "gap_per_set": -0.0589,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.181
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.8779
+        }
+      ]
+    },
+    {
+      "polymarket": "0xc5b751a3ead913be1a0fa6f1f587a52dd1b7fb3a8f15288e43c430d54b6e8d52",
+      "kalshi": "KXALBUMRELEASE-26-FRA",
+      "pm_title": "Will Frank Ocean release an album in 2026?",
+      "kalshi_title": "Will Frank Ocean release a new album in 2026? Frank Ocean",
+      "pm_close": "2027-01-02",
+      "kalshi_close": "2027-01-01",
+      "similarity": 0.8,
+      "known_pair": false,
+      "pm_yes_bid_ask": [
+        0.102,
+        0.181
+      ],
+      "kalshi_yes_bid_ask": [
+        0.1,
+        0.18
+      ],
+      "best": "yes@polymarket+no@kalshi",
+      "cost_per_set": 1.0873,
+      "gap_per_set": -0.0873,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "side": "yes",
+          "price": 0.181
+        },
+        {
+          "venue": "kalshi",
+          "side": "no",
+          "price": 0.9063
         }
       ]
     }

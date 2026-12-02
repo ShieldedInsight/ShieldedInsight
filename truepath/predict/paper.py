@@ -12,7 +12,7 @@ approval, pays an estimated taker fee, and is recorded in trader/predict/paper_a
     python truepath/predict/paper.py close T0001                # sell at the live bid
     python truepath/predict/paper.py history
 
-Risk limits (paper, set in RULES): $1,000 start, <= $50 per trade, <= 10 open positions,
+Risk limits (paper, set in RULES): $1,000 start, <= $100 per trade (was $50 until Dec 2, 2026), <= 10 open positions,
 <= 20% of equity in any one event, no fill above the proposal's limit price.
 Since Dec 2, 2026 every NEW trade must also (a) risk at most 3x its profit if right, and (b) name a
 measurable edge (--edge cross_venue | price_sum, with --evidence). No edge, no proposal.
@@ -34,7 +34,8 @@ from scanner import GAMMA, KALSHI, get
 ROOT = Path(__file__).resolve().parents[2]
 ACCOUNT = Path(os.environ.get("TP_PAPER_ACCOUNT", ROOT / "trader" / "predict" / "paper_account.json"))
 CLOB = "https://clob.polymarket.com"
-RULES = {"start_cash": 1000.0, "max_trade_usd": 50.0, "max_open": 10, "max_event_frac": 0.20,
+RULES = {"start_cash": 1000.0, "max_trade_usd": 100.0,   # raised from $50 on Dec 2, 2026 (user)
+         "max_open": 10, "max_event_frac": 0.20,
          # Added Dec 2, 2026 at the user's request (positions opened before then are kept as they are):
          "max_risk_reward": 3.0,                      # max loss may be at most 3x the profit if right
          "edges": ["cross_venue", "price_sum"]}       # a new trade needs one of these measurable edges

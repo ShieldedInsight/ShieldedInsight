@@ -1,5 +1,5 @@
 {
-  "about": "Same question on Polymarket and Kalshi, matched by hand. Check both rulebooks before adding a pair.",
+  "about": "Same question on Polymarket and Kalshi, checked by reading both venues' rules. rejected_series: Kalshi series whose rules differ; the pair finder skips them.",
   "pairs": [
     {
       "name": "Fed Dec 9, 2026: 50+ bps decrease",
@@ -30,6 +30,248 @@
       "polymarket": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
       "kalshi": "KXFEDDECISION-26DEC-H26",
       "note": "both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps"
+    },
+    {
+      "name": "TIME POY 2026: Donald Trump",
+      "polymarket": "0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d",
+      "kalshi": "KXTIME-26-DT",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Marco Rubio",
+      "polymarket": "0x892d1e281ad603dffc0361a23072a601c14025da05a512f9f3812dbff5414b5c",
+      "kalshi": "KXTIME-26-MAR",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Dario Amodei",
+      "polymarket": "0x2ec3186c25af8ca0e431db6fee3513489f6eddd7242c42eee59931b483d766ce",
+      "kalshi": "KXTIME-26-DAR",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Pete Hegseth",
+      "polymarket": "0xf132fc23b894b07e7b721bc906fb2739f60ae20fcef9ff32c205f90173221f01",
+      "kalshi": "KXTIME-26-PHEG",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Bernie Sanders",
+      "polymarket": "0x0aeeb7488ba972277ce0408cbcdde8c45d65af33b756b0ae14cd00f8b3c875e3",
+      "kalshi": "KXTIME-26-BER",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Troy Jackson",
+      "polymarket": "0xaa3daec170ca6c7d11f40c2815e1025f17221d7333f194b3cbc04d36532c82d3",
+      "kalshi": "KXTIME-26-TRO",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Gina Hinojosa",
+      "polymarket": "0xf3322e7334ffc5d4b5d76c1045c22e7ffb48da2c8f84f744885d2c074064abb4",
+      "kalshi": "KXTIME-26-GIN",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: P\u00e9ter Magyar",
+      "polymarket": "0x19990f2703267c16ebdcfcc5f514244839ba0c31592e01ff9a937ce7831dce2c",
+      "kalshi": "KXTIME-26-PET",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Mary Peltola",
+      "polymarket": "0x88f1febc27dda1d6ec3c128bb022e594853eea2c12adb7a39522b3aba1b17d32",
+      "kalshi": "KXTIME-26-MARY",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Adam Hamilton",
+      "polymarket": "0xefde544188b1879b51a6024f853862cf3ace79539996753657e55ee4c805cb2c",
+      "kalshi": "KXTIME-26-ADA",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Victor Glover",
+      "polymarket": "0x22215d1b4337eb3bf7dc9778e934e8b81622ee452eec229ecaa00c8f7d2b209c",
+      "kalshi": "KXTIME-26-VIC",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Jensen Huang",
+      "polymarket": "0x44bec47228dbab8e0a04621bb46311ca732cabb461979bad372c7ad6e87ac667",
+      "kalshi": "KXTIME-26-JEN",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Pope Leo XIV",
+      "polymarket": "0xc36f13fb975afe21daa6b863e055b80a0322186fd8af361e4c1a315c92c48d35",
+      "kalshi": "KXTIME-26-POP",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Abdul El-Sayed",
+      "polymarket": "0xf08461cb076abdf86d096a5e4a45af8ca142f5eade2625d9f04528b42ad534b5",
+      "kalshi": "KXTIME-26-ABD",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Scott Colom",
+      "polymarket": "0x123c033dbe13e595474c09464d7e5bbfb9147884d64780b9c337a768a1628393",
+      "kalshi": "KXTIME-26-SCO",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Jerome Powell",
+      "polymarket": "0x27d394a3f2d4a32850a1f567d1944b28c48a92540babbffc588743f063fe7ac7",
+      "kalshi": "KXTIME-26-JP",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Steve Witkoff",
+      "polymarket": "0xa7c8fa8f72e93ee1603e89197113c4d53b3eda9dc78ad97ea945e5f379624f83",
+      "kalshi": "KXTIME-26-STE",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Alexandria Ocasio-Cortez",
+      "polymarket": "0x52d44bdfce1c325b9898833ac01d8be6cb831d5f85a1b82cea785aad21abde68",
+      "kalshi": "KXTIME-26-ALE",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: JD Vance",
+      "polymarket": "0x4fee183390323036bdfecf2cfbd0a3ab38942dc7e3628d4f279aa054bcac09db",
+      "kalshi": "KXTIME-26-JDV",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Xi Jinping",
+      "polymarket": "0xfc202767b38e9025f03933de5edb521521a718abe80a5a1daf9d477f3a7fae5e",
+      "kalshi": "KXTIME-26-XIJ",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Roy Cooper",
+      "polymarket": "0x9a4ed5081c440aa7e04172506e68e2755c27d32f8b2abd81f48739db34e40b92",
+      "kalshi": "KXTIME-26-ROY",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Reid Wiseman",
+      "polymarket": "0x8c22beccaf5dd8d898570039f70d332bc993d8cb1edcb19dd24647a010fec557",
+      "kalshi": "KXTIME-26-REI",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Mojtaba Khamenei",
+      "polymarket": "0x78dec188011aa0e913ad017a4e377f2f832ca63e14d2adefa5011c3dd3f78cb2",
+      "kalshi": "KXTIME-26-MOJ",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Jon Ossoff",
+      "polymarket": "0x66c019714a598f639a16c982d67a99258cbbb5173a1025456bab971d88fdddca",
+      "kalshi": "KXTIME-26-JON",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Joshua Turek",
+      "polymarket": "0x528c9e678b30a590d2d408e250a69a31503c57dc0a14756146109485be61bcb1",
+      "kalshi": "KXTIME-26-JOS",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Zohran Mamdani",
+      "polymarket": "0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5",
+      "kalshi": "KXTIME-26-ZOH",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Annie Andrews",
+      "polymarket": "0x0ef24f15d8fef7681036af108967cd699fec45653e82742a66983ff2ecd6484f",
+      "kalshi": "KXTIME-26-ANN",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Mohammad-Bagher Ghalibaf",
+      "polymarket": "0xf9defdfbc645a8a06734f250fbfb37269b43ac50fbc03ff5dc260d90fffa3d22",
+      "kalshi": "KXTIME-26-MOH",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Christina Koch",
+      "polymarket": "0xee8e0462ec5a4c6100e390941358f387fb918bcbbebff110a08899626e8174ff",
+      "kalshi": "KXTIME-26-CHR",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: James Talarico",
+      "polymarket": "0xa55aba6f5c78f51112da71f57888efba75e85840a9afafe42ab9f3dedf8fc338",
+      "kalshi": "KXTIME-26-JAM",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Shehbaz Sharif",
+      "polymarket": "0x33f4b3a76fc6adb0f0f705808bfa133bd48ca1b79b9a7f952182555206351913",
+      "kalshi": "KXTIME-26-SHE",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Mark Carney",
+      "polymarket": "0x5ddf1776820e1f001635f0a48c280bffdd5eb9b526313418aba590f2924ab5e6",
+      "kalshi": "KXTIME-26-MARK",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Sam Altman",
+      "polymarket": "0xab7081796629558979a40115a0870f0fb746779ee0d0bbbed534bb0c1907653b",
+      "kalshi": "KXTIME-26-SA",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "TIME POY 2026: Hakeem Jeffries",
+      "polymarket": "0xc541c4cfd92b0da941b96fe1b97f3a65db9930f35fe370ad74fca16d0e8e1342",
+      "kalshi": "KXTIME-26-HAK",
+      "note": "Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover."
+    },
+    {
+      "name": "Fed Jan 2027: 50+ bps decrease",
+      "polymarket": "0xfd0fb47daa40f79ed1bd8a0645d028c4583391b70860e4447f93b3b9fe797865",
+      "kalshi": "KXFEDDECISION-27JAN-C26",
+      "note": "Checked Dec 2, 2026: both settle on the change in the upper bound of the fed funds target at the January 2027 FOMC meeting; Polymarket rounds an odd move up to the next 25 bps, so its 50+ bps matches Kalshi >25bps."
+    },
+    {
+      "name": "Fed Jan 2027: 25 bps decrease",
+      "polymarket": "0x0bbe79a986a3f84ea82ebe714159fcfaa488f80df878599e2cd9297ea57ee60f",
+      "kalshi": "KXFEDDECISION-27JAN-C25",
+      "note": "Checked Dec 2, 2026: both settle on the change in the upper bound of the fed funds target at the January 2027 FOMC meeting; Polymarket rounds an odd move up to the next 25 bps, so its 50+ bps matches Kalshi >25bps."
+    },
+    {
+      "name": "Fed Jan 2027: No change",
+      "polymarket": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
+      "kalshi": "KXFEDDECISION-27JAN-H0",
+      "note": "Checked Dec 2, 2026: both settle on the change in the upper bound of the fed funds target at the January 2027 FOMC meeting; Polymarket rounds an odd move up to the next 25 bps, so its 50+ bps matches Kalshi >25bps."
+    },
+    {
+      "name": "Fed Jan 2027: 25 bps increase",
+      "polymarket": "0x50642b28be893e8752649e9ae6d687558fc5dcfeeecd10713cf59ef6ea0edce4",
+      "kalshi": "KXFEDDECISION-27JAN-H25",
+      "note": "Checked Dec 2, 2026: both settle on the change in the upper bound of the fed funds target at the January 2027 FOMC meeting; Polymarket rounds an odd move up to the next 25 bps, so its 50+ bps matches Kalshi >25bps."
+    },
+    {
+      "name": "Fed Jan 2027: 50+ bps increase",
+      "polymarket": "0x21cd6160d9de634104b719d50afa4a8ebfa3d0cd10609bf752c77b66f7bbd6a7",
+      "kalshi": "KXFEDDECISION-27JAN-H26",
+      "note": "Checked Dec 2, 2026: both settle on the change in the upper bound of the fed funds target at the January 2027 FOMC meeting; Polymarket rounds an odd move up to the next 25 bps, so its 50+ bps matches Kalshi >25bps."
     }
-  ]
+  ],
+  "rejected_series": {
+    "KXALBUMRELEASE": "Kalshi counts any new material (singles, EPs); Polymarket needs an album with at least 50% new tracks.",
+    "KXARREST": "Polymarket counts house arrest and electronic monitoring; Kalshi says only \"arrested\" (plus a surrender clarification).",
+    "KXTRUMPOUT": "If Trump dies in office Polymarket pays YES but Kalshi settles at the last traded price; Kalshi also counts an announced departure within a year."
+  },
+  "unverified_for_user": {
+    "KXVENEZDEFACTO": "Close wording, but who decides differs: Polymarket resolves itself at Dec 31 12:00 PM ET; Kalshi uses its Source Agency at \"end of 2026\"."
+  }
 }

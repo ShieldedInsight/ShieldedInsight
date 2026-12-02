@@ -50,7 +50,7 @@ python3 truepath/predict/paper.py close T0001
 **Rules:**
 - **Approval:** propose with a written reason, the price and the max loss. Run `approve` only on the user's explicit yes for that proposal ID, or let the **risk agent** approve it (below). Never approve by hand on the user's behalf.
 - **Risk and edge (since Dec 2, 2026; the code enforces both):** a new trade may risk at most 3× its profit if right, and must name a measurable edge with `--edge cross_venue` or `--edge price_sum` plus `--evidence` showing the gap after fees. Fading a longshot alone doesn't count. If a scan finds no such edge, propose nothing and say so. T0001–T0004 were opened before these rules and are kept until they settle.
-- **Limits:** at most $50 per trade, 10 open positions, and 20% of equity on any one event. A fill never goes above the limit price.
+- **Limits:** at most $100 per trade (raised from $50 on Dec 2, 2026), 10 open positions, and 20% of equity on any one event. A fill never goes above the limit price.
 - **Honesty:** don't claim an edge you can't show. If the venues agree on a price, say so.
 
 ## Dashboard
@@ -79,10 +79,10 @@ With `--propose`, each edge becomes a `propose-basket` proposal, which fills all
 The checks (the `CRITERIA` dict in the file; change them only when the user asks):
 1. **Rules:** a measurable edge, and risk at most 3× profit. Both are re-checked at the fill.
 2. **Profit:** at least $0.10 guaranteed, and at least 0.25% of cost.
-3. **Stress:** loss if the assumption fails of $50 or less.
-4. **Portfolio worst case** after the trade of −$150 or better. Every question settles against the user at once, with paired Polymarket/Kalshi markets treated as one question.
+3. **Stress:** loss if the assumption fails of $100 or less.
+4. **Portfolio worst case** after the trade of −$250 or better. Every question settles against the user at once, with paired Polymarket/Kalshi markets treated as one question.
 5. **Expectancy:** zero or better, probability-weighted over each question's scenarios using one live probability per question.
-6. **Daily caps:** at most 3 automatic approvals and $150 a day, by UTC date.
+6. **Daily caps:** at most 3 automatic approvals and $300 a day, by UTC date.
 
 The scheduled scan runs it after `edges.py --propose`.
 
@@ -93,3 +93,10 @@ The scheduled scan runs it after `edges.py --propose`.
   - **Its proposals are marked `verified: false`.**
 - **Risk team** (every 2 hours, at :40). Runs `paper.py status` and `risk_agent.py --auto`. It approves only full passes, and **always holds unverified automatic matches**.
   - **When the user confirms such a pair** after reading both venues' rules, add it to `trader/predict/pairs.json`. Later gaps on it then come through `edges.py` as verified.
+
+## Pairs list (`trader/predict/pairs.json`)
+
+- **Contents:** 44 hand-checked pairs as of Dec 2, 2026: the December 2026 and January 2027 Fed decisions, and TIME Person of the Year 2026 (34 names). Each pair records what was checked.
+- **`rejected_series`:** Kalshi series whose rules differ from Polymarket's: album releases (singles count on Kalshi), arrests (house arrest counts on Polymarket) and Trump leaving office (death settles differently). The pair finder skips them.
+- **`unverified_for_user`:** families waiting on the user, such as Venezuela's de facto leader.
+- **Before adding a pair:** read both venues' full rules.

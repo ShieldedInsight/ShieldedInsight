@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-02T12:54:01Z",
-  "events_checked": 84,
+  "checked": "2026-12-02T21:21:20Z",
+  "events_checked": 2260,
   "min_edge": 0.005,
   "errors": [],
   "edges": [
@@ -8,24 +8,51 @@
       "edge": "cross_venue",
       "kind": "yes@polymarket+no@kalshi",
       "venue": "both",
-      "event": "Fed Dec 9, 2026: 50+ bps increase",
-      "id": "Fed Dec 9, 2026: 50+ bps increase",
-      "profit_per_set": 0.0053,
-      "cost_per_set": 0.9947,
+      "event": "Fed Jan 2027: 50+ bps decrease",
+      "id": "Fed Jan 2027: 50+ bps decrease",
+      "profit_per_set": 0.0105,
+      "cost_per_set": 0.9895,
       "payout_per_set": 1,
-      "assumption": "both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps",
+      "assumption": "both venues settle this question the same way: Checked Dec 2, 2026: both settle on the change in the upper bound of the fed funds target at the January 2027 FOMC meeting; Polymarket rounds an odd move up to the next 25 bps, so its 50+ bps matches Kalshi >25bps.",
       "legs": [
         {
           "venue": "polymarket",
-          "market": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
-          "label": "Fed Dec 9, 2026: 50+ bps increase",
+          "market": "0xfd0fb47daa40f79ed1bd8a0645d028c4583391b70860e4447f93b3b9fe797865",
+          "label": "Fed Jan 2027: 50+ bps decrease",
           "side": "yes",
-          "price": 0.041
+          "price": 0.008
         },
         {
           "venue": "kalshi",
-          "market": "KXFEDDECISION-26DEC-H26",
-          "label": "Fed Dec 9, 2026: 50+ bps increase",
+          "market": "KXFEDDECISION-27JAN-C26",
+          "label": "Fed Jan 2027: 50+ bps decrease",
+          "side": "no",
+          "price": 0.98
+        }
+      ]
+    },
+    {
+      "edge": "cross_venue",
+      "kind": "yes@polymarket+no@kalshi",
+      "venue": "both",
+      "event": "TIME POY 2026: Dario Amodei",
+      "id": "TIME POY 2026: Dario Amodei",
+      "profit_per_set": 0.0073,
+      "cost_per_set": 0.9927,
+      "payout_per_set": 1,
+      "assumption": "both venues settle this question the same way: Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover.",
+      "legs": [
+        {
+          "venue": "polymarket",
+          "market": "0x2ec3186c25af8ca0e431db6fee3513489f6eddd7242c42eee59931b483d766ce",
+          "label": "TIME POY 2026: Dario Amodei",
+          "side": "yes",
+          "price": 0.039
+        },
+        {
+          "venue": "kalshi",
+          "market": "KXTIME-26-DAR",
+          "label": "TIME POY 2026: Dario Amodei",
           "side": "no",
           "price": 0.95
         }
@@ -44,14 +71,14 @@
       "venue": "kalshi",
       "event": "Who will be named as Xi Jinping's successor?",
       "id": "KXXISUCCESSOR-45JAN01",
-      "gap_per_set": 0.1371,
+      "gap_per_set": 0.1476,
       "outcomes_listed": 14
     },
     {
       "venue": "kalshi",
       "event": "Which of these African leaders will leave office next?",
       "id": "KXAFRICALEADEROUT-35",
-      "gap_per_set": 0.033,
+      "gap_per_set": 0.0225,
       "outcomes_listed": 10
     },
     {
@@ -65,7 +92,7 @@
       "venue": "kalshi",
       "event": "2030 Brazil Presidential election winner? (Party)",
       "id": "KXBRAZILPRESPARTY-30OCT27",
-      "gap_per_set": 0.0179,
+      "gap_per_set": 0.039,
       "outcomes_listed": 7
     },
     {
@@ -79,8 +106,22 @@
       "venue": "kalshi",
       "event": "Next Japanese general election winner?",
       "id": "KXJAPANHOUSE-30FEB07",
-      "gap_per_set": 0.0168,
+      "gap_per_set": 0.0372,
       "outcomes_listed": 7
+    },
+    {
+      "venue": "kalshi",
+      "event": "Who will be the next President of the Federal Reserve Bank of Atlanta?",
+      "id": "KXNEXTATLFED-30JAN01",
+      "gap_per_set": 0.1092,
+      "outcomes_listed": 5
+    },
+    {
+      "venue": "kalshi",
+      "event": "Mayor of Belgrade after the next citywide election?",
+      "id": "KXBELGRADEMAYOR-28JUN30",
+      "gap_per_set": 0.3391,
+      "outcomes_listed": 8
     }
   ]
 }

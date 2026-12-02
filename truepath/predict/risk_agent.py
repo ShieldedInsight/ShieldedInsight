@@ -20,10 +20,10 @@ Criteria (CRITERIA below; every one must pass, else the proposal stays pending f
   1. it passes paper.py's own rules at approval (measurable edge; risk at most 3x profit; limits; fills in full),
      and it is not an automatic cross-venue match (pair_finder.py): those always wait for the user to confirm
   2. guaranteed profit >= $0.10 and >= 0.25% of cost (assumption holding)
-  3. stress loss (assumption failing) <= $50
-  4. portfolio worst case after the trade >= -$150
+  3. stress loss (assumption failing) <= $100
+  4. portfolio worst case after the trade >= -$250
   5. trade expectancy at live mid prices >= $0
-  6. at most 3 auto-approvals and $150 auto-approved cost per UTC day
+  6. at most 3 auto-approvals and $300 auto-approved cost per UTC day
 """
 
 from __future__ import annotations
@@ -42,8 +42,10 @@ from paper import book, load, market_info
 ROOT = Path(__file__).resolve().parents[2]
 LOG = Path(__import__("os").environ.get("TP_RISK_LOG", ROOT / "trader" / "predict" / "risk_log.jsonl"))
 PAIRS = ROOT / "trader" / "predict" / "pairs.json"
-CRITERIA = {"min_profit_usd": 0.10, "min_profit_pct": 0.0025, "max_stress_loss": 50.0, "min_portfolio_worst": -150.0,
-            "min_expectancy": 0.0, "max_auto_per_day": 3, "max_auto_cost_per_day": 150.0}
+# Raised on Dec 2, 2026 at the user's request: $100 per trade (was $50), stress $100 (was $50),
+# daily auto-approved cost $300 (was $150), portfolio worst-case floor -$250 (was -$150).
+CRITERIA = {"min_profit_usd": 0.10, "min_profit_pct": 0.0025, "max_stress_loss": 100.0, "min_portfolio_worst": -250.0,
+            "min_expectancy": 0.0, "max_auto_per_day": 3, "max_auto_cost_per_day": 300.0}
 
 
 def question_key(venue: str, market: str) -> str:
