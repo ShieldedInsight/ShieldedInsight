@@ -72,7 +72,8 @@ def main() -> None:
     pend = [p for p in acct["proposals"] if p["status"] == "pending"]
     write("proposals", [{"id": p["id"], "venue": p["venue"], "market": p["title"], "side": p["side"].upper(), "price": p["quote_avg"],
                          "limit": p["limit"], "max_loss": p["max_loss"], "pays_if_right": p["payout_if_right"],
-                         "profit_if_right": round(p["payout_if_right"] - p["max_loss"], 2), "reason": p["reason"],
+                         "profit_if_right": round(p["payout_if_right"] - (p["usd"] if p.get("basket") else p["max_loss"]), 2),
+                         "reason": p["reason"] + (f" If that fails, up to ${p['at_risk_if_assumption_fails']:.2f} is at risk." if p.get("basket") else ""),
                          "proposed": p["created"][:10]} for p in pend], now, "Paper trades waiting for approval; nothing fills without an OK.")
 
     write("closed", [{"id": c["id"], "venue": c["venue"], "market": c["title"], "side": c["side"].upper(), "entry": c["entry_price"],
