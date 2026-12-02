@@ -85,3 +85,11 @@ The checks (the `CRITERIA` dict in the file; change them only when the user asks
 6. **Daily caps:** at most 3 automatic approvals and $150 a day, by UTC date.
 
 The scheduled scan runs it after `edges.py --propose`.
+
+## Market scanner and risk team (two independent scheduled jobs)
+
+- **Market scanner** (every 2 hours, at :10). Runs `scanner.py`, `edges.py --propose` and `pair_finder.py --propose`. It files ideas as pending proposals and never approves.
+  - **`pair_finder.py`** matches the same question on Polymarket and Kalshi automatically. It only considers non-sports markets closing within 60 days, and requires near-identical wording, equal numbers (with ">"/"+" qualifiers), the same names and direction words, and closing dates within 3 days.
+  - **Its proposals are marked `verified: false`.**
+- **Risk team** (every 2 hours, at :40). Runs `paper.py status` and `risk_agent.py --auto`. It approves only full passes, and **always holds unverified automatic matches**.
+  - **When the user confirms such a pair** after reading both venues' rules, add it to `trader/predict/pairs.json`. Later gaps on it then come through `edges.py` as verified.

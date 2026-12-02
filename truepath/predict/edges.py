@@ -190,7 +190,8 @@ def propose(edge: dict, budget: float) -> str:
             return f"already pending as {p['id']}; not filed again"
     sets = max(1, math.floor(budget / max(edge["cost_per_set"], 0.01)))
     legs = [{"venue": l["venue"], "market": l["market"], "side": l["side"], "limit": round(min(0.999, l["price"] + 0.005), 4)} for l in edge["legs"]]
-    spec = {"kind": edge["kind"], "sets": sets, "payout_per_set": edge["payout_per_set"], "legs": legs}
+    spec = {"kind": edge["kind"], "sets": sets, "payout_per_set": edge["payout_per_set"], "legs": legs,
+            "verified": edge.get("verified", True), "source": edge.get("source", "edges.py")}
     evidence = (f"{edge['event']}: {edge['kind']} costs {edge['cost_per_set']:.4f} per set incl. est. fees, pays "
                 f"{edge['payout_per_set']} -> +{edge['profit_per_set']:.4f} per set at the best quotes")
     cmd = [sys.executable, str(Path(__file__).with_name("paper.py")), "propose-basket", "--spec", json.dumps(spec),

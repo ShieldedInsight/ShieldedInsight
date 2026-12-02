@@ -17,7 +17,8 @@ How it measures risk
                equal to its guaranteed profit; a one-sided trade bought at the ask shows the spread it paid.
 
 Criteria (CRITERIA below; every one must pass, else the proposal stays pending for the user):
-  1. it passes paper.py's own rules at approval (measurable edge; risk at most 3x profit; limits; fills in full)
+  1. it passes paper.py's own rules at approval (measurable edge; risk at most 3x profit; limits; fills in full),
+     and it is not an automatic cross-venue match (pair_finder.py): those always wait for the user to confirm
   2. guaranteed profit >= $0.10 and >= 0.25% of cost (assumption holding)
   3. stress loss (assumption failing) <= $50
   4. portfolio worst case after the trade >= -$150
@@ -170,6 +171,9 @@ def assess(acct: dict, prop: dict) -> dict:
     c = CRITERIA
     checks = {
         "edge_and_3to1": (prop.get("edge") in paper.RULES["edges"], f"edge {prop.get('edge')}; 3:1 and limits re-checked at fill"),
+        "verified": (prop.get("verified", True) is not False,
+                     "hand-checked question" if prop.get("verified", True) is not False else
+                     "automatic cross-venue match: the user must confirm both venues settle it the same way"),
         "profit": (profit >= c["min_profit_usd"] and profit >= c["min_profit_pct"] * cost,
                    f"guaranteed ${profit:.2f} on ${cost:.2f} ({profit / max(cost, 1e-9):.2%}); needs >= ${c['min_profit_usd']:.2f} and >= {c['min_profit_pct']:.2%}"),
         "stress": (stress <= c["max_stress_loss"], f"loss if the assumption fails ${stress:.2f}; limit ${c['max_stress_loss']:.0f}"),

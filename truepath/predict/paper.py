@@ -232,7 +232,7 @@ def cmd_propose_basket(a) -> None:
             "quote_shares": spec["sets"], "quote_avg": round(total / spec["sets"], 4), "quote_fee": round(sum(l["fee"] for l in legs), 2),
             "max_loss": round(max_loss, 2), "payout_if_right": round(payout, 2), "at_risk_if_assumption_fails": round(total, 2),
             "best_bid": None, "best_ask": None, "reason": a.reason, "edge": a.edge, "evidence": a.evidence, "status": "pending",
-            "risk_flags": flags}
+            "verified": spec.get("verified", True), "source": spec.get("source", "manual"), "risk_flags": flags}
     acct["next_p"] += 1
     acct["proposals"].append(prop)
     save(acct)
@@ -276,6 +276,8 @@ def show_prop(p: dict) -> None:
               f"(+${p['payout_if_right'] - p['usd']:.2f}) | at risk if it fails: up to ${p['at_risk_if_assumption_fails']:.2f}")
         print(f"   edge: {p['edge']} ({EDGES.get(p['edge'], '')}); evidence: {p.get('evidence')}")
         print(f"   why: {p['reason']}")
+        if p.get("verified") is False:
+            print("   UNVERIFIED: an automatic match. Read both venues' rules; the risk team will not auto-approve it.")
         if p.get("risk_flags"):
             print(f"   RISK FLAGS: {'; '.join(p['risk_flags'])}")
         return

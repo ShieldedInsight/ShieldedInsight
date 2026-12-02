@@ -12,7 +12,7 @@
     ]
   },
   "cash": 850.1669,
-  "next_p": 7,
+  "next_p": 8,
   "next_t": 7,
   "proposals": [
     {
@@ -181,6 +181,61 @@
         "T0005",
         "T0006"
       ]
+    },
+    {
+      "id": "P0007",
+      "created": "2026-12-02T21:08:43Z",
+      "basket": true,
+      "kind": "yes@polymarket+no@kalshi",
+      "sets": 50,
+      "venue": "kalshi+polymarket",
+      "market": null,
+      "title": "yes@polymarket+no@kalshi: time-person-of-the-year-2026",
+      "event": "time-person-of-the-year-2026",
+      "side": "yes@polymarket+no@kalshi",
+      "usd": 49.95,
+      "limit": null,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "market": "0xf08461cb076abdf86d096a5e4a45af8ca142f5eade2625d9f04528b42ad534b5",
+          "side": "yes",
+          "limit": 0.207,
+          "title": "Will Abdul El-Sayed be TIME Person of the Year 2026?",
+          "event": "time-person-of-the-year-2026",
+          "shares": 50.0,
+          "avg": 0.2,
+          "fee": 0.1,
+          "cost": 10.1
+        },
+        {
+          "venue": "kalshi",
+          "market": "KXTIME-26-ABD",
+          "side": "no",
+          "limit": 0.797,
+          "title": "Will Abdul El-Sayed be Time Person of the Year in 2026? Abdul El-Sayed",
+          "event": "KXTIME-26",
+          "shares": 50.0,
+          "avg": 0.785,
+          "fee": 0.6,
+          "cost": 39.85
+        }
+      ],
+      "quote_shares": 50,
+      "quote_avg": 0.999,
+      "quote_fee": 0.7,
+      "max_loss": 0.0,
+      "payout_if_right": 50,
+      "at_risk_if_assumption_fails": 49.95,
+      "best_bid": null,
+      "best_ask": null,
+      "reason": "Locked-in price gap if the assumption holds: UNVERIFIED automatic match (similarity 1.00): Polymarket 'Will Abdul El-Sayed be TIME Person of the Year 2026?' and Kalshi 'Will Abdul El-Sayed be Time Person of the Year in 2026? Abdul El-Sayed' settle the same way. Read both rulebooks before approving..",
+      "edge": "cross_venue",
+      "evidence": "AUTO-MATCHED: Will Abdul El-Sayed be TIME Person of the Year 2026?: yes@polymarket+no@kalshi costs 0.9940 per set incl. est. fees, pays 1 -> +0.0060 per set at the best quotes",
+      "status": "pending",
+      "verified": false,
+      "source": "pair_finder.py",
+      "risk_flags": []
     }
   ],
   "positions": [
