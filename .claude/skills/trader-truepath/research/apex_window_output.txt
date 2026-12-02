@@ -1,0 +1,6 @@
+Apex 50K, 30-day limit · risk $400 · starts 2018-2026: pass 0% · fail 1% · timed out 98%
+Apex 50K, 30-day limit · risk $400 · starts 2022-2026: pass 1% · fail 0% · timed out 99%
+Apex 50K, 30-day limit · risk $500 · starts 2018-2026: pass 1% · fail 5% · timed out 94%
+Apex 50K, 30-day limit · risk $500 · starts 2022-2026: pass 2% · fail 2% · timed out 96%
+Apex 50K, 30-day limit · risk $700 · starts 2018-2026: pass 10% · fail 22% · timed out 68%
+Apex 50K, 30-day limit · risk $700 · starts 2022-2026: pass 13% · fail 18% · timed out 69%
