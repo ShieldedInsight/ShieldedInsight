@@ -1,0 +1,86 @@
+{
+  "checked": "2026-12-02T12:54:01Z",
+  "events_checked": 84,
+  "min_edge": 0.005,
+  "errors": [],
+  "edges": [
+    {
+      "edge": "cross_venue",
+      "kind": "yes@polymarket+no@kalshi",
+      "venue": "both",
+      "event": "Fed Dec 9, 2026: 50+ bps increase",
+      "id": "Fed Dec 9, 2026: 50+ bps increase",
+      "profit_per_set": 0.0053,
+      "cost_per_set": 0.9947,
+      "payout_per_set": 1,
+      "assumption": "both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps",
+      "legs": [
+        {
+          "venue": "polymarket",
+          "market": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+          "label": "Fed Dec 9, 2026: 50+ bps increase",
+          "side": "yes",
+          "price": 0.041
+        },
+        {
+          "venue": "kalshi",
+          "market": "KXFEDDECISION-26DEC-H26",
+          "label": "Fed Dec 9, 2026: 50+ bps increase",
+          "side": "no",
+          "price": 0.95
+        }
+      ]
+    }
+  ],
+  "unverified_not_edges": [
+    {
+      "venue": "kalshi",
+      "event": "Who will the next Pope be?",
+      "id": "KXNEWPOPE-70",
+      "gap_per_set": 0.6672,
+      "outcomes_listed": 7
+    },
+    {
+      "venue": "kalshi",
+      "event": "Who will be named as Xi Jinping's successor?",
+      "id": "KXXISUCCESSOR-45JAN01",
+      "gap_per_set": 0.1371,
+      "outcomes_listed": 14
+    },
+    {
+      "venue": "kalshi",
+      "event": "Which of these African leaders will leave office next?",
+      "id": "KXAFRICALEADEROUT-35",
+      "gap_per_set": 0.033,
+      "outcomes_listed": 10
+    },
+    {
+      "venue": "kalshi",
+      "event": "Who will be the next COO of Goldman Sachs?",
+      "id": "KXNEWROLEGS-30DEC",
+      "gap_per_set": 0.321,
+      "outcomes_listed": 5
+    },
+    {
+      "venue": "kalshi",
+      "event": "2030 Brazil Presidential election winner? (Party)",
+      "id": "KXBRAZILPRESPARTY-30OCT27",
+      "gap_per_set": 0.0179,
+      "outcomes_listed": 7
+    },
+    {
+      "venue": "kalshi",
+      "event": "Next German federal election winner?",
+      "id": "KXGERELECTION-29MAR25",
+      "gap_per_set": 0.0102,
+      "outcomes_listed": 7
+    },
+    {
+      "venue": "kalshi",
+      "event": "Next Japanese general election winner?",
+      "id": "KXJAPANHOUSE-30FEB07",
+      "gap_per_set": 0.0168,
+      "outcomes_listed": 7
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "about": "Same question on Polymarket and Kalshi, matched by hand. Check both rulebooks before adding a pair.",
+  "pairs": [
+    {
+      "name": "Fed Dec 9, 2026: 50+ bps decrease",
+      "polymarket": "0xb9aee520bf51ac5f00b5c43e54ef9245bc9fcdef866ce8a33025f9a441cc651d",
+      "kalshi": "KXFEDDECISION-26DEC-C26",
+      "note": "both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps"
+    },
+    {
+      "name": "Fed Dec 9, 2026: 25 bps decrease",
+      "polymarket": "0xf17ad24eb4ad57926495b114149c765b9b95bc286eadc91cbbfa901ceb10d0b8",
+      "kalshi": "KXFEDDECISION-26DEC-C25",
+      "note": "both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps"
+    },
+    {
+      "name": "Fed Dec 9, 2026: No change",
+      "polymarket": "0x723822eb2b143cee54c0bd7c1efba322b21f0051984c266df8879c394f1011c0",
+      "kalshi": "KXFEDDECISION-26DEC-H0",
+      "note": "both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps"
+    },
+    {
+      "name": "Fed Dec 9, 2026: 25 bps increase",
+      "polymarket": "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8",
+      "kalshi": "KXFEDDECISION-26DEC-H25",
+      "note": "both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps"
+    },
+    {
+      "name": "Fed Dec 9, 2026: 50+ bps increase",
+      "polymarket": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+      "kalshi": "KXFEDDECISION-26DEC-H26",
+      "note": "both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps"
+    }
+  ]
+}

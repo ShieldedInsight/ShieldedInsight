@@ -12,7 +12,7 @@
     ]
   },
   "cash": 899.9478,
-  "next_p": 6,
+  "next_p": 7,
   "next_t": 5,
   "proposals": [
     {
@@ -124,6 +124,59 @@
       "status": "filled",
       "risk_flags": [],
       "filled": "T0004"
+    },
+    {
+      "id": "P0006",
+      "created": "2026-12-02T12:53:38Z",
+      "basket": true,
+      "kind": "yes@polymarket+no@kalshi",
+      "sets": 50,
+      "venue": "kalshi+polymarket",
+      "market": null,
+      "title": "yes@polymarket+no@kalshi: fed-decision-in-december-20260729232808632",
+      "event": "fed-decision-in-december-20260729232808632",
+      "side": "yes@polymarket+no@kalshi",
+      "usd": 49.78,
+      "limit": null,
+      "legs": [
+        {
+          "venue": "polymarket",
+          "market": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+          "side": "yes",
+          "limit": 0.046,
+          "title": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+          "event": "fed-decision-in-december-20260729232808632",
+          "shares": 50.0,
+          "avg": 0.0418,
+          "fee": 0.0209,
+          "cost": 2.1109
+        },
+        {
+          "venue": "kalshi",
+          "market": "KXFEDDECISION-26DEC-H26",
+          "side": "no",
+          "limit": 0.955,
+          "title": "Will the Federal Reserve Hike rates by >25bps at their December 2026 meeting? Hike >25bps",
+          "event": "KXFEDDECISION-26DEC",
+          "shares": 50.0,
+          "avg": 0.95,
+          "fee": 0.17,
+          "cost": 47.67
+        }
+      ],
+      "quote_shares": 50,
+      "quote_avg": 0.9956,
+      "quote_fee": 0.19,
+      "max_loss": 0.0,
+      "payout_if_right": 50,
+      "at_risk_if_assumption_fails": 49.78,
+      "best_bid": null,
+      "best_ask": null,
+      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps.",
+      "edge": "cross_venue",
+      "evidence": "Fed Dec 9, 2026: 50+ bps increase: yes@polymarket+no@kalshi costs 0.9947 per set incl. est. fees, pays 1 -> +0.0053 per set at the best quotes",
+      "status": "pending",
+      "risk_flags": []
     }
   ],
   "positions": [

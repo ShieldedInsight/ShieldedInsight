@@ -61,3 +61,13 @@ The page is "TruePath Prediction Markets" (artifact slug `1f6990ec-d15f-4237-831
 2. Upload the six JSON files to the artifact with `upload_asset`.
 3. `update` each `datasets/<id>` (account, proposals, positions, closed, top_markets, movers) with the new `source.url` and `updated: {at, by}`. Read each document first for its version.
 4. Delete the old file assets once nothing names them.
+
+## Edge finder and the scheduled scan
+
+`python3 truepath/predict/edges.py [--propose]` checks the two allowed edges:
+- **price_sum** on Polymarket `negRisk` and Kalshi `mutually_exclusive` events:
+  - **Buy every NO** when the YES bids add to more than $1. This is safe even if the outcome list is incomplete.
+  - **Buy every YES** when the YES asks add to less than $1. This only counts where the list covers every result, so it runs only on Polymarket events that can't gain new outcomes. Kalshi gaps of this kind are logged as unverified and never proposed; a "next Pope" list with 7 names is not an edge.
+- **cross_venue** on the hand-matched pairs in `trader/predict/pairs.json`: buy YES on one venue and NO on the other when the two cost less than $1. Add a pair only after reading both venues' rules.
+
+With `--propose`, each edge becomes a `propose-basket` proposal, which fills all legs or none and is skipped if already pending. It never approves anything. A scheduled task runs this every 4 hours in a fresh session, runs `paper.py status` to settle resolved markets, commits and pushes changes, and sends a push notification only when there's something new.

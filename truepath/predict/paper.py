@@ -195,7 +195,90 @@ def cmd_propose(a) -> None:
     show_prop(prop)
 
 
+def quote_basket(spec: dict) -> tuple[list[dict], float, list[str]]:
+    """Quote every leg for the same number of shares within its limit. Returns (legs, total cost incl. fees, problems)."""
+    legs, total, problems = [], 0.0, []
+    for lg in spec["legs"]:
+        info = market_info(lg["venue"], lg["market"])
+        got, cost = walk(book(info, lg["side"])["asks"], shares=spec["sets"], limit=lg["limit"])
+        if got < spec["sets"] - 1e-6:
+            problems.append(f"{lg['venue']} {info['title'][:50]} {lg['side'].upper()}: only {got:.1f} of {spec['sets']} shares at or below {lg['limit']}")
+            continue
+        avg = cost / got
+        fe = fee(info, got, avg)
+        total += cost + fe
+        legs.append({**lg, "title": info["title"], "event": info["event"], "info": info, "shares": got, "avg": round(avg, 4), "fee": fe, "cost": round(cost + fe, 4)})
+    return legs, total, problems
+
+
+def cmd_propose_basket(a) -> None:
+    acct = load()
+    spec = json.loads(a.spec)
+    legs, total, problems = quote_basket(spec)
+    if problems:
+        raise SystemExit("Not proposed: " + "; ".join(problems))
+    payout = spec["sets"] * spec["payout_per_set"]
+    max_loss = max(0.0, total - payout)
+    # A basket must pay more than it costs whichever listed outcome wins; then it can't lose under its
+    # assumption, which meets the 3:1 rule. What it risks if the assumption fails is shown separately.
+    broken = [] if payout > total else [f"no guaranteed profit: costs ${total:.2f}, pays ${payout:.2f}"]
+    if broken:
+        raise SystemExit("Not proposed: " + "; ".join(broken))
+    label = legs[0]["event"]
+    flags = risk_check(acct, {"event": label, "closed": any(l["info"]["closed"] for l in legs)}, total)
+    prop = {"id": f"P{acct['next_p']:04d}", "created": now(), "basket": True, "kind": spec["kind"], "sets": spec["sets"],
+            "venue": "+".join(sorted({l["venue"] for l in legs})), "market": None, "title": f"{spec['kind']}: {label}", "event": label,
+            "side": spec["kind"], "usd": round(total, 2), "limit": None, "legs": [{k: v for k, v in l.items() if k != "info"} for l in legs],
+            "quote_shares": spec["sets"], "quote_avg": round(total / spec["sets"], 4), "quote_fee": round(sum(l["fee"] for l in legs), 2),
+            "max_loss": round(max_loss, 2), "payout_if_right": round(payout, 2), "at_risk_if_assumption_fails": round(total, 2),
+            "best_bid": None, "best_ask": None, "reason": a.reason, "edge": a.edge, "evidence": a.evidence, "status": "pending",
+            "risk_flags": flags}
+    acct["next_p"] += 1
+    acct["proposals"].append(prop)
+    save(acct)
+    show_prop(prop)
+
+
+def approve_basket(acct: dict, prop: dict) -> None:
+    spec = {"sets": prop["sets"], "legs": [{k: l[k] for k in ("venue", "market", "side", "limit")} for l in prop["legs"]]}
+    legs, total, problems = quote_basket(spec)
+    payout = prop["payout_if_right"]
+    if problems or total >= payout:
+        prop["status"], prop["note"] = "missed", "; ".join(problems) or f"gap closed: now costs ${total:.2f} for ${payout:.2f}"
+        save(acct)
+        raise SystemExit(f"Not filled (no leg traded): {prop['note']}")
+    flags = risk_check(acct, {"event": prop["event"], "closed": any(l["info"]["closed"] for l in legs)}, total)
+    if flags:
+        prop["status"], prop["note"] = "blocked", "; ".join(flags)
+        save(acct)
+        raise SystemExit(f"BLOCKED: {prop['note']}")
+    ids = []
+    for l in legs:
+        acct["cash"] -= l["cost"]
+        pos = {"id": f"T{acct['next_t']:04d}", "proposal": prop["id"], "basket": prop["id"], "opened": now(), "venue": l["venue"],
+               "market": l["market"], "title": l["title"], "event": prop["event"], "side": l["side"], "shares": round(l["shares"], 4),
+               "entry_price": l["avg"], "cost": round(l["cost"], 2), "fees": l["fee"], "reason": prop["reason"]}
+        acct["next_t"] += 1
+        acct["positions"].append(pos)
+        ids.append(pos["id"])
+    prop["status"], prop["filled"] = "filled", ids
+    save(acct)
+    print(f"FILLED basket {prop['id']} as {', '.join(ids)}: cost ${total:.2f}, pays ${payout:.2f} if the assumption holds "
+          f"(+${payout - total:.2f}). Paper cash ${acct['cash']:.2f}")
+
+
 def show_prop(p: dict) -> None:
+    if p.get("basket"):
+        print(f"{p['id']}  [{p['status']}]  {p['venue']}  BASKET {p['kind']}  {p['event']}")
+        for l in p["legs"]:
+            print(f"   leg: {l['venue']:10} {l['side'].upper():3} {l['shares']:,.0f} @ {l['avg']:.3f} (limit {l['limit']})  {l['title'][:60]}")
+        print(f"   cost ${p['usd']:.2f} incl. ~${p['quote_fee']:.2f} fees | pays ${p['payout_if_right']:.2f} if the assumption holds "
+              f"(+${p['payout_if_right'] - p['usd']:.2f}) | at risk if it fails: up to ${p['at_risk_if_assumption_fails']:.2f}")
+        print(f"   edge: {p['edge']} ({EDGES.get(p['edge'], '')}); evidence: {p.get('evidence')}")
+        print(f"   why: {p['reason']}")
+        if p.get("risk_flags"):
+            print(f"   RISK FLAGS: {'; '.join(p['risk_flags'])}")
+        return
     print(f"{p['id']}  [{p['status']}]  {p['venue']}  {p['side'].upper()}  {p['title']}")
     print(f"   quote: {p['quote_shares']:,} shares at avg {p['quote_avg']:.3f} (bid {p['best_bid']} / ask {p['best_ask']}), "
           f"fee ~${p['quote_fee']:.2f}, limit {p['limit']}")
@@ -212,6 +295,8 @@ def cmd_approve(a) -> None:
     prop = next((p for p in acct["proposals"] if p["id"] == a.id and p["status"] == "pending"), None)
     if not prop:
         raise SystemExit(f"No pending proposal {a.id}")
+    if prop.get("basket"):
+        return approve_basket(acct, prop)
     info = market_info(prop["venue"], prop["market"])
     flags = risk_check(acct, info, prop["usd"])
     if flags:
@@ -336,12 +421,17 @@ def main() -> None:
     p.add_argument("--reason", required=True)
     p.add_argument("--edge", choices=RULES["edges"], required=True, help="; ".join(f"{k}: {v}" for k, v in EDGES.items()))
     p.add_argument("--evidence", required=True, help="the measured gap, e.g. 'Kalshi YES bid 0.62 vs Polymarket YES ask 0.55: 7c before ~1c fees'")
+    b = sub.add_parser("propose-basket", help="multi-leg proposal that fills all legs or none (edges.py files these)")
+    b.add_argument("--spec", required=True, help='JSON: {"kind", "sets", "payout_per_set", "legs": [{"venue","market","side","limit"}]}')
+    b.add_argument("--edge", choices=RULES["edges"], required=True)
+    b.add_argument("--evidence", required=True)
+    b.add_argument("--reason", required=True)
     for name in ("approve", "reject", "close"):
         sub.add_parser(name).add_argument("id")
     for name in ("pending", "status", "history"):
         sub.add_parser(name)
     a = ap.parse_args()
-    {"propose": cmd_propose, "approve": cmd_approve, "reject": cmd_reject, "close": cmd_close,
+    {"propose": cmd_propose, "propose-basket": cmd_propose_basket, "approve": cmd_approve, "reject": cmd_reject, "close": cmd_close,
      "pending": cmd_pending, "status": cmd_status, "history": cmd_history}[a.cmd](a)
 
 
