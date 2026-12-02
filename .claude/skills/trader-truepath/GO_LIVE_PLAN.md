@@ -62,6 +62,16 @@ Chart: **MNQ1! · 5-minute · extended hours ON**.
 6. **Pause rule:** if the per-trade result of the last 60+ MNQ trades turns negative, stop new
    evaluations.
 
+## 3b. 20-account simulation (Dec 2, `research/sim20*`): drop Apex for this strategy
+
+| Plan | 1 year median | 2 years median | 3 years median | Chance of a loss after 3 years |
+|---|---|---|---|---|
+| All 20 (with Apex) | −$5,680 | +$7,278 | +$21,258 | 29% |
+| **15: Tradeify + Lucid (bot) + TPT (manual)** | **−$1,200** | **+$16,329** | **+$34,926** | **13%** |
+
+- Apex in the history replay (2018–26): 524 evaluations bought, 0 payouts (30-day limit), −$41,920.
+- Budget about 12 months of fees before expecting a net profit.
+
 ## 4. Apex / Take Profit Trader: you enter and exit by hand
 
 These accounts get NO bot and NO copier fed by the bot. You read the alert and place the orders

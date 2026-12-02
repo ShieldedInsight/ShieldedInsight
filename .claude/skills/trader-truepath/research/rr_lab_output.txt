@@ -1,0 +1,54 @@
+
+===== MNQ · ranked by IN-SAMPLE t (2010-2021) · 72 configs =====
+  config                                     IS trades  win%   avgR    PF      t  yrs+
+  A · stop mid · 1.0R · VIX>=18                    737    53 -0.106  1.03  +0.28   3/11
+  C · stop edge · 1.5R · VIX>=18                  1432    48 -0.026  1.02  +0.22   3/11
+  C · stop edge · 1.25R · VIX>=18                 1426    49 -0.027  1.01  +0.13   3/11
+  B · stop mid · 1.5R · VIX/VIX3M>=0.9             425    45 -0.076  1.02  +0.12   4/11
+  B · stop mid · 1.0R · VIX/VIX3M>=0.9             425    52 -0.116  1.01  +0.08   2/11
+  C · stop edge · 1.0R · VIX>=median              1711    51 -0.030  1.01  +0.07   2/11
+  C · stop edge · 1.25R · VIX/VIX3M>=0.9          1530    48 -0.030  1.00  -0.06   4/11
+  C · stop edge · 1.0R · VIX/VIX3M>=0.9           1508    51 -0.031  0.99  -0.08   5/11
+  C · stop edge · 1.5R · VIX>=median              1745    46 -0.033  0.99  -0.10   2/11
+  C · stop edge · 1.25R · VIX>=median             1737    48 -0.033  0.99  -0.11   2/11
+  C · stop edge · 1.0R · VIX>=18                  1408    52 -0.035  0.99  -0.11   3/11
+  A · stop mid · 1.0R · VIX/VIX3M>=0.9             842    53 -0.116  0.99  -0.12   3/11
+  C · stop edge · 1.5R · VIX/VIX3M>=0.9           1536    47 -0.033  0.99  -0.15   3/11
+  A · stop edge · 1.0R · VIX/VIX3M>=0.9            842    53 -0.018  0.98  -0.17   4/11
+  A · stop edge · 1.5R · VIX>=18                   737    48 -0.017  0.98  -0.17   4/11
+  A · stop mid · 1.5R · VIX>=18                    737    43 -0.110  0.98  -0.19   4/11
+  A · stop edge · 1.0R · VIX>=18                   737    53 -0.032  0.98  -0.21   4/11
+  A · stop mid · 1.25R · VIX>=18                   737    46 -0.122  0.97  -0.27   3/11
+  B · stop mid · 1.5R · VIX>=18                    366    44 -0.083  0.96  -0.29   4/11
+  A · stop edge · 1.0R · VIX>=median               972    52 -0.029  0.97  -0.31   4/11
+  … 6 of 72 configs have IS PF > 1; median IS PF 0.92
+
+  SHORTLIST (top 3 by in-sample t, PF > 1, 8+ of 11 years positive) → OUT-OF-SAMPLE 2022-2026:
+   none qualifies
+
+===== MES · ranked by IN-SAMPLE t (2010-2021) · 72 configs =====
+  config                                     IS trades  win%   avgR    PF      t  yrs+
+  B · stop mid · 1.5R · VIX>=18                    272    46 -0.062  0.98  -0.15   4/11
+  B · stop mid · 1.25R · VIX>=18                   272    50 -0.076  0.97  -0.21   2/11
+  B · stop mid · 1.0R · VIX>=18                    272    55 -0.077  0.94  -0.42   4/11
+  C · stop edge · 1.5R · VIX>=18                  1114    46 -0.053  0.96  -0.58   4/11
+  B · stop mid · 1.5R · VIX/VIX3M>=0.9             346    44 -0.136  0.92  -0.63   5/11
+  A · stop edge · 1.5R · VIX>=18                   565    46 -0.053  0.93  -0.72   4/11
+  B · stop edge · 1.5R · VIX>=18                   449    45 -0.062  0.90  -0.89   5/11
+  A · stop edge · 1.25R · VIX>=18                  565    48 -0.065  0.91  -0.92   4/11
+  C · stop edge · 1.25R · VIX>=18                 1105    48 -0.063  0.93  -0.99   3/11
+  B · stop edge · 1.25R · VIX>=18                  449    47 -0.067  0.88  -1.03   3/11
+  A · stop edge · 1.0R · VIX>=18                   565    51 -0.065  0.89  -1.12   3/11
+  B · stop edge · 1.0R · VIX>=18                   449    50 -0.074  0.87  -1.13   4/11
+  B · stop mid · 1.25R · VIX/VIX3M>=0.9            346    47 -0.176  0.85  -1.24   4/11
+  C · stop edge · 1.0R · VIX>=18                  1088    51 -0.071  0.90  -1.29   3/11
+  B · stop edge · 1.5R · VIX/VIX3M>=0.9            555    43 -0.095  0.86  -1.34   2/11
+  B · stop edge · 1.0R · VIX/VIX3M>=0.9            555    48 -0.101  0.85  -1.46   2/11
+  B · stop edge · 1.25R · VIX/VIX3M>=0.9           555    45 -0.103  0.84  -1.51   2/11
+  B · stop mid · 1.0R · VIX/VIX3M>=0.9             346    50 -0.202  0.81  -1.53   3/11
+  B · stop mid · 1.5R · VIX>=median                420    42 -0.199  0.83  -1.57   1/11
+  A · stop edge · 1.5R · VIX/VIX3M>=0.9            696    41 -0.127  0.84  -1.78   1/11
+  … 0 of 72 configs have IS PF > 1; median IS PF 0.80
+
+  SHORTLIST (top 3 by in-sample t, PF > 1, 8+ of 11 years positive) → OUT-OF-SAMPLE 2022-2026:
+   none qualifies
