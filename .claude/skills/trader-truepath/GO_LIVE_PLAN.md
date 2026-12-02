@@ -12,7 +12,7 @@ Send the three messages in section 5 and keep the replies. Go live only on firms
 | Firm | What we need confirmed | Why |
 |---|---|---|
 | Tradeify | that the same self-owned bot may also run at Lucid — **YES (user, Dec 2; keep the written reply)** | Tradeify's bot rule (per 2026 summaries): "you do not use it at other prop firms" |
-| Lucid | that a self-owned TradingView strategy → TradersPost → their accounts, copied across your own Lucid accounts, is fine | Lucid's help center permits automation and copiers; get it in writing for your setup |
+| Lucid | that a self-owned TradingView strategy → TradersPost → their accounts, copied across your own Lucid accounts, is fine — **YES (user, Dec 2; keep the written reply)** | Lucid's help center permits automation and copiers; get it in writing for your setup |
 | Apex / TPT | nothing to automate: these accounts are traded by hand only | bots and bot-fed copiers are banned there |
 
 **If Tradeify says no to Lucid, run the bot at ONE firm only.** Lucid is the most automation-friendly.
@@ -62,14 +62,38 @@ Chart: **MNQ1! · 5-minute · extended hours ON**.
 6. **Pause rule:** if the per-trade result of the last 60+ MNQ trades turns negative, stop new
    evaluations.
 
-## 4. Apex / Take Profit Trader (manual)
+## 4. Apex / Take Profit Trader: you enter and exit by hand
 
-- You trade these yourself. No bot and no copier fed by the bot.
-- If you trade the ORB levels by hand, Tradeify's "not at other firms" rule may still apply. Include
-  that in the Tradeify question.
-- Apex evaluations reportedly have a 30-day limit. In simulation the ORB at $400–500 passes only 1–2%
-  of 30-day windows (`research/apex_window_output.txt`), so it is a poor fit there.
-- Hold off on the 15 extra Apex accounts.
+These accounts get NO bot and NO copier fed by the bot. You read the alert and place the orders
+yourself, one account at a time, or a leader account copied only within the same firm with that
+firm's approved copier.
+
+**Getting the alert to your phone:** on the same TradingView alert that feeds TradersPost, tick
+"Notify in app" (and email). The alert text is the order itself, e.g.
+`{"ticker":"MNQ","action":"buy","orderType":"stop","stopPrice":27100,"quantity":1,"stopLoss":{"stopPrice":26886.25},"takeProfit":{"limitPrice":27741.25}}`
+→ buy 1 MNQ on a stop at 27100, stop loss 26886.25, target 27741.25.
+
+**Manual playbook (each trading day):**
+
+| Time (ET) | Alert / panel | You do |
+|---|---|---|
+| ~10:00 | entry alert (buy / sell, stop price, quantity, stop loss, take profit) | place ONE stop order at the stop price with a bracket (stop loss + take profit), same quantity per $400 of risk |
+| any time before the fill | `cancel` alert, or panel says "VOID: broke the other side first" | cancel the working order. No trade today. |
+| 15:00 | still not filled | cancel the order |
+| after the fill | — | leave the bracket alone; no moving stops |
+| 15:55 | `exit` alert | flatten anything still open |
+| no alert by 10:05 | panel says SKIP / no side | no trade today |
+
+**Notes:**
+- Same direction in every account, never opposite positions across accounts or firms (hedging is
+  banned at Apex).
+- Size each firm for its own drawdown: at 50K, $400 risk is about 20% of a $2,000 trailing drawdown.
+- Apex evaluations reportedly have a 30-day limit. The ORB passes only 1–2% of 30-day windows at
+  $400–500 (`research/apex_window_output.txt`). Expect most Apex evaluations to time out, not fail.
+  Check the time limit and TPT's test rules before buying more.
+- Hold off on the 15 extra Apex accounts until the first payout comes from the bot accounts.
+- Ask Apex / TPT once, in writing, that placing your own trades by hand from your own TradingView
+  alerts is fine (it should be: it is manual execution).
 
 ## 5. Messages to send
 
