@@ -1,7 +1,7 @@
-# Prediction-market scan, 2026-12-02 04:29 UTC
+# Prediction-market scan, 2026-12-02 12:39 UTC
 
 Read-only public data. Volumes are in each venue's units: USD for Polymarket, contracts for Kalshi, mana for Manifold (play money).
-Markets scanned: polymarket 7,583, kalshi 10,000, manifold 277. Activity filter: 24h volume ≥ 5,000.
+Markets scanned: polymarket 7,326, kalshi 10,000, manifold 314. Activity filter: 24h volume ≥ 5,000.
 
 ## Top 10 by 24h volume, per venue
 
@@ -9,46 +9,46 @@ Markets scanned: polymarket 7,583, kalshi 10,000, manifold 277. Activity filter:
 
 | Venue | Market | YES | Bid / Ask | 24h change | 24h volume | Closes |
 |---|---|---|---|---|---|---|
-| Kalshi | [Elena-Teodora Cadar wins Elena-Teodora Cadar](https://kalshi.com/markets/kxitfwmatch-26dec01gomcad) | 92.5% | 92.0% / 93.0% | — | 80,563 | 2026-12-15 |
-| Kalshi | [Carolina Gomez wins Carolina Gomez](https://kalshi.com/markets/kxitfwmatch-26dec01gomcad) | 8.0% | 7.0% / 9.0% | — | 29,788 | 2026-12-15 |
-| Kalshi | [Houston wins Houston](https://kalshi.com/markets/kxncaambgame-26dec05txsthou) | 86.0% | 85.0% / 87.0% | — | 6,138 | 2026-12-07 |
-| Kalshi | [Khaman Maluach: 10+ rebounds Khaman Maluach: 10+](https://kalshi.com/markets/kxnbareb-26dec01lacphx) | 5.0% | 0.0% / 84.0% | — | 3,895 | 2026-12-04 |
-| Kalshi | [Dallas wins by over 3.5 goals Dallas wins by over 3.5 goals](https://kalshi.com/markets/kxnhlspread-26dec01dalsea) | 20.5% | 20.0% / 21.0% | — | 3,657 | 2026-12-04 |
-| Kalshi | [Radu Albot wins Radu Albot](https://kalshi.com/markets/kxatpchallengermatch-26dec02alblog) | 46.5% | 46.0% / 47.0% | — | 2,673 | 2026-12-16 |
-| Kalshi | [Darius Garland: 30+ points Darius Garland: 30+](https://kalshi.com/markets/kxnbapts-26dec01lacphx) | 1.0% | 0.0% / 4.0% | — | 2,574 | 2026-12-04 |
-| Kalshi | [Dallas wins by over 4.5 goals Dallas wins by over 4.5 goals](https://kalshi.com/markets/kxnhlspread-26dec01dalsea) | 5.5% | 5.0% / 6.0% | — | 2,509 | 2026-12-04 |
-| Kalshi | [Full Game: Over 206.5 points scored Over 206.5 points](https://kalshi.com/markets/kxnbatotal-26dec02chabos) | 51.5% | 51.0% / 52.0% | — | 2,507 | 2026-12-05 |
-| Kalshi | [Justin Jefferson: 2+ touchdowns Justin Jefferson: 2+](https://kalshi.com/markets/kxnfltd-26dec06carmin) | 14.0% | 13.0% / 15.0% | — | 2,231 | 2026-12-08 |
+| Kalshi | [Detroit wins 1Q by over 2.5 points Detroit wins by over 2.5 points](https://kalshi.com/markets/kxnba1qspread-26dec02memdet) | 50.0% | 49.0% / 51.0% | — | 8,384 | 2026-12-05 |
+| Kalshi | [Denver Nuggets (Bryce) wins Denver Nuggets (Bryce)](https://kalshi.com/markets/kxebasketballgame-26dec020726brycjale) | 7.5% | 7.0% / 8.0% | — | 2,695 | 2026-12-16 |
+| Kalshi | [Trey Murphy III: 3+ threes Trey Murphy III: 3+](https://kalshi.com/markets/kxnba3pt-26dec02lalnop) | 41.5% | 41.0% / 42.0% | — | 2,426 | 2026-12-05 |
+| Kalshi | [Will it rain in Lexington on Dec 3, 2026? Lexington](https://kalshi.com/markets/kxrain-26dec03) | 8.5% | 8.0% / 9.0% | — | 2,092 | 2026-12-04 |
+| Kalshi | [Will it rain in Indianapolis on Dec 3, 2026? Indianapolis](https://kalshi.com/markets/kxrain-26dec03) | 38.0% | 37.0% / 39.0% | — | 1,370 | 2026-12-04 |
+| Kalshi | [Sarah Iliev wins Sarah Iliev](https://kalshi.com/markets/kxwtachallengermatch-26dec02ilizha) | 6.5% | 6.0% / 7.0% | — | 1,361 | 2026-12-16 |
+| Kalshi | [Will the temp in New York City be above 33.99° on Dec 2, 2026 at 8am EST? 34° or above](https://kalshi.com/markets/kxtempnychs-26dec0208) | 95.5% | 93.0% / 98.0% | — | 1,327 | 2026-12-02 |
+| Kalshi | [Cade Cunningham: 25+ points Cade Cunningham: 25+](https://kalshi.com/markets/kxnbaptsprot-26dec02memdet) | 12.5% | 9.0% / 16.0% | — | 1,288 | 2026-12-05 |
+| Kalshi | [Noah Clowney: 2+ threes Noah Clowney: 2+](https://kalshi.com/markets/kxnba3pt-26dec02bknokc) | 47.0% | 46.0% / 48.0% | — | 1,174 | 2026-12-05 |
+| Kalshi | [Will the temp in Miami be above 74.99° on Dec 2, 2026 at 8am EST? 75° or above](https://kalshi.com/markets/kxtempmiah-26dec0208) | 95.0% | 94.0% / 96.0% | — | 1,163 | 2026-12-02 |
 
 ### Manifold (play money)
 
 | Venue | Market | YES | Bid / Ask | 24h change | 24h volume | Closes |
 |---|---|---|---|---|---|---|
-| Manifold (play money) | [All Millennium Prize Problems solved before EOY?](https://manifold.markets/jim/all-millennium-prize-problems-solve-StuCLzyLzz) | 5.0% | — | — | 477,971 | 2026-12-31 |
-| Manifold (play money) | [Will Warren Buffet live to 100?](https://manifold.markets/JonathanRay/will-warren-buffet-live-to-100) | 1.0% | — | — | 112,009 | 2030-08-31 |
-| Manifold (play money) | [All Millennium Prize Problems solved before May 2027?](https://manifold.markets/Plant/all-millennium-prize-problems-solve) | 25.0% | — | — | 22,937 | 2027-04-30 |
-| Manifold (play money) | [Will Jake Paul and Logan Paul compete against one another in a boxing match before the end](https://manifold.markets/notrickspringfield/will-jake-paul-and-logan-paul-compe) | 3.0% | — | — | 21,620 | 2027-01-01 |
-| Manifold (play money) | [Will P vs NP be resolved by Nov 20, 2027?](https://manifold.markets/Bayesian/will-p-vs-np-be-resolved-by-nov-20) | 60.9% | — | — | 21,618 | 2027-11-19 |
-| Manifold (play money) | [AI beats Minecraft (RSG) in under 10 minutes before 2028?](https://manifold.markets/Bayesian/ai-beats-minecraft-rsg-in-under-10-z56AZNtIyL) | 84.5% | — | — | 13,371 | 2027-12-31 |
+| Manifold (play money) | [All Millennium Prize Problems solved before EOY?](https://manifold.markets/jim/all-millennium-prize-problems-solve-StuCLzyLzz) | 5.3% | — | — | 340,162 | 2026-12-31 |
+| Manifold (play money) | [Will Gukesh win at least one classical game against Sindarov in the 2026 World Chess Champ](https://manifold.markets/Therandom1234/will-gukesh-win-at-least-one-classi) | 43.1% | — | — | 27,076 | 2026-12-31 |
+| Manifold (play money) | [Will AI wipe out humanity by 2030? [resolves N/A in 2027]](https://manifold.markets/EliezerYudkowsky/will-ai-wipe-out-humanity-by-2030-r) | 32.5% | — | — | 22,052 | 2027-01-02 |
+| Manifold (play money) | [AI beats Minecraft (RSG) in under 10 minutes before 2028?](https://manifold.markets/Bayesian/ai-beats-minecraft-rsg-in-under-10-z56AZNtIyL) | 78.1% | — | — | 13,473 | 2027-12-31 |
 | Manifold (play money) | [Will Warren Buffett be alive through the end of 2035?](https://manifold.markets/AmmonLam/will-warren-buffett-be-alive-throug-8c061ca16ace) | 1.0% | — | — | 10,953 | 2036-01-01 |
-| Manifold (play money) | [Will BAAJA become law?](https://manifold.markets/MichaelLipman/will-baaja-become-law) | 98.9% | — | — | 10,051 | 2027-01-31 |
-| Manifold (play money) | [Will a second Nice Number be found by the end of March 2027?](https://manifold.markets/Sketchy/will-a-second-nice-number-be-found) | 19.7% | — | — | 9,774 | 2027-03-31 |
+| Manifold (play money) | [Will anyone solve my partner's depression before 2027? [M$1,000,000 bounty]](https://manifold.markets/IsaacKing/will-anyone-solve-my-partners-depre) | 7.2% | — | — | 10,619 | 2026-12-31 |
+| Manifold (play money) | [Will P vs NP be resolved by Nov 20, 2027?](https://manifold.markets/Bayesian/will-p-vs-np-be-resolved-by-nov-20) | 61.4% | — | — | 10,374 | 2027-11-19 |
+| Manifold (play money) | [Will a second Nice Number be found by the end of March 2027?](https://manifold.markets/Sketchy/will-a-second-nice-number-be-found) | 19.3% | — | — | 9,029 | 2027-03-31 |
 | Manifold (play money) | [Will Warren Buffett be alive through the end of 2040?](https://manifold.markets/AmmonLam/will-warren-buffett-be-alive-throug-66e29a83b0d8) | 1.0% | — | — | 8,828 | 2041-01-01 |
+| Manifold (play money) | [[RESOLVES JANUARY 31] Will the Senate majority leader and speaker of the house both be Dem](https://manifold.markets/MichaelBlume/resolves-january-31-will-the-senate) | 98.6% | — | — | 8,800 | 2027-01-31 |
 
 ### Polymarket
 
 | Venue | Market | YES | Bid / Ask | 24h change | 24h volume | Closes |
 |---|---|---|---|---|---|---|
-| Polymarket | [Will the Fed increase interest rates by 25 bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 93.5% | 93.4% / 93.5% | -1.8 pts | 1,947,444 | 2026-12-09 |
-| Polymarket | [Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 4.7% | 4.6% / 4.7% | +2.6 pts | 1,748,973 | 2026-12-09 |
-| Polymarket | [Will there be no change in Fed interest rates after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 1.7% | 1.6% / 1.7% | -0.8 pts | 1,634,695 | 2026-12-09 |
-| Polymarket | [Clippers vs. Suns](https://polymarket.com/event/nba-lac-phx-2026-12-01) | 99.5% | 99.0% / 100.0% | +67.0 pts | 1,124,561 | 2026-12-02 |
-| Polymarket | [Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 0.1% | 0.1% / 0.2% | — | 779,917 | 2026-12-09 |
-| Polymarket | [Timberwolves vs. Trail Blazers](https://polymarket.com/event/nba-min-por-2026-12-01) | 29.5% | 29.0% / 30.0% | -14.5 pts | 690,545 | 2026-12-02 |
-| Polymarket | [Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 0.1% | 0.1% / 0.2% | — | 561,666 | 2026-12-09 |
+| Polymarket | [Counter-Strike: Vitality vs G2 (BO3) - PGL Major Singapore Stage 3](https://polymarket.com/event/cs2-vit-g2-2026-12-01) | 0.1% | — | -75.4 pts | 2,142,365 | 2026-12-02 |
+| Polymarket | [Will the Fed increase interest rates by 25 bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 94.5% | 94.4% / 94.5% | -0.7 pts | 1,812,560 | 2026-12-09 |
+| Polymarket | [Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 4.2% | 4.1% / 4.2% | +1.4 pts | 1,463,045 | 2026-12-09 |
+| Polymarket | [Will there be no change in Fed interest rates after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 1.4% | 1.3% / 1.4% | -0.4 pts | 1,310,199 | 2026-12-09 |
+| Polymarket | [Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 0.1% | 0.1% / 0.2% | — | 1,193,725 | 2026-12-09 |
+| Polymarket | [Counter-Strike: Legacy vs Natus Vincere - Map 1 Winner](https://polymarket.com/event/cs2-lgc-navi-2026-12-02) | 0.1% | — | — | 866,528 | 2026-12-02 |
+| Polymarket | [Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?](https://polymarket.com/event/fed-decision-in-december-20260729232808632) | 0.1% | 0.1% / 0.2% | — | 767,615 | 2026-12-09 |
+| Polymarket | [Counter-Strike: FURIA vs NIP (BO3) - PGL Major Singapore Stage 3](https://polymarket.com/event/cs2-furia-nip-2026-12-02) | 78.5% | 78.0% / 79.0% | — | 643,205 | 2026-12-02 |
+| Polymarket | [Dota 2: Xtreme Gaming vs Team Nemesis - Game 1 Winner](https://polymarket.com/event/dota2-xtreme-nem-2026-12-02) | 0.1% | — | — | 627,049 | 2026-12-02 |
 | Polymarket | [Will Emmanuel Macron win the 2027 French presidential election?](https://polymarket.com/event/next-french-presidential-election) | 0.1% | — | — | 526,234 | 2027-04-19 |
-| Polymarket | [Jazz vs. Warriors](https://polymarket.com/event/nba-uta-gsw-2026-12-01) | 14.5% | 14.0% / 15.0% | -25.0 pts | 511,537 | 2026-12-02 |
-| Polymarket | [Counter-Strike: BetBoom Team vs Nemiga (BO3) - PGL Major Singapore Stage 3](https://polymarket.com/event/cs2-bb3-nemi1-2026-12-02) | 44.5% | 44.0% / 45.0% | — | 496,559 | 2026-12-02 |
 
 ## Big movers (24h change ≥ 10 points)
 
@@ -56,31 +56,31 @@ Markets still between 3% and 97%. A big move usually means news: find out what c
 
 | Venue | Market | YES | Bid / Ask | 24h change | 24h volume | Closes |
 |---|---|---|---|---|---|---|
-| Polymarket | [Will the highest temperature in Shanghai be 24°C on December 2?](https://polymarket.com/event/highest-temperature-in-shanghai-on-december-2-2026) | 96.4% | 94.7% / 98.0% | +85.9 pts | 6,518 | 2026-12-02 |
-| Polymarket | [Kim Jong Un visits China by December 31, 2026?](https://polymarket.com/event/kim-jong-un-visits-china-by) | 3.5% | 3.4% / 3.6% | -75.0 pts | 301,072 | 2027-01-01 |
-| Polymarket | [Will the highest temperature in Hong Kong be 27°C on December 2?](https://polymarket.com/event/highest-temperature-in-hong-kong-on-december-2-2026) | 94.5% | 94.0% / 95.0% | +70.5 pts | 5,831 | 2026-12-02 |
-| Polymarket | [Kim Jong Un visits China by January 31, 2027?](https://polymarket.com/event/kim-jong-un-visits-china-by) | 12.0% | 5.2% / 18.9% | -66.6 pts | 38,045 | 2027-02-01 |
-| Polymarket | [Clippers vs. Suns: O/U 203.5](https://polymarket.com/event/nba-lac-phx-2026-12-01) | 25.0% | 23.0% / 27.0% | -60.0 pts | 28,871 | 2026-12-02 |
-| Polymarket | [Duke Blue Devils vs. Florida Gators](https://polymarket.com/event/cbb-duke-fl-2026-12-01) | 83.5% | 83.0% / 84.0% | +44.0 pts | 33,510 | 2026-12-02 |
-| Polymarket | [Spread: Clippers (-3.5)](https://polymarket.com/event/nba-lac-phx-2026-12-01) | 65.0% | 31.0% / 99.0% | +41.0 pts | 19,498 | 2026-12-02 |
-| Polymarket | [Spread: Stars (-1.5)](https://polymarket.com/event/nhl-dal-sea-2026-12-01) | 77.5% | 77.0% / 78.0% | +39.0 pts | 8,809 | 2026-12-02 |
-| Polymarket | [Ballymena United vs. Larne FC: O/U 4.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 51.0% | 48.0% / 54.0% | +36.5 pts | 9,870 | 2026-12-01 |
-| Polymarket | [Will Elon Musk post 65-89 tweets from November 30 to December 2, 2026?](https://polymarket.com/event/elon-musk-of-tweets-november-30-december-2-2026) | 68.5% | 67.0% / 70.0% | +33.0 pts | 23,190 | 2026-12-02 |
-| Polymarket | [Stars vs. Kraken](https://polymarket.com/event/nhl-dal-sea-2026-12-01) | 94.5% | 94.4% / 94.5% | +33.0 pts | 53,123 | 2026-12-02 |
-| Polymarket | [Ballymena United vs. Larne FC: O/U 0.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 51.5% | 51.0% / 52.0% | -32.5 pts | 9,404 | 2026-12-01 |
-| Polymarket | [Spread: Clippers (-5.5)](https://polymarket.com/event/nba-lac-phx-2026-12-01) | 49.5% | 2.0% / 97.0% | +31.0 pts | 9,926 | 2026-12-02 |
-| Polymarket | [Spread: Warriors (-4.5)](https://polymarket.com/event/nba-uta-gsw-2026-12-01) | 75.5% | 75.0% / 76.0% | +29.0 pts | 101,876 | 2026-12-02 |
-| Polymarket | [Will the price of Ethereum be above $1,700 on December 2?](https://polymarket.com/event/ethereum-above-on-december-2-2026) | 21.5% | 21.0% / 22.0% | -28.5 pts | 33,725 | 2026-12-02 |
-| Polymarket | [Spread: Warriors (-5.5)](https://polymarket.com/event/nba-uta-gsw-2026-12-01) | 71.5% | 71.0% / 72.0% | +28.0 pts | 8,663 | 2026-12-02 |
-| Polymarket | [Spread: Warriors (-6.5)](https://polymarket.com/event/nba-uta-gsw-2026-12-01) | 67.5% | 67.0% / 68.0% | +27.0 pts | 15,537 | 2026-12-02 |
-| Polymarket | [Spread: Warriors (-3.5)](https://polymarket.com/event/nba-uta-gsw-2026-12-01) | 78.0% | 77.0% / 79.0% | +26.5 pts | 21,277 | 2026-12-02 |
-| Polymarket | [Counter-Strike: Iowa Stormboar vs Detonate (BO3) - CROSSFIRE Playoffs](https://polymarket.com/event/cs2-iowast-dtn1-2026-11-30) | 37.5% | 35.0% / 40.0% | -26.5 pts | 11,513 | 2026-12-02 |
-| Polymarket | [Jazz vs. Warriors](https://polymarket.com/event/nba-uta-gsw-2026-12-01) | 14.5% | 14.0% / 15.0% | -25.0 pts | 511,537 | 2026-12-02 |
-| Polymarket | [Spread: Warriors (-1.5)](https://polymarket.com/event/nba-uta-gsw-2026-12-01) | 83.5% | 83.0% / 84.0% | +25.0 pts | 5,105 | 2026-12-02 |
-| Polymarket | [Ballymena United vs. Larne FC: O/U 1.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 51.5% | 50.0% / 53.0% | -25.0 pts | 16,883 | 2026-12-01 |
-| Polymarket | [Will Dejan Šoškić be the next Prime Minister of Serbia?](https://polymarket.com/event/next-prime-minister-of-serbia-20260629223938642) | 11.8% | 10.6% / 12.9% | -24.1 pts | 32,970 | 2028-07-01 |
-| Polymarket | [Golden Knights vs. Kings](https://polymarket.com/event/nhl-las-lak-2026-12-01) | 30.5% | 30.0% / 31.0% | -24.0 pts | 318,581 | 2026-12-02 |
-| Polymarket | [Ballymena United vs. Larne FC: O/U 3.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 49.0% | 48.0% / 50.0% | +19.5 pts | 5,083 | 2026-12-01 |
+| Polymarket | [Will FK Neftchi Fargona win on 2026-12-02?](https://polymarket.com/event/uzb1-mas-nef-2026-12-02) | 5.0% | 4.0% / 6.0% | -76.5 pts | 9,971 | 2026-12-02 |
+| Polymarket | [Valorant: DetonatioN FocusMe vs Murash (BO3) - VCT Pacific Kickoff: Japan - Qualifier Play](https://polymarket.com/event/val-dfm1-mrg-2026-12-02) | 3.0% | 1.0% / 5.0% | -67.5 pts | 27,085 | 2026-12-02 |
+| Polymarket | [Will PFK Mash AL Mubarek win on 2026-12-02?](https://polymarket.com/event/uzb1-mas-nef-2026-12-02) | 70.5% | 70.0% / 71.0% | +65.0 pts | 9,684 | 2026-12-02 |
+| Polymarket | [Valorant: Dplus vs 30 Attack (BO3) - VCT Pacific Kickoff: Korea Closed Qualifier Playoffs](https://polymarket.com/event/val-dk-30atta-2026-12-02) | 14.0% | 7.0% / 21.0% | -55.0 pts | 9,542 | 2026-12-02 |
+| Polymarket | [Counter-Strike: Inner Circle Esports vs Nexus - Map 2 Winner](https://polymarket.com/event/cs2-ice-nxs1-2026-12-02) | 12.0% | 11.0% / 13.0% | -49.5 pts | 12,475 | 2026-12-02 |
+| Polymarket | [Ballymena United vs. Larne FC: O/U 0.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 51.0% | 50.0% / 52.0% | -44.5 pts | 9,404 | 2026-12-01 |
+| Polymarket | [Kim Jong Un visits China by January 31, 2027?](https://polymarket.com/event/kim-jong-un-visits-china-by) | 9.9% | 6.0% / 13.8% | -42.0 pts | 24,171 | 2027-02-01 |
+| Polymarket | [Will the price of Ethereum be between $1,600 and $1,700 on December 2?](https://polymarket.com/event/ethereum-price-on-december-2-2026) | 72.0% | 71.0% / 73.0% | +35.5 pts | 8,542 | 2026-12-02 |
+| Polymarket | [Kim Jong Un visits China by December 31, 2026?](https://polymarket.com/event/kim-jong-un-visits-china-by) | 3.4% | 3.3% / 3.5% | -35.4 pts | 193,572 | 2027-01-01 |
+| Polymarket | [Will the price of Ethereum be above $1,700 on December 2?](https://polymarket.com/event/ethereum-above-on-december-2-2026) | 26.5% | 26.0% / 27.0% | -34.0 pts | 44,211 | 2026-12-02 |
+| Polymarket | [Ballymena United vs. Larne FC: O/U 4.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 49.5% | 48.0% / 51.0% | +34.0 pts | 9,870 | 2026-12-01 |
+| Polymarket | [Will the highest temperature in Paris be 9°C on December 2?](https://polymarket.com/event/highest-temperature-in-paris-on-december-2-2026) | 60.0% | 57.0% / 63.0% | +33.0 pts | 8,740 | 2026-12-02 |
+| Polymarket | [Will Bitcoin reach $62,000 November 30-December 6?](https://polymarket.com/event/what-price-will-bitcoin-hit-november-30-december-6-2026) | 50.5% | 50.0% / 51.0% | -32.0 pts | 23,090 | 2026-12-07 |
+| Polymarket | [Will the price of Bitcoin be above $62,000 on December 2?](https://polymarket.com/event/bitcoin-above-on-december-2-2026) | 4.4% | 4.1% / 4.7% | -29.1 pts | 74,562 | 2026-12-02 |
+| Polymarket | [Will Jensen Huang say "Spy" or "Affair" during his Senate hearing?](https://polymarket.com/event/what-will-jensen-huang-say-during-his-senate-hearing) | 85.5% | 85.0% / 86.0% | +29.0 pts | 5,026 | 2026-12-04 |
+| Polymarket | [Bitcoin Up or Down on December 2?](https://polymarket.com/event/btc-updown-1d-1796144400) | 21.5% | 21.0% / 22.0% | -28.0 pts | 41,360 | 2026-12-02 |
+| Polymarket | [Ballymena United vs. Larne FC: O/U 1.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 51.0% | 50.0% / 52.0% | -27.5 pts | 16,883 | 2026-12-01 |
+| Polymarket | [Will the price of Bitcoin be above $60,000 on December 2?](https://polymarket.com/event/bitcoin-above-on-december-2-2026) | 50.5% | 50.0% / 51.0% | -25.0 pts | 39,416 | 2026-12-02 |
+| Polymarket | [Will Bitcoin reach $64,000 November 30-December 6?](https://polymarket.com/event/what-price-will-bitcoin-hit-november-30-december-6-2026) | 18.5% | 18.0% / 19.0% | -25.0 pts | 24,897 | 2026-12-07 |
+| Polymarket | [Will the price of Bitcoin be between $58,000 and $60,000 on December 2?](https://polymarket.com/event/bitcoin-price-on-december-2-2026) | 44.0% | 43.0% / 45.0% | +25.0 pts | 12,508 | 2026-12-02 |
+| Polymarket | [Will the 5-year Treasury yield hit 5.10% before 2027?](https://polymarket.com/event/how-high-will-5-year-treasury-yield-go-before-2027) | 32.8% | 28.9% / 36.7% | +23.1 pts | 10,138 | 2026-12-31 |
+| Polymarket | [Will the price of Bitcoin be between $62,000 and $64,000 on December 2?](https://polymarket.com/event/bitcoin-price-on-december-2-2026) | 3.3% | 2.7% / 3.9% | -22.7 pts | 11,368 | 2026-12-02 |
+| Polymarket | [Will the highest temperature in Tokyo be 21°C on December 3?](https://polymarket.com/event/highest-temperature-in-tokyo-on-december-3-2026) | 17.0% | 16.0% / 18.0% | -22.0 pts | 5,179 | 2026-12-03 |
+| Polymarket | [Will the price of Bitcoin be above $60,000 on December 3?](https://polymarket.com/event/bitcoin-above-on-december-3-2026) | 49.5% | 49.0% / 50.0% | -21.0 pts | 5,991 | 2026-12-03 |
+| Polymarket | [Will Ethereum reach $1,800 November 30-December 6?](https://polymarket.com/event/what-price-will-ethereum-hit-november-30-december-6-2026) | 24.5% | 24.0% / 25.0% | -21.0 pts | 12,468 | 2026-12-07 |
 
 ## YES + NO prices off $1.00 by 3 cents or more (Polymarket binaries)
 
@@ -94,16 +94,13 @@ Crossing a wide spread costs the spread up front. Use limit orders, or skip thes
 
 | Venue | Market | YES | Bid / Ask | 24h change | 24h volume | Closes | Spread |
 |---|---|---|---|---|---|---|---|
-| Polymarket | [Spread: Clippers (-5.5)](https://polymarket.com/event/nba-lac-phx-2026-12-01) | 49.5% | 2.0% / 97.0% | +31.0 pts | 9,926 | 2026-12-02 | 95.0 cents |
-| Polymarket | [1Q Spread: Trail Blazers (-0.5)](https://polymarket.com/event/nba-min-por-2026-12-01) | 60.5% | 22.0% / 99.0% | — | 5,086 | 2026-12-02 | 77.0 cents |
-| Polymarket | [Spread: Clippers (-3.5)](https://polymarket.com/event/nba-lac-phx-2026-12-01) | 65.0% | 31.0% / 99.0% | +41.0 pts | 19,498 | 2026-12-02 | 68.0 cents |
-| Polymarket | [Hawaii Rainbow Warriors vs. San Diego Toreros: O/U 140.5](https://polymarket.com/event/cbb-hawaii-sd-2026-12-01) | 54.5% | 24.0% / 85.0% | +1.5 pts | 7,030 | 2026-12-02 | 61.0 cents |
-| Polymarket | [Spread: Clippers (-9.5)](https://polymarket.com/event/nba-lac-phx-2026-12-01) | 20.0% | 5.0% / 35.0% | +9.0 pts | 5,224 | 2026-12-02 | 30.0 cents |
-| Polymarket | [Kim Jong Un visits China by January 31, 2027?](https://polymarket.com/event/kim-jong-un-visits-china-by) | 12.0% | 5.2% / 18.9% | -66.6 pts | 38,045 | 2027-02-01 | 13.7 cents |
-| Polymarket | [Will the highest temperature in Tokyo be 16°C on December 2?](https://polymarket.com/event/highest-temperature-in-tokyo-on-december-2-2026) | 28.3% | 22.2% / 34.5% | +15.3 pts | 8,894 | 2026-12-02 | 12.3 cents |
-| Polymarket | [Map 1 Rounds Handicap: Team Falcons (-3.5) vs 100 Thieves (+3.5)](https://polymarket.com/event/cs2-fal2-100t-2026-12-02) | 78.5% | 73.0% / 84.0% | — | 8,290 | 2026-12-02 | 11.0 cents |
-| Polymarket | [Spread: Larne FC (-1.5)](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 50.5% | 47.0% / 54.0% | +18.0 pts | 6,119 | 2026-12-01 | 7.0 cents |
-| Polymarket | [Will the highest temperature in Tokyo be 17°C on December 2?](https://polymarket.com/event/highest-temperature-in-tokyo-on-december-2-2026) | 59.5% | 56.0% / 63.0% | +19.0 pts | 8,773 | 2026-12-02 | 7.0 cents |
-| Polymarket | [Ballymena United vs. Larne FC: O/U 4.5](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 51.0% | 48.0% / 54.0% | +36.5 pts | 9,870 | 2026-12-01 | 6.0 cents |
-| Polymarket | [Spread: San Diego Toreros (-5.5)](https://polymarket.com/event/cbb-hawaii-sd-2026-12-01) | 23.0% | 20.0% / 26.0% | — | 5,290 | 2026-12-02 | 6.0 cents |
-| Polymarket | [Counter-Strike: Iowa Stormboar vs Detonate (BO3) - CROSSFIRE Playoffs](https://polymarket.com/event/cs2-iowast-dtn1-2026-11-30) | 37.5% | 35.0% / 40.0% | -26.5 pts | 11,513 | 2026-12-02 | 5.0 cents |
+| Polymarket | [PFK Mash AL Mubarek vs. FK Neftchi Fargona: O/U 1.5](https://polymarket.com/event/uzb1-mas-nef-2026-12-02-more-markets) | 71.5% | 43.0% / 100.0% | — | 19,249 | 2026-12-02 | 57.0 cents |
+| Polymarket | [Valorant: Dplus vs 30 Attack (BO3) - VCT Pacific Kickoff: Korea Closed Qualifier Playoffs](https://polymarket.com/event/val-dk-30atta-2026-12-02) | 14.0% | 7.0% / 21.0% | -55.0 pts | 9,542 | 2026-12-02 | 14.0 cents |
+| Polymarket | [Will the 5-year Treasury yield hit 5.15% before 2027?](https://polymarket.com/event/how-high-will-5-year-treasury-yield-go-before-2027) | 20.9% | 16.4% / 25.4% | +12.6 pts | 5,568 | 2027-01-01 | 9.0 cents |
+| Polymarket | [Kim Jong Un visits China by January 31, 2027?](https://polymarket.com/event/kim-jong-un-visits-china-by) | 9.9% | 6.0% / 13.8% | -42.0 pts | 24,171 | 2027-02-01 | 7.8 cents |
+| Polymarket | [Will the 5-year Treasury yield hit 5.10% before 2027?](https://polymarket.com/event/how-high-will-5-year-treasury-yield-go-before-2027) | 32.8% | 28.9% / 36.7% | +23.1 pts | 10,138 | 2026-12-31 | 7.8 cents |
+| Polymarket | [Ink FDV above $100M one day after launch?](https://polymarket.com/event/ink-fdv-above-one-day-after-launch) | 13.9% | 10.4% / 17.3% | +8.3 pts | 9,965 | 2027-01-01 | 6.9 cents |
+| Polymarket | [Will the highest temperature in Paris be 9°C on December 2?](https://polymarket.com/event/highest-temperature-in-paris-on-december-2-2026) | 60.0% | 57.0% / 63.0% | +33.0 pts | 8,740 | 2026-12-02 | 6.0 cents |
+| Polymarket | [Will Jensen Huang rank in Google’s Top 5 Most Searched People of 2026?](https://polymarket.com/event/top-5-most-searched-people-on-google-2026) | 59.0% | 56.0% / 62.0% | -2.0 pts | 10,514 | 2027-01-01 | 6.0 cents |
+| Polymarket | [Ink FDV above $250M one day after launch?](https://polymarket.com/event/ink-fdv-above-one-day-after-launch) | 14.7% | 12.1% / 17.3% | +11.9 pts | 18,038 | 2027-01-01 | 5.2 cents |
+| Polymarket | [Spread: Larne FC (-1.5)](https://polymarket.com/event/nirl1-bal-lar-2026-12-01-more-markets) | 50.5% | 48.0% / 53.0% | +14.5 pts | 6,124 | 2026-12-01 | 5.0 cents |
