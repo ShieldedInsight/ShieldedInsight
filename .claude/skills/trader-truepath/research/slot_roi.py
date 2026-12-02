@@ -8,7 +8,10 @@ import statistics, sys
 import orb15 as O
 
 FEE = 80.0
-P = dict(target=3000, dd=2000, cons=0.40, cap=2500, win_day=150)
+import os
+FIRM = os.environ.get("FIRM", "tradeify")
+P = {"tradeify": dict(target=3000, dd=2000, cons=0.40, cap=2500, win_day=150, split=1.0),
+     "lucid": dict(target=3000, dd=2000, cons=0.50, cap=2000, win_day=150, split=0.9)}[FIRM]
 
 def daily_pnl(tr, days, risk):
     tm = {t["date"]: t for t in tr}
@@ -38,13 +41,13 @@ def run_slot(daily, s):
             if bal + pnl <= floor: break
             bal += pnl; wins += pnl >= P["win_day"]; peak = max(peak, bal); floor = min(peak - P["dd"], 0.0)
             if wins >= 5 and bal > 0 and min(0.5 * bal, P["cap"]) >= 250:
-                amt = min(0.5 * bal, P["cap"]); bal -= amt; wins = 0; peak = max(peak - amt, bal); ev.append((d, amt))
+                amt = min(0.5 * bal, P["cap"]); bal -= amt; wins = 0; peak = max(peak - amt, bal); ev.append((d, amt * P["split"]))
     return ev
 
 tr, days = O.trades(O.load(sys.argv[1]))
 for start_year in (2018, 2022):
     dd = [d for d in days if d.year >= start_year]
-    print(f"\n5 staggered slots from {start_year} · fee ${FEE:.0f} per evaluation")
+    print(f"\n{FIRM} · 5 staggered slots from {start_year} · fee ${FEE:.0f} per evaluation")
     for risk in (300, 400, 500):
         daily = daily_pnl(tr, dd, risk)
         evs = [e for k in range(5) for e in run_slot(daily, 10 * k)]
