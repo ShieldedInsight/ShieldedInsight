@@ -1,0 +1,23 @@
+MNQ order-flow lab 2 · DESIGN 2020-01-02 – 2025-07-09 · CHECK 2025-07-10 – 2026-11-24 · 14 configs
+  O1 side=candle+overnight · 3.0R       491 tr · win  52% · avg +0.123R ·  +30.41 $/ct · PF 1.36 · t +2.72 · years + 6/6
+  O1 side=candle+overnight · 1.5R       491 tr · win  53% · avg +0.109R ·  +29.06 $/ct · PF 1.35 · t +2.69 · years + 6/6
+  O1 side=overnight · 3.0R              645 tr · win  50% · avg +0.129R ·  +25.70 $/ct · PF 1.30 · t +2.64 · years + 6/6
+  O1 side=overnight · 1.5R              645 tr · win  52% · avg +0.105R ·  +22.35 $/ct · PF 1.27 · t +2.43 · years + 6/6
+  O3 flow trend day z1.5 · 1.0R         127 tr · win  61% · avg +0.179R ·  +29.49 $/ct · PF 1.53 · t +2.04 · years + 4/6
+  O3 flow trend day z1.5 · 1.5R         127 tr · win  54% · avg +0.171R ·  +33.59 $/ct · PF 1.55 · t +2.02 · years + 5/6
+  O3 flow trend day z1.0 · 1.0R         241 tr · win  58% · avg +0.099R ·  +16.13 $/ct · PF 1.27 · t +1.60 · years + 5/6
+  O3 flow trend day z1.0 · 1.5R         241 tr · win  51% · avg +0.075R ·  +16.09 $/ct · PF 1.25 · t +1.42 · years + 4/6
+  O5 late continuation · EOD            598 tr · win  52% · avg +0.101R ·   +7.93 $/ct · PF 1.18 · t +1.38 · years + 5/6
+  O5 late continuation · 1R             598 tr · win  55% · avg +0.049R ·   +4.06 $/ct · PF 1.09 · t +0.84 · years + 5/6
+  O4 band exhaustion · vwap             754 tr · win  14% · avg -0.349R ·   -2.64 $/ct · PF 0.87 · t -1.14 · years + 1/6
+  O2 delta divergence · vwap           1158 tr · win  22% · avg -0.197R ·   -2.70 $/ct · PF 0.89 · t -1.39 · years + 2/6
+  O4 band exhaustion · 1sd              754 tr · win  20% · avg -0.288R ·   -3.57 $/ct · PF 0.80 · t -2.05 · years + 1/6
+  O2 delta divergence · 1.5R           1161 tr · win  37% · avg -0.360R ·   -3.88 $/ct · PF 0.82 · t -2.53 · years + 1/6
+
+SHORTLIST (top 3 by design t, PF > 1, 4+ of 6 years positive) → CHECK, looked at once:
+  O1 side=candle+overnight · 3.0R      design  491 tr · win  52% · avg +0.123R ·  +30.41 $/ct · PF 1.36 · t +2.72
+                                       check   128 tr · win  54% · avg +0.044R ·  +20.67 $/ct · PF 1.16 · t +0.68
+  O1 side=candle+overnight · 1.5R      design  491 tr · win  53% · avg +0.109R ·  +29.06 $/ct · PF 1.35 · t +2.69
+                                       check   128 tr · win  55% · avg +0.063R ·  +25.00 $/ct · PF 1.20 · t +0.84
+  O1 side=overnight · 3.0R             design  645 tr · win  50% · avg +0.129R ·  +25.70 $/ct · PF 1.30 · t +2.64
+                                       check   163 tr · win  54% · avg +0.009R ·  +14.67 $/ct · PF 1.12 · t +0.58

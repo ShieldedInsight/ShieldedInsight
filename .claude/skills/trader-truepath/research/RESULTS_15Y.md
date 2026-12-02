@@ -60,3 +60,36 @@ Goal tested: frequent Tradeify Select 50K payouts (5 winning days of $250+). 45 
     t ≈ 0.
 - **Warning:** the ORB's edge has been about break-even for the last ~16 months. Go live small, and
   let the forward test and the 60-trade pause rule decide.
+
+## Risk scaling (Dec 2) · `scale_sim.py`
+
+5 Tradeify slots, $80 per evaluation, 15-year MNQ ORB trades. Policies fixed before running:
+
+| Policy | Net 2018–26 | Net 2022–26 | 2-year MC median | Chance of a loss (2 yr) |
+|---|---|---|---|---|
+| P0 fixed $400 | **+$47,966** | +$21,882 | +$5,642 | 27% |
+| P1 +$100 per $1K profit (cap $1K) | +$28,243 | **+$25,893** | **+$6,344** | 25% |
+| P4 funded-only step | +$40,228 | +$14,404 | +$5,002 | 29% |
+| P5 step + step-down | +$16,873 | +$14,538 | +$536 | 46% |
+| P2 / P3 20–25% of room to the floor | −$1,600 / +$5,809 | −$880 / +$7,306 | −$400 | 63–69% |
+
+- Scaling risk inside a prop account does not help: no policy beats fixed $400 in both periods.
+- The trailing floor follows profit and payouts remove the cushion, so bigger size mostly gives back
+  more.
+- **Scale by adding accounts after payouts, not by risk per trade.**
+
+## Order-flow lab 2 (Dec 2) · `orderflow_lab2.py` (14 configs, design → check)
+
+- O1, ORB only when the 09:00–10:00 candle AND the overnight net delta (18:00 → 09:00) agree:
+
+  | Target | Design: trades · win · PF · years + | Check: trades · win · PF |
+  |---|---|---|
+  | 3R | 491 · 52% · 1.36 · 6/6 | 128 · 54% · 1.16 |
+  | 1.5R | 491 · 53% · 1.35 · 6/6 | 128 · **55%** · **1.20** (+$25/contract) |
+
+  The plain ORB was 0.97–1.02 in the same check window. Promising, but only 128 check trades
+  (t 0.8).
+- O3, flow trend day: VWAP pullback when the 09:30–11:00 delta z ≥ 1.5. Design 127 trades, win 61% at
+  1R, PF 1.53. Outside the shortlist, so not yet checked: forward-shadow candidate.
+- O2 delta divergence fades and O4 band-exhaustion fades lose (PF 0.80–0.89).
+- Late-day continuation is weak (1.09–1.18).

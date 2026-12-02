@@ -1,0 +1,24 @@
+
+HISTORY · 5 Tradeify slots from 2018-01-02 · net of $80 fees
+  P0 fixed $400         evals  49 · payouts 100 · net   +47,966   18:   -720 19:   -800 20:+13,195 21:   +983 22:+19,491 23: +7,901 24: -1,200 25: +4,834 26: +4,282
+  P1 step +$100/$1K     evals  80 · payouts  60 · net   +28,243   18: -1,200 19:   -800 20: +6,763 21: -1,200 22:+16,563 23: +3,685 24: -1,200 25: +3,369 26: +2,263
+  P2 room 20%           evals  20 · payouts   0 · net    -1,600   18:   -400 19:     +0 20:     +0 21:   -400 22:     +0 23:   -800 24:     +0 25:     +0 26:     +0
+  P3 room 25%           evals  34 · payouts  20 · net    +5,809   18:   -720 19:   -400 20:   +888 21:   -400 22:     +0 23:   -800 24: +1,948 25: +1,404 26: +3,890
+  P4 funded-only step   evals  54 · payouts  80 · net   +40,228   18:   -720 19:   -800 20:+12,731 21:   -800 22:+21,329 23: +5,387 24: -1,200 25: +1,684 26: +2,617
+  P5 step + step-down   evals  66 · payouts  40 · net   +16,873   18: -1,600 19:   -880 20: +6,763 21:   -800 22:     +0 23:   -400 24:   -800 25:+11,321 26: +3,269
+
+HISTORY · 5 Tradeify slots from 2022-01-03 · net of $80 fees
+  P0 fixed $400         evals  30 · payouts  57 · net   +21,882   22: +6,157 23: +7,809 24: -1,200 25: +4,834 26: +4,282
+  P1 step +$100/$1K     evals  36 · payouts  49 · net   +25,893   22:+17,041 23: +4,421 24: -1,200 25: +3,369 26: +2,263
+  P2 room 20%           evals  11 · payouts   0 · net      -880   22:   -400 23:   -480 24:     +0 25:     +0 26:     +0
+  P3 room 25%           evals  14 · payouts  17 · net    +7,306   22: +2,233 23:   -720 24: +1,558 25: +1,123 26: +3,112
+  P4 funded-only step   evals  30 · payouts  40 · net   +14,404   22: +6,322 23: +4,981 24: -1,200 25: +1,684 26: +2,617
+  P5 step + step-down   evals  22 · payouts  30 · net   +14,538   22: +4,227 23:   -560 24:   -800 25: +9,057 26: +2,615
+
+MONTE CARLO · 2-year futures (1,000, 20-day blocks of 2018-2026) · 5 Tradeify slots
+  P0 fixed $400         worst 10%   -1,520 · median   +5,642 · best 10%  +27,495 · losing  27%
+  P1 step +$100/$1K     worst 10%   -1,680 · median   +6,344 · best 10%  +30,369 · losing  25%
+  P2 room 20%           worst 10%   -1,120 · median     -400 · best 10%   +6,226 · losing  69%
+  P3 room 25%           worst 10%   -1,200 · median     -400 · best 10%   +8,759 · losing  63%
+  P4 funded-only step   worst 10%   -1,600 · median   +5,002 · best 10%  +28,384 · losing  29%
+  P5 step + step-down   worst 10%   -1,840 · median     +536 · best 10%  +15,598 · losing  46%
