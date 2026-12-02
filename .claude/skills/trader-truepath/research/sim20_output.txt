@@ -1,0 +1,26 @@
+
+HISTORY · 20 accounts from 2018-01-02 to 2026-11-24 · $400 risk · $80 per evaluation
+  firm      evals     fees payouts    paid $       net   net by year
+  Tradeify     49    3,920     100    51,886   +47,966   18:   -720 19:   -800 20:+13,195 21:   +983 22:+19,491 23: +7,901 24: -1,200 25: +4,834 26: +4,282
+  Lucid        49    3,920     101    47,209   +43,289   18:   -720 19:   -288 20:+11,876 21:   +845 22:+17,542 23: +7,071 24: -1,200 25: +4,351 26: +3,813
+  Apex        524   41,920       0         0   -41,920   18: -4,480 19: -4,800 20: -4,800 21: -4,800 22: -4,720 23: -4,480 24: -4,640 25: -4,800 26: -4,400
+  TPT          49    3,920      91    38,830   +34,910   18:   -720 19:   -504 20: +9,884 21:   -400 22:+15,147 23: +5,956 24: -1,200 25: +3,575 26: +3,172
+  ALL 20      671   53,680     292   137,924   +84,244   18: -6,640 19: -6,392 20:+30,155 21: -3,372 22:+47,460 23:+16,447 24: -8,240 25: +7,959 26: +6,867
+  ROI on fees: +157% · payouts per month (all 20): 2.8
+
+HISTORY · 20 accounts from 2022-01-03 to 2026-11-24 · $400 risk · $80 per evaluation
+  firm      evals     fees payouts    paid $       net   net by year
+  Tradeify     30    2,400      57    24,282   +21,882   22: +6,157 23: +7,809 24: -1,200 25: +4,834 26: +4,282
+  Lucid        30    2,400      57    21,804   +19,404   22: +5,504 23: +6,936 24: -1,200 25: +4,351 26: +3,813
+  Apex        283   22,640       0         0   -22,640   22: -4,480 23: -4,800 24: -4,320 25: -4,800 26: -4,240
+  TPT          30    2,400      57    18,256   +15,856   22: +4,596 23: +5,713 24: -1,200 25: +3,575 26: +3,172
+  ALL 20      373   29,840     171    64,341   +34,501   22:+11,777 23:+15,658 24: -7,920 25: +7,959 26: +7,027
+  ROI on fees: +116% · payouts per month (all 20): 2.9
+
+MONTE CARLO · 2,000 one-year futures (20-day blocks of 2018-2026), all 20 accounts, net of $80 fees
+  net for the year: worst 10% -8,000 · median -5,680 · best 10% +20,721 · chance of a losing year 70%
+  payouts in the year: median 0 · months (of 12) with at least one payout: median 0 (worst 10%: 0)
+    Tradeify  median     -400 · worst 10%   -1,200 · best 10%   +9,658 · losing year 58%
+    Lucid     median     -400 · worst 10%   -1,200 · best 10%   +8,543 · losing year 60%
+    Apex      median   -4,480 · worst 10%   -4,560 · best 10%   -4,480 · losing year 99%
+    TPT       median     -400 · worst 10%   -1,200 · best 10%   +6,687 · losing year 63%

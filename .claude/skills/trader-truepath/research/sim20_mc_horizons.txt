@@ -1,0 +1,6 @@
+Tradeify+Lucid+Apex+TPT    1 yr: net worst 10%   -8,080 · median   -5,680 · best 10%  +16,280 · losing  71% · payouts median 0
+Tradeify+Lucid+Apex+TPT    2 yr: net worst 10%  -13,600 · median   +7,278 · best 10%  +63,767 · losing  42% · payouts median 44
+Tradeify+Lucid+Apex+TPT    3 yr: net worst 10%  -15,958 · median  +21,258 · best 10%  +96,839 · losing  29% · payouts median 78
+Tradeify+Lucid+TPT         1 yr: net worst 10%   -3,600 · median   -1,200 · best 10%  +20,330 · losing  58% · payouts median 0
+Tradeify+Lucid+TPT         2 yr: net worst 10%   -4,240 · median  +16,329 · best 10%  +71,450 · losing  25% · payouts median 44
+Tradeify+Lucid+TPT         3 yr: net worst 10%   -1,886 · median  +34,926 · best 10% +108,856 · losing  13% · payouts median 78
