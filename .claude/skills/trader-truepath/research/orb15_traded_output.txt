@@ -1,0 +1,26 @@
+
+Trades the account can actually take at $400 risk (1+ contract after the half-size rule) vs all days
+  IS 2010-2021: taken 2027 tr · PF 1.01 · $  +0.15/ct · t +0.08  |  skipped days   72 tr · PF 0.98 · $  -2.74/ct · t -0.08
+  OOS 2022-2026: taken  510 tr · PF 1.24 · $ +20.42/ct · t +1.99  |  skipped days  392 tr · PF 1.24 · $ +31.23/ct · t +1.58
+    2018: taken  179 tr · PF 1.04 · $  +1.66/ct · t +0.19 | skipped 2
+    2019: taken  184 tr · PF 1.08 · $  +2.44/ct · t +0.42 | skipped 1
+    2020: taken  133 tr · PF 1.31 · $ +18.32/ct · t +1.23 | skipped   41 tr · PF 0.78 · $ -31.88/ct · t -0.66
+    2021: taken  157 tr · PF 1.18 · $ +12.22/ct · t +0.85 | skipped   28 tr · PF 1.51 · $ +37.90/ct · t +0.88
+    2022: taken   89 tr · PF 1.50 · $ +51.28/ct · t +1.63 | skipped   92 tr · PF 1.35 · $ +39.43/ct · t +1.12
+    2023: taken  156 tr · PF 1.32 · $ +21.99/ct · t +1.45 | skipped   33 tr · PF 0.82 · $ -17.34/ct · t -0.48
+    2024: taken  126 tr · PF 1.18 · $ +15.04/ct · t +0.75 | skipped   50 tr · PF 1.36 · $ +33.87/ct · t +0.84
+    2025: taken   95 tr · PF 1.26 · $ +20.34/ct · t +0.95 | skipped   97 tr · PF 1.47 · $ +61.39/ct · t +1.32
+    2026: taken   44 tr · PF 0.77 · $ -32.02/ct · t -0.76 | skipped  120 tr · PF 1.08 · $ +12.81/ct · t +0.32
+
+Trades the account can actually take at $900 risk (1+ contract after the half-size rule) vs all days
+  IS 2010-2021: taken 2095 tr · PF 1.00 · $  +0.11/ct · t +0.05  |  skipped days    4 tr · PF 0.75 · $ -30.10/ct · t -0.20
+  OOS 2022-2026: taken  840 tr · PF 1.24 · $ +23.81/ct · t +2.45  |  skipped days   62 tr · PF 1.23 · $ +42.83/ct · t +0.58
+    2018: taken  180 tr · PF 1.04 · $  +1.78/ct · t +0.20 | skipped 1
+    2019: taken  185 tr · PF 1.07 · $  +2.06/ct · t +0.36 | skipped 0
+    2020: taken  172 tr · PF 1.11 · $  +8.52/ct · t +0.53 | skipped 2
+    2021: taken  184 tr · PF 1.22 · $ +15.52/ct · t +1.12 | skipped 1
+    2022: taken  175 tr · PF 1.38 · $ +40.56/ct · t +1.77 | skipped    6 tr · PF 2.16 · $+182.07/ct · t +0.67
+    2023: taken  189 tr · PF 1.20 · $ +15.12/ct · t +1.08 | skipped 0
+    2024: taken  172 tr · PF 1.22 · $ +19.53/ct · t +1.04 | skipped    4 tr · PF 42.00 · $ +57.40/ct · t +1.12
+    2025: taken  176 tr · PF 1.36 · $ +35.31/ct · t +1.58 | skipped   16 tr · PF 1.55 · $+104.59/ct · t +0.54
+    2026: taken  128 tr · PF 1.03 · $  +3.66/ct · t +0.11 | skipped   36 tr · PF 0.96 · $  -9.45/ct · t -0.11
