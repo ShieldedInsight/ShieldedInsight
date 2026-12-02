@@ -93,3 +93,17 @@ Goal tested: frequent Tradeify Select 50K payouts (5 winning days of $250+). 45 
   1R, PF 1.53. Outside the shortlist, so not yet checked: forward-shadow candidate.
 - O2 delta divergence fades and O4 band-exhaustion fades lose (PF 0.80–0.89).
 - Late-day continuation is weak (1.09–1.18).
+
+## Follow-up checks (Dec 2)
+
+- O3 flow trend day (declared extra, checked once): z1.5 at 1R / 1.5R → check 28 trades, win 43% / 39%,
+  PF 0.87 / 0.93. REJECTED.
+- Candle proxy for order flow (+volume on up 1-minute bars, −volume on down; what Yahoo / TradingView
+  can give): same sign as the true overnight delta on 75% of sessions (correlation 0.67).
+  `of_proxy_check.py`
+- O1 with the proxy (candle + overnight flow agree):
+  - 1.5R: design 488 trades, win 53%, PF 1.34, t 2.6 → check 123 trades, win 57%, PF 1.18 (+$24 per
+    contract)
+  - 3R: check PF 1.18
+- Now in the forward test as the `MNQ-OF` shadow ($400, 1.5R) and in bot v1.7 as the switch "Overnight
+  order flow must agree", OFF by default.

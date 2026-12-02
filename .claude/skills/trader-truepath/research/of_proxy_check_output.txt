@@ -1,0 +1,2 @@
+dir  : sign agrees with true overnight delta in 75.3% of 1717 sessions (aggressor-data sessions 75.8%) · correlation 0.67
+tick : sign agrees with true overnight delta in 75.1% of 1717 sessions (aggressor-data sessions 75.8%) · correlation 0.68

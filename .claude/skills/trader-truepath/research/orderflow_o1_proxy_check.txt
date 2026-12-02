@@ -1,0 +1,5 @@
+DECLARED EXTRA CANDIDATES → CHECK, looked at once:
+  O1 side=candle+overnight · 1.5R      design  488 tr · win  53% · avg +0.113R ·  +28.26 $/ct · PF 1.34 · t +2.58
+                                       check   123 tr · win  57% · avg +0.072R ·  +24.22 $/ct · PF 1.18 · t +0.75
+  O1 side=candle+overnight · 3.0R      design  488 tr · win  51% · avg +0.130R ·  +28.92 $/ct · PF 1.34 · t +2.55
+                                       check   123 tr · win  56% · avg +0.081R ·  +23.91 $/ct · PF 1.18 · t +0.72

@@ -2,4 +2,10 @@ date,sym,role,or_high,or_low,width,side,result,entry_time,entry,stop,target,exit
 2026-11-30,MES,account,7362.0,7326.0,36.0,long,no trade,,,,,,,2,2,up,0,0.0,0.0,0.0,"first break down at 10:10, against the side",TP-ORB-forward-4 (frozen 2026-11-29),95ca667,2026-12-01T10:37-05:00
 2026-11-30,MES-ON,shadow,,,,none,no trade,,,,,,,0,,,0,0.0,0.0,0.0,cash session 2026-11-27 was an early close (last bar 13:00),TP-ORB-forward-4 (frozen 2026-11-29),95ca667,2026-12-01T10:37-05:00
 2026-11-30,MNQ,shadow,27100.0,26886.25,213.75,long,end of day,11:15,27100.0,26886.25,27741.25,15:50,27185.0,1,1,up,85.0,165.9,165.9,0.38,,TP-ORB-forward-4 (frozen 2026-11-29),95ca667,2026-12-01T10:37-05:00
+2026-11-30,MNQ-OF,shadow,27100.0,26886.25,213.75,long,skipped,11:15,27100.0,26886.25,27420.625,,,0,0,up,0,0.0,0.0,0.0,"overnight flow +3,171; range 213.75 pts: 1 contract would risk $432 > $400",MNQ-OF (added 2026-12-02),285dae6,2026-12-02T14:42-05:00
 2026-11-30,MNQ-ON,shadow,,,,none,no trade,,,,,,,0,,,0,0.0,0.0,0.0,cash session 2026-11-27 was an early close (last bar 13:00),MNQ-ON (added 2026-12-01),95ca667,2026-12-01T10:37-05:00
+2026-12-01,MES,account,7411.25,7369.25,42.0,long,no trade,,,,,,,1,1,up,0,0.0,0.0,0.0,"first break down at 10:10, against the side",TP-ORB-forward-4 (frozen 2026-11-29),285dae6,2026-12-02T14:42-05:00
+2026-12-01,MES-ON,shadow,,,,none,no trade,,,,,,,0,,,0,0.0,0.0,0.0,cash session 2026-11-30 closed up,TP-ORB-forward-4 (frozen 2026-11-29),285dae6,2026-12-02T14:42-05:00
+2026-12-01,MNQ,shadow,27439.25,27140.5,298.75,long,skipped,10:55,27439.25,27140.5,28335.5,,,0,0,up,0,0.0,0.0,0.0,range 298.75 pts: 1 contract would risk $602 > $500,TP-ORB-forward-4 (frozen 2026-11-29),285dae6,2026-12-02T14:42-05:00
+2026-12-01,MNQ-OF,shadow,27439.25,27140.5,298.75,long,skipped,10:55,27439.25,27140.5,27887.375,,,0,0,up,0,0.0,0.0,0.0,"overnight flow +3,605; range 298.75 pts: 1 contract would risk $602 > $400",MNQ-OF (added 2026-12-02),285dae6,2026-12-02T14:42-05:00
+2026-12-01,MNQ-ON,shadow,,,,none,no trade,,,,,,,0,,,0,0.0,0.0,0.0,"cash session 2026-11-30 closed up (09:00 open 26916.00, 16:00 close 27083.75)",MNQ-ON (added 2026-12-01),285dae6,2026-12-02T14:42-05:00

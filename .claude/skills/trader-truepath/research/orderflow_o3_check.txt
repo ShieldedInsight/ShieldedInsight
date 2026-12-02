@@ -1,0 +1,6 @@
+
+DECLARED EXTRA CANDIDATES → CHECK, looked at once:
+  O3 flow trend day z1.5 · 1.0R        design  127 tr · win  61% · avg +0.179R ·  +29.49 $/ct · PF 1.53 · t +2.04
+                                       check    28 tr · win  43% · avg -0.066R ·   -9.81 $/ct · PF 0.87 · t -0.29
+  O3 flow trend day z1.5 · 1.5R        design  127 tr · win  54% · avg +0.171R ·  +33.59 $/ct · PF 1.55 · t +2.02
+                                       check    28 tr · win  39% · avg -0.048R ·   -5.35 $/ct · PF 0.93 · t -0.15

@@ -62,6 +62,14 @@ Chart: **MNQ1! · 5-minute · extended hours ON**.
 6. **Pause rule:** if the per-trade result of the last 60+ MNQ trades turns negative, stop new
    evaluations.
 
+## 3a. Candidate upgrade being forward-tested (do NOT switch on yet)
+
+- Bot v1.7 has "Overnight order flow must agree" (OFF) and a 1.5R exit option.
+- The forward test logs it as `MNQ-OF` ($400, 1.5R).
+- Turn it on only if MNQ-OF beats the plain MNQ ORB over 60+ trades.
+- Scaling risk with the balance was tested and rejected (`research/scale_sim_output.txt`). Keep fixed
+  $400 and add accounts after payouts.
+
 ## 3b. 20-account simulation (Dec 2, `research/sim20*`): drop Apex for this strategy
 
 | Plan | 1 year median | 2 years median | 3 years median | Chance of a loss after 3 years |

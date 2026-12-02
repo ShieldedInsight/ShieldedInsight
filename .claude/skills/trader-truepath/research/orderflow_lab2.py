@@ -33,6 +33,8 @@ def load(repo):
                                   columns=["ts", "open", "high", "low", "close", "volume", "delta", "sess", "partial_sess"])
                   for s in ("dev", "oot"))
     d = d[~d.partial_sess].set_index("ts").sort_index()
+    if os.environ.get("OF_PROXY") == "dir":     # 1-minute candle proxy: +volume up bar, -volume down bar
+        d["delta"] = (d.close > d.open) * d.volume - (d.close < d.open) * d.volume
     b = d.resample("5min", label="left", closed="left").agg({"open": "first", "high": "max", "low": "min", "close": "last",
                                                              "volume": "sum", "delta": "sum", "sess": "first"}).dropna(subset=["open"])
     S = {}
@@ -236,6 +238,14 @@ def main():
     print(f"MNQ order-flow lab 2 · DESIGN {days[0]} – 2025-07-09 · CHECK 2025-07-10 – {days[-1]} · {len(rows)} configs")
     for r in rows:
         print(f"  {r['name']:<36} {st([t[1] for t in r['dev']], [t[1] / t[2] for t in r['dev']])} · years + {r['ypos']}/{r['ny']}")
+    extra = [x for x in sys.argv[2:]]
+    if extra:                                    # declared extra candidates, checked once (Dec 2: O3 z1.5)
+        print("\nDECLARED EXTRA CANDIDATES → CHECK, looked at once:")
+        for r in rows:
+            if any(r["name"].startswith(x) for x in extra):
+                print(f"  {r['name']:<36} design {st([t[1] for t in r['dev']], [t[1] / t[2] for t in r['dev']])}")
+                print(f"  {'':<36} check  {st([t[1] for t in r['oot']], [t[1] / t[2] for t in r['oot']])}")
+        return
     short = [r for r in rows if r["pf"] > 1 and r["ypos"] >= 4][:3]
     print("\nSHORTLIST (top 3 by design t, PF > 1, 4+ of 6 years positive) → CHECK, looked at once:")
     if not short:

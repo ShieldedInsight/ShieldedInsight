@@ -38,6 +38,11 @@ Overnight reversal on MNQ (MNQ-ON, shadow, 1 MNQ; added Dec 1 after the mean-rev
 research/MR_RESULTS.md): if the prior cash session closed down (16:00 close below the 09:00 open)
 -> long 1 MNQ at the 18:00 open, stop 2 x ATR(14) of hourly bars before the entry, exit at the
 09:00 open. Hourly research PF 2.00 / 1.13 / 1.34 in 2024 / 2025 / 2026, ~105 trades a year.
+
+ORB with overnight order flow (MNQ-OF, shadow, $400 risk; added Dec 2, research/RESULTS_15Y.md):
+the MNQ ORB above, but only when the overnight net flow (18:00 -> 09:00, from 1-minute candles:
++volume on up bars, -volume on down bars) has the same sign as the side; target 1.5R. Research on
+NQ 2020-2026 with this proxy: design PF 1.34, check Jul 2025 - Nov 2026 PF 1.18, win 57%.
 """
 import csv
 import datetime as dt
@@ -231,6 +236,39 @@ def settle_overnight_mnq(bars, hourly, day, pv=2.0, tick=0.25):
             "note": f"cash {pd_} closed down; stop 2 x hourly ATR = {stop_d:.2f} pts, risk ${per:.0f}"}
 
 
+def overnight_flow(m1, day):
+    """Net 1-minute candle flow from the prior session's 18:00 to 09:00 on `day`; None if bars are missing."""
+    prev = day - dt.timedelta(days=3 if day.weekday() == 0 else 1)
+    bars = [x for x in m1 if (x[0].date() == prev and hm(x[0]) >= 18 * 60) or
+            (prev < x[0].date() < day) or (x[0].date() == day and hm(x[0]) < 9 * 60)]
+    if len(bars) < 600:                       # ~900 one-minute bars in a full overnight session
+        return None
+    return sum((b[5] or 0) * (1 if b[4] > b[1] else -1 if b[4] < b[1] else 0) for b in bars)
+
+
+def settle_orb_flow(bars, m1, day, mom):
+    """MNQ-OF row for `day`, or None if data is incomplete."""
+    global TARGET_R
+    flow = overnight_flow(m1, day)
+    if flow is None:
+        return None
+    m = dict(MARKETS["MNQ"], risk=400.0)
+    keep, TARGET_R = TARGET_R, 1.5
+    try:
+        r = settle_day(bars, day, m, mom)
+    finally:
+        TARGET_R = keep
+    if r is None:
+        return None
+    side = {"long": 1, "short": -1}.get(r.get("side"), 0)
+    fs = 1 if flow > 0 else -1 if flow < 0 else 0
+    note = f"overnight flow {flow:+,.0f}"
+    if side and fs != side and r.get("result") in ("target", "stop", "end of day", "skipped"):
+        return {**r, "result": "no trade", "qty": 0, "pts": 0, "pnl1": 0.0, "pnl": 0.0, "R": 0.0,
+                "note": f"{note} disagrees with the {r['side']} side"}
+    return {**r, "note": (note + "; " + r.get("note", "")).strip("; ")}
+
+
 def read_ledger():
     if not os.path.exists(LEDGER):
         return []
@@ -324,12 +362,12 @@ def write_report(rows, acc):
              f"Rules: {RULES_VERSION} · account: {acc['plan']} · MES $400 risk (1.5x range filter, half size against the 5-day trend) in the account, MNQ $500 logged as a shadow.", "",
              f"**Account:** ${acc['balance']:,.2f} ({acc['profit']:+,.2f}) · floor ${acc['floor']:,.2f} · room ${acc['room']:,.2f} · "
              f"target +${acc['target']:,} · best day ${acc['best_day']:,.2f} · **{acc['status']}**", ""]
-    for sym in list(MARKETS) + ["MES-ON", "MNQ-ON"]:
+    for sym in list(MARKETS) + ["MES-ON", "MNQ-ON", "MNQ-OF"]:
         t = [r for r in trades if r["sym"] == sym]
         if t:
             pn = sum(float(r["pnl"]) for r in t)
             w = sum(float(r["pnl"]) > 0 for r in t)
-            lines.append(f"- {sym} ({MARKETS[sym]['role'] if sym in MARKETS else {'MES-ON': 'shadow, overnight mean reversion, $200 risk or 1 MES', 'MNQ-ON': 'shadow, overnight reversal, 1 MNQ, 2 x hourly ATR stop'}[sym]}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
+            lines.append(f"- {sym} ({MARKETS[sym]['role'] if sym in MARKETS else {'MES-ON': 'shadow, overnight mean reversion, $200 risk or 1 MES', 'MNQ-ON': 'shadow, overnight reversal, 1 MNQ, 2 x hourly ATR stop', 'MNQ-OF': 'shadow, ORB + overnight order flow, $400, 1.5R'}[sym]}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
     lines += ["", "**Shadow accounts (same trades): plain sizing, and scaling ladders (base contracts + 1 per step of profit, max 10):**", ""]
     for name, a in acc.get("scaled", {}).items():
         lines.append(f"- {name}: ${a['balance']:,.2f} · floor ${a['floor']:,.2f} · room ${a['room']:,.2f} · last trade {a['contracts_last_trade'] or '–'} contracts · **{a['status']}**")
@@ -397,6 +435,23 @@ def cmd_settle():
                 waiting.append(f"MNQ-ON {d}")
                 continue
             r.update(rules="MNQ-ON (added 2026-12-01)", code=code, settled_at=now.isoformat(timespec="minutes"))
+            rows.append(r)
+            added.append(r)
+    # ORB + overnight order flow shadow (MNQ-OF, added Dec 2); Yahoo keeps ~7 days of 1-minute bars
+    todo = [d for d in days if (d.isoformat(), "MNQ-OF") not in done and d >= dt.date(2026, 11, 24)]
+    if todo:
+        bars = fetch_bars("NQ=F", "5m", "60d")
+        m1 = fetch_bars("NQ=F", "1m", "7d")
+        dly = fetch_bars("NQ=F", "1d", "3mo")
+        for d in todo:
+            r = settle_orb_flow(bars, m1, d, mom5(dly, d))
+            if r is None:
+                if (now.date() - d).days > 6:
+                    r = dict(date=d.isoformat(), result="no data", note="1-minute bars no longer available (settle within 6 days)")
+                else:
+                    waiting.append(f"MNQ-OF {d}")
+                    continue
+            r.update(sym="MNQ-OF", role="shadow", rules="MNQ-OF (added 2026-12-02)", code=code, settled_at=now.isoformat(timespec="minutes"))
             rows.append(r)
             added.append(r)
     rows.sort(key=lambda r: (r["date"], r["sym"]))
