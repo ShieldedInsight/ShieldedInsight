@@ -14,6 +14,8 @@ approval, pays an estimated taker fee, and is recorded in trader/predict/paper_a
 
 Risk limits (paper, set in RULES): $1,000 start, <= $50 per trade, <= 10 open positions,
 <= 20% of equity in any one event, no fill above the proposal's limit price.
+Since Dec 2, 2026 every NEW trade must also (a) risk at most 3x its profit if right, and (b) name a
+measurable edge (--edge cross_venue | price_sum, with --evidence). No edge, no proposal.
 Fees (estimates): Kalshi taker = ceil(0.07 x contracts x P x (1-P)) to the cent; Polymarket uses
 the market's own feeSchedule when fees are enabled (rate x shares x min(P, 1-P)^exponent), else 0.
 """
@@ -32,7 +34,12 @@ from scanner import GAMMA, KALSHI, get
 ROOT = Path(__file__).resolve().parents[2]
 ACCOUNT = Path(os.environ.get("TP_PAPER_ACCOUNT", ROOT / "trader" / "predict" / "paper_account.json"))
 CLOB = "https://clob.polymarket.com"
-RULES = {"start_cash": 1000.0, "max_trade_usd": 50.0, "max_open": 10, "max_event_frac": 0.20}
+RULES = {"start_cash": 1000.0, "max_trade_usd": 50.0, "max_open": 10, "max_event_frac": 0.20,
+         # Added Dec 2, 2026 at the user's request (positions opened before then are kept as they are):
+         "max_risk_reward": 3.0,                      # max loss may be at most 3x the profit if right
+         "edges": ["cross_venue", "price_sum"]}       # a new trade needs one of these measurable edges
+EDGES = {"cross_venue": "the same question is priced differently on two venues, by more than fees",
+         "price_sum": "prices that must add to $1 (YES + NO, or mutually exclusive outcomes) don't, by more than fees"}
 
 
 def now() -> str:
@@ -153,6 +160,17 @@ def risk_check(acct: dict, info: dict, usd: float) -> list[str]:
     return why
 
 
+def trade_rules(max_loss: float, payout: float) -> list[str]:
+    """The Dec 2 rules: a profit if right, and max loss at most max_risk_reward x that profit."""
+    profit = payout - max_loss
+    if profit <= 0:
+        return [f"no profit if right (pays ${payout:.2f} for ${max_loss:.2f} at risk)"]
+    ratio = max_loss / profit
+    if ratio > RULES["max_risk_reward"]:
+        return [f"risks ${max_loss:.2f} to make ${profit:.2f} ({ratio:.1f}:1), over the {RULES['max_risk_reward']:.0f}:1 limit"]
+    return []
+
+
 def cmd_propose(a) -> None:
     acct = load()
     info = market_info(a.venue, a.market)
@@ -162,11 +180,14 @@ def cmd_propose(a) -> None:
         raise SystemExit(f"No {a.side.upper()} offers at or below {a.limit} right now (best ask {bk['asks'][0][0] if bk['asks'] else '—'}).")
     avg = cost / got
     f_est = fee(info, got, avg)
+    broken = trade_rules(cost + f_est, got)
+    if broken:
+        raise SystemExit("Not proposed: " + "; ".join(broken))
     prop = {"id": f"P{acct['next_p']:04d}", "created": now(), "venue": a.venue, "market": info["market"], "title": info["title"],
             "event": info["event"], "side": a.side, "usd": a.usd, "limit": a.limit, "quote_shares": round(got, 2),
             "quote_avg": round(avg, 4), "quote_fee": f_est, "max_loss": round(cost + f_est, 2),
             "payout_if_right": round(got, 2), "best_bid": bk["bids"][0][0] if bk["bids"] else None,
-            "best_ask": bk["asks"][0][0], "reason": a.reason, "status": "pending",
+            "best_ask": bk["asks"][0][0], "reason": a.reason, "edge": a.edge, "evidence": a.evidence, "status": "pending",
             "risk_flags": risk_check(acct, info, a.usd)}
     acct["next_p"] += 1
     acct["proposals"].append(prop)
@@ -179,6 +200,8 @@ def show_prop(p: dict) -> None:
     print(f"   quote: {p['quote_shares']:,} shares at avg {p['quote_avg']:.3f} (bid {p['best_bid']} / ask {p['best_ask']}), "
           f"fee ~${p['quote_fee']:.2f}, limit {p['limit']}")
     print(f"   max loss ${p['max_loss']:.2f}  |  pays ${p['payout_if_right']:,.2f} if {p['side'].upper()} resolves  |  breakeven prob {p['quote_avg'] + p['quote_fee'] / max(p['quote_shares'], 1e-9):.3f}")
+    if p.get("edge"):
+        print(f"   edge: {p['edge']} ({EDGES.get(p['edge'], '')}); evidence: {p.get('evidence')}")
     print(f"   why: {p['reason']}")
     if p.get("risk_flags"):
         print(f"   RISK FLAGS: {'; '.join(p['risk_flags'])}")
@@ -202,6 +225,11 @@ def cmd_approve(a) -> None:
         raise SystemExit(f"Not filled: {prop['note']}")
     avg = cost / got
     fe = fee(info, got, avg)
+    broken = trade_rules(cost + fe, got)
+    if broken:
+        prop["status"], prop["note"] = "blocked", "; ".join(broken) + " at approval"
+        save(acct)
+        raise SystemExit(f"BLOCKED: {prop['note']}")
     acct["cash"] -= cost + fe
     pos = {"id": f"T{acct['next_t']:04d}", "proposal": prop["id"], "opened": now(), "venue": prop["venue"], "market": prop["market"],
            "title": prop["title"], "event": prop["event"], "side": prop["side"], "shares": round(got, 4),
@@ -306,6 +334,8 @@ def main() -> None:
     p.add_argument("--usd", type=float, required=True)
     p.add_argument("--limit", type=float, required=True, help="highest price per share you will pay")
     p.add_argument("--reason", required=True)
+    p.add_argument("--edge", choices=RULES["edges"], required=True, help="; ".join(f"{k}: {v}" for k, v in EDGES.items()))
+    p.add_argument("--evidence", required=True, help="the measured gap, e.g. 'Kalshi YES bid 0.62 vs Polymarket YES ask 0.55: 7c before ~1c fees'")
     for name in ("approve", "reject", "close"):
         sub.add_parser(name).add_argument("id")
     for name in ("pending", "status", "history"):

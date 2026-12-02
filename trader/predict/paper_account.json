@@ -4,7 +4,12 @@
     "start_cash": 1000.0,
     "max_trade_usd": 50.0,
     "max_open": 10,
-    "max_event_frac": 0.2
+    "max_event_frac": 0.2,
+    "max_risk_reward": 3.0,
+    "edges": [
+      "cross_venue",
+      "price_sum"
+    ]
   },
   "cash": 899.9478,
   "next_p": 6,
@@ -183,5 +188,9 @@
       "reason": "Longshot fade: YES (Marco Rubio out as Secretary of State by Dec 31) at ~5c on $47k 24h volume, 1c spread. A cabinet exit in any given month is rare; no inside information claimed. Risk: a sudden resignation or firing loses the full stake."
     }
   ],
-  "closed": []
+  "closed": [],
+  "rules_changed": {
+    "at": "2026-12-02",
+    "note": "New trades must risk at most 3x their profit and name a measurable edge (cross_venue or price_sum). T0001-T0004 opened before this and are kept."
+  }
 }
