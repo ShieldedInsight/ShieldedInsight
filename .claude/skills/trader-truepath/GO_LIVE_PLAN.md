@@ -11,7 +11,7 @@ Send the three messages in section 5 and keep the replies. Go live only on firms
 
 | Firm | What we need confirmed | Why |
 |---|---|---|
-| Tradeify | that the same self-owned bot may also run at Lucid | Tradeify's bot rule (per 2026 summaries): "you do not use it at other prop firms" |
+| Tradeify | that the same self-owned bot may also run at Lucid — **YES (user, Dec 2; keep the written reply)** | Tradeify's bot rule (per 2026 summaries): "you do not use it at other prop firms" |
 | Lucid | that a self-owned TradingView strategy → TradersPost → their accounts, copied across your own Lucid accounts, is fine | Lucid's help center permits automation and copiers; get it in writing for your setup |
 | Apex / TPT | nothing to automate: these accounts are traded by hand only | bots and bot-fed copiers are banned there |
 
@@ -36,7 +36,7 @@ Simulation (5 staggered slots per firm, $80 per evaluation, 15-year MNQ data, `r
 
 This is history on unlicensed research data, not a promise. Rules are from third-party summaries.
 
-## 2. Bot settings (TradingView, `TruePath_Bot_v1.pine` v1.5)
+## 2. Bot settings (TradingView, `TruePath_Bot_v1.pine` v1.6: these are now the defaults)
 
 Chart: **MNQ1! · 5-minute · extended hours ON**.
 
