@@ -3,3 +3,4 @@ __pycache__/
 trader/state/
 trader/governor.json
 trader/predict/snapshots/
+trader/predict/dashboard/

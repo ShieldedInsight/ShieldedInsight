@@ -51,3 +51,12 @@ python3 truepath/predict/paper.py close T0001
 - **Approval:** propose with a written reason, the price and the max loss, and run `approve` only on the user's explicit yes for that proposal ID.
 - **Limits:** at most $50 per trade, 10 open positions, and 20% of equity on any one event. A fill never goes above the limit price.
 - **Honesty:** don't claim an edge you can't show. If the venues agree on a price, say so.
+
+## Dashboard
+
+The page is "TruePath Prediction Markets" (artifact slug `1f6990ec-d15f-4237-831b-76517a473d33`). The page source is `truepath/predict/dashboard_index.html`. To refresh it when asked:
+
+1. Run `python3 truepath/predict/scanner.py`, then `python3 truepath/predict/export_dashboard.py`. This writes `trader/predict/dashboard/*.json`; it's read-only, and open positions are valued at the live bid.
+2. Upload the six JSON files to the artifact with `upload_asset`.
+3. `update` each `datasets/<id>` (account, proposals, positions, closed, top_markets, movers) with the new `source.url` and `updated: {at, by}`. Read each document first for its version.
+4. Delete the old file assets once nothing names them.

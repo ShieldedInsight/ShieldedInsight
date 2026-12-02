@@ -1,0 +1,278 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .tp { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .tp-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .tp-lede { margin: var(--cds-gap-sm) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; }
+  .tp-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .tp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .tp-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .tp-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .tp-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); white-space: nowrap; }
+  .tp-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+  .tp-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .tp-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); line-height: 1.5; }
+  .tp-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .tp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .tp-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .tp-table td { padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .tp-table tr:last-child td { border-bottom: 0; }
+  .tp-table .tp-num { text-align: right; white-space: nowrap; }
+  .tp-table .tp-mkt { min-width: 220px; }
+  .tp-table .tp-why { min-width: 260px; color: var(--color-fg-muted); }
+  .tp-table a { color: inherit; }
+  .tp-empty { padding: var(--cds-pad-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .tp-up { color: var(--color-ok); }
+  .tp-down { color: var(--color-bad); }
+  .tp-side { font-weight: var(--cds-font-weight-medium); }
+  .tp-row { display: flex; align-items: center; gap: var(--cds-gap-md); flex-wrap: wrap; margin-bottom: var(--cds-gap-md); }
+  .tp-chart { position: relative; min-height: 220px; }
+  .tp-chart svg { display: block; width: 100%; }
+  .tp-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
+  .tp-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); max-width: 280px; z-index: 2; }
+  .tp-tip b { display: block; margin-bottom: 2px; color: var(--color-fg); }
+  .tp-foot summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .tp-foot ul { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; }
+</style>
+
+<div class="tp">
+  <header id="overview">
+    <h1 class="tp-title">TruePath Prediction Markets</h1>
+    <p class="tp-lede" data-read lang="en">The paper account stands at <b class="dash-skeleton" data-draw="lede-equity" data-source="account" data-field="equity" data-row="0">—</b>, <span class="dash-skeleton" data-draw="lede-pnl" data-source="account" data-field="total_pnl" data-row="0">—</span> since its $1,000 start, with <b class="dash-skeleton" data-draw="lede-pending" data-source="account" data-field="pending" data-row="0">—</b> paper trades waiting for your OK. Market data from the scan at <span class="dash-skeleton" data-draw="lede-time" data-source="account" data-field="scan_time" data-row="0">—</span> UTC.</p>
+  </header>
+
+  <section id="account" class="tp-kpis" aria-label="Paper account">
+    <div class="tp-card" id="kpi-equity"><div class="tp-label">Equity (open positions at the bid)</div><div class="tp-big dash-skeleton" data-draw="k-equity" data-source="account" data-field="equity" data-row="0">—</div></div>
+    <div class="tp-card" id="kpi-cash"><div class="tp-label">Cash</div><div class="tp-big dash-skeleton" data-draw="k-cash" data-source="account" data-field="cash" data-row="0">—</div></div>
+    <div class="tp-card" id="kpi-total"><div class="tp-label">Total P&amp;L since start</div><div class="tp-big dash-skeleton" data-draw="k-total" data-source="account" data-field="total_pnl" data-row="0">—</div></div>
+    <div class="tp-card" id="kpi-realized"><div class="tp-label">Realized P&amp;L</div><div class="tp-big dash-skeleton" data-draw="k-realized" data-source="account" data-field="realized_pnl" data-row="0">—</div></div>
+    <div class="tp-card" id="kpi-open"><div class="tp-label">Open positions</div><div class="tp-big dash-skeleton" data-draw="k-open" data-source="account" data-field="open_positions" data-row="0">—</div></div>
+    <div class="tp-card" id="kpi-pending"><div class="tp-label">Waiting for your OK</div><div class="tp-big dash-skeleton" data-draw="k-pending" data-source="account" data-field="pending" data-row="0">—</div></div>
+  </section>
+
+  <section id="proposals">
+    <h2 class="tp-h2">Waiting for your OK</h2>
+    <p class="tp-note">Nothing fills until you approve it. Reply in chat with "approve P0001" or "reject P0002". On approval the live order book is checked again, and the trade fills only at or below its limit.</p>
+    <div class="tp-wrap">
+      <table class="tp-table" data-source="proposals" data-row-key="id">
+        <thead><tr><th data-field="id">ID</th><th data-field="market">Market</th><th data-field="side">Side</th><th class="tp-num" data-field="price">Price</th><th class="tp-num" data-field="limit">Limit</th><th class="tp-num" data-field="max_loss">Max loss</th><th class="tp-num" data-field="profit_if_right">Profit if right</th><th data-field="reason">Why</th></tr></thead>
+        <tbody data-draw="proposals-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="positions">
+    <h2 class="tp-h2">Open positions</h2>
+    <p class="tp-note">Valued at the live best bid when the data was last exported. Resolved markets pay $1 per share if right and $0 if wrong.</p>
+    <div class="tp-wrap">
+      <table class="tp-table" data-source="positions" data-row-key="id">
+        <thead><tr><th data-field="id">ID</th><th data-field="market">Market</th><th data-field="side">Side</th><th class="tp-num" data-field="shares">Shares</th><th class="tp-num" data-field="entry">Entry</th><th class="tp-num" data-field="bid">Bid now</th><th class="tp-num" data-field="cost">Cost</th><th class="tp-num" data-field="unrealized">Unrealized</th></tr></thead>
+        <tbody data-draw="positions-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="movers">
+    <h2 class="tp-h2">Biggest 24-hour moves</h2>
+    <p class="tp-note">Change in the YES price, in points, for markets still between 3% and 97% with real volume (live sports left out). A big move usually means news, not mispricing.</p>
+    <div class="tp-chart" data-draw="movers-chart" data-source="movers"></div>
+  </section>
+
+  <section id="top">
+    <h2 class="tp-h2">Most active markets</h2>
+    <div class="tp-row">
+      <select class="dash-select" id="venue-pick" aria-label="Venue">
+        <option value="Polymarket">Polymarket (USD)</option>
+        <option value="Kalshi">Kalshi (contracts)</option>
+        <option value="Manifold (play money)">Manifold (play money)</option>
+      </select>
+      <span class="tp-note" style="margin:0">Top 10 by 24-hour volume. Each venue counts volume in its own unit.</span>
+    </div>
+    <div class="tp-wrap">
+      <table class="tp-table" data-source="top_markets" data-row-key="key">
+        <thead><tr><th class="tp-num" data-field="rank">#</th><th data-field="market">Market</th><th class="tp-num" data-field="yes_prob">YES</th><th class="tp-num" data-field="bid">Bid</th><th class="tp-num" data-field="ask">Ask</th><th class="tp-num" data-field="change_24h">24h change</th><th class="tp-num" data-field="volume_24h">24h volume</th><th data-field="closes">Closes</th></tr></thead>
+        <tbody data-draw="top-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="closed">
+    <h2 class="tp-h2">Closed paper trades</h2>
+    <div class="tp-wrap">
+      <table class="tp-table" data-source="closed" data-row-key="id">
+        <thead><tr><th data-field="id">ID</th><th data-field="market">Market</th><th data-field="side">Side</th><th class="tp-num" data-field="entry">Entry</th><th class="tp-num" data-field="exit">Exit</th><th class="tp-num" data-field="pnl">P&amp;L</th><th data-field="how">How</th><th data-field="closed">Closed</th></tr></thead>
+        <tbody data-draw="closed-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="tp-foot">
+    <summary>About this page</summary>
+    <ul data-read lang="en">
+      <li>Read-only. The market data is public, from Polymarket, Kalshi and Manifold. Nothing on this page places an order.</li>
+      <li>The paper account starts with $1,000 of pretend money. Fills are simulated against the live order book at the moment of approval, with an estimated taker fee. Limits: $50 per trade, 10 open positions, 20% of the account on one event.</li>
+      <li>The data refreshes when Claude rescans and re-exports it (ask "refresh the prediction dashboard").</li>
+      <li>Manifold uses play money (mana). Polymarket and Kalshi are real-money venues with different rules and access by country.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  window.tpFmt = {
+    usd: (v) => (v == null ? '—' : d3.format('$,.2f')(v)),
+    signed: (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('$,.2f')(Math.abs(v))),
+    pct: (v) => (v == null ? '—' : d3.format('.1%')(v)),
+    price: (v) => (v == null ? '—' : d3.format('.3f')(v)),
+    pts: (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('.1f')(Math.abs(v * 100)) + ' pts'),
+    int: (v) => (v == null ? '—' : d3.format(',')(v)),
+    vol: (v) => (v == null ? '—' : d3.format(',.0f')(v)),
+    num: (v) => (v == null ? '—' : d3.format(',.1f')(v)),
+  };
+  window.tpSafeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
+  window.tpSettle = (el, status) => { if (status !== 'loading') el.classList.remove('dash-skeleton'); };
+  // A single account value into an element; tone colors gains and losses.
+  window.tpValue = (field, fmt, tone) => (el) => {
+    const d = dash.data('account');
+    tpSettle(el, d.status);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'error' ? 'Couldn’t load' : '—'; return; }
+    const v = d.data[0][field];
+    el.textContent = tpFmt[fmt](v);
+    if (tone) { el.classList.toggle('tp-up', v > 0); el.classList.toggle('tp-down', v < 0); }
+  };
+  // Fill a table body from a dataset: cols = [[field, fmt, className, toneOrLink]]
+  window.tpTable = (id, cols, emptyText, filter) => (tbody) => {
+    const d = dash.data(id);
+    const span = cols.length;
+    if (d.status === 'loading') { tbody.replaceChildren(); return; }
+    if (d.status !== 'ok') {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = span; td.className = 'tp-empty'; td.textContent = d.status === 'error' ? 'Couldn’t load this table.' : '—';
+      tr.append(td); tbody.replaceChildren(tr); return;
+    }
+    const rows = filter ? d.data.filter(filter) : d.data;
+    if (!rows.length) {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = span; td.className = 'tp-empty'; td.textContent = emptyText;
+      tr.append(td); tbody.replaceChildren(tr); return;
+    }
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      for (const [field, fmt, cls, extra] of cols) {
+        const td = document.createElement('td');
+        if (cls) td.className = cls;
+        const v = r[field];
+        const text = fmt ? tpFmt[fmt](v) : (v == null ? '—' : String(v));
+        const url = extra === 'link' ? tpSafeUrl(r.url) : null;
+        if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; td.append(a); }
+        else td.textContent = text;
+        if (extra === 'tone' && typeof v === 'number') td.classList.add(v > 0 ? 'tp-up' : v < 0 ? 'tp-down' : 'tp-flat');
+        tr.append(td);
+      }
+      return tr;
+    }));
+  };
+</script>
+
+<script>
+  dash.draw('lede-equity', tpValue('equity', 'usd'));
+  dash.draw('lede-pnl', tpValue('total_pnl', 'signed', true));
+  dash.draw('lede-pending', tpValue('pending', 'int'));
+  dash.draw('lede-time', (el) => {
+    const d = dash.data('account'); tpSettle(el, d.status);
+    el.textContent = d.status === 'ok' && d.data.length ? d.data[0].scan_time : '—';
+  });
+  dash.draw('k-equity', tpValue('equity', 'usd'));
+  dash.draw('k-cash', tpValue('cash', 'usd'));
+  dash.draw('k-total', tpValue('total_pnl', 'signed', true));
+  dash.draw('k-realized', tpValue('realized_pnl', 'signed', true));
+  dash.draw('k-open', tpValue('open_positions', 'int'));
+  dash.draw('k-pending', tpValue('pending', 'int'));
+
+  dash.draw('proposals-body', tpTable('proposals', [
+    ['id', null, 'tp-side'], ['market', null, 'tp-mkt'], ['side', null, 'tp-side'], ['price', 'price', 'tp-num'],
+    ['limit', 'price', 'tp-num'], ['max_loss', 'usd', 'tp-num'], ['profit_if_right', 'usd', 'tp-num'], ['reason', null, 'tp-why'],
+  ], 'No trades waiting. Ask Claude for new proposals.'));
+
+  dash.draw('positions-body', tpTable('positions', [
+    ['id', null, 'tp-side'], ['market', null, 'tp-mkt'], ['side', null, 'tp-side'], ['shares', 'num', 'tp-num'],
+    ['entry', 'price', 'tp-num'], ['bid', 'price', 'tp-num'], ['cost', 'usd', 'tp-num'], ['unrealized', 'signed', 'tp-num', 'tone'],
+  ], 'No open positions yet. Approve a proposal to open one.'));
+
+  dash.draw('closed-body', tpTable('closed', [
+    ['id', null, 'tp-side'], ['market', null, 'tp-mkt'], ['side', null, 'tp-side'], ['entry', 'price', 'tp-num'],
+    ['exit', 'price', 'tp-num'], ['pnl', 'signed', 'tp-num', 'tone'], ['how', null], ['closed', null],
+  ], 'No closed trades yet.'));
+
+  window.tpVenue = 'Polymarket';
+  for (const sel of document.querySelectorAll('#venue-pick')) {
+    sel.addEventListener('change', () => { window.tpVenue = sel.value; dash.draw('top-body'); });
+  }
+  dash.draw('top-body', (tbody) => tpTable('top_markets', [
+    ['rank', 'int', 'tp-num'], ['market', null, 'tp-mkt', 'link'], ['yes_prob', 'pct', 'tp-num'], ['bid', 'pct', 'tp-num'],
+    ['ask', 'pct', 'tp-num'], ['change_24h', 'pts', 'tp-num', 'tone'], ['volume_24h', 'vol', 'tp-num'], ['closes', null],
+  ], 'No markets for this venue in the latest scan.', (r) => r.venue === window.tpVenue)(tbody));
+</script>
+
+<script>
+  dash.draw('movers-chart', (el) => {
+    const d = dash.data('movers');
+    if (d.status !== 'ok') {
+      el.replaceChildren();
+      const p = document.createElement('p'); p.className = 'tp-empty';
+      p.textContent = d.status === 'error' ? 'Couldn’t load the movers.' : d.status === 'loading' ? '' : '—';
+      el.append(p); return;
+    }
+    const rows = d.data.slice(0, 12);
+    el.replaceChildren();
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'tp-empty'; p.textContent = 'No moves of 10 points or more in the latest scan.'; el.append(p); return; }
+
+    const width = Math.max(300, el.clientWidth || 600);
+    const narrow = width < 560;
+    const rowH = 26, top = 6, bottom = 24;
+    const labelW = narrow ? 0 : Math.min(320, width * 0.42);
+    const valW = 66;
+    const plotL = labelW + 8, plotR = width - valW;
+    const height = top + bottom + rows.length * (narrow ? rowH * 1.8 : rowH);
+    const ext = d3.max(rows, (r) => Math.abs(r.change_24h)) || 0.1;
+    const x = d3.scaleLinear().domain([-ext, ext]).range([plotL, plotR]).nice();
+    const yStep = narrow ? rowH * 1.8 : rowH;
+
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
+      .attr('role', 'img').attr('aria-label', 'Bar chart of the biggest 24-hour changes in YES price, in points');
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', height - bottom)
+      .style('stroke', 'var(--cds-chart-reference)');
+    const ax = svg.append('g').attr('transform', `translate(0,${height - bottom})`)
+      .call(d3.axisBottom(x).ticks(narrow ? 4 : 6).tickFormat((v) => d3.format('+.0f')(v * 100)));
+    ax.select('.domain').style('stroke', 'var(--cds-chart-axis)');
+    ax.selectAll('line').style('stroke', 'var(--cds-chart-grid)');
+
+    const tip = d3.select(el).append('div').attr('class', 'tp-tip').style('opacity', 0);
+    const g = svg.append('g').selectAll('g').data(rows).join('g')
+      .attr('transform', (r, i) => `translate(0,${top + i * yStep})`);
+    const short = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + '…' : s || '');
+    if (narrow) {
+      g.append('text').attr('x', 0).attr('y', 11).text((r) => short(r.market, Math.floor(width / 7)));
+    } else {
+      g.append('text').attr('x', labelW).attr('y', rowH / 2 + 4).attr('text-anchor', 'end').text((r) => short(r.market, Math.floor(labelW / 6.5)));
+    }
+    const barY = narrow ? rowH * 0.7 : 5, barH = narrow ? rowH * 0.8 : rowH - 10;
+    g.append('rect').attr('x', (r) => Math.min(x(0), x(r.change_24h))).attr('y', barY)
+      .attr('width', (r) => Math.abs(x(r.change_24h) - x(0))).attr('height', barH)
+      .style('fill', (r) => (r.change_24h >= 0 ? dash.colors[0] : dash.colors[1]));
+    g.append('text').attr('x', (r) => (r.change_24h >= 0 ? x(r.change_24h) + 4 : x(r.change_24h) - 4))
+      .attr('y', barY + barH / 2 + 4).attr('text-anchor', (r) => (r.change_24h >= 0 ? 'start' : 'end'))
+      .text((r) => tpFmt.pts(r.change_24h));
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', width).attr('height', yStep).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.selectAll('*').remove();
+        tip.append('b').text(r.market);
+        tip.append('div').text(`${r.venue} · YES now ${tpFmt.pct(r.yes_prob)} · ${tpFmt.pts(r.change_24h)} in 24h`);
+        tip.append('div').text(`24h volume ${tpFmt.vol(r.volume_24h)}`);
+        const [mx, my] = d3.pointer(ev, el);
+        const left = Math.min(Math.max(0, mx + 12), el.clientWidth - 290);
+        tip.style('left', `${left}px`).style('top', `${my + 14}px`).style('opacity', 1);
+      })
+      .on('pointerleave', () => tip.style('opacity', 0))
+      .on('click', (ev, r) => { const u = tpSafeUrl(r.url); if (u) window.open(u, '_blank', 'noopener'); });
+  });
+</script>
