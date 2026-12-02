@@ -231,7 +231,7 @@
     const rowH = 26, top = 6, bottom = 24;
     const labelW = narrow ? 0 : Math.min(320, width * 0.42);
     const valW = 66;
-    const plotL = labelW + 8, plotR = width - valW;
+    const plotL = labelW + 8 + valW, plotR = width - valW;   // room for value labels on both sides
     const height = top + bottom + rows.length * (narrow ? rowH * 1.8 : rowH);
     const ext = d3.max(rows, (r) => Math.abs(r.change_24h)) || 0.1;
     const x = d3.scaleLinear().domain([-ext, ext]).range([plotL, plotR]).nice();
