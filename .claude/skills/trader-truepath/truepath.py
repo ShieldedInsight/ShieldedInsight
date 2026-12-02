@@ -48,7 +48,7 @@ ACCOUNT = os.path.join(STATE_DIR, "account.json")
 # hour's direction (gold). Entries until entry_end, flat at flat (minutes after midnight ET).
 SPECS = {
     "MES": dict(yahoo="ES=F", pv=5.0, tick=0.25, side="candle", entry_end=15 * 60, flat=15 * 60 + 55, last_hr=15, wide=1.5),
-    "MNQ": dict(yahoo="NQ=F", pv=2.0, tick=0.25, side="candle", entry_end=15 * 60, flat=15 * 60 + 55, last_hr=15, wide=None),
+    "MNQ": dict(yahoo="NQ=F", pv=2.0, tick=0.25, side="candle", entry_end=15 * 60, flat=15 * 60 + 55, last_hr=15, wide=None, cap=1.5),
     "MGC": dict(yahoo="GC=F", pv=10.0, tick=0.10, side="candle", entry_end=12 * 60, flat=13 * 60, last_hr=12),
 }
 # Default risk per trade: the "safe" profile (one instrument) from the prop simulation.
@@ -182,10 +182,20 @@ def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes, med_width=N
             risk = risk * 0.5
             plan["size_note"] = "half size: side is against the 5-day trend"
     qty = int(math.floor(risk / per)) if w > 0 else 0
-    entry, stop = (hi, lo) if side == 1 else (lo, hi)
-    target = entry + side * TARGET_R * w
-    plan.update(qty=qty, entry=entry, stop=stop, target=round(target, 2),
-                risk_usd=round(qty * w * spec["pv"], 2), cost_usd=round(qty * cost_per_ct(spec), 2))
+    entry, edge_stop = (hi, lo) if side == 1 else (lo, hi)
+    stop, target = edge_stop, entry + side * TARGET_R * w
+    if qty < 1 and spec.get("cap"):
+        # Dec 2: range too wide for 1 contract -> 1 contract with the stop capped at the risk, target cap x stop
+        cap = math.floor((risk - cost_per_ct(spec)) / spec["pv"] / spec["tick"]) * spec["tick"]
+        if cap >= 4 * spec["tick"]:
+            qty, stop = 1, entry - side * cap
+            target = entry + side * math.floor(spec["cap"] * cap / spec["tick"]) * spec["tick"]
+            plan["size_note"] = (plan.get("size_note", "") + "; " if plan.get("size_note") else "") + \
+                f"range too wide for 1 contract: stop capped at {cap:.2f} pts, target {spec['cap']}x"
+    sd = abs(entry - stop)
+    plan.update(qty=qty, entry=entry, stop=stop, target=round(target, 2), cancel_level=edge_stop,
+                target_r=round(abs(target - entry) / sd, 2) if sd else None,
+                risk_usd=round(qty * sd * spec["pv"], 2), cost_usd=round(qty * cost_per_ct(spec), 2))
     if qty < 1:
         plan["status"] = f"no trade: one contract risks ${per:.0f}, more than ${risk:.0f}"
         return plan
@@ -197,21 +207,21 @@ def day_plan(bars, day, vix_at10, vix_prev, spec, risk, bar_minutes, med_width=N
         if filled is None:
             if m >= spec["entry_end"]:
                 break
-            if (side == 1 and b[3] <= stop) or (side == -1 and b[2] >= stop):
+            if (side == 1 and b[3] <= edge_stop) or (side == -1 and b[2] >= edge_stop):
                 plan["status"] = f"void: price broke the other side first ({b[0]:%H:%M}); order cancelled for the day"
                 return plan
             if (side == 1 and b[2] >= entry) or (side == -1 and b[3] <= entry):
                 filled = b[0]
                 if (side == 1 and b[3] <= stop) or (side == -1 and b[2] >= stop):
-                    result = ("stop", -w)          # same bar: assume the worst
+                    result = ("stop", -sd)         # same bar: assume the worst
                     break
             continue
         if m + bar_minutes > spec["flat"]:
             result = (f"flat {spec['flat'] // 60}:{spec['flat'] % 60:02d}", side * (b[4] - entry)); break
         if (side == 1 and b[3] <= stop) or (side == -1 and b[2] >= stop):
-            result = ("stop", -w); break
+            result = ("stop", -sd); break
         if (side == 1 and b[2] >= target) or (side == -1 and b[3] <= target):
-            result = ("target 3R", TARGET_R * w); break
+            result = ("target", abs(target - entry)); break
     if filled is None:
         end = spec["entry_end"]
         plan["status"] = "waiting for the stop order to trigger" if (after and mins(after[-1][0]) < end) or not after else f"not triggered (order cancelled at {end // 60}:{end % 60:02d})"
@@ -270,10 +280,10 @@ def cmd_plan(a):
             print(f"  09:00-10:00 candle {p['range_open']:.2f} -> {p['range_close']:.2f}  ->  {p['side'].upper()} side only"
                   + (f" · 5-day trend {p['trend_5d']}" if "trend_5d" in p else "") + (f" · {p['size_note']}" if "size_note" in p else ""))
         if p.get("qty", 0) >= 1:
-            print(f"  order: {p['side']} {p['qty']} {sym} on a stop at {p['entry']:.2f} · stop {p['stop']:.2f} · target {p['target']:.2f} (3R)")
+            print(f"  order: {p['side']} {p['qty']} {sym} on a stop at {p['entry']:.2f} · stop {p['stop']:.2f} · target {p['target']:.2f} ({p.get('target_r') or 3:g}R)")
             e, fl = spec["entry_end"], spec["flat"]
             print(f"         risk ${p['risk_usd']:.0f} + costs ${p['cost_usd']:.0f} · cancel at {e // 60}:{e % 60:02d} if untriggered, or at once if "
-                  f"{p['stop']:.2f} trades first · flat {fl // 60}:{fl % 60:02d}")
+                  f"{p.get('cancel_level', p['stop']):.2f} trades first · flat {fl // 60}:{fl % 60:02d}")
             print("  webhook: " + json.dumps(webhook(sym, p)))
         print(f"  status: {p['status']}" + (f" · open {p['open_pts']:+.2f} pts (${p['open_usd']:+.0f})" if "open_pts" in p else "")
               + (f" · {p['result_pts']:+.2f} pts (${p['result_usd']:+.0f} after costs)" if "result_pts" in p else ""))

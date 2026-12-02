@@ -1,0 +1,36 @@
+MNQ ORB · wide-range days · $400 risk (half against the 5-day trend) · NQ 5-minute data, real sizing, after costs
+
+  A skip wide days
+    choose 2018-2021: 652 trades · net $+7,237 · PF 1.10 · wide-day trades 0: net $+0, win 0%, PF 0.00
+    check  2022-2026: 509 trades · net $+12,544 · PF 1.22 · wide-day trades 0: net $+0, win 0%, PF 0.00
+    5 Tradeify slots from 2018: net $+53,025
+    5 Tradeify slots from 2022: net $+31,099
+    2-year Monte Carlo (5 slots): worst 10% -1,520 · median +5,386 · best 10% +27,341 · losing 26%
+
+  B cap stop · target 3x stop
+    choose 2018-2021: 726 trades · net $+6,442 · PF 1.08 · wide-day trades 74: net $-795, win 45%, PF 0.90
+    check  2022-2026: 902 trades · net $+23,306 · PF 1.23 · wide-day trades 393: net $+10,762, win 45%, PF 1.24
+    5 Tradeify slots from 2018: net $+60,131
+    5 Tradeify slots from 2022: net $+56,186
+    2-year Monte Carlo (5 slots): worst 10% -1,200 · median +11,895 · best 10% +37,918 · losing 14%
+
+  C cap stop · original 3R target
+    choose 2018-2021: 726 trades · net $+6,640 · PF 1.08 · wide-day trades 74: net $-597, win 45%, PF 0.93
+    check  2022-2026: 902 trades · net $+22,288 · PF 1.22 · wide-day trades 393: net $+9,744, win 45%, PF 1.22
+    5 Tradeify slots from 2018: net $+62,567
+    5 Tradeify slots from 2022: net $+57,487
+    2-year Monte Carlo (5 slots): worst 10% -1,341 · median +11,406 · best 10% +39,122 · losing 16%
+
+  D cap stop · target 1.5x stop
+    choose 2018-2021: 726 trades · net $+7,275 · PF 1.09 · wide-day trades 74: net $+38, win 46%, PF 1.00
+    check  2022-2026: 902 trades · net $+20,259 · PF 1.20 · wide-day trades 393: net $+7,715, win 48%, PF 1.18
+    5 Tradeify slots from 2018: net $+67,837
+    5 Tradeify slots from 2022: net $+59,769
+    2-year Monte Carlo (5 slots): worst 10% -1,200 · median +11,649 · best 10% +38,094 · losing 16%
+
+  E mid stop if it fits, else cap · 3x
+    choose 2018-2021: 726 trades · net $+7,628 · PF 1.10 · wide-day trades 74: net $+391, win 42%, PF 1.06
+    check  2022-2026: 902 trades · net $+13,886 · PF 1.14 · wide-day trades 393: net $+1,342, win 36%, PF 1.03
+    5 Tradeify slots from 2018: net $+47,457
+    5 Tradeify slots from 2022: net $+37,233
+    2-year Monte Carlo (5 slots): worst 10% -1,680 · median +7,955 · best 10% +30,193 · losing 23%

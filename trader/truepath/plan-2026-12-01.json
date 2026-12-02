@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01",
+  "as_of": "2026-12-01 16:30",
+  "orders": {
+    "MNQ": {
+      "range_high": 27439.25,
+      "range_low": 27140.5,
+      "range_pts": 298.75,
+      "range_open": 27233.75,
+      "range_close": 27414.75,
+      "side": "long",
+      "side_rule": "opening-hour candle",
+      "trend_5d": "up",
+      "size_note": "range too wide for 1 contract: stop capped at 197.75 pts, target 1.5x",
+      "qty": 1,
+      "entry": 27439.25,
+      "stop": 27241.5,
+      "target": 27735.75,
+      "cancel_level": 27140.5,
+      "target_r": 1.5,
+      "risk_usd": 395.5,
+      "cost_usd": 4.1,
+      "filled": "10:55",
+      "status": "closed: flat 15:55",
+      "result_pts": 132.5,
+      "result_usd": 260.9
+    }
+  }
+}

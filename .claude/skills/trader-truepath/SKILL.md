@@ -70,6 +70,10 @@ the locked rules unchanged:
 
 Judge the bot on MNQ. MES is the weaker market.
 
+**Wide days (Dec 2, `research/wide_lab.py`):** when 1 MNQ can't fit the risk, `plan` and bot v1.8 trade 1
+contract with the stop capped at the risk and the target 1.5× that stop, instead of skipping (MNQ only). This
+doubled the 2-year simulated median in the account simulation.
+
 **CORRECTION (Nov 29 2026, from the user's TradingView export of v1.5 on MES1! 5m, Dec 2025 – Nov
 2026):** the hourly test below skipped every day where one hourly bar touched BOTH range edges. On
 5-minute data most of those days fill on the side and then hit the stop (27 of the 35 in that year,

@@ -1,7 +1,7 @@
 // This work is licensed under a Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
 // © MoMoney8
 //@version=6
-strategy("TruePath_Bot_v1.7",
+strategy("TruePath_Bot_v1.8",
      shorttitle              = "TP Bot",
      overlay                 = true,
      initial_capital         = 50000,
@@ -22,6 +22,9 @@ strategy("TruePath_Bot_v1.7",
 
 // ══════════════════════════════════════════════════════════════════════════════
 // TruePath Bot v1 — automated opening-range breakout for MES and MNQ
+// v1.8 (Dec 2 2026): range too wide for 1 contract -> trade 1 contract with the stop CAPPED at the risk and
+//   the target 1.5x that stop (default), instead of skipping. 15-year NQ test (research/wide_lab.py): 5 Tradeify
+//   slots +$60-68K vs +$53K skipping (2018-26); 2-year Monte Carlo median about +$11.6K vs +$5.4K.
 // v1.7 (Dec 2 2026): optional 'Overnight order flow must agree' filter (OFF by default) and a 1.5R exit.
 //   Flow = sum of 1-minute candle volume (+ up bar, − down bar) from 18:00 to 09:00. Research on NQ
 //   2020-2026 (research/RESULTS_15Y.md): candle + flow agree, 1.5R: design PF 1.34, check PF 1.18, win 57%.
@@ -186,6 +189,8 @@ string i_ofTf    = input.timeframe("1", "Order-flow lower timeframe", group = G_
 string i_vixSym  = input.symbol("CBOE:VIX", "VIX Symbol", group = G_VIX)
 
 string i_exitM   = input.string("3R", "Profit Exit", options = ["3R", "2R", "1.5R", "Close only"], group = G_EXT)
+string i_wideMode = input.string("Capped stop · 1.5× target", "Range too wide for 1 contract", options = ["Capped stop · 1.5× target", "Capped stop · 3× target", "Skip the day (v1.7)"], group = G_EXT,
+     tooltip = "When even 1 contract with the stop at the other edge would risk more than the risk setting: trade 1 contract with the stop capped at the risk (minus costs) and the target 1.5× (or 3×) that stop. The first-break rule still uses the range edges.")
 int    i_flatH   = input.int(15, "Flat at (H : M)", minval = 0, maxval = 23, group = G_EXT, inline = "fl")
 int    i_flatM   = input.int(55, "", minval = 0, maxval = 59, group = G_EXT, inline = "fl")
 
@@ -434,7 +439,16 @@ if propOn
     allow := math.min(allow, roomDD - i_buffer)
     if not na(roomDLL)
         allow := math.min(allow, roomDLL - i_buffer)
-int   qty    = orW > 0 ? math.min(int(math.floor(allow / perCt)), dynOn ? i_ctCap : i_maxCt, i_maxCt, mrgCap) : 0
+int   qty0   = orW > 0 ? math.min(int(math.floor(allow / perCt)), dynOn ? i_ctCap : i_maxCt, i_maxCt, mrgCap) : 0
+// v1.8: capped stop on ranges too wide for 1 contract
+float capPts = math.floor(math.max(0.0, (allow - ctCost) / syminfo.pointvalue) / syminfo.mintick) * syminfo.mintick
+bool  capDay = qty0 < 1 and orW > 0 and i_wideMode != "Skip the day (v1.7)" and capPts >= 4 * syminfo.mintick and mrgCap >= 1
+float capK   = i_wideMode == "Capped stop · 3× target" ? 3.0 : 1.5
+int   qty    = capDay ? 1 : qty0
+float stopL  = capDay ? orH - capPts : orL
+float stopS  = capDay ? orL + capPts : orH
+float tgtL   = capDay ? orH + math.floor(capK * capPts / syminfo.mintick) * syminfo.mintick : na(tgtR) ? na : orH + tgtR * orW
+float tgtS   = capDay ? orL - math.floor(capK * capPts / syminfo.mintick) * syminfo.mintick : na(tgtR) ? na : orL - tgtR * orW
 bool  wantL  = (allowDir == 1 or (allowDir == 2 and not (i_live or i_journal))) and i_dir != "Short only"
 bool  wantS  = (allowDir == -1 or (allowDir == 2 and not (i_live or i_journal))) and i_dir != "Long only"
 // First break must be on the chosen side: an opposite-edge touch before the fill voids the day
@@ -452,6 +466,10 @@ var int   nSkipVix  = 0
 var int   nSkipWide = 0
 var int   nVoid     = 0
 var float lastRiskUSD = na
+var float armSL = na
+var float armSS = na
+var float armTL = na
+var float armTS = na
 var bool  orderLive = false
 if orJustDone
     nDays += 1
@@ -465,18 +483,23 @@ if voidDay and not voidDay[1]
     nVoid += 1
 
 if armed and (wantL or wantS)
-    lastRiskUSD := qty * orW * syminfo.pointvalue
-    float tL = na(tgtR) ? na : orH + tgtR * orW
-    float tS = na(tgtR) ? na : orL - tgtR * orW
+    lastRiskUSD := qty * (capDay ? capPts : orW) * syminfo.pointvalue
+    float tL = tgtL
+    float tS = tgtS
+    string cTag = capDay ? " cap" : ""
+    armSL := stopL
+    armSS := stopS
+    armTL := tL
+    armTS := tS
     if wantL
-        strategy.entry("L", strategy.long, qty = qty, stop = orH, oca_name = "ORB" + str.tostring(dayId), oca_type = strategy.oca.cancel, comment = "ORB L " + str.tostring(qty))
-        strategy.exit("XL", "L", stop = orL, limit = tL, comment_loss = "SL", comment_profit = "TP")
+        strategy.entry("L", strategy.long, qty = qty, stop = orH, oca_name = "ORB" + str.tostring(dayId), oca_type = strategy.oca.cancel, comment = "ORB L " + str.tostring(qty) + cTag)
+        strategy.exit("XL", "L", stop = stopL, limit = tL, comment_loss = "SL", comment_profit = "TP")
     if wantS
-        strategy.entry("S", strategy.short, qty = qty, stop = orL, oca_name = "ORB" + str.tostring(dayId), oca_type = strategy.oca.cancel, comment = "ORB S " + str.tostring(qty))
-        strategy.exit("XS", "S", stop = orH, limit = tS, comment_loss = "SL", comment_profit = "TP")
+        strategy.entry("S", strategy.short, qty = qty, stop = orL, oca_name = "ORB" + str.tostring(dayId), oca_type = strategy.oca.cancel, comment = "ORB S " + str.tostring(qty) + cTag)
+        strategy.exit("XS", "S", stop = stopS, limit = tS, comment_loss = "SL", comment_profit = "TP")
     // Live: one bracket stop order, sent once when the range completes
     if sendOrders and orJustDone and barstate.isrealtime
-        alert(wantL ? f_entryMsg(1, qty, orH, orL, tL) : f_entryMsg(-1, qty, orL, orH, tS), alert.freq_once_per_bar_close)
+        alert(wantL ? f_entryMsg(1, qty, orH, stopL, tL) : f_entryMsg(-1, qty, orL, stopS, tS), alert.freq_once_per_bar_close)
         orderLive := true
 
 if inPos or strategy.closedtrades > strategy.closedtrades[1]
@@ -515,8 +538,8 @@ bool justOpened = strategy.position_size != 0 and strategy.position_size[1] == 0
 if justOpened
     int   d = strategy.position_size > 0 ? 1 : -1
     jEntry := strategy.position_avg_price
-    jStop  := d == 1 ? orL : orH
-    jTgt   := na(tgtR) ? na : d == 1 ? orH + tgtR * orW : orL - tgtR * orW
+    jStop  := d == 1 ? armSL : armSS
+    jTgt   := d == 1 ? armTL : armTS
     jQty   := int(math.abs(strategy.position_size))
     jGrade := gName
     jOpenSent := true

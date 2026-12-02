@@ -62,6 +62,17 @@ Chart: **MNQ1! · 5-minute · extended hours ON**.
 6. **Pause rule:** if the per-trade result of the last 60+ MNQ trades turns negative, stop new
    evaluations.
 
+## 2b. Wide-range days (bot v1.8 default, Dec 2)
+
+- When even 1 MNQ with the stop at the other edge would risk more than $400 (range > ~197 pts; half-size days
+  > ~97 pts), the bot now trades 1 contract with the stop capped at the risk and the target 1.5× that stop,
+  instead of skipping.
+- 15-year NQ test (`research/wide_lab_output.txt`): 5 Tradeify slots +$67.8K vs +$53.0K skipping (2018–26),
+  +$59.8K vs +$31.1K (2022–26). 2-year Monte Carlo median +$11.6K vs +$5.4K; chance of a loss 16% vs 26%.
+- In 2018–21 those capped trades were break-even (74 trades, PF 1.00). Since 2022 they made money
+  (393 trades, win 48%, PF 1.18): the gain comes from today's high NQ price, where most days are "wide".
+- Forward-test shadow: `MNQ-CAP`.
+
 ## 3a. Candidate upgrade being forward-tested (do NOT switch on yet)
 
 - Bot v1.7 has "Overnight order flow must agree" (OFF) and a 1.5R exit option.
