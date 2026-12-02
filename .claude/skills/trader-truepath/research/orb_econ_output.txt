@@ -1,0 +1,42 @@
+
+Tradeify Select 50K · winning day = firm $150
+  CHOOSE  starts 2018-2021
+    risk $200   pass  37% fail  41% · median 1806 days to pass · payout   0% of starts ·  0.0 payouts per funded acct · median 376 trading days between payouts · $     1 withdrawn per start ·   8% of trade days ≥ $250
+    risk $300   pass  14% fail  86% · median  216 days to pass · payout  10% of starts ·  1.6 payouts per funded acct · median  74 trading days between payouts · $    85 withdrawn per start ·  16% of trade days ≥ $250
+    risk $400   pass  35% fail  65% · median  132 days to pass · payout  31% of starts ·  4.2 payouts per funded acct · median  30 trading days between payouts · $   764 withdrawn per start ·  20% of trade days ≥ $250
+    risk $500   pass  17% fail  83% · median   69 days to pass · payout   6% of starts ·  0.4 payouts per funded acct · median  23 trading days between payouts · $    34 withdrawn per start ·  25% of trade days ≥ $250
+    risk $600   pass  19% fail  81% · median   48 days to pass · payout  12% of starts ·  2.5 payouts per funded acct · median  20 trading days between payouts · $   466 withdrawn per start ·  27% of trade days ≥ $250
+  CHECK   starts 2022-2026
+    risk $200   pass   6% fail   0% · median  623 days to pass · payout   0% of starts ·  0.0 payouts per funded acct · median nan trading days between payouts · $     0 withdrawn per start ·  13% of trade days ≥ $250
+    risk $300   pass  47% fail  18% · median  235 days to pass · payout  43% of starts ·  3.2 payouts per funded acct · median  66 trading days between payouts · $   789 withdrawn per start ·  21% of trade days ≥ $250
+    risk $400   pass  43% fail  46% · median  139 days to pass · payout  24% of starts ·  2.0 payouts per funded acct · median  38 trading days between payouts · $   373 withdrawn per start ·  23% of trade days ≥ $250
+    risk $500   pass  58% fail  30% · median   76 days to pass · payout  47% of starts ·  3.2 payouts per funded acct · median  24 trading days between payouts · $ 1,148 withdrawn per start ·  26% of trade days ≥ $250
+    risk $600   pass  45% fail  46% · median   51 days to pass · payout  26% of starts ·  2.1 payouts per funded acct · median  19 trading days between payouts · $   886 withdrawn per start ·  27% of trade days ≥ $250
+
+Tradeify Select 50K · winning day = your $250
+  CHOOSE  starts 2018-2021
+    risk $200   pass  37% fail  41% · median 1806 days to pass · payout   0% of starts ·  0.0 payouts per funded acct · median 495 trading days between payouts · $     3 withdrawn per start ·   8% of trade days ≥ $250
+    risk $300   pass  14% fail  86% · median  216 days to pass · payout  10% of starts ·  1.5 payouts per funded acct · median  94 trading days between payouts · $    79 withdrawn per start ·  16% of trade days ≥ $250
+    risk $400   pass  35% fail  65% · median  132 days to pass · payout  21% of starts ·  3.1 payouts per funded acct · median  37 trading days between payouts · $   756 withdrawn per start ·  20% of trade days ≥ $250
+    risk $500   pass  17% fail  83% · median   69 days to pass · payout   5% of starts ·  0.3 payouts per funded acct · median  37 trading days between payouts · $    31 withdrawn per start ·  25% of trade days ≥ $250
+    risk $600   pass  19% fail  81% · median   48 days to pass · payout  11% of starts ·  1.9 payouts per funded acct · median  28 trading days between payouts · $   429 withdrawn per start ·  27% of trade days ≥ $250
+  CHECK   starts 2022-2026
+    risk $200   pass   6% fail   0% · median  623 days to pass · payout   0% of starts ·  0.0 payouts per funded acct · median nan trading days between payouts · $     0 withdrawn per start ·  13% of trade days ≥ $250
+    risk $300   pass  47% fail  18% · median  235 days to pass · payout  41% of starts ·  2.1 payouts per funded acct · median 112 trading days between payouts · $   699 withdrawn per start ·  21% of trade days ≥ $250
+    risk $400   pass  43% fail  46% · median  139 days to pass · payout  22% of starts ·  1.7 payouts per funded acct · median  50 trading days between payouts · $   362 withdrawn per start ·  23% of trade days ≥ $250
+    risk $500   pass  58% fail  30% · median   76 days to pass · payout  44% of starts ·  2.3 payouts per funded acct · median  33 trading days between payouts · $ 1,013 withdrawn per start ·  26% of trade days ≥ $250
+    risk $600   pass  45% fail  46% · median   51 days to pass · payout  23% of starts ·  1.5 payouts per funded acct · median  28 trading days between payouts · $   800 withdrawn per start ·  27% of trade days ≥ $250
+
+Tradeify Select 150K · winning day = firm $250
+  CHOOSE  starts 2018-2021
+    risk $450   pass 100% fail   0% · median  676 days to pass · payout 100% of starts · 17.8 payouts per funded acct · median  46 trading days between payouts · $10,989 withdrawn per start ·  23% of trade days ≥ $250
+    risk $700   pass  42% fail  58% · median  256 days to pass · payout  39% of starts · 10.3 payouts per funded acct · median  24 trading days between payouts · $ 4,608 withdrawn per start ·  29% of trade days ≥ $250
+    risk $900   pass  16% fail  84% · median  216 days to pass · payout   9% of starts ·  3.6 payouts per funded acct · median  21 trading days between payouts · $   647 withdrawn per start ·  33% of trade days ≥ $250
+    risk $1200  pass  14% fail  86% · median   75 days to pass · payout   6% of starts ·  0.9 payouts per funded acct · median  19 trading days between payouts · $   133 withdrawn per start ·  36% of trade days ≥ $250
+    risk $1500  pass  13% fail  87% · median   44 days to pass · payout   6% of starts ·  0.6 payouts per funded acct · median  17 trading days between payouts · $    97 withdrawn per start ·  39% of trade days ≥ $250
+  CHECK   starts 2022-2026
+    risk $450   pass  40% fail   0% · median  620 days to pass · payout  28% of starts ·  3.9 payouts per funded acct · median  86 trading days between payouts · $   940 withdrawn per start ·  25% of trade days ≥ $250
+    risk $700   pass  42% fail  25% · median  184 days to pass · payout  29% of starts ·  3.2 payouts per funded acct · median  26 trading days between payouts · $ 1,289 withdrawn per start ·  29% of trade days ≥ $250
+    risk $900   pass  47% fail  41% · median  147 days to pass · payout  28% of starts ·  2.6 payouts per funded acct · median  22 trading days between payouts · $ 1,299 withdrawn per start ·  32% of trade days ≥ $250
+    risk $1200  pass  50% fail  47% · median   62 days to pass · payout  26% of starts ·  3.0 payouts per funded acct · median  17 trading days between payouts · $ 2,083 withdrawn per start ·  37% of trade days ≥ $250
+    risk $1500  pass  36% fail  61% · median   44 days to pass · payout  17% of starts ·  1.4 payouts per funded acct · median  14 trading days between payouts · $ 1,009 withdrawn per start ·  39% of trade days ≥ $250
