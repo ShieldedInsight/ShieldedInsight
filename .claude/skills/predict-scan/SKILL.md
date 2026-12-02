@@ -48,7 +48,7 @@ python3 truepath/predict/paper.py close T0001
 ```
 
 **Rules:**
-- **Approval:** propose with a written reason, the price and the max loss, and run `approve` only on the user's explicit yes for that proposal ID.
+- **Approval:** propose with a written reason, the price and the max loss. Run `approve` only on the user's explicit yes for that proposal ID, or let the **risk agent** approve it (below). Never approve by hand on the user's behalf.
 - **Risk and edge (since Dec 2, 2026; the code enforces both):** a new trade may risk at most 3× its profit if right, and must name a measurable edge with `--edge cross_venue` or `--edge price_sum` plus `--evidence` showing the gap after fees. Fading a longshot alone doesn't count. If a scan finds no such edge, propose nothing and say so. T0001–T0004 were opened before these rules and are kept until they settle.
 - **Limits:** at most $50 per trade, 10 open positions, and 20% of equity on any one event. A fill never goes above the limit price.
 - **Honesty:** don't claim an edge you can't show. If the venues agree on a price, say so.
@@ -71,3 +71,17 @@ The page is "TruePath Prediction Markets" (artifact slug `1f6990ec-d15f-4237-831
 - **cross_venue** on the hand-matched pairs in `trader/predict/pairs.json`: buy YES on one venue and NO on the other when the two cost less than $1. Add a pair only after reading both venues' rules.
 
 With `--propose`, each edge becomes a `propose-basket` proposal, which fills all legs or none and is skipped if already pending. It never approves anything. A scheduled task runs this every 4 hours in a fresh session, runs `paper.py status` to settle resolved markets, commits and pushes changes, and sends a push notification only when there's something new.
+
+## Risk agent (automatic approval, since Dec 2, 2026)
+
+`python3 truepath/predict/risk_agent.py [--auto]` scores every pending proposal against the whole portfolio. With `--auto` it approves only the proposals that pass **every** check, and logs each decision to `trader/predict/risk_log.jsonl`. Anything else stays pending for the user, with the reason.
+
+The checks (the `CRITERIA` dict in the file; change them only when the user asks):
+1. **Rules:** a measurable edge, and risk at most 3× profit. Both are re-checked at the fill.
+2. **Profit:** at least $0.10 guaranteed, and at least 0.25% of cost.
+3. **Stress:** loss if the assumption fails of $50 or less.
+4. **Portfolio worst case** after the trade of −$150 or better. Every question settles against the user at once, with paired Polymarket/Kalshi markets treated as one question.
+5. **Expectancy:** zero or better, probability-weighted over each question's scenarios using one live probability per question.
+6. **Daily caps:** at most 3 automatic approvals and $150 a day, by UTC date.
+
+The scheduled scan runs it after `edges.py --propose`.

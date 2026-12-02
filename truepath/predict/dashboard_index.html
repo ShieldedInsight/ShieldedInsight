@@ -112,6 +112,7 @@
       <li>Read-only. The market data is public, from Polymarket, Kalshi and Manifold. Nothing on this page places an order.</li>
       <li>The paper account starts with $1,000 of pretend money. Fills are simulated against the live order book at the moment of approval, with an estimated taker fee. Limits: $50 per trade, 10 open positions, 20% of the account on one event.</li>
       <li>Since Dec 2, 2026, a new trade may risk at most 3 times its profit if right, and needs a measurable edge: the same question priced differently on two venues, or prices that should add to $1 and don't, by more than fees. The four positions opened before that are kept until they settle.</li>
+      <li>A risk agent approves a proposal automatically only if it passes every check. The checks: a measurable edge; risk at most 3 times profit; at least $0.10 guaranteed profit; $50 or less lost if its assumption fails; a portfolio worst case of −$150 or better; expectancy of zero or more; and at most 3 approvals and $150 a day. Everything else waits for you.</li>
       <li>The data refreshes when Claude rescans and re-exports it (ask "refresh the prediction dashboard").</li>
       <li>Manifold uses play money (mana). Polymarket and Kalshi are real-money venues with different rules and access by country.</li>
     </ul>
