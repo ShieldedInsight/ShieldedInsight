@@ -34,3 +34,20 @@ Writes `trader/predict/report.md` (read it and summarize for the user) and a ful
 - **Read-only.** This tool places no orders and needs no wallet or API key. If the user wants to trade, point them to each venue's official SDK and docs, keep keys in environment variables, and have them practise on Manifold (play money) or Kalshi's demo first.
 - **Eligibility:** Polymarket (crypto, Polygon) and Kalshi (CFTC-regulated) have different rules, fees and access by country. Tell the user to check before trading.
 - **Network:** needs `gamma-api.polymarket.com`, `clob.polymarket.com`, `external-api.kalshi.com` and `api.manifold.markets` allowed in the environment.
+
+## Paper trading (approval required)
+
+`truepath/predict/paper.py` keeps a $1,000 paper account in `trader/predict/paper_account.json`. Fills are simulated against the live Polymarket and Kalshi order books; nothing is sent to any venue.
+
+```bash
+python3 truepath/predict/paper.py propose --venue polymarket --market <conditionId|slug> --side no --usd 25 --limit 0.95 --reason "..."
+python3 truepath/predict/paper.py pending
+python3 truepath/predict/paper.py approve P0001      # ONLY after the user says yes to that proposal
+python3 truepath/predict/paper.py status             # mark to the live bid; settles resolved markets
+python3 truepath/predict/paper.py close T0001
+```
+
+**Rules:**
+- **Approval:** propose with a written reason, the price and the max loss, and run `approve` only on the user's explicit yes for that proposal ID.
+- **Limits:** at most $50 per trade, 10 open positions, and 20% of equity on any one event. A fill never goes above the limit price.
+- **Honesty:** don't claim an edge you can't show. If the venues agree on a price, say so.
