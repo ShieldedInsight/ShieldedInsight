@@ -6,9 +6,9 @@
     "max_open": 10,
     "max_event_frac": 0.2
   },
-  "cash": 1000.0,
+  "cash": 974.984,
   "next_p": 3,
-  "next_t": 1,
+  "next_t": 2,
   "proposals": [
     {
       "id": "P0001",
@@ -28,8 +28,9 @@
       "best_bid": 0.952,
       "best_ask": 0.955,
       "reason": "Longshot fade: YES (Fed hikes 50+ bps on Dec 9) trades at ~4.8c. Kalshi prices the same outcome at 5-6c, so no cross-venue edge; the bet is the documented longshot bias (low-priced contracts win less often than their price). Resolves Dec 9. Risk: a surprise 50bp hike loses the full stake; one loss erases ~20 wins.",
-      "status": "pending",
-      "risk_flags": []
+      "status": "missed",
+      "risk_flags": [],
+      "note": "no offers at or below 0.955 at approval"
     },
     {
       "id": "P0002",
@@ -49,10 +50,27 @@
       "best_bid": 0.938,
       "best_ask": 0.939,
       "reason": "Longshot fade: YES (Trump is TIME Person of the Year 2026) at ~6.1c on 107k 24h volume. No inside information claimed; the bet is the longshot bias. TIME usually announces in early-to-mid December. Risk: a surprise pick loses the full stake.",
-      "status": "pending",
-      "risk_flags": []
+      "status": "filled",
+      "risk_flags": [],
+      "filled": "T0001"
     }
   ],
-  "positions": [],
+  "positions": [
+    {
+      "id": "T0001",
+      "proposal": "P0002",
+      "opened": "2026-12-02T12:32:06Z",
+      "venue": "polymarket",
+      "market": "0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d",
+      "title": "Will Donald Trump be TIME Person of the Year 2026?",
+      "event": "time-person-of-the-year-2026",
+      "side": "no",
+      "shares": 26.5957,
+      "entry_price": 0.94,
+      "cost": 25.02,
+      "fees": 0.016,
+      "reason": "Longshot fade: YES (Trump is TIME Person of the Year 2026) at ~6.1c on 107k 24h volume. No inside information claimed; the bet is the longshot bias. TIME usually announces in early-to-mid December. Risk: a surprise pick loses the full stake."
+    }
+  ],
   "closed": []
 }
