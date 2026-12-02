@@ -1,0 +1,226 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .rd { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .rd-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .rd-lede { margin: var(--cds-gap-sm) 0 0; color: var(--color-fg-muted); line-height: 1.5; }
+  .rd-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .rd-banner { display: flex; align-items: center; justify-content: space-between; gap: var(--cds-gap-md); flex-wrap: wrap;
+    background: var(--color-panel); border: 1px solid var(--color-warn); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); }
+  .rd-banner b { font-weight: var(--cds-font-weight-medium); }
+  .rd-btn { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-md); border-radius: var(--cds-radius);
+    border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+  .rd-toast { position: relative; border-left: 4px solid var(--color-ok); background: var(--color-panel); border-radius: var(--cds-radius);
+    padding: var(--cds-pad-md) var(--cds-pad-lg); font-size: var(--cds-font-size-body); }
+  .rd-toast[data-kind="held"] { border-left-color: var(--color-warn); }
+  .rd-toast[data-kind="closed"] { border-left-color: var(--color-fg-muted); }
+  .rd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .rd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .rd-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .rd-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums;
+    margin-top: var(--cds-gap-xs); white-space: nowrap; }
+  .rd-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .rd-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); line-height: 1.5; }
+  .rd-row { display: flex; align-items: center; gap: var(--cds-gap-md); flex-wrap: wrap; margin-bottom: var(--cds-gap-md); }
+  .rd-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .rd-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .rd-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-sm) var(--cds-pad-md);
+    border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .rd-table td { padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .rd-table tr:last-child td { border-bottom: 0; }
+  .rd-table tr.rd-new td { background: color-mix(in srgb, var(--color-warn) 10%, transparent); }
+  .rd-num { text-align: right; white-space: nowrap; }
+  .rd-text { min-width: 280px; }
+  .rd-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); white-space: nowrap;
+    border: 1px solid var(--color-border-line); }
+  .rd-badge[data-kind="approved"] { border-color: var(--color-ok); color: var(--color-ok); }
+  .rd-badge[data-kind="held"] { border-color: var(--color-warn); color: var(--color-warn); }
+  .rd-badge[data-kind="closed"] { color: var(--color-fg); }
+  .rd-badge[data-kind="missed"] { color: var(--color-fg-muted); }
+  .rd-up { color: var(--color-ok); }
+  .rd-down { color: var(--color-bad); }
+  .rd-empty { padding: var(--cds-pad-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .rd-foot summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .rd-foot ul { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; }
+</style>
+
+<div class="rd">
+  <header id="overview">
+    <h1 class="rd-title">TruePath Risk Desk</h1>
+    <p class="rd-lede" data-read lang="en">Realized P&amp;L <b class="dash-skeleton" data-draw="l-realized" data-source="summary" data-field="realized_pnl" data-row="0">—</b>, account value <b class="dash-skeleton" data-draw="l-equity" data-source="summary" data-field="equity" data-row="0">—</b>, <b class="dash-skeleton" data-draw="l-approved" data-source="summary" data-field="approved_today" data-row="0">—</b> approvals today. Last update <span class="dash-skeleton" data-draw="l-updated" data-source="summary" data-field="updated" data-row="0">—</span>.</p>
+  </header>
+
+  <div id="latest-wrap" hidden><div class="rd-toast" id="latest" data-draw="toast" data-source="alerts">—</div></div>
+
+  <div class="rd-banner" id="new-alerts" hidden>
+    <span><b data-draw="new-count">—</b></span>
+    <button type="button" class="rd-btn" id="mark-read">Mark all as read</button>
+  </div>
+  <p class="rd-note" id="unsaved" hidden>That wasn’t saved. Only people who can edit this page can mark alerts as read.</p>
+
+  <section id="totals" class="rd-kpis" aria-label="Paper account">
+    <div class="rd-card" id="kpi-realized"><div class="rd-label">Realized P&amp;L, all closed positions</div><div class="rd-big dash-skeleton" data-draw="k-realized" data-source="summary" data-field="realized_pnl" data-row="0">—</div></div>
+    <div class="rd-card" id="kpi-realized-today"><div class="rd-label">Realized today (UTC)</div><div class="rd-big dash-skeleton" data-draw="k-realized-today" data-source="summary" data-field="realized_today" data-row="0">—</div></div>
+    <div class="rd-card" id="kpi-equity"><div class="rd-label">Account value (open positions at the bid)</div><div class="rd-big dash-skeleton" data-draw="k-equity" data-source="summary" data-field="equity" data-row="0">—</div></div>
+    <div class="rd-card" id="kpi-approved"><div class="rd-label">Approved today (UTC)</div><div class="rd-big dash-skeleton" data-draw="k-approved" data-source="summary" data-field="approved_today" data-row="0">—</div></div>
+    <div class="rd-card" id="kpi-open"><div class="rd-label">Open positions</div><div class="rd-big dash-skeleton" data-draw="k-open" data-source="summary" data-field="open_positions" data-row="0">—</div></div>
+    <div class="rd-card" id="kpi-pending"><div class="rd-label">Waiting for you</div><div class="rd-big dash-skeleton" data-draw="k-pending" data-source="summary" data-field="pending" data-row="0">—</div></div>
+    <div class="rd-card" id="kpi-worst"><div class="rd-label">Worst case, every question against you (floor −$250)</div><div class="rd-big dash-skeleton" data-draw="k-worst" data-source="summary" data-field="worst_case" data-row="0">—</div></div>
+    <div class="rd-card" id="kpi-ev"><div class="rd-label">Expectancy at live prices</div><div class="rd-big dash-skeleton" data-draw="k-ev" data-source="summary" data-field="expectancy" data-row="0">—</div></div>
+  </section>
+
+  <section id="feed">
+    <h2 class="rd-h2">Alerts</h2>
+    <p class="rd-note">Approvals by the risk team or by you, holds the risk team left for you, and closed positions with their realized profit or loss. Newest first; rows you haven’t seen are highlighted.</p>
+    <div class="rd-row">
+      <select class="dash-select" id="kind-pick" aria-label="Show">
+        <option value="">All alerts</option>
+        <option value="approved">Approvals</option>
+        <option value="held">Held for you</option>
+        <option value="closed">Closed positions</option>
+        <option value="missed">Missed or withdrawn</option>
+      </select>
+    </div>
+    <div class="rd-wrap">
+      <table class="rd-table" data-source="alerts" data-row-key="id">
+        <thead><tr><th data-field="at">When (UTC)</th><th data-field="kind">What</th><th data-field="who">By</th><th data-field="ref">ID</th><th data-field="text">Details</th><th class="rd-num" data-field="cost">Cost</th><th class="rd-num" data-field="profit_if_right">Profit if right</th><th class="rd-num" data-field="pnl">Realized P&amp;L</th></tr></thead>
+        <tbody data-draw="feed-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="rd-foot">
+    <summary>About this page</summary>
+    <ul data-read lang="en">
+      <li>Paper money only. Nothing here places an order anywhere.</li>
+      <li>A market scanner files trade ideas every 2 hours at :10 UTC. The risk team reviews them at :40 and approves only ideas that pass every check. This page is updated at :50 with any new approvals, holds and closed positions.</li>
+      <li>Realized P&amp;L counts only closed positions: sold at the bid, or settled when the market resolved. Account value includes open positions at the price you could sell them for now.</li>
+      <li>"Mark all as read" is saved for you alone.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  window.rdFmt = {
+    usd: (v) => (v == null ? '—' : d3.format('$,.2f')(v)),
+    signed: (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('$,.2f')(Math.abs(v))),
+    int: (v) => (v == null ? '—' : d3.format(',')(v)),
+    when: (v) => (typeof v === 'string' ? v.replace('T', ' ').slice(0, 16) : '—'),
+  };
+  window.rdKind = { approved: 'Approved', held: 'Held for you', closed: 'Closed', missed: 'Missed' };
+  window.rdSeenAt = () => {
+    const s = dash.data('seen');
+    return s.status === 'ok' && s.data.length && s.data[0].seen_at ? s.data[0].seen_at : '';
+  };
+  window.rdSorted = () => {
+    const d = dash.data('alerts');
+    return d.status === 'ok' ? d.data.slice().sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)) : [];
+  };
+  window.rdOne = (field, fmt, tone) => (el) => {
+    const d = dash.data('summary');
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'error' ? 'Couldn’t load' : '—'; return; }
+    const v = d.data[0][field];
+    el.textContent = rdFmt[fmt](v);
+    if (tone) { el.classList.toggle('rd-up', v > 0); el.classList.toggle('rd-down', v < 0); }
+  };
+  window.rdKindPick = '';
+</script>
+
+<script>
+  dash.draw('l-realized', rdOne('realized_pnl', 'signed', true));
+  dash.draw('l-equity', rdOne('equity', 'usd'));
+  dash.draw('l-approved', rdOne('approved_today', 'int'));
+  dash.draw('l-updated', rdOne('updated', 'when'));
+  dash.draw('k-realized', rdOne('realized_pnl', 'signed', true));
+  dash.draw('k-realized-today', rdOne('realized_today', 'signed', true));
+  dash.draw('k-equity', rdOne('equity', 'usd'));
+  dash.draw('k-approved', rdOne('approved_today', 'int'));
+  dash.draw('k-open', rdOne('open_positions', 'int'));
+  dash.draw('k-pending', rdOne('pending', 'int'));
+  dash.draw('k-worst', rdOne('worst_case', 'signed', true));
+  dash.draw('k-ev', rdOne('expectancy', 'signed', true));
+
+  // Banner: how many alerts are newer than this reader's "mark all as read"
+  dash.onData(() => {
+    const rows = rdSorted();
+    const seen = rdSeenAt();
+    const n = rows.filter((r) => r.at > seen).length;
+    for (const b of document.querySelectorAll('#new-alerts')) b.hidden = !(dash.data('alerts').status === 'ok' && n > 0);
+    for (const w of document.querySelectorAll('#latest-wrap')) w.hidden = !rows.length;
+  });
+  dash.draw('new-count', (el) => {
+    const n = rdSorted().filter((r) => r.at > rdSeenAt()).length;
+    el.textContent = n === 1 ? '1 new alert since you last marked them read' : `${n} new alerts since you last marked them read`;
+  });
+
+  // Latest alert, shown at the top; when a new one arrives while the page is open it is announced here
+  dash.draw('toast', {
+    mount: () => ({ known: null }),
+    update: (el, made) => {
+      const rows = rdSorted();
+      if (!rows.length) { el.textContent = '—'; return; }
+      const ids = new Set(rows.map((r) => r.id));
+      const fresh = made.known ? rows.filter((r) => !made.known.has(r.id)) : [];
+      made.known = ids;
+      const r = fresh.length ? fresh[0] : rows[0];
+      el.dataset.kind = r.kind;
+      el.textContent = `${fresh.length ? 'New: ' : 'Latest: '}${r.text} (${rdFmt.when(r.at)} UTC)`;
+    },
+  });
+
+  for (const sel of document.querySelectorAll('#kind-pick')) {
+    sel.addEventListener('change', () => { window.rdKindPick = sel.value; dash.draw('feed-body'); });
+  }
+  dash.draw('feed-body', (tbody) => {
+    const d = dash.data('alerts');
+    const cols = 8;
+    const note = (text) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; td.className = 'rd-empty'; td.textContent = text; tr.append(td); tbody.replaceChildren(tr); };
+    if (d.status === 'loading') { tbody.replaceChildren(); return; }
+    if (d.status !== 'ok') { note(d.status === 'error' ? 'Couldn’t load the alerts.' : '—'); return; }
+    const seen = rdSeenAt();
+    const rows = rdSorted().filter((r) => !window.rdKindPick || r.kind === window.rdKindPick);
+    if (!rows.length) { note('No alerts of this kind yet.'); return; }
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.id;
+      if (r.at > seen) tr.className = 'rd-new';
+      const cells = [
+        [rdFmt.when(r.at)],
+        [rdKind[r.kind] || r.kind, 'badge'],
+        [r.who || '—'],
+        [r.ref || '—'],
+        [r.text || '', 'rd-text'],
+        [rdFmt.usd(r.cost), 'rd-num'],
+        [r.profit_if_right == null ? '—' : rdFmt.signed(r.profit_if_right), 'rd-num'],
+        [r.pnl == null ? '—' : rdFmt.signed(r.pnl), 'rd-num', r.pnl],
+      ];
+      for (const [text, cls, tone] of cells) {
+        const td = document.createElement('td');
+        if (cls === 'badge') {
+          const s = document.createElement('span'); s.className = 'rd-badge'; s.dataset.kind = r.kind; s.textContent = text; td.append(s);
+        } else {
+          if (cls) td.className = cls;
+          td.textContent = text;
+          if (typeof tone === 'number') td.classList.add(tone > 0 ? 'rd-up' : tone < 0 ? 'rd-down' : 'rd-flat');
+        }
+        tr.append(td);
+      }
+      return tr;
+    }));
+  });
+
+  // Mark all as read: saved for this reader only
+  for (const btn of document.querySelectorAll('#mark-read')) {
+    btn.addEventListener('click', async () => {
+      const rows = rdSorted();
+      const latest = rows.length ? rows[0].at : new Date().toISOString();
+      let saved = true;
+      try {
+        const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+        await db.doc(`data/users/${await user.id()}/desk`).set({ seen_at: latest });
+      } catch { saved = false; }
+      for (const p of document.querySelectorAll('#unsaved')) p.hidden = saved;
+    });
+  }
+</script>
