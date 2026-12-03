@@ -69,7 +69,7 @@ def day_result(dd, mom, variant):
             s = e - side * sd
             t = e + side * (3 * w if variant == "C" else (1.5 if variant == "D" else 3.0) * sd)
         px, why = sim(after, j, side, e, s, t)
-        return dict(wide=wide, pnl=q * (side * (px - e) * PV - COST_USD), taken=True, why=why)
+        return dict(wide=wide, pnl=q * (side * (px - e) * PV - COST_USD), taken=True, why=why, q=q)
     return None
 
 

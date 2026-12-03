@@ -1,0 +1,21 @@
+PART 1 · EDGE (current rules, $400 sizing, real contracts, after costs)
+  2018-2026       1628 trades (73% of days) · win 47% · $+16.91/trade (95% CI +5 to +29) · PF 1.15 (CI 1.04–1.27) · t +2.36 · P(edge ≤ 0) 0.4% · max drawdown $-3,518 · net $+27,535
+  2022-2026       902 trades (74% of days) · win 49% · $+22.46/trade (95% CI +4 to +38) · PF 1.20 (CI 1.03–1.36) · t +2.31 · P(edge ≤ 0) 1.2% · max drawdown $-3,518 · net $+20,259
+  last 12 months  187 trades (74% of days) · win 49% · $+21.46/trade (95% CI -19 to +67) · PF 1.18 (CI 0.86–1.66) · t +0.96 · P(edge ≤ 0) 16.2% · max drawdown $-3,412 · net $+4,013
+
+PART 2 · PER $80 EVALUATION PURCHASE (one account, followed up to 2 years)
+  Tradeify
+    history, starts 2018-2026  pass  41% · fail  54% · open   5% · payout  29% of purchases · first payout median  109 / avg  115 trading days (≈161 calendar) · paid per purchase avg $717 · ROI +796% · purchases that earn back the fee 29%
+    history, starts 2022-2026  pass  48% · fail  43% · open   9% · payout  39% of purchases · first payout median  104 / avg  111 trading days (≈155 calendar) · paid per purchase avg $1,029 · ROI +1186% · purchases that earn back the fee 39%
+    bootstrap, 4,000 futures   pass  51% · fail  49% · open   0% · payout  40% of purchases · first payout median  121 / avg  132 trading days (≈185 calendar) · paid per purchase avg $1,473 · ROI +1741% · purchases that earn back the fee 40%
+                               avg paid per purchase across batches: $1,101 – $1,821 (fee $80)
+  Lucid
+    history, starts 2018-2026  pass  41% · fail  54% · open   5% · payout  29% of purchases · first payout median  109 / avg  115 trading days (≈161 calendar) · paid per purchase avg $645 · ROI +707% · purchases that earn back the fee 29%
+    history, starts 2022-2026  pass  48% · fail  43% · open   9% · payout  39% of purchases · first payout median  104 / avg  111 trading days (≈155 calendar) · paid per purchase avg $926 · ROI +1058% · purchases that earn back the fee 39%
+    bootstrap, 4,000 futures   pass  51% · fail  49% · open   0% · payout  40% of purchases · first payout median  121 / avg  132 trading days (≈185 calendar) · paid per purchase avg $1,326 · ROI +1557% · purchases that earn back the fee 40%
+                               avg paid per purchase across batches: $991 – $1,639 (fee $80)
+  TPT
+    history, starts 2018-2026  pass  40% · fail  55% · open   5% · payout  27% of purchases · first payout median  109 / avg  116 trading days (≈162 calendar) · paid per purchase avg $514 · ROI +542% · purchases that earn back the fee 27%
+    history, starts 2022-2026  pass  48% · fail  43% · open   9% · payout  37% of purchases · first payout median  107 / avg  113 trading days (≈158 calendar) · paid per purchase avg $759 · ROI +849% · purchases that earn back the fee 37%
+    bootstrap, 4,000 futures   pass  48% · fail  52% · open   0% · payout  37% of purchases · first payout median  122 / avg  134 trading days (≈188 calendar) · paid per purchase avg $1,012 · ROI +1165% · purchases that earn back the fee 37%
+                               avg paid per purchase across batches: $718 – $1,284 (fee $80)
