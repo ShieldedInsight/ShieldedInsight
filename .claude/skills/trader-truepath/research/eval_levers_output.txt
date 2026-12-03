@@ -1,0 +1,42 @@
+
+CHOOSE · purchases started 2018-2021
+  lever                           pass  fail days→pass  payout days→1st $ $ / purchase
+  L0  current ($400/$400)          32%   68%       110     17%        127          335
+  L1  eval $500                    17%   83%        72      5%        154           57
+  L2  eval $600                    18%   82%        48     10%        100          102
+  L3  funded $300                  32%   68%       110     18%        130          378
+  L4  eval $500 / funded $300      17%   83%        72     10%        195          113
+  L5  coast to pass                34%   66%       139     17%        185          680
+  L6  floor guard                  18%   82%        84      7%         76           40
+  L7  payout 25%                   32%   68%       110     10%        141          252
+  L8  1.5R everywhere              27%   72%       208     11%        247          457
+  L9  no half size                 27%   73%        81     15%        104          695
+  L10 + overnight leg              37%   63%       118     21%         88          210
+
+CHECK · purchases started 2022-2026
+  lever                           pass  fail days→pass  payout days→1st $ $ / purchase
+  L0  current ($400/$400)          48%   43%        69     39%        104        1,029
+  L1  eval $500                    59%   36%        63     39%         89        1,065
+  L2  eval $600                    51%   48%        46     33%         68        1,089
+  L3  funded $300                  48%   43%        69     38%        106          716
+  L4  eval $500 / funded $300      59%   36%        63     39%         94          664
+  L5  coast to pass                46%   45%       102     33%        152        1,109
+  L6  floor guard                  42%   50%        69     26%         96          241
+  L7  payout 25%                   48%   43%        69     36%        111          812
+  L8  1.5R everywhere              54%   37%        82     49%        112        1,715
+  L9  no half size                 58%   36%        57     46%         82        1,356
+  L10 + overnight leg              63%   34%        58     45%         87        1,949
+
+BOOTSTRAP · 3,000 two-year futures from 20-day blocks of 2018-2026
+  lever                           pass  fail days→pass  payout days→1st $ $ / purchase
+  L0  current ($400/$400)          50%   50%        90     40%        118        1,399
+  L1  eval $500                    47%   53%        65     37%         96        1,330
+  L2  eval $600                    44%   56%        50     34%         79        1,219
+  L3  funded $300                  50%   50%        90     41%        129        1,128
+  L4  eval $500 / funded $300      47%   53%        65     37%        104        1,078
+  L5  coast to pass                51%   49%       118     41%        150        1,394
+  L6  floor guard                  40%   60%        83     30%        115          835
+  L7  payout 25%                   50%   50%        90     37%        130        1,177
+  L8  1.5R everywhere              52%   48%       100     42%        131        1,387
+  L9  no half size                 52%   48%        61     40%         87        1,458
+  L10 + overnight leg              54%   46%        67     42%         89        1,803

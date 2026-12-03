@@ -17,6 +17,7 @@ import sys
 from payout_lab import load_days
 
 PV, TICK, RISK = 2.0, 0.25, 400.0
+NORMAL_K = 3.0          # target on normal (not wide) days, in multiples of the range
 COST_USD = 2 * (1.55 + TICK * PV)
 
 
@@ -55,7 +56,7 @@ def day_result(dd, mom, variant):
         q = int(risk // (w * PV + COST_USD))
         wide = q < 1
         if not wide:
-            s, t = (lo if side == 1 else hi), e + side * 3 * w
+            s, t = (lo if side == 1 else hi), e + side * NORMAL_K * w
         else:
             if variant == "A":
                 return dict(wide=True, pnl=0.0, taken=False)
