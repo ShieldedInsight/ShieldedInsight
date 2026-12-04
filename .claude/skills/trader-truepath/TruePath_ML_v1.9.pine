@@ -1,0 +1,819 @@
+// This work is licensed under a Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+// © MoMoney8
+//@version=6
+strategy("TruePath_ML_v1.9",
+     shorttitle              = "TP ML",
+     overlay                 = true,
+     initial_capital         = 50000,
+     default_qty_type        = strategy.fixed,
+     default_qty_value       = 1,
+     commission_type         = strategy.commission.cash_per_contract,
+     commission_value        = 1.55,
+     slippage                = 1,
+     pyramiding              = 0,
+     calc_on_every_tick      = false,
+     calc_on_order_fills     = false,
+     process_orders_on_close = false,
+     use_bar_magnifier       = true,
+     margin_long             = 0,
+     margin_short            = 0,
+     max_bars_back           = 1000,
+     max_labels_count        = 200)
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TruePath Bot v1 — automated opening-range breakout for MES and MNQ
+// ══════════════════════════════════════════════════════════════════════════════
+// TruePath ML v1.9 (Dec 4 2026) — SEPARATE strategy from the bot (TruePath_Bot_v1.pine v1.8 stays as is).
+// Setup D (research/ml_orb.py): the v1.8 ORB with the half-size rule OFF, traded only when a logistic model
+// of "today's ORB trade wins" (20 features known at 10:00, side-adjusted, fit on NQ 2010-2026) scores at or
+// above its threshold (keeps ~60% of days). Walk-forward 2022-26: PF 1.38 vs 1.20; Tradeify 50K per $80
+// purchase: pass ~63-66% vs 41-51%, paid ~53-55% vs 29-40%. Needs ~61 prior full sessions to warm up.
+// The model was fit on NQ 5-minute bars: use it on MNQ1! / NQ1! 5-minute only.
+// ══════════════════════════════════════════════════════════════════════════════
+// v1.8 (Dec 2 2026): range too wide for 1 contract -> trade 1 contract with the stop CAPPED at the risk and
+//   the target 1.5x that stop (default), instead of skipping. 15-year NQ test (research/wide_lab.py): 5 Tradeify
+//   slots +$60-68K vs +$53K skipping (2018-26); 2-year Monte Carlo median about +$11.6K vs +$5.4K.
+// v1.7 (Dec 2 2026): optional 'Overnight order flow must agree' filter (OFF by default) and a 1.5R exit.
+//   Flow = sum of 1-minute candle volume (+ up bar, − down bar) from 18:00 to 09:00. Research on NQ
+//   2020-2026 (research/RESULTS_15Y.md): candle + flow agree, 1.5R: design PF 1.34, check PF 1.18, win 57%.
+//   Turn it on only after the forward-test shadow (MNQ-OF) confirms it over 60+ trades.
+// v1.6 (Dec 2 2026): defaults = the go-live plan: MNQ1! 5m, Tradeify Select 50K, Fixed $ risk $400
+// (GO_LIVE_PLAN.md). For a Lucid Flex account use Account Plan = Custom (3000 / 2000 / consistency 50).
+// ══════════════════════════════════════════════════════════════════════════════
+// SAFE PROFILE (default): ONE chart, 5-minute MNQ1! with extended hours, risk
+// $500 a trade (= 1 MNQ on most days; days whose range is too wide are skipped).
+// Orders go to the Tradeify account through a webhook bridge (TradersPost or
+// PickMyTrade → Tradovate). A second chart on MES1! ($300) roughly doubles the
+// trade count but tripled the failure rate in simulation — see below.
+//
+// THE RULES (the only design that held up in testing — see the analysis doc)
+//   1. Range: high and low of 09:00–10:00 ET.
+//   2. VIX direction at 10:00: VIX below yesterday's close → long side only;
+//      above → short side only. Live mode needs one side, so no OCO is needed.
+//   3. Entry: ONE stop order at the range high (long) or low (short), live
+//      10:00–15:00 ET, then cancelled.
+//   4. Stop: the other side of the range. Target: 3R. Flat at 15:55 ET.
+//   5. Size: contracts = risk ÷ (range × point value + costs), rounded down.
+//
+// EVIDENCE (Python, Yahoo Finance hourly futures, Jul 2024 – Nov 2026, costs in)
+//   ES:  503 trades, +4.3 pts/trade, PF 1.40 · in-sample PF 1.39, 2026 PF 1.43.
+//   NQ:  526 trades, IS +20.9 pts PF 1.42 · 2026 +16.5 pts PF 1.25.
+//   VIX filter improved both periods on ES and NQ's in-sample.
+//   Tradeify Select 50K simulated from every start day, whole contracts,
+//   VIX filter on (489 starts):
+//     MNQ $500 only:        83% passed · 0% failed · 17% unfinished · median
+//                           72 trading days to pass · 77% reached a payout.
+//     MES $300 only:        80% · 0% · 20% · 118 days · 75% payout.
+//     MES $400 + MNQ $500:  62% · 38% failed · 39 days · 52% payout.
+//   Slow by design: the edge is real but small, so safe size takes months.
+//   Rejected: MA Cross RTH (SMA 7) — on 50 new sessions (Sep–Nov 2026) it lost
+//   even before costs (PF 0.87; 0.77 with costs).
+//
+// v1.1 GOLD (MGC) — EXPERIMENTAL, off unless you put it on an MGC chart
+//   Same range (09:00–10:00 ET), side = the direction the 09:00–10:00 hour
+//   closed (no VIX), entries until 12:00, flat 13:00, risk $250.
+//   On one version of Yahoo's gold history it held up (2024–25 PF 1.23–1.35,
+//   2026 PF 1.30); on another version of the SAME period it lost (PF 0.93).
+//   2026 agreed on both (≈ +2.4 pts, PF 1.28–1.30, 144 trades, t ≈ 1).
+//   Confirm it with Deep Backtesting on MGC1! before trading it.
+//   Simulated with MNQ $500 + MGC $250 (Select 50K): 83–85% reached a payout,
+//   ~84 sessions to the first one (vs 114), but 13–15% of evaluations failed.
+//
+// v1.2 DYNAMIC SIZING (default; for a cash account such as Webull, no prop rules)
+//   Risk 2% of equity on a B setup, 3% on an A / A+ setup; contracts =
+//   risk ÷ (range × point value + costs), rounded down, 1 to 5; skip at 0.
+//   Grade at 10:00, one point each: (1) side agrees with yesterday's close vs
+//   its 20-day SMA, (2) today's range ≤ median of the last 20 ranges, (3) VIX
+//   prior close below its 20-day average, (4) not an FOMC day / first Friday
+//   (NFP) / Wednesday on MCL. A+ = 4, A = 3, B = 0–2.
+//   Day-margin cap: contracts × Webull day margin ≤ 50% of equity.
+//   $10,000 test, Jul 2024 – Nov 2026, MNQ + MES (candle side, trade only when
+//   the FIRST break is on the chosen side): +147%/yr, max drawdown −21%,
+//   worst day −5.7%; 2026 alone from $10,000: +82%, drawdown −13%.
+//   The grade did not sort trades reliably in testing: treat the 3% step as a
+//   modest bet, not an edge. Prop tracker: set Account Plan, Sizing = Fixed $.
+//
+// v1.3 TRADE JOURNAL — screenshots of every trade for review
+//   Add the strategy to the chart a SECOND time with "Journal Mode" on and give
+//   that copy its own alert (no webhook, "Show pop-up" on). When the bot's
+//   position opens and when it closes (target, stop or end of day), that copy
+//   raises a pop-up starting "TPJ|"; the TruePath TV Optimizer extension sees
+//   it, screenshots the chart and saves PNG + JSON to Downloads/TruePath-Journal.
+//   Journal Mode never sends orders. Chart labels mark each entry and outcome.
+//
+// v1.4 ENTRY MATCHES THE TESTED RULE (Nov 2026 research, hourly NQ / ES
+//   Jul 2024 – Nov 2026, positive in H2 2024, 2025 and 2026 on both markets)
+//   · Side = the 09:00–10:00 candle (close above open → long only, below →
+//     short only). VIX direction stays available but lost to it in testing.
+//   · First break must be on that side: if price touches the opposite edge
+//     first, the order is cancelled for the day (sends "cancel" live). Without
+//     this, the same $10K test went from +621% to −51%.
+//   · MES/ES: skip days whose range is wider than 1.5× the median of the last
+//     20 ranges (adopted on ES only: it beat the plain rule in every period).
+//   · Fixed $ risk defaults: MNQ $500, MES $400 (Select 50K sim: 84% pass).
+//
+// v1.5 MOMENTUM SIZING (Kakushadze & Serur 2018 §10.4, trend following, as a
+//   size filter on the ORB): full size when the ORB side agrees with the sign
+//   of the last 5 sessions' return (daily closes to yesterday), HALF size when
+//   it is against it. Avg R beat the plain ORB in H2 2024, 2025 and 2026 on
+//   both markets; Select 50K sim: MES $400 84%/12% → 87% pass / 0% fail, MNQ
+//   $500 77%/11% → 83%/0%; net about −20%. The §10.3 contrarian (weekly
+//   reversal, as a filter or as an intraday MES/MNQ pair) failed and is not used.
+//
+// HOLDING RULE (prop accounts): overnight holds are allowed, but positions must be
+//   flat during the 16:59–17:59 ET daily break and over the weekend. The ORB
+//   flattens at 15:55 (holding to 16:59 tested no better: MES slightly worse in
+//   every period, MNQ mixed). Never set the flatten time past 16:55.
+//   CME early-close days (~13:00–13:15 ET: holiday Mondays, day after Thanksgiving,
+//   Christmas Eve…) are NOT traded — the rule was only tested on full sessions —
+//   and any open position is closed on the session's last bar as a safety net.
+//
+// LIMITS  The tested range starts 30 min before the cash open (hourly data).
+//         Rule figures for Tradeify come from third-party summaries; verify.
+//         Past results do not guarantee future results.
+// ══════════════════════════════════════════════════════════════════════════════
+
+const string NY = "America/New_York"
+
+const string G_BT   = "══════ 1 · Backtest & Validation ══════"
+const string G_PROP = "══════ 2 · Prop Account & Sizing ══════"
+const string G_SIZE = "══════ 2b · Dynamic Sizing (cash account) ══════"
+const string G_ORB  = "══════ 3 · Opening Range ══════"
+const string G_VIX  = "══════ 4 · Side & Filters ══════"
+const string G_EXT  = "══════ 5 · Exits ══════"
+const string G_BOT  = "══════ 6 · Automation (webhook) ══════"
+const string G_OUT  = "══════ 7 · Display ══════"
+
+bool   i_useWin = input.bool(false, "Limit Backtest Window", group = G_BT)
+int    i_start  = input.time(timestamp("2019-01-01 00:00"), "Start", group = G_BT)
+int    i_end    = input.time(timestamp("2099-12-31 00:00"), "End", group = G_BT)
+int    i_oos    = input.time(timestamp("2026-01-01 00:00"), "Out-of-Sample Starts", group = G_BT)
+
+string i_plan    = input.string("Tradeify Select 50K", "Account Plan", options = ["Tradeify Select 50K", "Tradeify Select 100K", "Tradeify Growth 50K", "Tradeify Growth 100K", "Custom", "Off"], group = G_PROP,
+     tooltip = "Select 50K: $3,000 target / $2,000 EOD trailing / no DLL / 40% consistency in evaluation. Growth 50K adds a $1,250 DLL. Figures from third-party summaries, Nov 2026 — verify with Tradeify.")
+string i_phase   = input.string("Evaluation", "Account Phase", options = ["Evaluation", "Funded (Select Flex)"], group = G_PROP,
+     tooltip = "Funded: tracks winning days (≥ the threshold below) toward the next payout instead of the profit target.")
+bool   i_cycle   = input.bool(true, "Backtest: Restart after Pass / Fail", group = G_PROP)
+float  i_cTarget = input.float(3000, "  · Custom: Profit Target ($)", minval = 0, step = 250, group = G_PROP)
+float  i_cDD     = input.float(2000, "  · Custom: Trailing Drawdown ($)", minval = 0, step = 250, group = G_PROP)
+float  i_cDLL    = input.float(0, "  · Custom: Daily Loss Limit ($, 0 = none)", minval = 0, step = 250, group = G_PROP)
+float  i_cCons   = input.float(40, "  · Custom: Consistency (% best day, 0 = none)", minval = 0, maxval = 100, step = 5, group = G_PROP)
+float  i_buffer  = input.float(150, "Safety Buffer ($)", minval = 0, step = 25, group = G_PROP)
+float  i_riskIn  = input.float(400, "Risk per Trade ($, 0 = auto: MNQ $500 · MES $400)", minval = 0, step = 25, group = G_PROP,
+     tooltip = "Whole contracts: contracts = risk ÷ (range × point value + costs). MNQ $500 ≈ 1 contract on most days. Bigger risk passed faster but failed more often (MNQ $600: 63% pass, 30% fail).")
+int    i_maxCt   = input.int(40, "Max Contracts", minval = 1, group = G_PROP, tooltip = "Tradeify 50K: 40 micros across the account. Two charts: keep each well under half.")
+float  i_winDay  = input.float(150, "Funded: Winning-Day Threshold ($)", minval = 0, step = 25, group = G_PROP)
+int    i_winNeed = input.int(5, "Funded: Winning Days per Payout", minval = 1, group = G_PROP)
+
+string i_sizeMode = input.string("Fixed $ risk", "Sizing Mode", options = ["% of equity · by grade", "Fixed $ risk"], group = G_SIZE,
+     tooltip = "% of equity: risk 2% on B setups, 3% on A / A+ (grade shown in the panel). Fixed $: the prop setting above.")
+float  i_pctB    = input.float(2.0, "Risk % · B setups", minval = 0.1, maxval = 10, step = 0.25, group = G_SIZE)
+float  i_pctA    = input.float(3.0, "Risk % · A / A+ setups", minval = 0.1, maxval = 10, step = 0.25, group = G_SIZE)
+int    i_ctCap   = input.int(5, "Max Contracts (dynamic)", minval = 1, group = G_SIZE)
+float  i_acct    = input.float(0, "Live Account Equity ($, 0 = strategy equity)", minval = 0, step = 500, group = G_SIZE,
+     tooltip = "Live: enter your broker balance (update it weekly) so size follows the real account. Backtest: leave 0.")
+float  i_mrgPct  = input.float(50, "Max Day Margin Used (% of equity)", minval = 1, maxval = 100, step = 5, group = G_SIZE)
+float  i_mrgIn   = input.float(0, "Day Margin per Contract ($, 0 = Webull default)", minval = 0, step = 10, group = G_SIZE,
+     tooltip = "Webull intraday margin as published Nov 2026: MNQ $161.08 · MES $100.10 · MGC $540.54 · MCL $307.18 (09:00–16:15 ET). Webull can change these; check the app.")
+string i_fomc    = input.text_area("2024-07-31 2024-09-18 2024-11-07 2024-12-18 2025-01-29 2025-03-19 2025-05-07 2025-06-18 2025-07-30 2025-09-17 2025-10-29 2025-12-10 2026-01-28 2026-03-18 2026-04-29 2026-06-17 2026-07-29 2026-09-16 2026-10-28 2026-12-09",
+     "FOMC Decision Days (yyyy-MM-dd)", group = G_SIZE, tooltip = "Add next year's dates when the Fed publishes them.")
+
+string i_orSes   = input.session("0900-1000", "Opening Range (NY)", group = G_ORB)
+string i_entWin  = input.session("1000-1500", "Entry Window (NY)", group = G_ORB)
+string i_dir     = input.string("Both", "Trade Direction", options = ["Both", "Long only", "Short only"], group = G_ORB)
+
+string i_sideRule = input.string("Opening candle (tested)", "Side Rule", options = ["Opening candle (tested)", "VIX direction", "Both sides (research only)"], group = G_VIX,
+     tooltip = "Opening candle: the 09:00–10:00 bar's direction picks the only side. VIX: VIX at 10:00 vs yesterday's close. Live mode needs one side, so 'Both' never trades live.")
+bool   i_vixOn   = i_sideRule == "VIX direction"
+bool   i_firstBrk = input.bool(true, "First break must be on the side (tested)", group = G_VIX,
+     tooltip = "If price touches the opposite edge of the range before the entry fills, cancel the order for the day. All research results assume this.")
+float  i_wideK   = input.float(-1, "Skip if range > × 20-day median (-1 = auto, 0 = off)", minval = -1, step = 0.25, group = G_VIX,
+     tooltip = "Auto: 1.5 on MES / ES (tested), off on MNQ / NQ and gold (not adopted there).")
+bool   i_momSz   = input.bool(false, "Half size against the 5-day trend (tested)", group = G_VIX,
+     tooltip = "Full size when the side agrees with the sign of the last 5 sessions' return, half size when against. Cut prop-sim failures to 0% at about −20% net.")
+bool   i_ofAgree = input.bool(false, "Overnight order flow must agree (v1.7, forward-testing)", group = G_VIX,
+     tooltip = "Trade only when the overnight net flow (18:00 → 09:00: 1-minute candle volume, + on up bars, − on down bars) has the same sign as the opening-candle side. Research: fewer trades, better results in Jul 2025 – Nov 2026. OFF until the MNQ-OF shadow confirms it.")
+string i_ofTf    = input.timeframe("1", "Order-flow lower timeframe", group = G_VIX)
+string i_vixSym  = input.symbol("CBOE:VIX", "VIX Symbol", group = G_VIX)
+const string G_ML = "══════ 4b · ML filter (v1.9) ══════"
+bool   i_mlOn    = input.bool(true, "ML filter: trade only when the model score passes", group = G_ML,
+     tooltip = "Logistic model of 'today's ORB trade wins' from 20 features at 10:00 (research/ml_orb.py). Off = plain v1.8 ORB without half size.")
+float  i_mlThr   = input.float(0.42860, "Score threshold", step = 0.005, group = G_ML, tooltip = "0.4286 keeps about 60% of days (research). Higher = fewer, better-scored trades.")
+string i_vix3Sym = input.symbol("CBOE:VIX3M", "VIX3M Symbol", group = G_ML)
+
+string i_exitM   = input.string("3R", "Profit Exit", options = ["3R", "2R", "1.5R", "Close only"], group = G_EXT)
+string i_wideMode = input.string("Capped stop · 1.5× target", "Range too wide for 1 contract", options = ["Capped stop · 1.5× target", "Capped stop · 3× target", "Skip the day (v1.7)"], group = G_EXT,
+     tooltip = "When even 1 contract with the stop at the other edge would risk more than the risk setting: trade 1 contract with the stop capped at the risk (minus costs) and the target 1.5× (or 3×) that stop. The first-break rule still uses the range edges.")
+int    i_flatH   = input.int(15, "Flat at (H : M)", minval = 0, maxval = 23, group = G_EXT, inline = "fl")
+int    i_flatM   = input.int(55, "", minval = 0, maxval = 59, group = G_EXT, inline = "fl")
+
+bool   i_live    = input.bool(false, "Live Mode: send webhook alerts", group = G_BOT,
+     tooltip = "Create ONE alert on this strategy: Condition = this script, 'alert() function calls only', Webhook URL = your bridge's URL, message left empty. Paper-trade it first.")
+bool   i_journal = input.bool(false, "Journal Mode: screenshot events only (no orders)", group = G_BOT,
+     tooltip = "For a SECOND copy of this strategy on the same chart. Its alert (no webhook, pop-up on) raises 'TPJ|' messages when a trade opens and closes; the TruePath TV Optimizer extension screenshots the chart. Never sends orders.")
+string i_tpTick  = input.string("", "Bridge Ticker (blank = chart root, e.g. MES)", group = G_BOT)
+string i_bridge  = input.string("TradersPost", "Bridge JSON Format", options = ["TradersPost", "Generic"], group = G_BOT)
+
+string i_gcEntWin = input.session("1000-1200", "Gold (MGC): Entry Window (NY)", group = G_ORB,
+     tooltip = "Gold profile is automatic on MGC / GC charts. EXPERIMENTAL: confirm with Deep Backtesting before live use.")
+int    i_gcFlH    = input.int(13, "Gold: Flat at (H : M)", minval = 0, maxval = 23, group = G_ORB, inline = "gfl")
+int    i_gcFlM    = input.int(0, "", minval = 0, maxval = 59, group = G_ORB, inline = "gfl")
+string i_early    = input.text_area("2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-11-27 2026-12-24 2026-12-31 2027-01-18 2027-02-15 2027-05-31 2027-06-18 2027-07-02 2027-09-06 2027-11-25 2027-11-26 2027-12-23 2027-12-24 2027-12-30 2027-12-31",
+     "CME early-close / holiday days (no trading)", group = G_ORB,
+     tooltip = "Days the equity futures session ends early (about 13:00–13:15 ET) or is a holiday. No new orders; anything open is flattened by 12:55. Check the CME holiday calendar each year and edit this list.")
+
+bool   i_showLv  = input.bool(true, "Show Range & Orders", group = G_OUT)
+bool   i_showPanel = input.bool(true, "Show Dashboard", group = G_OUT)
+
+if timeframe.in_seconds() >= timeframe.in_seconds("D")
+    runtime.error("Use an intraday timeframe (5-minute recommended).")
+
+// Keep in sync with commission_value / slippage above (used for sizing).
+bool  isGold    = syminfo.root == "MGC" or syminfo.root == "GC"
+float i_riskUSD = i_riskIn > 0 ? i_riskIn : isGold ? 250.0 : syminfo.root == "MES" or syminfo.root == "ES" ? 400.0 : 500.0
+float wideK     = i_wideK >= 0 ? i_wideK : (syminfo.root == "MES" or syminfo.root == "ES") ? 1.5 : 0.0
+float COMM_PER_SIDE = 1.55
+int   SLIP_TICKS    = 1
+
+bool  tested = syminfo.root == "MES" or syminfo.root == "MNQ" or syminfo.root == "ES" or syminfo.root == "NQ"
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TIME, RANGE, VIX
+// ══════════════════════════════════════════════════════════════════════════════
+float tfMin    = timeframe.in_seconds() / 60.0
+int   closeMin = hour(time_close, NY) * 60 + minute(time_close, NY)
+int   flatMin  = math.min(isGold ? i_gcFlH * 60 + i_gcFlM : i_flatH * 60 + i_flatM, 16 * 60 + 55)   // never into the 16:59 break
+bool  inOR     = not na(time(timeframe.period, i_orSes, NY))
+bool  inEnt    = not na(time(timeframe.period, isGold ? i_gcEntWin : i_entWin, NY))
+string todayStr = str.format_time(time, "yyyy-MM-dd", NY)
+bool  earlyDay = str.contains(i_early, todayStr)
+bool  flatBar  = (closeMin < 18 * 60 and closeMin + tfMin > flatMin) or session.islastbar or (earlyDay and closeMin + tfMin > 12 * 60 + 55)
+bool  inBT     = not i_useWin or (time >= i_start and time <= i_end)
+bool  newDay   = timeframe.change("D")
+var int dayId = 0
+if newDay
+    dayId += 1
+
+// ── ML filter state (v1.9): completed full sessions + today's accumulators ──
+var array<float> mlO = array.new<float>()
+var array<float> mlH = array.new<float>()
+var array<float> mlL = array.new<float>()
+var array<float> mlC = array.new<float>()
+var array<float> mlW = array.new<float>()
+var array<float> mlAtr = array.new<float>()
+var float rthO = na
+var float rthH = na
+var float rthL = na
+var float rthC = na
+var int   rthN = 0
+var float r30C = na
+var float onO = na
+var float onC = na
+var float onHi = na
+var float onLo = na
+var float fNum = 0.0
+var float fDen = 0.0
+var float mOrH = na
+var float mOrL = na
+var float mOrO = na
+var float mOrC = na
+int mlMin = hour(time, "America/New_York") * 60 + minute(time, "America/New_York")
+if newDay
+    if rthN >= 75 and not na(mOrH)
+        array.push(mlO, rthO)
+        array.push(mlH, rthH)
+        array.push(mlL, rthL)
+        array.push(mlC, rthC)
+        array.push(mlW, mOrH - mOrL)
+        if array.size(mlC) > 120
+            array.shift(mlO)
+            array.shift(mlH)
+            array.shift(mlL)
+            array.shift(mlC)
+            array.shift(mlW)
+    rthO := na
+    rthH := na
+    rthL := na
+    rthC := na
+    rthN := 0
+    r30C := na
+    onO := na
+    onC := na
+    onHi := na
+    onLo := na
+    fNum := 0.0
+    fDen := 0.0
+    mOrH := na
+    mOrL := na
+    mOrO := na
+    mOrC := na
+if mlMin >= 18 * 60 or mlMin < 9 * 60
+    onO := na(onO) ? open : onO
+    onC := close
+    onHi := na(onHi) ? high : math.max(onHi, high)
+    onLo := na(onLo) ? low : math.min(onLo, low)
+    fNum += (close > open ? volume : close < open ? -volume : 0.0)
+    fDen += volume
+if mlMin >= 9 * 60 and mlMin < 10 * 60
+    mOrO := na(mOrO) ? open : mOrO
+    mOrC := close
+    mOrH := na(mOrH) ? high : math.max(mOrH, high)
+    mOrL := na(mOrL) ? low : math.min(mOrL, low)
+if mlMin >= 9 * 60 + 30 and mlMin < 16 * 60
+    rthO := na(rthO) ? open : rthO
+    rthC := close
+    rthH := na(rthH) ? high : math.max(rthH, high)
+    rthL := na(rthL) ? low : math.min(rthL, low)
+    rthN += 1
+    if mlMin < 10 * 60
+        r30C := close
+float vixD1 = request.security(i_vixSym, "D", close[1], lookahead = barmerge.lookahead_on)
+float vixD6 = request.security(i_vixSym, "D", close[6], lookahead = barmerge.lookahead_on)
+float vx3D1 = request.security(i_vix3Sym, "D", close[1], lookahead = barmerge.lookahead_on)
+f_z(float x, float mu, float sd, float w) => w * (x - mu) / sd
+f_lastN(array<float> a, int n) => array.slice(a, array.size(a) - n, array.size(a))
+var float mlP = na
+var string mlNote = "warming up"
+
+// Overnight order flow (v1.7): signed 1-minute volume summed from the 18:00 session start to 09:00
+array<float> ofArr = request.security_lower_tf(syminfo.tickerid, i_ofTf, close > open ? volume : close < open ? -volume : 0.0)
+float   ofBar  = array.size(ofArr) > 0 ? array.sum(ofArr) : 0.0
+int     openMin = hour(time, NY) * 60 + minute(time, NY)
+var float onFlow = 0.0
+var bool  ofBlocked = false
+if newDay
+    onFlow := 0.0
+    ofBlocked := false
+if openMin >= 18 * 60 or openMin < 9 * 60
+    onFlow += ofBar
+
+float vix     = request.security(i_vixSym, timeframe.period, close)
+float vixPrev = request.security(i_vixSym, "D", close[1], lookahead = barmerge.lookahead_on)
+
+var float orH = na
+var float orL = na
+var bool  orDone = false
+var int   allowDir = 0          // 1 long only, -1 short only, 2 both, 0 none
+var bool  tradedToday = false
+var float orO = na
+var float orC = na
+
+if newDay
+    orH := na
+    orL := na
+    orDone := false
+    allowDir := 0
+    tradedToday := false
+    orO := na
+    orC := na
+
+int orEndMin = int(str.tonumber(str.substring(i_orSes, 5, 7))) * 60 + int(str.tonumber(str.substring(i_orSes, 7, 9)))
+if inOR
+    if na(orO)
+        orO := open
+    orC := close
+    orH := na(orH) ? high : math.max(orH, high)
+    orL := na(orL) ? low : math.min(orL, low)
+    if closeMin >= orEndMin
+        orDone := true
+else if not orDone and not na(orH)
+    orDone := true
+
+bool orJustDone = orDone and not orDone[1]
+if orJustDone
+    if isGold or i_sideRule == "Opening candle (tested)"
+        allowDir := orC > orO ? 1 : orC < orO ? -1 : 0      // the opening hour's direction
+    else if i_vixOn
+        allowDir := na(vix) or na(vixPrev) ? 2 : vix < vixPrev ? 1 : vix > vixPrev ? -1 : 0
+    else
+        allowDir := 2
+    // ML filter (v1.9): score today's setup at 10:00 from completed sessions + today's first hour
+    mlP := na
+    int nD = array.size(mlC)
+    float atr = na
+    if nD >= 14                                   // 14-session ATR of the regular-hours range, logged every day
+        atr := 0.0
+        for i = nD - 14 to nD - 1
+            atr += array.get(mlH, i) - array.get(mlL, i)
+        atr /= 14
+        array.push(mlAtr, atr)
+        if array.size(mlAtr) > 47
+            array.shift(mlAtr)
+    if i_mlOn and (allowDir == 1 or allowDir == -1)
+        if nD >= 21 and not na(atr) and not na(mOrH) and not na(rthO) and not na(r30C) and not na(onO) and fDen > 0 and not na(vixD1) and not na(vixD6) and not na(vx3D1)
+            if array.size(mlAtr) >= 20
+                float atr60 = array.median(mlAtr)
+                float w0 = mOrH - mOrL
+                float medW = array.median(f_lastN(mlW, 20))
+                float pc = array.get(mlC, nD - 1)
+                float s = math.sign(mOrC - mOrO)
+                float sma20 = array.avg(f_lastN(mlC, 20))
+                int dow = dayofweek(time, "America/New_York") - 2
+                int dom = dayofmonth(time, "America/New_York")
+                float z = -0.22139
+                z += f_z(w0 / atr, 0.49124, 0.21534, 0.11636)
+                z += f_z(w0 / medW, 1.12863, 0.50770, 0.00889)
+                z += f_z((onHi - onLo) / atr, 0.68575, 0.36884, 0.02097)
+                z += f_z((array.get(mlH, nD - 1) - array.get(mlL, nD - 1)) / atr, 1.02108, 0.43019, -0.08177)
+                z += f_z(atr / atr60, 1.07075, 0.33956, -0.03327)
+                z += f_z(vixD1, 18.16120, 6.71172, 0.07523)
+                z += f_z(vixD1 / vx3D1, 0.89356, 0.07423, 0.01966)
+                z += f_z(dow, 2.00922, 1.39876, 0.05871)
+                z += f_z(dom <= 3 or dom >= 27 ? 1.0 : 0.0, 0.23805, 0.42589, -0.04021)
+                z += f_z((mOrC - mOrO) / w0 * s, 0.51209, 0.25429, 0.15800)
+                z += f_z(((mOrC - mOrL) / w0 - 0.5) * s, 0.29401, 0.16210, -0.08132)
+                z += f_z((r30C - rthO) / atr * s, 0.25356, 0.20905, -0.04984)
+                z += f_z((rthO - pc) / atr * s, 0.00351, 0.52687, 0.04521)
+                z += f_z((onC - onO) / atr * s, -0.00508, 0.45942, 0.01646)
+                z += f_z(fNum / fDen * s, -0.00190, 0.12556, 0.08433)
+                z += f_z((pc - array.get(mlO, nD - 1)) / atr * s, -0.00343, 0.67178, -0.06396)
+                z += f_z((pc - array.get(mlC, nD - 6)) / atr * s, 0.04493, 1.81069, -0.06508)
+                z += f_z((pc - sma20) / atr * s, 0.04197, 2.08709, 0.12044)
+                z += f_z((vixD1 / vixD6 - 1) * s, 0.00312, 0.17775, -0.08429)
+                z += f_z(s, 0.08811, 0.99611, 0.11416)
+                mlP := 1.0 / (1.0 + math.exp(-z))
+                mlNote := mlP >= i_mlThr ? "TRADE" : "SKIP (score low)"
+            else
+                mlNote := "warming up"
+        else
+            mlNote := "warming up"
+        if na(mlP) or mlP < i_mlThr
+            allowDir := 0
+    else if not i_mlOn
+        mlNote := "filter off"
+    if i_ofAgree and (allowDir == 1 or allowDir == -1)
+        int ofSide = onFlow > 0 ? 1 : onFlow < 0 ? -1 : 0
+        if ofSide != allowDir
+            allowDir := 0
+            ofBlocked := true
+float orW = orH - orL
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SETUP GRADE (v1.2) — four points known at 10:00; A+ = 4, A = 3, B = 0–2
+// ══════════════════════════════════════════════════════════════════════════════
+[dC1, dSma1] = request.security(syminfo.tickerid, "D", [close[1], ta.sma(close, 20)[1]], lookahead = barmerge.lookahead_on)
+[vC1, vSma1] = request.security(i_vixSym, "D", [close[1], ta.sma(close, 20)[1]], lookahead = barmerge.lookahead_on)
+var array<float> orWs = array.new<float>()
+var int gScore = na
+var int gTrend = 0
+var int gComp  = 0
+var int gReg   = 0
+var int gCal   = 0
+var float orMed = na
+var bool  skipWide = false
+if newDay
+    gScore := na
+    skipWide := false
+if orJustDone and orW > 0
+    int sd  = allowDir == 1 or allowDir == -1 ? allowDir : 0
+    gTrend := sd != 0 and not na(dSma1) and math.sign(dC1 - dSma1) == sd ? 1 : 0
+    gComp  := array.size(orWs) >= 20 and orW <= array.median(orWs) ? 1 : 0
+    gReg   := not na(vSma1) and vC1 < vSma1 ? 1 : 0
+    string ds = str.format_time(time, "yyyy-MM-dd", NY)
+    bool  evt = str.contains(i_fomc, ds) or (dayofweek(time, NY) == dayofweek.friday and dayofmonth(time, NY) <= 7) or (syminfo.root == "MCL" and dayofweek(time, NY) == dayofweek.wednesday)
+    gCal   := evt ? 0 : 1
+    gScore := gTrend + gComp + gReg + gCal
+    orMed  := array.size(orWs) >= 20 ? array.median(orWs) : na
+    skipWide := wideK > 0 and not na(orMed) and orW > wideK * orMed
+    array.push(orWs, orW)
+    if array.size(orWs) > 20
+        array.shift(orWs)
+string gName = na(gScore) ? "—" : gScore == 4 ? "A+" : gScore == 3 ? "A" : "B"
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PROP ACCOUNT · EVALUATION / FUNDED TRACKER
+// ══════════════════════════════════════════════════════════════════════════════
+bool  propOn  = i_plan != "Off"
+bool  funded  = i_phase != "Evaluation"
+float pTarget = i_plan == "Tradeify Select 50K" or i_plan == "Tradeify Growth 50K" ? 3000 : i_plan == "Tradeify Select 100K" or i_plan == "Tradeify Growth 100K" ? 6000 : i_plan == "Custom" ? i_cTarget : 0
+float pDD     = i_plan == "Tradeify Select 50K" or i_plan == "Tradeify Growth 50K" ? 2000 : i_plan == "Tradeify Select 100K" ? 3000 : i_plan == "Tradeify Growth 100K" ? 3500 : i_plan == "Custom" ? i_cDD : 0
+float pDLL    = i_plan == "Tradeify Growth 50K" ? 1250 : i_plan == "Tradeify Growth 100K" ? 2500 : i_plan == "Custom" ? i_cDLL : 0
+float pCons   = funded ? 0 : i_plan == "Tradeify Select 50K" or i_plan == "Tradeify Select 100K" ? 40 : i_plan == "Custom" ? i_cCons : 0
+float ctCost  = 2.0 * (COMM_PER_SIDE + SLIP_TICKS * syminfo.mintick * syminfo.pointvalue)
+
+var float evStart  = strategy.initial_capital
+var float eodPeak  = strategy.initial_capital
+var float floorBal = strategy.initial_capital - (i_plan == "Off" ? 1e9 : pDD)
+var float dayStart = strategy.initial_capital
+var float bestDay  = 0.0
+var int   evDays   = 0
+var bool  evFailFlag = false
+var int   evPass   = 0
+var int   evFail   = 0
+var int   evPassDays = 0
+var int   winDays  = 0
+var int   nBreach  = 0
+var int   lastBreachDay = -1
+var bool  dayHalt  = false
+
+if newDay
+    float closedBal = strategy.equity
+    float dayRes = closedBal - dayStart
+    bestDay := math.max(bestDay, dayRes)
+    if dayRes >= i_winDay
+        winDays += 1
+    evDays  += 1
+    if propOn
+        if closedBal > eodPeak
+            eodPeak  := closedBal
+            floorBal := math.min(eodPeak - pDD, evStart)
+        float prof   = closedBal - evStart
+        bool  passed = not funded and pTarget > 0 and prof >= pTarget and (pCons <= 0 or bestDay <= pCons / 100.0 * prof)
+        bool  failed = evFailFlag or closedBal <= floorBal + i_buffer
+        if i_cycle and (passed or failed)
+            if passed
+                evPass += 1
+                evPassDays += evDays
+            else
+                evFail += 1
+            evStart  := closedBal
+            eodPeak  := closedBal
+            floorBal := closedBal - pDD
+            bestDay  := 0.0
+            evDays   := 0
+            winDays  := 0
+            evFailFlag := false
+    dayStart := closedBal
+    dayHalt  := false
+
+float eqNow   = strategy.equity
+float dayPnl  = eqNow - dayStart
+float roomDD  = propOn ? eqNow - floorBal : na
+float roomDLL = propOn and pDLL > 0 ? pDLL + dayPnl : na
+float evProf  = eqNow - evStart
+bool  tgtDone = propOn and not funded and pTarget > 0 and evProf >= pTarget and (pCons <= 0 or math.max(bestDay, dayPnl) <= pCons / 100.0 * evProf)
+bool  payReady = funded and winDays >= i_winNeed and evProf > 0
+if propOn and eqNow <= floorBal
+    evFailFlag := true
+    if dayId != lastBreachDay
+        nBreach += 1
+        lastBreachDay := dayId
+
+// ══════════════════════════════════════════════════════════════════════════════
+// WEBHOOK MESSAGES
+// ══════════════════════════════════════════════════════════════════════════════
+string bTick = i_tpTick == "" ? syminfo.root : i_tpTick
+f_px(float p) => str.tostring(p, format.mintick)
+f_entryMsg(int d, int q, float lvl, float stp, float tgt) =>
+    i_bridge == "TradersPost" ?
+     '{"ticker":"' + bTick + '","action":"' + (d == 1 ? "buy" : "sell") + '","orderType":"stop","stopPrice":' + f_px(lvl) + ',"quantity":' + str.tostring(q) +
+     ',"stopLoss":{"type":"stop","stopPrice":' + f_px(stp) + '}' + (na(tgt) ? "" : ',"takeProfit":{"limitPrice":' + f_px(tgt) + '}') + '}' :
+     '{"symbol":"' + bTick + '","side":"' + (d == 1 ? "buy" : "sell") + '","type":"stop","stop":' + f_px(lvl) + ',"qty":' + str.tostring(q) + ',"sl":' + f_px(stp) + (na(tgt) ? "" : ',"tp":' + f_px(tgt)) + '}'
+f_simpleMsg(string act) =>
+    i_bridge == "TradersPost" ? '{"ticker":"' + bTick + '","action":"' + act + '"}' : '{"symbol":"' + bTick + '","action":"' + act + '"}'
+
+// ══════════════════════════════════════════════════════════════════════════════
+// ORDERS — one stop entry on the VIX side, stop at the other side, 3R target
+// ══════════════════════════════════════════════════════════════════════════════
+bool  inPos  = strategy.position_size != 0
+bool  sendOrders = i_live and not i_journal
+bool  guardHit = propOn and inPos and (roomDD <= i_buffer or (not na(roomDLL) and roomDLL <= i_buffer))
+if guardHit
+    dayHalt := true
+bool  propOK = not propOn or (not dayHalt and not tgtDone and not evFailFlag)
+
+float tgtR   = i_exitM == "3R" ? 3.0 : i_exitM == "2R" ? 2.0 : i_exitM == "1.5R" ? 1.5 : na
+float perCt  = orW * syminfo.pointvalue + ctCost
+bool  dynOn  = i_sizeMode != "Fixed $ risk"
+float eqBase = i_acct > 0 ? i_acct : strategy.equity
+float riskPct = not na(gScore) and gScore >= 3 ? i_pctA : i_pctB
+float mom5    = request.security(syminfo.tickerid, "D", math.sign(close[1] - close[6]), lookahead = barmerge.lookahead_on)
+bool  momAgree = na(mom5) or mom5 == 0 or (allowDir != 1 and allowDir != -1) or mom5 == allowDir
+float momMult  = i_momSz and not momAgree ? 0.5 : 1.0
+float allow  = (dynOn ? eqBase * riskPct / 100.0 : i_riskUSD) * momMult
+float dayMrg = i_mrgIn > 0 ? i_mrgIn : syminfo.root == "MNQ" ? 161.08 : syminfo.root == "MES" ? 100.10 : syminfo.root == "MGC" ? 540.54 : syminfo.root == "MCL" ? 307.18 : na
+int   mrgCap = dynOn and not na(dayMrg) ? int(math.floor(eqBase * i_mrgPct / 100.0 / dayMrg)) : i_maxCt
+if propOn
+    allow := math.min(allow, roomDD - i_buffer)
+    if not na(roomDLL)
+        allow := math.min(allow, roomDLL - i_buffer)
+int   qty0   = orW > 0 ? math.min(int(math.floor(allow / perCt)), dynOn ? i_ctCap : i_maxCt, i_maxCt, mrgCap) : 0
+// v1.8: capped stop on ranges too wide for 1 contract
+float capPts = math.floor(math.max(0.0, (allow - ctCost) / syminfo.pointvalue) / syminfo.mintick) * syminfo.mintick
+bool  capDay = qty0 < 1 and orW > 0 and i_wideMode != "Skip the day (v1.7)" and capPts >= 4 * syminfo.mintick and mrgCap >= 1
+float capK   = i_wideMode == "Capped stop · 3× target" ? 3.0 : 1.5
+int   qty    = capDay ? 1 : qty0
+float stopL  = capDay ? orH - capPts : orL
+float stopS  = capDay ? orL + capPts : orH
+float tgtL   = capDay ? orH + math.floor(capK * capPts / syminfo.mintick) * syminfo.mintick : na(tgtR) ? na : orH + tgtR * orW
+float tgtS   = capDay ? orL - math.floor(capK * capPts / syminfo.mintick) * syminfo.mintick : na(tgtR) ? na : orL - tgtR * orW
+bool  wantL  = (allowDir == 1 or (allowDir == 2 and not (i_live or i_journal))) and i_dir != "Short only"
+bool  wantS  = (allowDir == -1 or (allowDir == 2 and not (i_live or i_journal))) and i_dir != "Long only"
+// First break must be on the chosen side: an opposite-edge touch before the fill voids the day
+var bool voidDay = false
+if newDay
+    voidDay := false
+if i_firstBrk and orDone and not orJustDone and not inPos and not tradedToday and not voidDay
+    if (allowDir == 1 and low <= orL) or (allowDir == -1 and high >= orH)
+        voidDay := true
+bool  armed  = orDone and (inEnt or orJustDone) and not flatBar and inBT and not tradedToday and not inPos and propOK and qty >= 1 and barstate.isconfirmed and not voidDay and not skipWide and not earlyDay
+
+var int   nDays = 0
+var int   nSkipSize = 0
+var int   nSkipVix  = 0
+var int   nSkipWide = 0
+var int   nVoid     = 0
+var float lastRiskUSD = na
+var float armSL = na
+var float armSS = na
+var float armTL = na
+var float armTS = na
+var bool  orderLive = false
+if orJustDone
+    nDays += 1
+    if not wantL and not wantS
+        nSkipVix += 1
+    else if skipWide
+        nSkipWide += 1
+    else if qty < 1
+        nSkipSize += 1
+if voidDay and not voidDay[1]
+    nVoid += 1
+
+if armed and (wantL or wantS)
+    lastRiskUSD := qty * (capDay ? capPts : orW) * syminfo.pointvalue
+    float tL = tgtL
+    float tS = tgtS
+    string cTag = capDay ? " cap" : ""
+    armSL := stopL
+    armSS := stopS
+    armTL := tL
+    armTS := tS
+    if wantL
+        strategy.entry("L", strategy.long, qty = qty, stop = orH, oca_name = "ORB" + str.tostring(dayId), oca_type = strategy.oca.cancel, comment = "ORB L " + str.tostring(qty) + cTag)
+        strategy.exit("XL", "L", stop = stopL, limit = tL, comment_loss = "SL", comment_profit = "TP")
+    if wantS
+        strategy.entry("S", strategy.short, qty = qty, stop = orL, oca_name = "ORB" + str.tostring(dayId), oca_type = strategy.oca.cancel, comment = "ORB S " + str.tostring(qty) + cTag)
+        strategy.exit("XS", "S", stop = stopS, limit = tS, comment_loss = "SL", comment_profit = "TP")
+    // Live: one bracket stop order, sent once when the range completes
+    if sendOrders and orJustDone and barstate.isrealtime
+        alert(wantL ? f_entryMsg(1, qty, orH, stopL, tL) : f_entryMsg(-1, qty, orL, stopS, tS), alert.freq_once_per_bar_close)
+        orderLive := true
+
+if inPos or strategy.closedtrades > strategy.closedtrades[1]
+    tradedToday := true
+    orderLive := false
+bool cancelNow = (not (inEnt or orJustDone) or flatBar or not propOK or voidDay or skipWide) and not inPos
+if cancelNow
+    strategy.cancel("L")
+    strategy.cancel("S")
+    if sendOrders and orderLive and barstate.isrealtime
+        alert(f_simpleMsg("cancel"), alert.freq_once_per_bar_close)
+    orderLive := false
+if inPos and (flatBar or guardHit or not inBT)
+    strategy.close_all(comment = guardHit ? "Prop Guard" : "EOD", immediately = true)
+    if sendOrders and barstate.isrealtime
+        alert(f_simpleMsg("exit"), alert.freq_once_per_bar_close)
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TRADE JOURNAL (v1.3) — chart labels always; "TPJ|" pop-ups in Journal Mode
+// ══════════════════════════════════════════════════════════════════════════════
+var float jEntry = na
+var float jStop  = na
+var float jTgt   = na
+var int   jQty   = 0
+var string jGrade = "—"
+var bool  jOpenSent = false
+var int   jLastCT = 0
+f_jid() => syminfo.root + "-" + str.format_time(time, "yyyyMMdd", NY)
+f_jsend(string body) =>
+    bool sent = i_journal and barstate.isrealtime
+    if sent
+        alert("TPJ|" + body, alert.freq_once_per_bar_close)
+    sent
+
+bool justOpened = strategy.position_size != 0 and strategy.position_size[1] == 0
+if justOpened
+    int   d = strategy.position_size > 0 ? 1 : -1
+    jEntry := strategy.position_avg_price
+    jStop  := d == 1 ? armSL : armSS
+    jTgt   := d == 1 ? armTL : armTS
+    jQty   := int(math.abs(strategy.position_size))
+    jGrade := gName
+    jOpenSent := true
+    if i_showLv
+        label.new(bar_index, d == 1 ? low : high, (d == 1 ? "LONG " : "SHORT ") + str.tostring(jQty) + " @ " + str.tostring(jEntry, format.mintick) +
+             "\nSL " + str.tostring(jStop, format.mintick) + (na(jTgt) ? "" : " · TP " + str.tostring(jTgt, format.mintick)) + "\nGrade " + jGrade,
+             style = d == 1 ? label.style_label_up : label.style_label_down, color = color.new(#2196F3, 15), textcolor = color.white, size = size.small)
+    f_jsend('{"ev":"OPEN","id":"' + f_jid() + '","sym":"' + syminfo.root + '","side":"' + (d == 1 ? "long" : "short") + '","qty":' + str.tostring(jQty) +
+         ',"entry":' + str.tostring(jEntry, format.mintick) + ',"stop":' + str.tostring(jStop, format.mintick) + ',"tp":' + (na(jTgt) ? "null" : str.tostring(jTgt, format.mintick)) +
+         ',"grade":"' + jGrade + '","risk":' + str.tostring(nz(lastRiskUSD), "0") + ',"range":' + str.tostring(orW, format.mintick) + '}')
+
+if strategy.closedtrades > jLastCT
+    int    i    = strategy.closedtrades - 1
+    float  pnl  = strategy.closedtrades.profit(i)
+    string why  = strategy.closedtrades.exit_comment(i)
+    float  xPx  = strategy.closedtrades.exit_price(i)
+    float  rr   = nz(lastRiskUSD) > 0 ? pnl / lastRiskUSD : na
+    string tag  = why == "TP" ? "TARGET" : why == "SL" ? "STOP" : why
+    if i_showLv
+        label.new(bar_index, pnl >= 0 ? high : low, tag + " " + (pnl >= 0 ? "+$" : "−$") + str.tostring(math.abs(pnl), "#,##0") + (na(rr) ? "" : " (" + str.tostring(rr, "+0.0;-0.0") + "R)"),
+             style = pnl >= 0 ? label.style_label_down : label.style_label_up, color = pnl >= 0 ? color.new(color.green, 15) : color.new(color.red, 15), textcolor = color.white, size = size.small)
+    f_jsend('{"ev":"CLOSE","id":"' + f_jid() + '","sym":"' + syminfo.root + '","why":"' + tag + '","exit":' + str.tostring(xPx, format.mintick) +
+         ',"pnl":' + str.tostring(pnl, "0.00") + ',"R":' + (na(rr) ? "null" : str.tostring(rr, "0.00")) + ',"opened":' + (jOpenSent ? "true" : "false") + '}')
+    jOpenSent := false
+    jLastCT := strategy.closedtrades
+
+// ══════════════════════════════════════════════════════════════════════════════
+// STATISTICS
+// ══════════════════════════════════════════════════════════════════════════════
+var array<int>   sN  = array.new<int>(2, 0)
+var array<int>   sW  = array.new<int>(2, 0)
+var array<float> sGW = array.new<float>(2, 0.0)
+var array<float> sGL = array.new<float>(2, 0.0)
+var array<float> sR  = array.new<float>(2, 0.0)
+var int lastCT = 0
+if strategy.closedtrades > lastCT
+    for i = lastCT to strategy.closedtrades - 1
+        float pnl = strategy.closedtrades.profit(i)
+        int   k   = strategy.closedtrades.entry_time(i) >= i_oos ? 1 : 0
+        array.set(sN, k, array.get(sN, k) + 1)
+        array.set(sR, k, array.get(sR, k) + (nz(lastRiskUSD) > 0 ? pnl / lastRiskUSD : 0.0))
+        if pnl > 0
+            array.set(sW, k, array.get(sW, k) + 1)
+            array.set(sGW, k, array.get(sGW, k) + pnl)
+        else if pnl < 0
+            array.set(sGL, k, array.get(sGL, k) - pnl)
+    lastCT := strategy.closedtrades
+
+// ══════════════════════════════════════════════════════════════════════════════
+// VISUALS & DASHBOARD
+// ══════════════════════════════════════════════════════════════════════════════
+plot(i_showLv and orDone ? orH : na, "Range High", color.new(#2196F3, 0), 2, plot.style_linebr)
+plot(i_showLv and orDone ? orL : na, "Range Low", color.new(#2196F3, 0), 2, plot.style_linebr)
+plot(i_showLv and orDone and not na(tgtR) and wantL ? orH + tgtR * orW : na, "Long Target", color.new(color.lime, 60), 1, plot.style_linebr)
+plot(i_showLv and orDone and not na(tgtR) and wantS ? orL - tgtR * orW : na, "Short Target", color.new(color.red, 60), 1, plot.style_linebr)
+bgcolor(inOR ? color.new(#2196F3, 92) : na, title = "Range Window")
+bgcolor(propOn and (dayHalt or tgtDone or evFailFlag) and inEnt ? color.new(#FF6F00, 88) : na, title = "Prop Halt")
+plot(vix, "VIX", color.new(color.gray, 100), display = display.data_window)
+plot(vixPrev, "VIX prior close", color.new(color.gray, 100), display = display.data_window)
+
+var table tb = table.new(position.bottom_right, 3, 17, bgcolor = color.new(#0e1117, 10), border_width = 1, border_color = color.new(color.gray, 70))
+
+f_cell(int c, int r, string t, color col) =>
+    table.cell(tb, c, r, t, text_color = col, text_size = size.tiny)
+
+f_line(int k) =>
+    int n = array.get(sN, k)
+    float gl = array.get(sGL, k)
+    n == 0 ? "—" : str.tostring(n) + " · " + str.tostring(array.get(sW, k) * 100.0 / n, "0") + "% · PF " +
+     (gl > 0 ? str.tostring(array.get(sGW, k) / gl, "0.00") : "—") + " · $" + str.tostring(array.get(sGW, k) - gl, "#,##0")
+
+if i_showPanel and barstate.islast
+    color hd = color.new(color.silver, 0)
+    f_cell(0, 0, "TRUEPATH BOT v1.5", color.white)
+    f_cell(1, 0, syminfo.ticker + (isGold ? " (gold: EXPERIMENTAL)" : tested ? "" : " (untested)"), tested and not isGold ? color.white : color.orange)
+    f_cell(2, 0, i_journal ? "JOURNAL · no orders" : i_live ? "LIVE · webhooks on" : "backtest / paper", i_journal ? color.aqua : i_live ? color.lime : color.white)
+    f_cell(0, 1, "Range · size", hd)
+    f_cell(1, 1, na(orH) ? "—" : str.tostring(orL, format.mintick) + " – " + str.tostring(orH, format.mintick), color.white)
+    f_cell(2, 1, na(orH) ? "—" : str.tostring(orW, format.mintick) + " pts · " + str.tostring(qty) + " ct", color.white)
+    bool candleSide = isGold or i_sideRule == "Opening candle (tested)"
+    f_cell(0, 2, candleSide ? "Opening candle · side today" : i_vixOn ? "VIX · side today" : "Side: both (research)", hd)
+    f_cell(1, 2, candleSide ? (na(orO) ? "—" : str.tostring(orO, format.mintick) + " → " + str.tostring(orC, format.mintick)) : na(vix) ? "no data" : str.tostring(vix, "0.00") + " vs " + str.tostring(vixPrev, "0.00"), not candleSide and na(vix) ? color.orange : color.white)
+    f_cell(2, 2, voidDay ? "VOID: broke the other side first" : skipWide ? "SKIP: range > " + str.tostring(wideK, "0.0#") + "× median" : allowDir == 1 ? "LONG only" : allowDir == -1 ? "SHORT only" : allowDir == 2 ? (i_live ? "no side: no trade" : "both sides") : orDone ? "no side" : "waiting",
+         voidDay or skipWide ? color.orange : allowDir == 1 ? color.lime : allowDir == -1 ? color.red : color.white)
+    f_cell(0, 3, "", hd)
+    f_cell(1, 3, "IN-SAMPLE", hd)
+    f_cell(2, 3, "OUT-OF-SAMPLE", color.yellow)
+    f_cell(0, 4, "Trades · win · PF · net", hd)
+    f_cell(1, 4, f_line(0), color.white)
+    f_cell(2, 4, f_line(1), color.white)
+    f_cell(0, 5, "Avg R / trade", hd)
+    f_cell(1, 5, array.get(sN, 0) > 0 ? str.tostring(array.get(sR, 0) / array.get(sN, 0), "+0.00;-0.00") : "—", color.white)
+    f_cell(2, 5, array.get(sN, 1) > 0 ? str.tostring(array.get(sR, 1) / array.get(sN, 1), "+0.00;-0.00") : "—", color.white)
+    f_cell(0, 6, "Days · skipped (side · wide · size · void)", hd)
+    f_cell(1, 6, str.tostring(nDays), color.white)
+    f_cell(2, 6, str.tostring(nSkipVix) + " · " + str.tostring(nSkipWide) + " · " + str.tostring(nSkipSize) + " · " + str.tostring(nVoid), color.white)
+    f_cell(0, 7, "PROP · " + i_plan + " · " + i_phase, color.yellow)
+    f_cell(1, 7, propOn ? (funded ? "payout after " + str.tostring(i_winNeed) + " days ≥ $" + str.tostring(i_winDay, "#") : "target $" + str.tostring(pTarget, "#,##0")) : "research mode", color.white)
+    f_cell(2, 7, propOn ? "DD $" + str.tostring(pDD, "#,##0") + (pDLL > 0 ? " · DLL $" + str.tostring(pDLL, "#,##0") : " · no DLL") : "", color.white)
+    int evTot = evPass + evFail
+    f_cell(0, 8, "Backtest evals: pass · fail", hd)
+    f_cell(1, 8, propOn ? str.tostring(evPass) + " · " + str.tostring(evFail) + (evTot > 0 ? " (" + str.tostring(100.0 * evPass / evTot, "0") + "%)" : "") : "—",
+         evTot > 0 and evPass > evFail ? color.lime : evTot > 0 ? color.red : color.white)
+    f_cell(2, 8, evPass > 0 ? "avg " + str.tostring(evPassDays / evPass, "0") + " days to pass" : "—", color.white)
+    f_cell(0, 9, funded ? "Funded: profit · winning days" : "Current eval: profit · day", hd)
+    f_cell(1, 9, propOn ? "$" + str.tostring(evProf, "#,##0") + (funded ? "" : " / $" + str.tostring(pTarget, "#,##0")) : "—", evProf >= 0 ? color.lime : color.red)
+    f_cell(2, 9, funded ? str.tostring(winDays) + " / " + str.tostring(i_winNeed) + (payReady ? " · PAYOUT READY" : "") : "day " + str.tostring(evDays) + (evFailFlag ? " · FAILED" : ""),
+         payReady ? color.lime : evFailFlag ? color.red : color.white)
+    f_cell(0, 10, "Floor · room", hd)
+    f_cell(1, 10, propOn ? str.tostring(floorBal, "#,##0") : "—", color.white)
+    f_cell(2, 10, propOn ? "$" + str.tostring(roomDD, "#,##0") : "—", propOn and roomDD <= 2 * i_riskUSD ? color.orange : color.lime)
+    f_cell(0, 11, "Today", hd)
+    f_cell(1, 11, "$" + str.tostring(dayPnl, "#,##0"), dayPnl >= 0 ? color.lime : color.red)
+    f_cell(2, 11, na(roomDLL) ? "no DLL" : "DLL room $" + str.tostring(roomDLL, "#,##0"), color.white)
+    f_cell(0, 12, "Risk / trade · floor breaches", hd)
+    f_cell(1, 12, dynOn ? str.tostring(riskPct, "0.##") + "% = $" + str.tostring(allow, "#,##0") : "$" + str.tostring(i_riskUSD, "#,##0"), color.white)
+    f_cell(2, 12, str.tostring(nBreach), nBreach > 0 ? color.red : color.lime)
+    f_cell(0, 13, "Grade (trend·range·VIX·calendar)", hd)
+    f_cell(1, 13, gName + (na(gScore) ? "" : " · " + str.tostring(gScore) + "/4"), gName == "A+" ? color.lime : gName == "A" ? color.aqua : color.white)
+    f_cell(2, 13, na(gScore) ? "after 10:00" : str.tostring(gTrend) + " · " + str.tostring(gComp) + " · " + str.tostring(gReg) + " · " + str.tostring(gCal), color.white)
+    f_cell(0, 14, "5-day trend · size", hd)
+    f_cell(1, 14, na(mom5) ? "—" : mom5 > 0 ? "UP" : mom5 < 0 ? "DOWN" : "flat", na(mom5) ? color.white : mom5 > 0 ? color.lime : color.red)
+    f_cell(2, 14, not i_momSz ? "sizing off" : momMult < 1 ? "against → HALF size" : "agrees → full size", momMult < 1 ? color.orange : color.white)
+    f_cell(0, 15, "Overnight flow (18:00–09:00)", hd)
+    f_cell(1, 15, str.tostring(onFlow, "#,##0"), onFlow > 0 ? color.lime : onFlow < 0 ? color.red : color.white)
+    f_cell(2, 15, not i_ofAgree ? "filter off" : ofBlocked ? "DISAGREES → no trade" : "agrees / waiting", ofBlocked ? color.orange : color.white)
+    f_cell(0, 16, "ML score (v1.9) · threshold", hd)
+    f_cell(1, 16, na(mlP) ? "—" : str.tostring(mlP, "0.000") + " / " + str.tostring(i_mlThr, "0.000"), na(mlP) ? color.white : mlP >= i_mlThr ? color.lime : color.orange)
+    f_cell(2, 16, mlNote + " · " + str.tostring(array.size(mlC)) + " sessions", mlNote == "TRADE" ? color.lime : mlNote == "filter off" ? color.white : color.orange)

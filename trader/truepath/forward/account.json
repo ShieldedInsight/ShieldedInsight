@@ -1,13 +1,13 @@
 {
   "plan": "Tradeify Select 50K",
   "start": 50000.0,
-  "balance": 50000.0,
-  "profit": 0.0,
+  "balance": 50166.3,
+  "profit": 166.3,
   "target": 3000,
-  "floor": 48000.0,
+  "floor": 48166.3,
   "room": 2000.0,
-  "best_day": 0.0,
-  "consistency_needs_profit_of": 0,
+  "best_day": 166.3,
+  "consistency_needs_profit_of": 415.75,
   "status": "in evaluation",
   "days": [
     {
@@ -27,30 +27,36 @@
       "pnl": 0.0,
       "balance": 50000.0,
       "floor": 48000.0
+    },
+    {
+      "date": "2026-12-03",
+      "pnl": 166.3,
+      "balance": 50166.3,
+      "floor": 48166.3
     }
   ],
   "scaled": {
     "Plain sizing (no momentum half-size)": {
-      "balance": 50000.0,
-      "floor": 48000.0,
+      "balance": 50166.3,
+      "floor": 48166.3,
       "room": 2000.0,
       "contracts_last_trade": null,
       "next_extra_at": null,
       "status": "in evaluation"
     },
     "A: +1 micro per $500 profit": {
-      "balance": 50000.0,
-      "floor": 48000.0,
+      "balance": 50166.3,
+      "floor": 48166.3,
       "room": 2000.0,
-      "contracts_last_trade": null,
+      "contracts_last_trade": 2,
       "next_extra_at": 50500,
       "status": "in evaluation"
     },
     "B: +1 micro per $1,000 profit": {
-      "balance": 50000.0,
-      "floor": 48000.0,
+      "balance": 50166.3,
+      "floor": 48166.3,
       "room": 2000.0,
-      "contracts_last_trade": null,
+      "contracts_last_trade": 2,
       "next_extra_at": 51000,
       "status": "in evaluation"
     }

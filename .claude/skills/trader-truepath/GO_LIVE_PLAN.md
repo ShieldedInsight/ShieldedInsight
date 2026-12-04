@@ -73,6 +73,25 @@ Chart: **MNQ1! · 5-minute · extended hours ON**.
   (393 trades, win 48%, PF 1.18): the gain comes from today's high NQ price, where most days are "wide".
 - Forward-test shadow: `MNQ-CAP`.
 
+## 2c. TruePath ML v1.9: separate strategy, forward-testing (Dec 4)
+
+`TruePath_ML_v1.9.pine` is a separate TradingView strategy, so the v1.8 bot is unchanged. It is setup D:
+- the v1.8 ORB with the half-size rule off
+- traded only when the logistic ORB-win model scores ≥ 0.4286 at 10:00 (20 features; keeps about 60% of days)
+
+Research (`research/ml_orb.py`, walk-forward):
+- 2022–26 PF 1.38 vs 1.20
+- Tradeify per $80 purchase: pass about 63–66% vs 41–51%, paid about 53–55% vs 29–40%
+
+Use:
+- MNQ1! 5-minute only (the model was fit on NQ 5-minute bars)
+- it needs about 61 sessions of chart history to warm up (the panel shows the score and the session count)
+
+Live twin: `ml_live.py`. It matched the research scores on the overlapping days: same decision on 10/10,
+median difference 0.012. Forward shadow: `MNQ-ML`.
+
+Go-live rule: switch accounts from v1.8 to v1.9 only after MNQ-ML has 40+ trades at least as good as MNQ-CAP.
+
 ## 3a. Candidate upgrade being forward-tested (do NOT switch on yet)
 
 - Bot v1.7 has "Overnight order flow must agree" (OFF) and a 1.5R exit option.
