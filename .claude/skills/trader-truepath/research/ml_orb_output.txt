@@ -1,0 +1,48 @@
+MNQ ORB · $400 risk · per contract-dollars after costs · walk-forward predictions from 2012
+  ORB-win model AUC: design 0.552 · check 0.551
+  A  v1.8 (current)                  design 2012-21: 1822 tr · win  42% · -12.88 $/tr · PF 0.89 · t -1.92 · net $ -23,463
+                                     check  2022-26:  902 tr · win  49% · +22.46 $/tr · PF 1.20 · t +2.31 · net $ +20,259
+  B  v1.8, no half size              design 2012-21: 1822 tr · win  43% · -15.40 $/tr · PF 0.90 · t -1.80 · net $ -28,062
+                                     check  2022-26:  902 tr · win  50% · +33.70 $/tr · PF 1.26 · t +2.86 · net $ +30,401
+  C  A + ML filter (keep 60%)        design 2012-21:  970 tr · win  46% ·  -1.62 $/tr · PF 0.99 · t -0.17 · net $  -1,570
+                                     check  2022-26:  564 tr · win  51% · +36.27 $/tr · PF 1.34 · t +2.92 · net $ +20,457
+  D  B + ML filter (keep 60%)        design 2012-21:  970 tr · win  46% ·  +0.32 $/tr · PF 1.00 · t +0.03 · net $    +313
+                                     check  2022-26:  564 tr · win  53% · +45.55 $/tr · PF 1.38 · t +3.17 · net $ +25,691
+  E  A + range target two-mode       design 2012-21: 1822 tr · win  43% · -15.75 $/tr · PF 0.87 · t -2.51 · net $ -28,699
+                                     check  2022-26:  902 tr · win  49% · +20.85 $/tr · PF 1.19 · t +2.23 · net $ +18,803
+  F  A + range target scaled         design 2012-21: 1822 tr · win  45% · -16.38 $/tr · PF 0.86 · t -2.81 · net $ -29,840
+                                     check  2022-26:  902 tr · win  50% · +20.66 $/tr · PF 1.19 · t +2.32 · net $ +18,638
+  declared sensitivity, filter keep share (on A):
+    keep 50%  design  818 tr · win  47% ·  +0.48 $/tr · PF 1.00 · t +0.05 · net $    +389  ·  check  462 tr · win  52% · +36.47 $/tr · PF 1.34 · t +2.65 · net $ +16,848
+    keep 70%  design 1121 tr · win  45% ·  -5.93 $/tr · PF 0.95 · t -0.69 · net $  -6,646  ·  check  633 tr · win  50% · +30.96 $/tr · PF 1.29 · t +2.66 · net $ +19,595
+
+PER $80 TRADEIFY PURCHASE (pass %, ever paid %, median trading days to 1st payout, avg $ paid per purchase)
+  A  v1.8 (current)                  2018-26: pass  41% · paid  29% · 1st payout  109d · $  717  |  2022-26: pass  48% · paid  39% · 1st payout  104d · $1,029  |  bootstrap: pass  51% · paid  40% · 1st payout  118d · $1,436
+  B  v1.8, no half size              2018-26: pass  44% · paid  32% · 1st payout   83d · $1,060  |  2022-26: pass  58% · paid  46% · 1st payout   82d · $1,356  |  bootstrap: pass  50% · paid  39% · 1st payout   86d · $1,471
+  C  A + ML filter (keep 60%)        2018-26: pass  74% · paid  59% · 1st payout  236d · $2,041  |  2022-26: pass  66% · paid  54% · 1st payout  141d · $1,448  |  bootstrap: pass  63% · paid  54% · 1st payout  170d · $2,173
+  D  B + ML filter (keep 60%)        2018-26: pass  61% · paid  47% · 1st payout  143d · $1,355  |  2022-26: pass  66% · paid  55% · 1st payout  114d · $1,409  |  bootstrap: pass  63% · paid  53% · 1st payout  138d · $2,427
+  E  A + range target two-mode       2018-26: pass  36% · paid  27% · 1st payout  111d · $  872  |  2022-26: pass  46% · paid  40% · 1st payout  103d · $1,089  |  bootstrap: pass  49% · paid  38% · 1st payout  130d · $1,265
+  F  A + range target scaled         2018-26: pass  32% · paid  25% · 1st payout  114d · $  690  |  2022-26: pass  50% · paid  41% · 1st payout  110d · $1,061  |  bootstrap: pass  48% · paid  38% · 1st payout  142d · $1,155
+
+DEPLOYABLE ORB FILTER (fit on all days 2010-2026): z = intercept + sum(w x (x - mean) / std); p = 1 / (1 + e^-z); trade if p >= threshold
+  intercept -0.22139 · threshold 0.42860
+  or_atr     mean +0.49124  std 0.21534  w +0.11636
+  or_med     mean +1.12863  std 0.50770  w +0.00889
+  on_rng     mean +0.68575  std 0.36884  w +0.02097
+  pd_rng     mean +1.02108  std 0.43019  w -0.08177
+  atr_reg    mean +1.07075  std 0.33956  w -0.03327
+  vix        mean +18.16120  std 6.71172  w +0.07523
+  vix_ts     mean +0.89356  std 0.07423  w +0.01966
+  dow        mean +2.00922  std 1.39876  w +0.05871
+  tom        mean +0.23805  std 0.42589  w -0.04021
+  body_s     mean +0.51209  std 0.25429  w +0.15800
+  pos_s      mean +0.29401  std 0.16210  w -0.08132
+  m30_s      mean +0.25356  std 0.20905  w -0.04984
+  gap_s      mean +0.00351  std 0.52687  w +0.04521
+  on_mv_s    mean -0.00508  std 0.45942  w +0.01646
+  flow_s     mean -0.00190  std 0.12556  w +0.08433
+  pd_mv_s    mean -0.00343  std 0.67178  w -0.06396
+  d5_s       mean +0.04493  std 1.81069  w -0.06508
+  sma20_s    mean +0.04197  std 2.08709  w +0.12044
+  vix_ch_s   mean +0.00312  std 0.17775  w -0.08429
+  side       mean +0.08811  std 0.99611  w +0.11416

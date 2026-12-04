@@ -94,7 +94,7 @@ def build(data, sym):
             rng = aft.high.max() - aft.low.min()
             y = {"dir": int(c55 > o10), "mv": c55 - o10, "trend": int(abs(c55 - o10) >= 0.6 * rng) if rng > 0 else 0,
                  "range": math.log(max(rng, 1e-9) / atr)}
-            rows.append({"date": sess, **f, **y})
+            rows.append({"date": sess, **f, **y, "atr": atr, "w": w})
         day["w"] = orb.high.max() - orb.low.min()
         prev.append(day)
     return pd.DataFrame(rows).set_index("date")

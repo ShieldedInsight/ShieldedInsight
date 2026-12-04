@@ -148,3 +148,24 @@ T4 filter, logistic: take the trade only if p ≥ the training win rate.
   skipped 1.21).
 - Top logistic weights (2010–2021 fit): close vs 20-day average −0.20, close position in the range
   +0.17, 09:30–10:00 move −0.16, VIX 5-day change −0.16, candle body +0.13, overnight flow +0.11.
+
+## ML ORB filter and range targets (Dec 4) · `ml_orb.py`
+
+Logistic ORB-win model on side-adjusted 10:00 features, keeping a fixed 60% of days (threshold = the 40th
+percentile of the training predictions). Walk-forward by year. AUC: design 0.552, check 0.551 (stable).
+
+| Stream ($400) | Design 2012–21 PF / net | Check 2022–26 PF / net · t | Tradeify per purchase: pass · paid · days to 1st payout · $ (2018–26 / 2022–26 / bootstrap) |
+|---|---|---|---|
+| A v1.8 | 0.89 / −$23.5K | 1.20 / +$20.3K · 2.31 | 41/29/109/$717 · 48/39/104/$1,029 · 51/40/118/$1,436 |
+| B no half size | 0.90 / −$28.1K | 1.26 / +$30.4K · 2.86 | 44/32/83/$1,060 · 58/46/82/$1,356 · 50/39/86/$1,471 |
+| C A + ML filter | **0.99 / −$1.6K** | **1.34 / +$20.5K · 2.92** | **74/59/236/$2,041 · 66/54/141/$1,448 · 63/54/170/$2,173** |
+| **D B + ML filter** | **1.00 / +$0.3K** | **1.38 / +$25.7K · 3.17** | **61/47/143/$1,355 · 66/55/114/$1,409 · 63/53/138/$2,427** |
+| E range target two-mode | 0.87 | 1.19 | worse |
+| F range target scaled | 0.86 | 1.19 | worse |
+
+- Keep-share sensitivity (on A): 50% → PF 1.00 / 1.34; 70% → 0.95 / 1.29. A plateau.
+- The filter turns the losing 2012–21 regime into break-even and raises 2022–26 PF to 1.34–1.38.
+- Evaluation pass odds rise from about 41–51% to 61–74%, and payout odds from about 29–40% to 47–59%.
+- The first payout comes later (fewer trades), except D in 2022–26 (114 days vs 104).
+- Range-predicted targets: REJECTED (worse in both periods).
+- Deployable coefficients (fit on all data): see the end of `ml_orb_output.txt`.
