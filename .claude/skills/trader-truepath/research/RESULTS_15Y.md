@@ -199,3 +199,13 @@ ML v1.9 (wide 1.5×), Tradeify Select 50K, $80 evaluations, copy-traded slots st
   payout (2022–26: 18–27%).
 - Copy-traded accounts win and lose together, so payouts cluster in good stretches and dry up in bad ones.
   More slots of the same strategy raise the amount but not the regularity.
+
+## Small, consistent wins (Dec 5) · `small_wins.py`
+
+ML v1.9 days, target as a multiple of the stop on every day, $400 or $600 risk, per $80 Tradeify purchase:
+- Smaller targets raise the win rate (0.5R: 67%) but cut the profit per day (2022–26: $5.5/day at 0.5R vs
+  $16.8/day at 1.5R). Passing gets SLOWER (0.5R: 149–225 trading days) and rarer (30–43%).
+- The fastest pass is $600 at 1.5R: 54–58 trading days, first payout 75–87 days. But only 40–48% pass and
+  23–34% get paid, vs 58–62% / 50–53% at $400.
+- Time to pass is set by profit per day, not win rate. This edge (~$17–19/day per account) cannot pass a
+  $3,000 evaluation in weeks.
