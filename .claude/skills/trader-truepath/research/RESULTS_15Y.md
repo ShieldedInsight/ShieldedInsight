@@ -107,3 +107,20 @@ Goal tested: frequent Tradeify Select 50K payouts (5 winning days of $250+). 45 
   - 3R: check PF 1.18
 - Now in the forward test as the `MNQ-OF` shadow ($400, 1.5R) and in bot v1.7 as the switch "Overnight
   order flow must agree", OFF by default.
+
+## Corrected walk-forward kNN (Dec 4) · `knn_lab.py`
+
+The user's TradingView "Machine Learning: Cosine Similarity & Euclidean + Lorentzian Distance" script,
+rebuilt without its bugs:
+- forward labels; a sliding window of recent bars as neighbours
+- correct feature scaling; closest / most-similar neighbours
+- a causal kernel trend; next-bar fills, 2-ATR stop, costs, flat 15:55
+
+Standalone on MNQ, Dec 2021 – Nov 2026. 16 configs: 5m / 15m × cosine / Lorentzian × 4-bar / flip exit ×
+trend filter on / off.
+
+- All 16 lost in the design period (Dec 2021 – Dec 2024): PF 0.80–0.94. The best (15m Lorentzian,
+  flip exit, filter on) made −$3.45 per trade on 1,497 trades. Positive months: 0–17 of 37.
+- Before costs ($6.10 a round trip) the better configs are slightly positive (about +$2–3 per trade):
+  a faint signal, much smaller than costs.
+- No config qualified for the check period, which was not looked at. FAIL.

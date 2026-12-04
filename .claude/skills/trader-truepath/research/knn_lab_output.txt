@@ -1,0 +1,20 @@
+MNQ corrected walk-forward kNN · 1 contract · after costs · DESIGN Dec 2021 – Dec 2024, ranked by t
+  15min lorentzian exit flip  filter on    1497 tr · win  31% ·   -3.45 $/tr · PF 0.93 · t -0.91 · net $   -5,169 · months + 17/37
+  15min cosine     exit 4bars filter on    1301 tr · win  46% ·   -3.08 $/tr · PF 0.93 · t -0.95 · net $   -4,003 · months + 17/37
+  15min cosine     exit flip  filter on    1505 tr · win  30% ·   -3.87 $/tr · PF 0.92 · t -1.03 · net $   -5,830 · months + 17/37
+  5min  lorentzian exit flip  filter on    4325 tr · win  27% ·   -1.92 $/tr · PF 0.94 · t -1.29 · net $   -8,308 · months + 16/37
+  15min lorentzian exit 4bars filter on    1266 tr · win  45% ·   -5.67 $/tr · PF 0.88 · t -1.76 · net $   -7,176 · months + 15/37
+  15min cosine     exit flip  filter off   5559 tr · win  44% ·   -2.30 $/tr · PF 0.92 · t -2.04 · net $  -12,759 · months + 12/37
+  15min cosine     exit 4bars filter off   3070 tr · win  45% ·   -4.50 $/tr · PF 0.90 · t -2.18 · net $  -13,805 · months + 12/37
+  5min  cosine     exit flip  filter on    4536 tr · win  27% ·   -3.68 $/tr · PF 0.89 · t -2.53 · net $  -16,688 · months + 10/37
+  15min lorentzian exit flip  filter off   5734 tr · win  43% ·   -3.12 $/tr · PF 0.89 · t -2.95 · net $  -17,915 · months + 11/37
+  15min lorentzian exit 4bars filter off   3176 tr · win  45% ·   -6.04 $/tr · PF 0.87 · t -2.99 · net $  -19,172 · months + 13/37
+  5min  lorentzian exit 4bars filter on    3613 tr · win  46% ·   -4.07 $/tr · PF 0.86 · t -3.36 · net $  -14,699 · months + 8/37
+  5min  cosine     exit 4bars filter on    3792 tr · win  47% ·   -4.54 $/tr · PF 0.84 · t -3.87 · net $  -17,219 · months + 8/37
+  5min  cosine     exit 4bars filter off   8687 tr · win  47% ·   -3.52 $/tr · PF 0.87 · t -4.62 · net $  -30,618 · months + 10/37
+  5min  lorentzian exit 4bars filter off   8969 tr · win  46% ·   -4.17 $/tr · PF 0.85 · t -5.62 · net $  -37,439 · months + 8/37
+  5min  cosine     exit flip  filter off  16273 tr · win  40% ·   -3.79 $/tr · PF 0.80 · t -9.29 · net $  -61,659 · months + 0/37
+  5min  lorentzian exit flip  filter off  16949 tr · win  41% ·   -3.58 $/tr · PF 0.81 · t -9.31 · net $  -60,751 · months + 3/37
+
+SHORTLIST (top 3 by design t with positive design net) → CHECK Jan 2025 – Nov 2026, looked at once:
+  none qualifies (no configuration made money in the design period)
