@@ -1,0 +1,17 @@
+TruePath ML v1.9 (wide 1.5x) · Tradeify Select 50K · $80 evaluations · copy-traded slots, staggered 10 days
+
+  history from 2018 (8.8 years)
+    Flex   5 slots:  1.5 payouts/month · 2-week windows with a payout  14% · median gap (any account)  29 trading days · one account  28 · net $ +10,505/yr (fees $401/yr)
+    Flex  10 slots:  3.0 payouts/month · 2-week windows with a payout  15% · median gap (any account)  28 trading days · one account  28 · net $ +21,075/yr (fees $765/yr)
+    Flex  20 slots:  5.9 payouts/month · 2-week windows with a payout  16% · median gap (any account)  27 trading days · one account  28 · net $ +42,541/yr (fees $1,412/yr)
+    Daily  5 slots:  1.9 payouts/month · 2-week windows with a payout  13% · median gap (any account)  12 trading days · one account  10 · net $  +9,426/yr (fees $355/yr)
+    Daily 10 slots:  3.8 payouts/month · 2-week windows with a payout  13% · median gap (any account)  12 trading days · one account  10 · net $ +18,889/yr (fees $674/yr)
+    Daily 20 slots:  7.7 payouts/month · 2-week windows with a payout  14% · median gap (any account)  11 trading days · one account   9 · net $ +38,236/yr (fees $1,230/yr)
+
+  history from 2022 (4.8 years)
+    Flex   5 slots:  1.7 payouts/month · 2-week windows with a payout  26% · median gap (any account)  10 trading days · one account  26 · net $ +13,700/yr (fees $413/yr)
+    Flex  10 slots:  3.0 payouts/month · 2-week windows with a payout  27% · median gap (any account)   9 trading days · one account  27 · net $ +24,404/yr (fees $827/yr)
+    Flex  20 slots:  5.3 payouts/month · 2-week windows with a payout  27% · median gap (any account)   7 trading days · one account  28 · net $ +40,001/yr (fees $1,654/yr)
+    Daily  5 slots:  2.5 payouts/month · 2-week windows with a payout  18% · median gap (any account)  14 trading days · one account  10 · net $ +12,698/yr (fees $331/yr)
+    Daily 10 slots:  4.5 payouts/month · 2-week windows with a payout  18% · median gap (any account)  14 trading days · one account  12 · net $ +22,377/yr (fees $662/yr)
+    Daily 20 slots:  6.9 payouts/month · 2-week windows with a payout  18% · median gap (any account)  14 trading days · one account  10 · net $ +34,391/yr (fees $1,373/yr)

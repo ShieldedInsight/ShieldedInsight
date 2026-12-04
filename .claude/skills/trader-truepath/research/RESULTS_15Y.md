@@ -189,3 +189,13 @@ Variants on the same ML-kept days (choose 2012–21 / check 2022–26 / 2026 / T
   - but slower (first payout about 214–263 days) and less $ in history ($862–1,236)
 - Rejected: breakeven after +1R (mixed), trail 1R (worse 2012–21), 12:30 time stop (worse 2022–26),
   2R targets (worse).
+
+## Payout cadence (Dec 5) · `payout_cadence.py`
+
+ML v1.9 (wide 1.5×), Tradeify Select 50K, $80 evaluations, copy-traded slots staggered 10 days:
+- One funded account pays about every 9–12 trading days on the **Daily** policy (profit above a $2,100 buffer,
+  cap $1,250), vs about every 26–28 on **Flex** (5 winning days). Net a year is similar: Daily is 5–15% lower.
+- Portfolio, 2018–26: 1.5–7.7 payouts a month for 5–20 slots, but only 13–16% of 2-week windows contain a
+  payout (2022–26: 18–27%).
+- Copy-traded accounts win and lose together, so payouts cluster in good stretches and dry up in bad ones.
+  More slots of the same strategy raise the amount but not the regularity.
