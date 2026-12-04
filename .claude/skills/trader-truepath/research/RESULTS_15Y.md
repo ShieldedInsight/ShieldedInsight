@@ -124,3 +124,27 @@ trend filter on / off.
 - Before costs ($6.10 a round trip) the better configs are slightly positive (about +$2–3 per trade):
   a faint signal, much smaller than costs.
 - No config qualified for the check period, which was not looked at. FAIL.
+
+## ML predictability audit (Dec 4) · `ml_audit.py`
+
+One row per day, 19 features known at 10:00. Walk-forward by year with a 5-day embargo; logistic / linear and
+small gradient-boosted trees. Design = predictions 2012–2021, check = 2022–2026.
+
+| Target | MNQ design → check | MES design → check | Verdict |
+|---|---|---|---|
+| T1 rest-of-day direction | AUC 0.511 / 0.502 → 0.533 / 0.524 | 0.509 / 0.498 → 0.528 / 0.498 | ≈ random; trade tests PF 0.87–1.17, inconsistent |
+| T2 trend day | AUC 0.517 / 0.523 → 0.504 / 0.523 | 0.549 / 0.520 → 0.540 / 0.517 | weak |
+| T3 range after 10:00 | R² +0.24 → +0.17 | R² +0.30 → +0.25 | **predictable** (volatility clusters) |
+| T4 ORB trade wins (MNQ) | AUC 0.539 / 0.546 → **0.558** / 0.536 | — | **useful as a filter** (logistic) |
+
+T4 filter, logistic: take the trade only if p ≥ the training win rate.
+
+| Period | All trades | Kept | Skipped |
+|---|---|---|---|
+| Design | 1,651 · PF 0.90 · −$19,824 | **480 · PF 1.13 · +$6,444** | 1,171 · PF 0.82 · −$26,268 |
+| Check | 875 · PF 1.20 · +$19,714 | **497 · PF 1.41 · +$21,116** | 378 · PF 0.97 · −$1,402 |
+
+- The gradient-boosted version is better in design (kept PF 1.14) but not in the check (kept 1.20 =
+  skipped 1.21).
+- Top logistic weights (2010–2021 fit): close vs 20-day average −0.20, close position in the range
+  +0.17, 09:30–10:00 move −0.16, VIX 5-day change −0.16, candle body +0.13, overnight flow +0.11.

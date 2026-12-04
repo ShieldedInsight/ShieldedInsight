@@ -1,0 +1,31 @@
+
+===== MNQ · 4026 days 2010-08-31 – 2026-11-24 =====
+  T4 logistic coefficients (standardised, fit on 2010-2021): sma20 -0.20, pos +0.17, m30 -0.16, vix_ch -0.16, body +0.13, flow +0.11, atr_reg -0.11, or_med +0.08
+  T1 direction   lin  design AUC 0.511 (n 2474, base rate 55%)      check AUC 0.533 (n 1190, base rate 55%)
+                      design trade test: 1467 trades · win 50% · +3.55 $/trade · PF 1.10 · net $+5,211
+                      check trade test: 582 trades · win 56% · +5.18 $/trade · PF 1.04 · net $+3,017
+  T1 direction   gbm  design AUC 0.502 (n 2474, base rate 55%)      check AUC 0.524 (n 1190, base rate 55%)
+                      design trade test: 1831 trades · win 50% · +0.86 $/trade · PF 1.02 · net $+1,568
+                      check trade test: 682 trades · win 56% · +21.39 $/trade · PF 1.17 · net $+14,586
+  T2 trend day   lin  design AUC 0.517 (n 2474, base rate 34%)      check AUC 0.504 (n 1190, base rate 36%)
+  T2 trend day   gbm  design AUC 0.523 (n 2474, base rate 34%)      check AUC 0.523 (n 1190, base rate 36%)
+  T3 range       lin  design R² +0.241 (n 2474)                     check R² +0.167 (n 1190)
+  T3 range       gbm  design R² +0.238 (n 2474)                     check R² +0.163 (n 1190)
+  T4 ORB wins    lin  design AUC 0.539 (n 1651, base rate 43%)      check AUC 0.558 (n 875, base rate 49%)
+                      design filter: all 1651 trades PF 0.90 net $-19,824 → kept 480 PF 1.13 net $+6,444 · skipped 1171 PF 0.82 net $-26,268
+                      check filter: all 875 trades PF 1.20 net $+19,714 → kept 497 PF 1.41 net $+21,116 · skipped 378 PF 0.97 net $-1,402
+  T4 ORB wins    gbm  design AUC 0.546 (n 1651, base rate 43%)      check AUC 0.536 (n 875, base rate 49%)
+                      design filter: all 1651 trades PF 0.90 net $-19,824 → kept 543 PF 1.14 net $+8,142 · skipped 1108 PF 0.80 net $-27,967
+                      check filter: all 875 trades PF 1.20 net $+19,714 → kept 481 PF 1.20 net $+10,498 · skipped 394 PF 1.21 net $+9,216
+
+===== MES · 3576 days 2012-03-13 – 2026-07-31 =====
+  T1 direction   lin  design AUC 0.509 (n 1994, base rate 54%)      check AUC 0.528 (n 1110, base rate 54%)
+                      design trade test: 1118 trades · win 51% · +0.93 $/trade · PF 1.03 · net $+1,044
+                      check trade test: 477 trades · win 56% · +3.00 $/trade · PF 1.04 · net $+1,433
+  T1 direction   gbm  design AUC 0.498 (n 1994, base rate 54%)      check AUC 0.498 (n 1110, base rate 54%)
+                      design trade test: 1427 trades · win 48% · -3.33 $/trade · PF 0.90 · net $-4,759
+                      check trade test: 596 trades · win 51% · -10.30 $/trade · PF 0.87 · net $-6,140
+  T2 trend day   lin  design AUC 0.549 (n 1994, base rate 31%)      check AUC 0.540 (n 1110, base rate 36%)
+  T2 trend day   gbm  design AUC 0.520 (n 1994, base rate 31%)      check AUC 0.517 (n 1110, base rate 36%)
+  T3 range       lin  design R² +0.299 (n 1994)                     check R² +0.249 (n 1110)
+  T3 range       gbm  design R² +0.302 (n 1994)                     check R² +0.252 (n 1110)
