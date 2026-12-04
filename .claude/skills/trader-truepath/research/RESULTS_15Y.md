@@ -209,3 +209,22 @@ ML v1.9 days, target as a multiple of the stop on every day, $400 or $600 risk, 
   23–34% get paid, vs 58–62% / 50–53% at $400.
 - Time to pass is set by profit per day, not win rate. This edge (~$17–19/day per account) cannot pass a
   $3,000 evaluation in weeks.
+
+## High-confluence selection (Dec 5) · `confluence_lab.py`
+
+Top-ML-score days, $400 / $800, tiered:
+- **Top 40% at $400**: 2022–26 win 57%, +$67/trade, PF 1.60 (2012–21 PF 1.11). Per purchase: 77–87% pass,
+  69–87% paid, $2,984–3,890, but slower (first payout 186–203 trading days).
+- Top 20%: win 63%, PF 1.96 in 2022–26, but too few trades (slow).
+- $800 variants pass fastest (53–62 days) but with lower odds.
+- Deployable score thresholds (fit on all data): top 60% 0.4327 · 40% 0.4750 · 30% 0.4957 · 20% 0.5169.
+
+## Adaptive day types (Dec 5) · `adaptive_lab.py`
+
+Displacement days (top third of |opening-hour body| / ATR) vs compressed days (bottom third of range / ATR with
+ATR below its 60-day median), walk-forward thresholds:
+- Continuation on displacement days with v1.9 exits (CONT-a): 2022–26 PF 1.47, +$50 per traded day; 2012–21
+  PF 1.02. Holding to the close (1.41) or trailing (1.43) is not better than 3R / 1.5×.
+- **Range scalps on compressed days FAIL badly**: PF 0.08–0.21, win 18–27%, in both periods. Compressed openings
+  tend to EXPAND: the plain breakout on those days made PF 1.45 in 2022–26. Fading them is the wrong side.
+- Adaptive books with scalps lose; skipping compressed days from v1.9 is mixed.

@@ -1,0 +1,18 @@
+Day types (walk-forward): displacement 1299 · compressed 511 · other 2216 of 4026
+
+LEGS on their own days · per trade-day, after costs   (2012-21 choose | 2022-26 check)
+  CONT-a                733 days · win  47% ·   +2.5 $/day traded · PF 1.02 · net $  +1,838  |   367 days · win  56% ·  +49.9 $/day traded · PF 1.47 · net $ +18,302
+  CONT-b                733 days · win  47% ·   +0.3 $/day traded · PF 1.00 · net $    +217  |   367 days · win  56% ·  +43.6 $/day traded · PF 1.41 · net $ +16,009
+  CONT-c                733 days · win  49% ·   -2.2 $/day traded · PF 0.98 · net $  -1,623  |   367 days · win  58% ·  +43.3 $/day traded · PF 1.43 · net $ +15,884
+  SCALP-a               330 days · win  27% · -522.0 $/day traded · PF 0.18 · net $-172,252  |   157 days · win  22% · -495.8 $/day traded · PF 0.21 · net $ -77,834
+  SCALP-b               330 days · win  18% · -634.6 $/day traded · PF 0.08 · net $-209,418  |   157 days · win  22% · -606.1 $/day traded · PF 0.15 · net $ -95,157
+  BREAK (compressed)    226 days · win  38% ·  -31.1 $/day traded · PF 0.85 · net $  -7,027  |   103 days · win  48% ·  +67.6 $/day traded · PF 1.45 · net $  +6,962
+  v1.9 ML (all days)    971 days · win  47% ·   +1.6 $/day traded · PF 1.01 · net $  +1,545  |   546 days · win  53% ·  +41.8 $/day traded · PF 1.35 · net $ +22,848
+
+BOOKS · per $80 Tradeify 50K purchase: pass · days→pass · paid · days→1st payout · $   (2018-26 | 2022-26 | bootstrap)   ·  2022-26 $/day
+  v1.9 ML (current)                               59% 125d  48% 169d $1,199 |  62%  99d  50% 127d $1,128 |  63% 103d  52% 141d $2,362  ·  +18.7
+  CONT-a + SCALP-a                                 9%  73d   2% 112d $    6 |   8%  73d   3% 112d $   11 |   5%  63d   1%  94d $   11  ·  -48.8
+  CONT-b + SCALP-a                                 8%  62d   0%  69d $    1 |   3%  28d   0% nand $    0 |   5%  52d   1%  84d $   13  ·  -50.7
+  CONT-a + SCALP-b                                 6%  72d   0% nand $    0 |   4%  46d   0% nand $    0 |   3%  57d   1%  88d $    4  ·  -63.0
+  ADAPTIVE: CONT-a + SCALP-a + v1.9 on other days   7%  52d   3%  71d $   19 |  11%  50d   5%  70d $   34 |  10%  44d   4%  71d $   42  ·  -46.9
+  v1.9 on displacement + other, skip compressed   66% 135d  50% 166d $1,442 |  62% 117d  39% 128d $1,037 |  69% 110d  61% 156d $2,939  ·  +16.3
