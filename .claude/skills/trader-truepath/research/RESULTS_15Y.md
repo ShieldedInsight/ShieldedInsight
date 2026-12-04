@@ -169,3 +169,23 @@ percentile of the training predictions). Walk-forward by year. AUC: design 0.552
 - The first payout comes later (fewer trades), except D in 2022–26 (114 days vs 104).
 - Range-predicted targets: REJECTED (worse in both periods).
 - Deployable coefficients (fit on all data): see the end of `ml_orb_output.txt`.
+
+## v1.9 trade review and exit / stop variants (Dec 4) · `exit_lab.py`
+
+The user's TradingView export of ML v1.9 (MNQ1! 5m, Jan 23 – Dec 4 2026, wide days set to 3×): 98 trades,
+win 53%, PF 1.31, +$4,136, max drawdown −$3,014 (more than a $2,000 trailing drawdown allows).
+- 37 of 46 losers never had more than $200 open profit (failed breakouts).
+- 62 trades closed at 15:55; only 3 reached the target.
+- Winners closed at 15:55 kept $288 of an average $469 peak.
+- The engine replay of 2026 matched it: 93 trades, PF 1.28, +$3,504.
+
+Variants on the same ML-kept days (choose 2012–21 / check 2022–26 / 2026 / Tradeify per purchase):
+- **V1, wide days 1.5× (the v1.9 default), beats the exported 3×** in every view: 2022–26 PF 1.35 vs 1.33,
+  2026 PF 1.41 vs 1.28; per purchase pass 59–62% vs 51–60%, $1,128–2,338 vs $1,007–2,242.
+- V7, one stop size for every day (1 contract, stop = what $400 allows, 1.5×):
+  - best in the bad regime: 2012–21 PF 1.11, max drawdown −$2,142 vs −$11,463
+  - 2026 drawdown −$1,877
+  - highest pass and payout odds: 62–71% pass, 45–62% paid
+  - but slower (first payout about 214–263 days) and less $ in history ($862–1,236)
+- Rejected: breakeven after +1R (mixed), trail 1R (worse 2012–21), 12:30 time stop (worse 2022–26),
+  2R targets (worse).

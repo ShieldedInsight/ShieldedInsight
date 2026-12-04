@@ -1,0 +1,19 @@
+TruePath ML v1.9 · exit / stop variants on the ML-kept days · $400 · after costs
+  V0 as exported (3R / cap 3x)    2012-21:  971 tr win  47% PF 1.01 net $  +1,498 DD $-11,463 | 2022-26:  546 tr win  52% PF 1.33 net $ +21,897 DD $-3,108 | 2026:   93 tr win  49% PF 1.28 net $  +3,504 DD $-2,577
+  V1 cap 1.5x (v1.9 default)      2012-21:  971 tr win  47% PF 1.01 net $  +1,545 DD $-11,463 | 2022-26:  546 tr win  53% PF 1.35 net $ +22,848 DD $-3,055 | 2026:   93 tr win  52% PF 1.41 net $  +4,974 DD $-2,725
+  V2 breakeven after +1R          2012-21:  971 tr win  51% PF 1.03 net $  +3,946 DD $-10,048 | 2022-26:  546 tr win  48% PF 1.36 net $ +21,736 DD $-2,700 | 2026:   93 tr win  46% PF 1.37 net $  +4,159 DD $-2,317
+  V3 trail 1R after +1R           2012-21:  971 tr win  49% PF 0.98 net $  -3,002 DD $-12,504 | 2022-26:  546 tr win  56% PF 1.35 net $ +21,192 DD $-2,699 | 2026:   93 tr win  57% PF 1.37 net $  +4,097 DD $-2,073
+  V4 time stop 12:30 (< +0.25R)   2012-21:  971 tr win  43% PF 1.05 net $  +5,779 DD $-9,341 | 2022-26:  546 tr win  47% PF 1.29 net $ +16,650 DD $-3,025 | 2026:   93 tr win  41% PF 1.18 net $  +2,102 DD $-2,658
+  V5 2R everywhere                2012-21:  971 tr win  47% PF 1.00 net $    +188 DD $-12,917 | 2022-26:  546 tr win  52% PF 1.27 net $ +18,262 DD $-3,108 | 2026:   93 tr win  49% PF 1.24 net $  +2,982 DD $-2,973
+  V6 one stop size · 3x           2012-21:  971 tr win  50% PF 1.11 net $  +4,206 DD $-2,142 | 2022-26:  546 tr win  55% PF 1.27 net $ +16,427 DD $-3,110 | 2026:   93 tr win  51% PF 1.18 net $  +2,373 DD $-2,422
+  V7 one stop size · 1.5x         2012-21:  971 tr win  50% PF 1.11 net $  +4,213 DD $-2,142 | 2022-26:  546 tr win  56% PF 1.31 net $ +18,349 DD $-2,715 | 2026:   93 tr win  54% PF 1.37 net $  +4,570 DD $-1,877
+
+PER $80 TRADEIFY 50K PURCHASE (pass · paid · median days to 1st payout · $ per purchase), starts 2018-26 / 2022-26 / bootstrap
+  V0 as exported (3R / cap 3x)     52% ·  40% ·  178d · $1,062 |  51% ·  37% ·  112d · $1,007 |  60% ·  49% ·  136d · $2,242
+  V1 cap 1.5x (v1.9 default)       59% ·  48% ·  169d · $1,199 |  62% ·  50% ·  127d · $1,128 |  62% ·  51% ·  141d · $2,338
+  V2 breakeven after +1R           60% ·  34% ·  183d · $  613 |  59% ·  35% ·  116d · $  806 |  65% ·  54% ·  148d · $2,488
+  V3 trail 1R after +1R            44% ·  33% ·  173d · $  677 |  51% ·  38% ·  111d · $  946 |  61% ·  53% ·  162d · $2,095
+  V4 time stop 12:30 (< +0.25R)    58% ·  47% ·  192d · $1,468 |  55% ·  45% ·  198d · $1,178 |  61% ·  51% ·  158d · $2,079
+  V5 2R everywhere                 46% ·  37% ·  207d · $  870 |  42% ·  31% ·  113d · $  786 |  59% ·  48% ·  151d · $1,995
+  V6 one stop size · 3x            55% ·  40% ·  272d · $  776 |  55% ·  49% ·  214d · $1,208 |  67% ·  58% ·  228d · $1,872
+  V7 one stop size · 1.5x          62% ·  45% ·  263d · $  862 |  64% ·  55% ·  214d · $1,236 |  71% ·  62% ·  232d · $1,992
