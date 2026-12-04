@@ -1,0 +1,584 @@
+// This work is licensed under a Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+// © MoMoney8
+// @version=6
+
+// Momentum continuation for NQ / ES (and MNQ / MES) on the 5-minute chart.
+// 1. Bias: price vs VWAP, 20 EMA slope, 15m trend, and the partner index (ES for NQ, NQ for ES) on the same side of its VWAP.
+// 2. Impulse: a bar that closes through structure (swing pivot, opening range, prior-day or overnight high/low)
+//    with displacement, above-average volume and confirming order flow; the partner index must break structure too.
+// 3. Pullback: 2-6 bars, 38-62% retracement into the 9/20 EMA, VWAP or the broken level, on lighter volume
+//    and weak opposing delta while session CVD holds above the impulse origin.
+// 4. Entry: stop order one tick beyond the signal bar once its delta turns back with the trend (valid for one bar).
+// 5. Exits: 50% at 1R then breakeven, 25% at the measured move or next liquidity level, 25% runner trailed
+//    behind the 20 EMA or the 3-bar swing. One contract: single exit at target 2 with breakeven after 1R.
+// Order flow is approximated: each lower-timeframe bar's volume is counted as buying (up bar) or selling (down bar).
+// TradingView has no true bid/ask footprint, so check signals against a real footprint before trusting them.
+
+strategy("TruePath_MomoContinuation_v1",
+     overlay=true,
+     initial_capital=50000,
+     default_qty_type=strategy.fixed,
+     default_qty_value=1,
+     commission_type=strategy.commission.cash_per_contract,
+     commission_value=3.10,  // $1.55 per side x 2
+     slippage=0,
+     calc_on_every_tick=false,
+     process_orders_on_close=true,
+     pyramiding=0,
+     max_bars_back=500,
+     max_labels_count=500)
+
+// ══════════════════════════════════════════════════════════════════════════════
+// INPUTS
+// ══════════════════════════════════════════════════════════════════════════════
+
+TZ = "America/New_York"
+
+group_session = "══════ Session Filter (ET) ══════"
+win1Sess     = input.session("0945-1130", "Trading window 1", group=group_session)
+win2Sess     = input.session("1330-1530", "Trading window 2", group=group_session)
+rthSess      = input.session("0930-1600", "Regular session", group=group_session)
+orSess       = input.session("0930-0945", "Opening range", group=group_session)
+onSess       = input.session("1800-0930", "Overnight session", group=group_session)
+flatSess     = input.session("1555-1600", "Flatten everything", group=group_session)
+useNews1     = input.bool(false, "Blackout 1 (turn on for 10:00 releases)", inline="n1", group=group_session)
+news1Sess    = input.session("0955-1010", "", inline="n1", group=group_session)
+useNews2     = input.bool(false, "Blackout 2 (turn on for Fed days)", inline="n2", group=group_session)
+news2Sess    = input.session("1355-1430", "", inline="n2", group=group_session)
+
+group_ind = "══════ Indicator Settings ══════"
+emaFastLen   = input.int(9, "Fast EMA", minval=1, group=group_ind)
+emaSlowLen   = input.int(20, "Slow EMA", minval=1, group=group_ind)
+atrLen       = input.int(14, "ATR length", minval=1, group=group_ind)
+vwapRth      = input.bool(true, "Anchor VWAP at the 9:30 open (off = 18:00 session)", group=group_ind)
+htfTf        = input.timeframe("15", "Higher-timeframe trend", group=group_ind)
+pivotLen     = input.int(3, "Swing pivot strength (bars each side)", minval=1, group=group_ind)
+
+group_entry = "══════ Entry Settings: Impulse ══════"
+dispMult     = input.float(1.5, "Impulse bar range ≥ x ATR", minval=0.5, step=0.1, group=group_entry)
+closeLoc     = input.float(0.25, "Close within top/bottom fraction of range", minval=0.05, maxval=0.5, step=0.05, group=group_entry)
+volLen       = input.int(20, "Volume average length", minval=1, group=group_entry)
+volMult      = input.float(1.5, "Impulse volume ≥ x average", minval=0.5, step=0.1, group=group_entry)
+impLookback  = input.int(6, "Bars back for impulse origin", minval=2, group=group_entry)
+maxLegSigs   = input.int(3, "Max impulses per trend leg", minval=1, group=group_entry)
+
+group_of = "══════ Entry Settings: Order Flow (approximation) ══════"
+useOF        = input.bool(true, "Require order-flow confirmation", group=group_of)
+ofTf         = input.timeframe("1", "Lower timeframe for delta", group=group_of)
+minDeltaPct  = input.float(0.15, "Impulse bar delta ≥ fraction of volume", minval=0.0, maxval=1.0, step=0.01, group=group_of)
+minRun       = input.int(3, "Consecutive same-side sub-bars (stacked proxy)", minval=1, group=group_of)
+reqCvdNew    = input.bool(true, "Session CVD must make a new high/low with price", group=group_of)
+maxOppFrac   = input.float(0.5, "Pullback opposing delta ≤ x impulse peak delta", minval=0.1, step=0.05, group=group_of)
+
+group_inter = "══════ Entry Settings: NQ/ES Confirmation ══════"
+useInter     = input.bool(true, "Require partner index confirmation", group=group_inter)
+otherIn      = input.symbol("", "Partner symbol (blank = auto ES1!/NQ1!)", group=group_inter)
+confirmBars  = input.int(2, "Partner must break structure within x bars", minval=0, group=group_inter)
+
+group_pb = "══════ Entry Settings: Pullback ══════"
+minPbBars    = input.int(2, "Min pullback bars", minval=1, group=group_pb)
+maxPbBars    = input.int(6, "Max pullback bars", minval=1, group=group_pb)
+minRet       = input.float(0.38, "Min retracement", minval=0.0, maxval=1.0, step=0.01, group=group_pb)
+maxRet       = input.float(0.62, "Max retracement", minval=0.0, maxval=1.0, step=0.01, group=group_pb)
+levelTolAtr  = input.float(0.3, "Level touch tolerance (x ATR)", minval=0.0, step=0.05, group=group_pb)
+
+group_exit = "══════ Exit Settings ══════"
+tp1R         = input.float(1.0, "Target 1 (R multiple)", minval=0.25, step=0.25, group=group_exit)
+trailMode    = input.string("EMA20", "Runner trail", options=["EMA20", "Swing"], group=group_exit)
+trailTicks   = input.int(2, "Trail buffer (ticks)", minval=0, group=group_exit)
+exitVwap     = input.bool(true, "Exit if price closes back through VWAP", group=group_exit)
+exitInter    = input.bool(true, "Exit if partner index closes back through its VWAP", group=group_exit)
+
+group_risk = "══════ Risk Management ══════"
+riskDollars  = input.float(500, "Risk per trade ($)", minval=1, group=group_risk)
+maxQty       = input.int(10, "Max contracts", minval=1, group=group_risk)
+stopBufIn    = input.int(0, "Stop buffer ticks (0 = auto: NQ 5, ES 3)", minval=0, group=group_risk)
+maxStopAtr   = input.float(1.5, "Skip if stop > x ATR", minval=0.25, step=0.05, group=group_risk)
+minRoomR     = input.float(1.0, "Need ≥ x R to the next opposing level", minval=0.0, step=0.25, group=group_risk)
+maxTrades    = input.int(3, "Max trades per day", minval=1, group=group_risk)
+maxLosses    = input.int(2, "Stop after x losing trades", minval=1, group=group_risk)
+maxDayLossR  = input.float(2.0, "Stop at daily loss of x R", minval=0.5, step=0.5, group=group_risk)
+dayLossUsd   = input.float(2000, "Hard daily loss limit ($, prop firm)", minval=100, group=group_risk)
+useLock      = input.bool(false, "Stop trading after a daily profit of", inline="lock", group=group_risk)
+lockR        = input.float(3.0, "R", minval=0.5, step=0.5, inline="lock", group=group_risk)
+
+group_filter = "══════ Filters ══════"
+useChop      = input.bool(true, "Skip when price keeps crossing VWAP", group=group_filter)
+chopLen      = input.int(12, "VWAP-cross lookback bars", minval=2, group=group_filter)
+chopCross    = input.int(3, "Max VWAP crosses in lookback", minval=1, group=group_filter)
+useExhaust   = input.bool(true, "Skip when the day's range is already stretched", group=group_filter)
+exhaustMult  = input.float(1.2, "Day range > x daily ATR", minval=0.5, step=0.1, group=group_filter)
+
+group_vis = "══════ Visual Settings ══════"
+showLevels   = input.bool(true, "Show OR / prior-day / overnight levels", group=group_vis)
+showTable    = input.bool(true, "Show status table", group=group_vis)
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CALCULATIONS: INSTRUMENT, SESSIONS, LEVELS
+// ══════════════════════════════════════════════════════════════════════════════
+
+isES      = str.contains(syminfo.root, "ES")   // ES and MES
+tick      = syminfo.mintick
+stopBuf   = (stopBufIn > 0 ? stopBufIn : (isES ? 3 : 5)) * tick
+trailBuf  = trailTicks * tick
+roundStep = isES ? 25.0 : 100.0
+otherSym  = otherIn != "" ? otherIn : (isES ? "CME_MINI:NQ1!" : "CME_MINI:ES1!")
+
+f_in(string sess) => not na(time(timeframe.period, sess, TZ))
+
+inRth     = f_in(rthSess)
+rthFirst  = inRth and not inRth[1]
+inOr      = f_in(orSess)
+inOn      = f_in(onSess)
+newsBlock = (useNews1 and f_in(news1Sess)) or (useNews2 and f_in(news2Sess))
+
+var float orHi  = na
+var float orLo  = na
+var float onHi  = na
+var float onLo  = na
+var float dayHi = na
+var float dayLo = na
+
+if inOr and not inOr[1]
+    orHi := high
+    orLo := low
+else if inOr
+    orHi := math.max(orHi, high)
+    orLo := math.min(orLo, low)
+
+if inOn and not inOn[1]
+    onHi := high
+    onLo := low
+else if inOn
+    onHi := math.max(onHi, high)
+    onLo := math.min(onLo, low)
+
+if rthFirst
+    dayHi := high
+    dayLo := low
+else if inRth
+    dayHi := math.max(dayHi, high)
+    dayLo := math.min(dayLo, low)
+
+orDone      = inRth and not inOr and not na(orHi)
+tradeWindow = (f_in(win1Sess) or f_in(win2Sess)) and orDone and not newsBlock
+
+f_daily() =>
+    [high[1], low[1], ta.atr(14)[1]]
+[pdh, pdl, dAtr] = request.security(syminfo.tickerid, "D", f_daily(), lookahead=barmerge.lookahead_on)
+
+f_htf() =>
+    e = ta.ema(close, 20)
+    up = close > e and e > e[1]
+    dn = close < e and e < e[1]
+    [up[1], dn[1]]
+[htfUp, htfDn] = request.security(syminfo.tickerid, htfTf, f_htf(), lookahead=barmerge.lookahead_on)
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CALCULATIONS: TREND, STRUCTURE, IMPULSE
+// ══════════════════════════════════════════════════════════════════════════════
+
+emaF    = ta.ema(close, emaFastLen)
+emaS    = ta.ema(close, emaSlowLen)
+atr     = ta.atr(atrLen)
+vwapVal = vwapRth ? ta.vwap(hlc3, rthFirst) : ta.vwap(hlc3)
+
+ph = ta.pivothigh(high, pivotLen, pivotLen)
+pl = ta.pivotlow(low, pivotLen, pivotLen)
+var float lastPH = na
+var float lastPL = na
+if not na(ph)
+    lastPH := ph
+if not na(pl)
+    lastPL := pl
+
+xUpPH  = not na(lastPH) and close > lastPH and close[1] <= lastPH
+xUpOR  = orDone and close > orHi and close[1] <= orHi
+xUpPDH = not na(pdh) and close > pdh and close[1] <= pdh
+xUpON  = not na(onHi) and close > onHi and close[1] <= onHi
+xDnPL  = not na(lastPL) and close < lastPL and close[1] >= lastPL
+xDnOR  = orDone and close < orLo and close[1] >= orLo
+xDnPDL = not na(pdl) and close < pdl and close[1] >= pdl
+xDnON  = not na(onLo) and close < onLo and close[1] >= onLo
+
+brokeUp = xUpPH or xUpOR or xUpPDH or xUpON
+brokeDn = xDnPL or xDnOR or xDnPDL or xDnON
+
+// The highest level broken (long) or lowest level broken (short) becomes the retest level.
+float brkUpLvl = na
+for lvl in array.from(xUpPH ? lastPH : na, xUpOR ? orHi : na, xUpPDH ? pdh : na, xUpON ? onHi : na)
+    if not na(lvl)
+        brkUpLvl := na(brkUpLvl) ? lvl : math.max(brkUpLvl, lvl)
+float brkDnLvl = na
+for lvl in array.from(xDnPL ? lastPL : na, xDnOR ? orLo : na, xDnPDL ? pdl : na, xDnON ? onLo : na)
+    if not na(lvl)
+        brkDnLvl := na(brkDnLvl) ? lvl : math.min(brkDnLvl, lvl)
+
+rng    = high - low
+dispUp = rng >= dispMult * atr[1] and close >= high - closeLoc * rng and close > open
+dispDn = rng >= dispMult * atr[1] and close <= low + closeLoc * rng and close < open
+volOk  = volume >= volMult * ta.sma(volume, volLen)[1]
+
+lowestImp  = ta.lowest(low, impLookback)
+highestImp = ta.highest(high, impLookback)
+swingLo    = ta.lowest(low, 3)
+swingHi    = ta.highest(high, 3)
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CALCULATIONS: ORDER FLOW (lower-timeframe volume delta approximation)
+// ══════════════════════════════════════════════════════════════════════════════
+
+ltfDelta = request.security_lower_tf(syminfo.tickerid, ofTf, close > open ? volume : close < open ? -volume : 0.0)
+
+float barDelta = 0.0
+int runUp = 0
+int runDn = 0
+int curUp = 0
+int curDn = 0
+for d in ltfDelta
+    barDelta += d
+    curUp := d > 0 ? curUp + 1 : 0
+    curDn := d < 0 ? curDn + 1 : 0
+    runUp := math.max(runUp, curUp)
+    runDn := math.max(runDn, curDn)
+
+ofAvailable = ltfDelta.size() > 0
+deltaPct    = volume > 0 ? barDelta / volume : 0.0
+
+var float cvd = 0.0
+cvd := (rthFirst ? 0.0 : cvd) + barDelta
+cvdLo = ta.lowest(cvd, impLookback)
+cvdHi = ta.highest(cvd, impLookback)
+
+ofLong  = not useOF or (ofAvailable and deltaPct >= minDeltaPct and runUp >= minRun and (not reqCvdNew or cvd >= cvdHi))
+ofShort = not useOF or (ofAvailable and -deltaPct >= minDeltaPct and runDn >= minRun and (not reqCvdNew or cvd <= cvdLo))
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CALCULATIONS: PARTNER INDEX (NQ <-> ES)
+// ══════════════════════════════════════════════════════════════════════════════
+
+f_partner() =>
+    rthP   = not na(time(timeframe.period, rthSess, TZ))
+    firstP = rthP and not rthP[1]
+    vw     = vwapRth ? ta.vwap(hlc3, firstP) : ta.vwap(hlc3)
+    phP    = ta.pivothigh(high, pivotLen, pivotLen)
+    plP    = ta.pivotlow(low, pivotLen, pivotLen)
+    var float lph = na
+    var float lpl = na
+    if not na(phP)
+        lph := phP
+    if not na(plP)
+        lpl := plP
+    bu = not na(lph) and close > lph and close[1] <= lph
+    bd = not na(lpl) and close < lpl and close[1] >= lpl
+    [close > vw, close < vw, bu, bd]
+
+[pAbove, pBelow, pBrkUp, pBrkDn] = request.security(otherSym, timeframe.period, f_partner(), lookahead=barmerge.lookahead_off)
+
+pUpRecent = nz(ta.barssince(pBrkUp), 999) <= confirmBars
+pDnRecent = nz(ta.barssince(pBrkDn), 999) <= confirmBars
+interLong  = not useInter or (pAbove and pUpRecent)
+interShort = not useInter or (pBelow and pDnRecent)
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CALCULATIONS: BIAS AND FILTERS
+// ══════════════════════════════════════════════════════════════════════════════
+
+biasLong  = close > vwapVal and emaS > emaS[1] and htfUp and (not useInter or pAbove)
+biasShort = close < vwapVal and emaS < emaS[1] and htfDn and (not useInter or pBelow)
+
+vwapCrosses = math.sum(ta.cross(close, vwapVal) ? 1.0 : 0.0, chopLen)
+chopOk      = not useChop or vwapCrosses < chopCross
+exhaustOk   = not useExhaust or na(dAtr) or na(dayHi) or (dayHi - dayLo) <= exhaustMult * dAtr
+
+// ══════════════════════════════════════════════════════════════════════════════
+// DAILY RISK LIMITS
+// ══════════════════════════════════════════════════════════════════════════════
+
+var float netDayStart = 0.0
+var float lastNet     = 0.0
+var int   tradesDone  = 0
+var int   lossesDone  = 0
+
+if rthFirst
+    netDayStart := strategy.netprofit
+    tradesDone  := 0
+    lossesDone  := 0
+    if strategy.position_size == 0
+        lastNet := strategy.netprofit
+
+// A trade is counted once the position is flat again, so partial exits roll into one result.
+if strategy.position_size == 0 and strategy.netprofit != lastNet
+    tradesDone += 1
+    if strategy.netprofit < lastNet
+        lossesDone += 1
+    lastNet := strategy.netprofit
+
+dayPnl    = strategy.netprofit + strategy.openprofit - netDayStart
+hardStop  = dayPnl <= -dayLossUsd
+dayLocked = tradesDone >= maxTrades or lossesDone >= maxLosses or dayPnl <= -maxDayLossR * riskDollars or hardStop or (useLock and dayPnl >= lockR * riskDollars)
+
+flat     = strategy.position_size == 0
+canTradeL = tradeWindow and not dayLocked and biasLong and chopOk and exhaustOk
+canTradeS = tradeWindow and not dayLocked and biasShort and chopOk and exhaustOk
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SETUP STATE MACHINE: 0 idle, 1 impulse running, 2 pullback in progress
+// ══════════════════════════════════════════════════════════════════════════════
+
+type Setup
+    int   state   = 0
+    float impExt  = na    // impulse extreme (high for longs, low for shorts)
+    float impOrg  = na    // where the impulse started
+    float brk     = na    // level the impulse broke
+    float peakD   = 0.0   // strongest with-trend bar delta in the impulse
+    float cvdBase = na    // session CVD at the impulse origin
+    float impVol  = 0.0
+    float pbExt   = na    // pullback extreme (low for longs, high for shorts)
+    float oppD    = 0.0   // strongest counter-trend bar delta in the pullback
+    float pbVol   = 0.0
+    int   pbBars  = 0
+    int   leg     = 0
+
+method step(Setup s, int d, bool impulse, bool canArm, float brkLvl, float org, float cvdOrg, float barExt, float barPb, float dDelta, float vol) =>
+    if impulse and canArm
+        s.state   := 1
+        s.impExt  := barExt
+        s.impOrg  := org
+        s.brk     := brkLvl
+        s.peakD   := dDelta
+        s.cvdBase := cvdOrg
+        s.impVol  := vol
+        s.pbBars  := 0
+        s.leg     += 1
+    else if s.state >= 1
+        if d * barExt > d * s.impExt
+            // impulse still extending (or resumed before a valid entry)
+            s.state  := 1
+            s.impExt := barExt
+            s.peakD  := math.max(s.peakD, dDelta)
+            s.impVol := math.max(s.impVol, vol)
+            s.pbBars := 0
+        else
+            if s.state == 1
+                s.state := 2
+                s.pbExt := barPb
+                s.oppD  := 0.0
+                s.pbVol := 0.0
+                s.pbBars := 0
+            s.pbBars += 1
+            s.pbExt  := d == 1 ? math.min(s.pbExt, barPb) : math.max(s.pbExt, barPb)
+            s.oppD   := math.max(s.oppD, -dDelta)
+            s.pbVol  += vol
+            float span = math.abs(s.impExt - s.impOrg)
+            float ret  = span > 0 ? math.abs(s.impExt - s.pbExt) / span : 1.0
+            if ret > maxRet or s.pbBars > maxPbBars
+                s.state := 0
+    s
+
+f_reach(int d, float pbExt, float lvl, float tol) =>
+    not na(lvl) and d * (pbExt - lvl) <= tol
+
+f_valid(int d, Setup s) =>
+    float span = math.abs(s.impExt - s.impOrg)
+    float ret  = span > 0 ? math.abs(s.impExt - s.pbExt) / span : 1.0
+    bool barsOk  = s.pbBars >= minPbBars and s.pbBars <= maxPbBars
+    bool retOk   = ret >= minRet and ret <= maxRet
+    bool volPbOk = s.pbBars > 0 and s.pbVol / s.pbBars < s.impVol
+    bool ofPbOk  = not useOF or (s.oppD <= maxOppFrac * s.peakD and d * (cvd - s.cvdBase) > 0)
+    float tol    = levelTolAtr * atr
+    bool lvlOk   = f_reach(d, s.pbExt, emaF, tol) or f_reach(d, s.pbExt, emaS, tol) or f_reach(d, s.pbExt, vwapVal, tol) or f_reach(d, s.pbExt, s.brk, tol)
+    s.state == 2 and barsOk and retOk and volPbOk and ofPbOk and lvlOk
+
+f_round(int d, float px) =>
+    d == 1 ? (math.floor(px / roundStep) + 1) * roundStep : (math.ceil(px / roundStep) - 1) * roundStep
+
+// Nearest liquidity level beyond px in direction d.
+f_nearest(int d, float px) =>
+    float best = na
+    for lvl in array.from(pdh, pdl, onHi, onLo, orDone ? orHi : na, orDone ? orLo : na, f_round(d, px))
+        if not na(lvl) and d * (lvl - px) > 0
+            best := na(best) ? lvl : (d == 1 ? math.min(best, lvl) : math.max(best, lvl))
+    best
+
+f_plan(int d, Setup s) =>
+    float entryPx = d == 1 ? high + tick : low - tick
+    float stopPx  = d == 1 ? s.pbExt - stopBuf : s.pbExt + stopBuf
+    float risk    = math.abs(entryPx - stopPx)
+    float opp     = f_nearest(d, entryPx)
+    bool roomOk   = na(opp) or math.abs(opp - entryPx) >= minRoomR * risk
+    int qty       = risk > 0 ? math.min(maxQty, int(math.floor(riskDollars / (risk * syminfo.pointvalue)))) : 0
+    bool ok       = not na(s.pbExt) and risk > 0 and risk <= maxStopAtr * atr and roomOk and qty >= 1
+    float tp1     = entryPx + d * tp1R * risk
+    float measured = s.pbExt + d * math.abs(s.impExt - s.impOrg)
+    float liq2    = f_nearest(d, tp1)
+    float tgt     = na(liq2) ? measured : (d == 1 ? math.min(measured, liq2) : math.max(measured, liq2))
+    float tp2     = d == 1 ? math.max(tgt, tp1 + tick) : math.min(tgt, tp1 - tick)
+    int q1        = qty >= 2 ? int(math.floor(qty / 2)) : 0
+    int q3        = qty >= 4 ? int(math.floor(qty / 4)) : 0
+    int q2        = qty - q1 - q3
+    [ok, entryPx, stopPx, tp1, tp2, qty, q1, q2, q3]
+
+var Setup L = Setup.new()
+var Setup S = Setup.new()
+
+if not biasLong
+    L.leg := 0
+if not biasShort
+    S.leg := 0
+
+impLong  = brokeUp and dispUp and volOk and ofLong and interLong
+impShort = brokeDn and dispDn and volOk and ofShort and interShort
+
+L.step( 1, impLong,  flat and canTradeL and L.leg < maxLegSigs, brkUpLvl, lowestImp,  cvdLo, high, low,  barDelta, volume)
+S.step(-1, impShort, flat and canTradeS and S.leg < maxLegSigs, brkDnLvl, highestImp, cvdHi, low,  high, -barDelta, volume)
+
+[lOk, lEp, lSp, lT1, lT2, lQ, lQ1, lQ2, lQ3] = f_plan(1, L)
+[sOk, sEp, sSp, sT1, sT2, sQ, sQ1, sQ2, sQ3] = f_plan(-1, S)
+
+trigLong  = flat and canTradeL and L.state == 2 and f_valid(1, L)  and (not useOF or barDelta > 0) and lOk
+trigShort = flat and canTradeS and S.state == 2 and f_valid(-1, S) and (not useOF or barDelta < 0) and sOk
+
+// ══════════════════════════════════════════════════════════════════════════════
+// STRATEGY EXECUTION
+// ══════════════════════════════════════════════════════════════════════════════
+
+var float tStop = na
+var float tTp1  = na
+var float tTp2  = na
+var float tFav  = na
+var int   tQty  = 0
+var int   tQ1   = 0
+var int   tQ2   = 0
+var int   tQ3   = 0
+
+// Entry stop orders live for one bar; exits are attached up front so the stop is active on the fill bar.
+if trigLong
+    strategy.entry("Long", strategy.long, qty=lQ, stop=lEp, comment="MC Long")
+    if lQ1 > 0
+        strategy.exit("L-TP1", "Long", qty=lQ1, stop=lSp, limit=lT1, comment_loss="SL", comment_profit="TP1")
+    else
+        strategy.cancel("L-TP1")
+    strategy.exit("L-TP2", "Long", qty=lQ2, stop=lSp, limit=lT2, comment_loss="SL", comment_profit="TP2")
+    if lQ3 > 0
+        strategy.exit("L-RUN", "Long", qty=lQ3, stop=lSp, comment="Runner")
+    else
+        strategy.cancel("L-RUN")
+    tStop := lSp
+    tTp1 := lT1
+    tTp2 := lT2
+    tQty := lQ
+    tQ1 := lQ1
+    tQ2 := lQ2
+    tQ3 := lQ3
+    alert(str.format("{0} MC LONG stop {1} | SL {2} | TP1 {3} | TP2 {4} | qty {5}", syminfo.ticker, lEp, lSp, lT1, lT2, lQ), alert.freq_once_per_bar_close)
+else if flat
+    strategy.cancel("Long")
+
+if trigShort
+    strategy.entry("Short", strategy.short, qty=sQ, stop=sEp, comment="MC Short")
+    if sQ1 > 0
+        strategy.exit("S-TP1", "Short", qty=sQ1, stop=sSp, limit=sT1, comment_loss="SL", comment_profit="TP1")
+    else
+        strategy.cancel("S-TP1")
+    strategy.exit("S-TP2", "Short", qty=sQ2, stop=sSp, limit=sT2, comment_loss="SL", comment_profit="TP2")
+    if sQ3 > 0
+        strategy.exit("S-RUN", "Short", qty=sQ3, stop=sSp, comment="Runner")
+    else
+        strategy.cancel("S-RUN")
+    tStop := sSp
+    tTp1 := sT1
+    tTp2 := sT2
+    tQty := sQ
+    tQ1 := sQ1
+    tQ2 := sQ2
+    tQ3 := sQ3
+    alert(str.format("{0} MC SHORT stop {1} | SL {2} | TP1 {3} | TP2 {4} | qty {5}", syminfo.ticker, sEp, sSp, sT1, sT2, sQ), alert.freq_once_per_bar_close)
+else if flat
+    strategy.cancel("Short")
+
+justOpened = strategy.position_size != 0 and strategy.position_size[1] == 0
+if justOpened
+    L.state := 0
+    S.state := 0
+    tFav := strategy.position_size > 0 ? high : low
+
+// Long management: breakeven after target 1, trail the runner.
+if strategy.position_size > 0
+    tFav := math.max(tFav, high)
+    bool tp1Done = tQ1 > 0 ? strategy.position_size < tQty : tFav >= tTp1
+    float be     = tp1Done ? strategy.position_avg_price : tStop
+    float trail  = trailMode == "EMA20" ? emaS - trailBuf : swingLo - trailBuf
+    float runSL  = tp1Done ? math.max(be, trail) : tStop
+    if tQ1 > 0 and not tp1Done
+        strategy.exit("L-TP1", "Long", qty=tQ1, stop=tStop, limit=tTp1, comment_loss="SL", comment_profit="TP1")
+    strategy.exit("L-TP2", "Long", qty=tQ2, stop=be, limit=tTp2, comment_loss=tp1Done ? "BE" : "SL", comment_profit="TP2")
+    if tQ3 > 0
+        strategy.exit("L-RUN", "Long", qty=tQ3, stop=runSL, comment="Runner")
+    if exitVwap and close < vwapVal
+        strategy.close("Long", comment="VWAP lost")
+    else if exitInter and useInter and pBelow
+        strategy.close("Long", comment="Partner diverged")
+
+// Short management.
+if strategy.position_size < 0
+    tFav := math.min(tFav, low)
+    bool tp1Done = tQ1 > 0 ? math.abs(strategy.position_size) < tQty : tFav <= tTp1
+    float be     = tp1Done ? strategy.position_avg_price : tStop
+    float trail  = trailMode == "EMA20" ? emaS + trailBuf : swingHi + trailBuf
+    float runSL  = tp1Done ? math.min(be, trail) : tStop
+    if tQ1 > 0 and not tp1Done
+        strategy.exit("S-TP1", "Short", qty=tQ1, stop=tStop, limit=tTp1, comment_loss="SL", comment_profit="TP1")
+    strategy.exit("S-TP2", "Short", qty=tQ2, stop=be, limit=tTp2, comment_loss=tp1Done ? "BE" : "SL", comment_profit="TP2")
+    if tQ3 > 0
+        strategy.exit("S-RUN", "Short", qty=tQ3, stop=runSL, comment="Runner")
+    if exitVwap and close > vwapVal
+        strategy.close("Short", comment="VWAP lost")
+    else if exitInter and useInter and pAbove
+        strategy.close("Short", comment="Partner diverged")
+
+if f_in(flatSess) or hardStop
+    strategy.cancel_all()
+    strategy.close_all(comment=hardStop ? "Daily loss limit" : "Session end")
+
+// ══════════════════════════════════════════════════════════════════════════════
+// VISUAL ELEMENTS
+// ══════════════════════════════════════════════════════════════════════════════
+
+plot(vwapVal, "VWAP", color.new(color.orange, 0), 2)
+plot(emaF, "EMA fast", color.new(color.aqua, 30), 1)
+plot(emaS, "EMA slow", color.new(color.blue, 0), 2)
+
+plot(showLevels and orDone ? orHi : na, "OR high", color.new(color.gray, 0), 1, plot.style_linebr)
+plot(showLevels and orDone ? orLo : na, "OR low", color.new(color.gray, 0), 1, plot.style_linebr)
+plot(showLevels and inRth ? pdh : na, "Prior-day high", color.new(color.green, 40), 1, plot.style_linebr)
+plot(showLevels and inRth ? pdl : na, "Prior-day low", color.new(color.red, 40), 1, plot.style_linebr)
+plot(showLevels and inRth ? onHi : na, "Overnight high", color.new(color.teal, 50), 1, plot.style_circles)
+plot(showLevels and inRth ? onLo : na, "Overnight low", color.new(color.maroon, 50), 1, plot.style_circles)
+
+plotshape(impLong and L.state == 1, "Long impulse", shape.circle, location.belowbar, color.new(color.green, 40), size=size.tiny)
+plotshape(impShort and S.state == 1, "Short impulse", shape.circle, location.abovebar, color.new(color.red, 40), size=size.tiny)
+plotshape(trigLong, "Long trigger", shape.triangleup, location.belowbar, color.green, size=size.small)
+plotshape(trigShort, "Short trigger", shape.triangledown, location.abovebar, color.red, size=size.small)
+
+bgcolor(tradeWindow ? color.new(color.blue, 94) : na, title="Trading window")
+
+var table stats = table.new(position.top_right, 2, 8, border_width=1)
+if showTable and barstate.islast
+    biasTxt = biasLong ? "LONG" : biasShort ? "SHORT" : "none"
+    table.cell(stats, 0, 0, "Bias", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 0, biasTxt, text_color=color.white, bgcolor=biasLong ? color.new(color.green, 20) : biasShort ? color.new(color.red, 20) : color.new(color.gray, 20))
+    table.cell(stats, 0, 1, "Partner", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 1, otherSym + (pAbove ? " > VWAP" : " < VWAP"), text_color=color.white, bgcolor=color.new(color.gray, 20))
+    table.cell(stats, 0, 2, "Order flow data", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 2, ofAvailable ? "OK (" + ofTf + ")" : "MISSING", text_color=color.white, bgcolor=ofAvailable ? color.new(color.green, 40) : color.new(color.red, 20))
+    table.cell(stats, 0, 3, "Bar delta / CVD", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 3, str.tostring(barDelta, "#") + " / " + str.tostring(cvd, "#"), text_color=color.white, bgcolor=color.new(color.gray, 20))
+    table.cell(stats, 0, 4, "Trades / losses", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 4, str.tostring(tradesDone) + " / " + str.tostring(lossesDone), text_color=color.white, bgcolor=color.new(color.gray, 20))
+    table.cell(stats, 0, 5, "Day P&L", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 5, "$" + str.tostring(dayPnl, "#,##0"), text_color=color.white, bgcolor=dayPnl >= 0 ? color.new(color.green, 40) : color.new(color.red, 40))
+    table.cell(stats, 0, 6, "Day locked", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 6, dayLocked ? "YES" : "no", text_color=color.white, bgcolor=dayLocked ? color.new(color.red, 20) : color.new(color.gray, 20))
+    table.cell(stats, 0, 7, "Setup L / S", text_color=color.white, bgcolor=color.new(color.black, 20))
+    table.cell(stats, 1, 7, str.tostring(L.state) + " / " + str.tostring(S.state), text_color=color.white, bgcolor=color.new(color.gray, 20))
