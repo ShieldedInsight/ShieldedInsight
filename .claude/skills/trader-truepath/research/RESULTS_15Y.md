@@ -228,3 +228,20 @@ ATR below its 60-day median), walk-forward thresholds:
 - **Range scalps on compressed days FAIL badly**: PF 0.08–0.21, win 18–27%, in both periods. Compressed openings
   tend to EXPAND: the plain breakout on those days made PF 1.45 in 2022–26. Fading them is the wrong side.
 - Adaptive books with scalps lose; skipping compressed days from v1.9 is mixed.
+
+## ML score + displacement sizing (Dec 5) · `combo_lab.py`
+
+v1.9 rules; displacement = |opening-hour body| / ATR in the top third (walk-forward). 2022–26 check and per $80
+Tradeify purchase (pass % · days to pass · paid % · days to 1st payout · $, three views):
+
+| Variant | 2022–26 win · $/tr · PF | Pass | Days to pass | Paid | Days to 1st payout | $ per purchase |
+|---|---|---|---|---|---|---|
+| top 60% $400 (v1.9 now) | 53% · $42 · 1.35 | 59–63% | 99–125 | 48–52% | 127–169 | $1,128–2,362 |
+| top 40% $400 | 57% · $67 · 1.60 | 77–87% | 124–141 | 69–87% | 186–203 | $2,984–3,890 |
+| **top 40% + $600 on displacement days** | 57% · $72 · 1.54 | 68–72% | 97–108 | 58–66% | 144–158 | **$2,923–3,479** |
+| **top 40% + $800 on displacement days** | 57% · $95 · 1.59 | 58–63% | **57–75** | 49–50% | **100–113** | $1,551–3,072 |
+| top 40% displacement only $400 | **60%** · $72 · **1.72** | 85–87% | 215–221 | 77–82% | 292–353 | $1,231–1,890 |
+
+- 2012–21 (choose): all PF 1.11–1.22; displacement-only best (1.22); among the sized variants, $800 is best
+  (1.15).
+- The sized top-40% variants beat today's v1.9 on odds and $ per purchase at similar or faster speed.
