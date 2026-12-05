@@ -1,0 +1,134 @@
+// © MoMoney8
+//@version=6
+// True Path Supertrend — PROP version (Dec 5 2026). Same signal as "True Path Supertrend" (fast Supertrend flips with
+// the slow Supertrend agreeing, ATR above its 50-bar average), with the fixes found in the review:
+//   1. the stop loss / take profit are actually placed (the original computed them but never used them)
+//   2. the session / ADX / higher-timeframe filters are actually applied when switched on (the original ignored them)
+//   3. commission and slippage are set, so the backtest is not optimistic
+//   4. prop holding rule: flat by 16:55 ET every day and before the weekend, no entries 16:30-18:05 ET
+//   5. Tradeify 150K guards: contracts from a $ risk, daily loss stop, and no new trades when the trailing drawdown
+//      room is down to a buffer
+// Inputs keep unique names (the original had duplicate titles such as "ATR Period", so exports could not show both).
+strategy("True Path Supertrend · Prop", overlay = true, initial_capital = 150000, pyramiding = 0,
+     default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 2.50, slippage = 1,
+     use_bar_magnifier = true, margin_long = 0, margin_short = 0)
+
+const string NY = "America/New_York"
+const string G1 = "Signal"
+const string G2 = "Filters"
+const string G3 = "Risk (prop)"
+const string G4 = "Session rules"
+
+int   i_fastP = input.int(10, "Fast Supertrend ATR period", group = G1)
+float i_fastM = input.float(3.0, "Fast Supertrend multiplier", step = 0.1, group = G1)
+int   i_slowP = input.int(20, "Slow Supertrend ATR period", group = G1)
+float i_slowM = input.float(3.0, "Slow Supertrend multiplier", step = 0.1, group = G1)
+bool  i_volF  = input.bool(true, "Volatility filter: ATR(14) above its 50-bar average", group = G1)
+bool  i_flipX = input.bool(true, "Also exit when either Supertrend flips against the trade", group = G1)
+
+bool   i_rth   = input.bool(false, "Only enter 09:30-16:00 ET", group = G2, tooltip = "In the original export, RTH entries were the weakest (PF 1.04 vs 2.00 for 18:00-02:00 entries).")
+bool   i_adxOn = input.bool(false, "ADX filter", group = G2)
+int    i_adxT  = input.int(20, "ADX threshold", group = G2)
+bool   i_htfOn = input.bool(false, "Higher-timeframe Supertrend must agree", group = G2)
+string i_htf   = input.timeframe("60", "Higher timeframe", group = G2)
+
+float i_risk   = input.float(300, "Risk per trade ($)", minval = 25, step = 25, group = G3, tooltip = "Contracts = risk ÷ (stop distance × point value + costs), at least 1 if 1 contract fits.")
+float i_stopUSD = input.float(150, "Stop loss per contract ($)", minval = 10, step = 10, group = G3, tooltip = "Simulated on the original export's trades: a $150 stop cut the worst trade from −$752 to −$156 per contract and slightly raised the profit factor.")
+float i_tpR    = input.float(0, "Take profit (× stop, 0 = none, exit on the flip)", minval = 0, step = 0.5, group = G3)
+int   i_maxCt  = input.int(3, "Max contracts", minval = 1, group = G3)
+float i_dll    = input.float(1500, "Daily loss stop ($, 0 = off)", minval = 0, step = 100, group = G3)
+float i_dd     = input.float(4500, "Trailing drawdown of the account ($)", minval = 0, step = 250, group = G3, tooltip = "Tradeify Select 150K: $4,500 end-of-day trailing (third-party summaries; verify).")
+float i_buf    = input.float(750, "Stop opening trades when drawdown room ≤ ($)", minval = 0, step = 50, group = G3)
+
+int   i_flatMin  = input.int(16 * 60 + 55, "Flat at (minutes after midnight ET, 1015 = 16:55)", group = G4)
+int   i_noEntryA = input.int(16 * 60 + 30, "No new entries from (ET minutes, 990 = 16:30)", group = G4)
+int   i_noEntryB = input.int(18 * 60 + 5, "…until (ET minutes, 1085 = 18:05)", group = G4)
+
+f_st(int p, float m) =>
+    float a = ta.atr(p)
+    float up = close - m * a
+    float upP = nz(up[1], up)
+    up := close[1] > upP ? math.max(up, upP) : up
+    float dn = close + m * a
+    float dnP = nz(dn[1], dn)
+    dn := close[1] < dnP ? math.min(dn, dnP) : dn
+    int tr = 1
+    tr := nz(tr[1], tr)
+    tr := tr == -1 and close > dnP ? 1 : tr == 1 and close < upP ? -1 : tr
+    [tr, up, dn]
+
+[fT, fUp, fDn] = f_st(i_fastP, i_fastM)
+[sT, sUp, sDn] = f_st(i_slowP, i_slowM)
+f_stTrend(int p, float m) =>
+    [tr, up, dn] = f_st(p, m)
+    tr
+int htfT = request.security(syminfo.tickerid, i_htf, f_stTrend(i_fastP, i_fastM)[1], lookahead = barmerge.lookahead_on)
+float atr14 = ta.atr(14)
+[dip, dim, adx] = ta.dmi(14, 14)
+
+int  m      = hour(time, NY) * 60 + minute(time, NY)
+int  mNext  = hour(time_close, NY) * 60 + minute(time_close, NY)
+int  dow    = dayofweek(time, NY)
+bool friday = dow == dayofweek.friday
+bool flatNow = (mNext >= i_flatMin and mNext < 18 * 60) or (friday and mNext >= i_flatMin) or dow == dayofweek.saturday
+bool entryWindow = not (m >= i_noEntryA and m < i_noEntryB) and not (friday and m >= i_noEntryA) and (not i_rth or (m >= 9 * 60 + 30 and m < 16 * 60))
+
+bool volOK = not i_volF or atr14 > ta.sma(atr14, 50)
+bool adxOK = not i_adxOn or adx > i_adxT
+bool longSig  = fT == 1 and fT[1] == -1 and sT == 1 and volOK and adxOK and (not i_htfOn or htfT == 1)
+bool shortSig = fT == -1 and fT[1] == 1 and sT == -1 and volOK and adxOK and (not i_htfOn or htfT == -1)
+
+// prop guards: end-of-day trailing drawdown and a daily loss stop
+var float peakEOD = strategy.initial_capital
+var float dayStart = strategy.initial_capital
+bool newDay = timeframe.change("D")
+if newDay
+    peakEOD := math.max(peakEOD, strategy.equity)
+    dayStart := strategy.equity
+float floorBal = math.min(peakEOD - i_dd, strategy.initial_capital)
+float room = strategy.equity - floorBal
+bool dayStop = i_dll > 0 and strategy.equity - dayStart <= -i_dll
+bool canOpen = room > i_buf and not dayStop and entryWindow and not flatNow
+
+float costPerCt = 2 * (2.50 + syminfo.mintick * syminfo.pointvalue)
+float stopPts = math.max(syminfo.mintick, math.round_to_mintick(i_stopUSD / syminfo.pointvalue))
+int qty = math.min(i_maxCt, int(math.floor(math.min(i_risk, room - i_buf) / (i_stopUSD + costPerCt))))
+
+if strategy.position_size == 0 and canOpen and qty >= 1
+    if longSig
+        strategy.entry("Long", strategy.long, qty = qty)
+    else if shortSig
+        strategy.entry("Short", strategy.short, qty = qty)
+
+if strategy.position_size > 0
+    float e = strategy.position_avg_price
+    strategy.exit("XL", "Long", stop = e - stopPts, limit = i_tpR > 0 ? e + i_tpR * stopPts : na)
+    if i_flipX and (fT == -1 or sT == -1)
+        strategy.close("Long", comment = "flip")
+if strategy.position_size < 0
+    float e = strategy.position_avg_price
+    strategy.exit("XS", "Short", stop = e + stopPts, limit = i_tpR > 0 ? e - i_tpR * stopPts : na)
+    if i_flipX and (fT == 1 or sT == 1)
+        strategy.close("Short", comment = "flip")
+if strategy.position_size != 0 and (flatNow or dayStop or room <= 0)
+    strategy.close_all(comment = flatNow ? "flat 16:55 / weekend" : dayStop ? "daily loss stop" : "drawdown guard")
+
+plot(fT == 1 ? fUp : na, "Fast up", color.green, 2, plot.style_linebr)
+plot(fT == -1 ? fDn : na, "Fast down", color.red, 2, plot.style_linebr)
+plot(sT == 1 ? sUp : na, "Slow up", color.blue, 2, plot.style_linebr)
+plot(sT == -1 ? sDn : na, "Slow down", color.orange, 2, plot.style_linebr)
+plotshape(longSig, "Buy", shape.labelup, location.belowbar, color.green, text = "Buy", textcolor = color.white, size = size.tiny)
+plotshape(shortSig, "Sell", shape.labeldown, location.abovebar, color.red, text = "Sell", textcolor = color.white, size = size.tiny)
+bgcolor(not entryWindow ? color.new(color.gray, 92) : na, title = "No-entry window")
+
+var table tb = table.new(position.top_right, 2, 4, bgcolor = color.new(#0e1117, 10))
+if barstate.islast
+    table.cell(tb, 0, 0, "Drawdown room", text_color = color.silver, text_size = size.tiny)
+    table.cell(tb, 1, 0, "$" + str.tostring(room, "#,##0"), text_color = room > i_buf ? color.lime : color.orange, text_size = size.tiny)
+    table.cell(tb, 0, 1, "Today", text_color = color.silver, text_size = size.tiny)
+    table.cell(tb, 1, 1, "$" + str.tostring(strategy.equity - dayStart, "#,##0"), text_color = color.white, text_size = size.tiny)
+    table.cell(tb, 0, 2, "Contracts next trade", text_color = color.silver, text_size = size.tiny)
+    table.cell(tb, 1, 2, str.tostring(qty), text_color = color.white, text_size = size.tiny)
+    table.cell(tb, 0, 3, "Stop / contract", text_color = color.silver, text_size = size.tiny)
+    table.cell(tb, 1, 3, "$" + str.tostring(i_stopUSD, "#,##0") + " = " + str.tostring(stopPts, format.mintick) + " pts", text_color = color.white, text_size = size.tiny)
