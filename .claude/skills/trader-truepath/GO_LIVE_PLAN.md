@@ -5,6 +5,18 @@ Strategy: TruePath ORB, MNQ only, locked rules (TP-ORB-forward-4).
   PF 1.24.
 - Thin and regime-dependent. See `research/RESULTS_15Y.md`.
 
+## 0a. Tradeify holding rule (Dec 5 search)
+
+Tradeify's help center (dated Oct 17 2026, quoted by search results; the page itself could not be opened from here)
+reportedly says: close all positions by **4:45 PM ET** (12:59 PM on holiday half-days), with no overnight, weekend
+or swing holds on any account, Live included.
+- The ORB bots flatten at 15:55: fine.
+- Anything holding toward the 16:59 break must flatten by 16:40 instead.
+- Ask Tradeify whether evening-session trades (entered after 18:00, closed before 16:45 the next day, e.g. the
+  overnight-reversal shadow) count as "overnight".
+- Tradeify Crypto / 247 accounts are closed to new purchases. The new Tradeify Perps (early access) reportedly
+  allows overnight and weekend holds, with leverage capped at 5× from Friday 16:45 ET. Unverified.
+
 ## 0. Before buying anything: written confirmations
 
 Send the three messages in section 5 and keep the replies. Go live only on firms that say yes.

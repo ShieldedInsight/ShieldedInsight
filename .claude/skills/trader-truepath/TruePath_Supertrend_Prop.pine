@@ -5,7 +5,7 @@
 //   1. the stop loss / take profit are actually placed (the original computed them but never used them)
 //   2. the session / ADX / higher-timeframe filters are actually applied when switched on (the original ignored them)
 //   3. commission and slippage are set, so the backtest is not optimistic
-//   4. prop holding rule: flat by 16:55 ET every day and before the weekend, no entries 16:30-18:05 ET
+//   4. prop holding rule: flat by 16:40 ET every day (Tradeify: closed by 16:45) and before the weekend, no entries 16:30-18:05 ET
 //   5. Tradeify 150K guards: contracts from a $ risk, daily loss stop, and no new trades when the trailing drawdown
 //      room is down to a buffer
 // Inputs keep unique names (the original had duplicate titles such as "ATR Period", so exports could not show both).
@@ -41,7 +41,7 @@ float i_dll    = input.float(1500, "Daily loss stop ($, 0 = off)", minval = 0, s
 float i_dd     = input.float(4500, "Trailing drawdown of the account ($)", minval = 0, step = 250, group = G3, tooltip = "Tradeify Select 150K: $4,500 end-of-day trailing (third-party summaries; verify).")
 float i_buf    = input.float(750, "Stop opening trades when drawdown room ≤ ($)", minval = 0, step = 50, group = G3)
 
-int   i_flatMin  = input.int(16 * 60 + 55, "Flat at (minutes after midnight ET, 1015 = 16:55)", group = G4)
+int   i_flatMin  = input.int(16 * 60 + 40, "Flat at (minutes after midnight ET, 1000 = 16:40)", group = G4, tooltip = "Tradeify help center (Oct 2026, per search results): close all positions by 4:45 PM ET (12:59 PM on holiday half-days); no weekend holds.")
 int   i_noEntryA = input.int(16 * 60 + 30, "No new entries from (ET minutes, 990 = 16:30)", group = G4)
 int   i_noEntryB = input.int(18 * 60 + 5, "…until (ET minutes, 1085 = 18:05)", group = G4)
 
