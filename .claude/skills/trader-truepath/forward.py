@@ -51,6 +51,9 @@ target 1.5x that stop (the first-break rule still uses the range edges). This is
 ML-filtered ORB (MNQ-ML, shadow, $400; added Dec 4, TruePath_ML_v1.9.pine / ml_live.py): the MNQ-CAP trade without
 the half-size rule, taken only when the logistic ORB-win model scores >= 0.4286 at 10:00 (research/ml_orb.py,
 setup D: walk-forward 2022-26 PF 1.38).
+
+ML v2.0 (MNQ-ML2, shadow; added Dec 5, TruePath_ML_v2.0.pine): as MNQ-ML but only days scoring >= 0.4750 (top ~40%)
+and $600 risk on displacement days (|09:00-10:00 body| >= 0.28 x ATR), $400 otherwise (research/combo_lab.py).
 """
 import csv
 import datetime as dt
@@ -408,12 +411,12 @@ def write_report(rows, acc):
              f"Rules: {RULES_VERSION} · account: {acc['plan']} · MES $400 risk (1.5x range filter, half size against the 5-day trend) in the account, MNQ $500 logged as a shadow.", "",
              f"**Account:** ${acc['balance']:,.2f} ({acc['profit']:+,.2f}) · floor ${acc['floor']:,.2f} · room ${acc['room']:,.2f} · "
              f"target +${acc['target']:,} · best day ${acc['best_day']:,.2f} · **{acc['status']}**", ""]
-    for sym in list(MARKETS) + ["MES-ON", "MNQ-ON", "MNQ-OF", "MNQ-CAP", "MNQ-ML"]:
+    for sym in list(MARKETS) + ["MES-ON", "MNQ-ON", "MNQ-OF", "MNQ-CAP", "MNQ-ML", "MNQ-ML2"]:
         t = [r for r in trades if r["sym"] == sym]
         if t:
             pn = sum(float(r["pnl"]) for r in t)
             w = sum(float(r["pnl"]) > 0 for r in t)
-            lines.append(f"- {sym} ({MARKETS[sym]['role'] if sym in MARKETS else {'MES-ON': 'shadow, overnight mean reversion, $200 risk or 1 MES', 'MNQ-ON': 'shadow, overnight reversal, 1 MNQ, 2 x hourly ATR stop', 'MNQ-OF': 'shadow, ORB + overnight order flow, $400, 1.5R', 'MNQ-CAP': 'shadow, ORB $400 with capped stop on wide days (bot v1.8)', 'MNQ-ML': 'shadow, ML-filtered ORB, no half size (TruePath ML v1.9)'}[sym]}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
+            lines.append(f"- {sym} ({MARKETS[sym]['role'] if sym in MARKETS else {'MES-ON': 'shadow, overnight mean reversion, $200 risk or 1 MES', 'MNQ-ON': 'shadow, overnight reversal, 1 MNQ, 2 x hourly ATR stop', 'MNQ-OF': 'shadow, ORB + overnight order flow, $400, 1.5R', 'MNQ-CAP': 'shadow, ORB $400 with capped stop on wide days (bot v1.8)', 'MNQ-ML': 'shadow, ML-filtered ORB, no half size (TruePath ML v1.9)', 'MNQ-ML2': 'shadow, ML v2.0: top-40% score, $600 on displacement days'}[sym]}): {len(t)} trades, {w} winners, P&L ${pn:,.2f}, avg R {sum(float(r['R']) for r in t) / len(t):+.2f}")
     lines += ["", "**Shadow accounts (same trades): plain sizing, and scaling ladders (base contracts + 1 per step of profit, max 10):**", ""]
     for name, a in acc.get("scaled", {}).items():
         lines.append(f"- {name}: ${a['balance']:,.2f} · floor ${a['floor']:,.2f} · room ${a['room']:,.2f} · last trade {a['contracts_last_trade'] or '–'} contracts · **{a['status']}**")
@@ -520,6 +523,34 @@ def cmd_settle():
                     continue
                 r = {**r, "note": (f"ML score {p:.3f}; " + r.get("note", "")).strip("; ")}
             r.update(sym="MNQ-ML", role="shadow", rules="MNQ-ML (added 2026-12-04)", code=code, settled_at=now.isoformat(timespec="minutes"))
+            rows.append(r)
+            added.append(r)
+    # ML v2.0 shadow (MNQ-ML2, added Dec 5)
+    todo = [d for d in days if (d.isoformat(), "MNQ-ML2") not in done]
+    if todo:
+        import ml_live
+        bars = fetch_bars("NQ=F", "5m", "60d")
+        vx = {b[0].date(): b[4] for b in fetch_bars("^VIX", "1d", "1y")}
+        v3 = {b[0].date(): b[4] for b in fetch_bars("^VIX3M", "1d", "1y")}
+        for d in todo:
+            p, info = ml_live.score(bars, vx, v3, d)
+            if p is None:
+                if any(x[0].date() == d and hm(x[0]) >= 15 * 60 + 50 for x in bars) or (now.date() - d).days > 3:
+                    r = dict(date=d.isoformat(), result="no trade", note=f"ML not scored: {info}")
+                else:
+                    waiting.append(f"MNQ-ML2 {d}")
+                    continue
+            elif p < 0.4750:
+                r = dict(date=d.isoformat(), result="no trade", note=f"ML score {p:.3f} < 0.475")
+            else:
+                disp = info["body_s"] * info["or_atr"]
+                risk = 600.0 if disp >= 0.28 else 400.0
+                r = settle_orb_cap(bars, d, 0, risk=risk)
+                if r is None:
+                    waiting.append(f"MNQ-ML2 {d}")
+                    continue
+                r = {**r, "note": (f"ML score {p:.3f}; displacement {disp:.2f} -> ${risk:.0f} risk; " + r.get("note", "")).strip("; ")}
+            r.update(sym="MNQ-ML2", role="shadow", rules="MNQ-ML2 (added 2026-12-05)", code=code, settled_at=now.isoformat(timespec="minutes"))
             rows.append(r)
             added.append(r)
     # ORB + overnight order flow shadow (MNQ-OF, added Dec 2); Yahoo keeps ~7 days of 1-minute bars

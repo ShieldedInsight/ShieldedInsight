@@ -85,6 +85,17 @@ Chart: **MNQ1! · 5-minute · extended hours ON**.
   (393 trades, win 48%, PF 1.18): the gain comes from today's high NQ price, where most days are "wide".
 - Forward-test shadow: `MNQ-CAP`.
 
+## 2d. TruePath ML v2.0: high-confluence version (Dec 5)
+
+`TruePath_ML_v2.0.pine`, separate from v1.9 and v1.8.
+- Trades only days with an ML score ≥ 0.4750 (top ~40%).
+- Risks $600 on displacement days (|09:00–10:00 body| ≥ 0.28 × ATR), $400 otherwise.
+- Research (`research/combo_lab.py`), 2022–26: win 57%, +$72/trade, PF 1.54.
+- Per $80 Tradeify 50K purchase: pass 68–72%, paid 58–66%, about 97–108 trading days to pass, $2.9–3.5K.
+- Fast option: displacement risk $800 → about 57–75 days to pass, with lower odds.
+- Forward shadow: `MNQ-ML2`.
+- Go-live rule: as v1.9; switch only after 40+ shadow trades at least as good as MNQ-CAP.
+
 ## 2c. TruePath ML v1.9: separate strategy, forward-testing (Dec 4)
 
 `TruePath_ML_v1.9.pine` is a separate TradingView strategy, so the v1.8 bot is unchanged. It is setup D:

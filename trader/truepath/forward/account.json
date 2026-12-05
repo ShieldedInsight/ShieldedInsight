@@ -33,12 +33,18 @@
       "pnl": 166.3,
       "balance": 50166.3,
       "floor": 48166.3
+    },
+    {
+      "date": "2026-12-04",
+      "pnl": 0.0,
+      "balance": 50166.3,
+      "floor": 48166.3
     }
   ],
   "scaled": {
     "Plain sizing (no momentum half-size)": {
-      "balance": 50166.3,
-      "floor": 48166.3,
+      "balance": 50264.45,
+      "floor": 48264.45,
       "room": 2000.0,
       "contracts_last_trade": null,
       "next_extra_at": null,
