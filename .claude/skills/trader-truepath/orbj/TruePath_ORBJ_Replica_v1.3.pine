@@ -1,0 +1,890 @@
+//@version=6
+strategy("TruePath_ORBJ_Replica_v1.3",
+     shorttitle              = "TP ORB-J Replica",
+     overlay                 = true,
+     initial_capital         = 50000,
+     currency                = currency.USD,
+     default_qty_type        = strategy.fixed,
+     default_qty_value       = 2,
+     commission_type         = strategy.commission.cash_per_contract,
+     commission_value        = 1.55,
+     slippage                = 2,
+     pyramiding              = 3,
+     close_entries_rule      = "ANY",
+     calc_on_every_tick      = false,
+     calc_on_order_fills     = false,
+     process_orders_on_close = false,
+     use_bar_magnifier       = true,
+     margin_long             = 0,
+     margin_short            = 0,
+     max_lines_count         = 500,
+     max_labels_count        = 500,
+     max_boxes_count         = 500,
+     max_bars_back           = 500)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// v1.3 (Dec 6 2026)
+// F · Prop-safe defaults: Risk % sizing at 0.75%, Free Trade Mode ON (stop to entry at +1 x range),
+//     cash-open range (Custom Range ON) and Require Today's Range ON, daily exit 15:55 (Tradeify closes by 16:45)
+// G · Hard guards: trades per day counted from the strategy's own trade list (cannot be fooled by recalculation),
+//     main + runner contracts never above the cap, a take-profit is never placed behind the entry
+// H · Bar magnifier ON. Keep Properties > "Recalculate on order fills" OFF: the v1.2 export used it and produced
+//     5 positions on one day, a 20-contract position and partial "TP" exits at a loss.
+// 15-YEAR TEST (research/orbj_lab.py, ES 5-minute Dec 2011 - Jul 2026, 16 configurations, $375 risk):
+//     NO configuration made money. Cash-open range PF 0.49-0.59 in 2012-21 and 0.80-0.95 in 2022-26; the overnight
+//     range PF 0.27-0.65. Before costs the cash-open versions are about break-even (PF 0.94-1.16): commissions and
+//     slippage on the partial exits take the rest. Research / paper only.
+// v1.2 · A exits close their own entry · B daily exit survives cancel · C unique exit IDs · D ORB-J defaults · E toggle
+// v1.1 · today's-range entry gate · early-close / gap exit · auto tick value
+// ═══════════════════════════════════════════════════════════════════════════
+
+string g_or  = "OPENING RANGE"
+string g_vis = "DISPLAY — CHART VISUALS"
+string g_sig = "DISPLAY — BREAKOUT SIGNALS"
+string g_tgt = "DISPLAY — TARGETS"
+string g_ma  = "DISPLAY — SESSION MA"
+string g_cf  = "ENTRY — CONFLUENCE FILTERS"
+string g_vol = "ENTRY — VOLUME CONFLUENCE"
+string g_siz = "POSITION SIZING"
+string g_ent = "STRATEGY — ENTRY"
+string g_day = "STRATEGY — DAY FILTER"
+string g_dca = "STRATEGY — DCA ADD-ON"
+string g_ex  = "STRATEGY — EXIT"
+string g_run = "STRATEGY — RUNNERS"
+string g_rep = "REPLICA — INTEGRITY"
+
+// --- Opening Range ---
+string orTF   = input.timeframe("30", "OR Time Period", group = g_or)
+bool   crTog  = input.bool(true, "Custom Range", inline = "cr", group = g_or,
+     tooltip = "ON matches ORB-J (09:30–09:45). OFF = range starts on the chart session's first bar — 18:00 ET (Globex) on futures.")
+string crSesh = input.session("0930-0945", "", inline = "cr", group = g_or)
+string crTz   = input.string("America/New_York", "Custom Range Timezone",
+     options = ["America/New_York", "UTC-10", "UTC-8", "UTC-7", "UTC-6", "UTC-5", "UTC-4", "UTC-3", "UTC+0", "UTC+1", "UTC+2", "UTC+3", "UTC+3:30", "UTC+4", "UTC+5", "UTC+5:30", "UTC+5:45", "UTC+6", "UTC+6:30", "UTC+7", "UTC+8", "UTC+9", "UTC+9:30", "UTC+10", "UTC+11", "UTC+12", "UTC+12:45", "UTC+13"],
+     group = g_or, tooltip = "Fixed UTC offsets ignore daylight saving.")
+
+// --- Display — chart visuals ---
+bool   showHist    = input.bool(true, "Show Historical Data", group = g_vis)
+color  orColor     = input.color(#787b86, "OR Levels Color", inline = "r", group = g_vis)
+color  orFillColor = input.color(color.new(color.gray, 60), "OR Highlight Color", inline = "r", group = g_vis)
+color  green       = input.color(color.new(#089981, 60), "Bull Target Color", inline = "bu", group = g_vis)
+color  greenFill   = input.color(color.new(#089981, 80), "Bull Fill Color", inline = "bu", group = g_vis)
+color  red         = input.color(color.new(#f23645, 60), "Bear Target Color", inline = "be", group = g_vis)
+color  redFill     = input.color(color.new(#f23645, 80), "Bear Fill Color", inline = "be", group = g_vis)
+string tStyle      = input.string("___", "Target Line Style", options = ["___", "- - -", ". . ."], group = g_vis)
+string txtSize     = str.lower(input.string("Small", "Label Text Size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g_vis))
+
+// --- Display — breakout signals ---
+bool   sigTog       = input.bool(true, "Show Breakout Signals", group = g_sig)
+bool   useBias      = input.string("No Bias", "Signal Bias", options = ["No Bias", "Daily Bias"], group = g_sig) == "Daily Bias"
+string sigSize      = str.lower(input.string("Small", "Signal Size", options = ["Tiny", "Small", "Normal", "Large", "Huge"], group = g_sig))
+color  upSigColor   = input.color(#089981, "Up Signal Color", inline = "sc", group = g_sig)
+color  downSigColor = input.color(#f23645, "Down Signal Color", inline = "sc", group = g_sig)
+
+// --- Display — targets ---
+bool   tTog      = input.bool(true, "Show Targets", group = g_tgt)
+float  tPer      = input.float(50, "Target % of Range", minval = 1, group = g_tgt) * 0.01
+string tSrc      = input.string("Close", "Target Cross Source", options = ["Close", "Highs/Lows"], group = g_tgt,
+     tooltip = "Close (ORB-J setting): a partial triggers when a bar CLOSES beyond the target and fills at the next open. Highs/Lows: partials fill as limit orders on touch.")
+string tDispType = input.string("Adaptive", "Target Display Mode", options = ["Adaptive", "Extended"], group = g_tgt)
+
+// --- Display — session MA ---
+bool   maTog   = input.bool(false, "Show Session MA", inline = "ma", group = g_ma)
+int    maLen   = input.int(20, "MA Length", inline = "ma", group = g_ma)
+string maType  = input.string("EMA", "MA Type", options = ["SMA", "EMA", "RMA", "WMA", "VWMA"], inline = "ma", group = g_ma)
+color  maColor = input.color(color.orange, "MA Color", group = g_ma)
+
+// --- Entry — confluence filters ---
+bool  useRsi     = input.bool(false, "Use RSI Confluence", group = g_cf)
+int   rsiLen     = input.int(14, "RSI Length", minval = 2, group = g_cf)
+float rsiLvl     = input.float(50, "RSI Level", group = g_cf)
+float rsiOff     = input.float(20, "RSI Offset", group = g_cf, tooltip = "Long needs RSI > Level + Offset; short needs RSI < Level − Offset.")
+bool  useEma     = input.bool(false, "Use EMA Confluence", group = g_cf)
+int   emaLen     = input.int(200, "EMA Length", minval = 2, group = g_cf)
+bool  useWvf     = input.bool(false, "Use Williams Vix Fix Confluence", group = g_cf)
+int   wvfLen     = input.int(22, "WVF Period", minval = 2, group = g_cf)
+float wvfThr     = input.float(0.3, "WVF Threshold", step = 0.05, group = g_cf,
+     tooltip = "Reconstructed: long needs WVF above the threshold, short below.")
+bool  usePrevDay = input.bool(false, "Follow Previous Day Trend", group = g_cf,
+     tooltip = "Long only after a green prior daily candle, short only after a red one.")
+bool  useRetest  = input.bool(false, "Use Retest Confluence", group = g_cf)
+float retestPct  = input.float(50, "Retest %", minval = 0, maxval = 100, group = g_cf,
+     tooltip = "Reconstructed: limit entry at this % retrace of the move from the broken level to the signal close.")
+
+// --- Entry — volume confluence ---
+bool   useStdVol = input.bool(false, "Use Std Dev Volume Confluence", group = g_vol)
+bool   useMaVol  = input.bool(false, "Use MA Crossover Volume Confluence", group = g_vol)
+bool   useEmaVol = input.bool(false, "Use EMA Crossover Volume Confluence", group = g_vol)
+bool   useNetVol = input.bool(false, "Use Rolling Net Crossover Volume Confluence", group = g_vol)
+string volGran   = input.timeframe("1S", "Volume Granularity", group = g_vol,
+     tooltip = "Lower timeframe used to split buy / sell volume. Seconds data only exists for recent history; where it is missing the net-volume filter passes and the panel counts it.")
+int    rollWin   = input.int(10, "Rolling Window (minutes)", minval = 1, group = g_vol)
+int    rollWin2  = input.int(30, "Second Rolling Window (minutes)", minval = 1, group = g_vol)
+int    maScale   = input.int(5, "MA Scaling Factor", minval = 1, group = g_vol)
+float  stdMult   = input.float(2, "Std Dev Multiplier", step = 0.1, group = g_vol)
+
+// --- Position sizing ---
+string sizeMode   = input.string("Risk %", "Sizing Mode", options = ["Flat Contracts", "Risk %"], group = g_siz,
+     tooltip = "v1.3 default Risk %: 0.75% of $50K = $375 a trade. A flat 10 MES with a 1.5-range stop lost up to $2,151 on one trade in the v1.2 export.")
+int    nContracts = input.int(2, "Number of Contracts", minval = 1, group = g_siz)
+float  acctSize   = input.float(50000, "Account Size ($)", minval = 1000, group = g_siz)
+float  riskPct    = input.float(0.75, "Risk Per Trade (%)", minval = 0.01, step = 0.05, group = g_siz)
+float  tickOvr    = input.float(0, "Tick Value Override ($, 0 = auto)", minval = 0, group = g_siz,
+     tooltip = "0 reads the tick value from the chart symbol (MNQ 0.5 · MES 1.25 · NQ 5 · ES 12.5). Only override for a non-standard contract.")
+
+// --- Strategy — entry ---
+bool   useDD         = input.bool(false, "Double Down (Scale After Each Loss Day)", group = g_ent,
+     tooltip = "Martingale sizing. Each consecutive losing day multiplies size by the factor.")
+float  ddFactor      = input.float(2, "Double Down Scale Factor", minval = 1, step = 0.5, group = g_ent)
+bool   useLIR        = input.bool(false, "Let It Ride (Scale After Each Win Day)", group = g_ent)
+float  lirFactor     = input.float(2, "Let It Ride Scale Factor", minval = 1, step = 0.5, group = g_ent)
+bool   useTimeFilter = input.bool(true, "Use Entry Time Filter", group = g_ent)
+int    startH        = input.int(8, "Entry Window Start Hour (NYSE)", minval = 0, maxval = 23, inline = "ws", group = g_ent)
+int    startM        = input.int(0, ":", minval = 0, maxval = 59, inline = "ws", group = g_ent)
+int    endH          = input.int(11, "Entry Window End Hour (NYSE)", minval = 0, maxval = 24, inline = "we", group = g_ent)
+int    endM          = input.int(0, ":", minval = 0, maxval = 59, inline = "we", group = g_ent)
+int    maxTrades     = input.int(1, "Max Trades Per Day", minval = 1, group = g_ent)
+string entryDir      = input.string("Both", "Entry Direction", options = ["Both", "Long Only", "Short Only"], group = g_ent)
+
+// --- Strategy — day filter ---
+bool useDayFilter = input.bool(false, "Enable Day Filter", group = g_day)
+bool dMon = input.bool(true, "Monday",    inline = "d1", group = g_day)
+bool dTue = input.bool(true, "Tuesday",   inline = "d1", group = g_day)
+bool dWed = input.bool(true, "Wednesday", inline = "d2", group = g_day)
+bool dThu = input.bool(true, "Thursday",  inline = "d2", group = g_day)
+bool dFri = input.bool(true, "Friday",    inline = "d3", group = g_day)
+
+// --- Strategy — DCA add-on ---
+bool  useDca  = input.bool(false, "Enable DCA Add-On", group = g_dca,
+     tooltip = "Averaging down: adds size as the trade moves toward the stop.")
+float dcaTrig = input.float(0.5, "DCA Trigger (% into SL zone)", minval = 0.05, maxval = 0.95, step = 0.05, group = g_dca)
+float dcaSize = input.float(1, "DCA Size (× base contracts)", minval = 0.1, step = 0.1, group = g_dca)
+
+// --- Strategy — exit ---
+float slFactor  = input.float(1, "Stop Loss Factor", minval = 0, step = 0.1, group = g_ex,
+     tooltip = "Long stop = ORL − factor × range. At 1.0 the stop is two full ranges from a breakout entry.")
+float tpPct     = input.float(20, "TP % of Remaining", minval = 1, maxval = 100, group = g_ex)
+int   exitH     = input.int(15, "Daily Exit Hour — NYSE (24h)", minval = 0, maxval = 23, group = g_ex)
+int   exitM     = input.int(55, "Daily Exit Minute", minval = 0, maxval = 59, group = g_ex,
+     tooltip = "Exits at the close of the bar ending at this time, the last regular-session bar (early closes), or after any session gap — whichever comes first. Tradeify requires positions closed by 16:45 ET.")
+bool  useFree   = input.bool(true, "Enable Free Trade Mode", group = g_ex,
+     tooltip = "v1.3 default ON. In the v1.2 export 13 of 18 losing positions banked a partial and then hit the full stop with the rest.")
+float freeTrig  = input.float(1.0, "Trigger Threshold (x ORB)", minval = 0.1, step = 0.1, group = g_ex)
+float freeMove  = input.float(1, "SL Move % of Distance", minval = 0, maxval = 1, step = 0.05, group = g_ex,
+     tooltip = "1 = move the stop all the way to entry.")
+
+// --- Strategy — runners ---
+bool   useRun    = input.bool(false, "Enable Runners", group = g_run)
+int    runQty    = input.int(2, "Runner Contracts", minval = 1, group = g_run)
+string runMethod = input.string("Trailing Stop", "Runner Exit Method", options = ["Trailing Stop", "Hold To Daily Exit"], group = g_run)
+bool   runIgnore = input.bool(false, "Runners Ignore Main SL", group = g_run)
+string trailType = input.string("% of ORB", "Trail Distance Type", options = ["% of ORB", "Points", "ATR Multiple"], group = g_run)
+float  trailVal  = input.float(50, "Trail Distance Value", minval = 0.01, group = g_run)
+
+// --- Replica — integrity ---
+bool skipBehind = input.bool(true, "Skip Targets Behind Entry (fix)", group = g_rep,
+     tooltip = "OFF reproduces ORB-J's take-profit fills at a loss when entry fills beyond Target 1.")
+bool reqToday   = input.bool(true, "Require Today's Range (fix)", group = g_rep,
+     tooltip = "OFF reproduces ORB-J's pre-open entries on the previous day's range. Turn both fixes OFF only to compare trade lists against ORB-J.")
+int  maxScale   = input.int(10, "Max Contracts (safety cap, main + runners)", minval = 1, group = g_rep)
+bool showPanel  = input.bool(true, "Show Replica Panel", group = g_rep)
+
+if timeframe.in_seconds(timeframe.period) >= timeframe.in_seconds("D")
+    runtime.error("Timeframe is too high. Use a timeframe below 1 day.")
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TIME
+// ═══════════════════════════════════════════════════════════════════════════
+
+string NY         = "America/New_York"
+int    nyMin      = hour(time, NY) * 60 + minute(time, NY)
+int    nyCloseMin = hour(time_close, NY) * 60 + minute(time_close, NY)
+int    nyDate     = year(time, NY) * 10000 + month(time, NY) * 100 + dayofmonth(time, NY)
+bool   newDate    = nyDate != nyDate[1]
+int    nyDow      = dayofweek(time, NY)
+bool   dayOK      = not useDayFilter or (nyDow == dayofweek.monday and dMon) or (nyDow == dayofweek.tuesday and dTue) or
+     (nyDow == dayofweek.wednesday and dWed) or (nyDow == dayofweek.thursday and dThu) or (nyDow == dayofweek.friday and dFri)
+int    startMin   = startH * 60 + startM
+int    endMin     = endH * 60 + endM
+int    exitMin    = exitH * 60 + exitM
+bool   inEntryWin = not useTimeFilter or (nyMin >= startMin and nyMin < endMin)
+
+bool   afterGap = not na(time_close[1]) and time > time_close[1]
+bool   pastExit = nyCloseMin >= exitMin or session.islastbar_regular
+bool   gapExit  = afterGap and strategy.position_size[1] != 0
+
+float  trueTV  = syminfo.mintick * syminfo.pointvalue
+float  tickVal = tickOvr > 0 ? tickOvr : trueTV
+
+// v1.3 G: trades opened today, counted from the strategy's own trade list (distinct entry times of ORB-J entries)
+int    dayStartT = timestamp(NY, year(time, NY), month(time, NY), dayofmonth(time, NY), 0, 0)
+f_entriesToday() =>
+    int   n = 0
+    int   lastT = -1
+    int   nc = strategy.closedtrades
+    if nc > 0
+        for i = nc - 1 to math.max(0, nc - 200)
+            int et = strategy.closedtrades.entry_time(i)
+            if et < dayStartT
+                break
+            if str.startswith(strategy.closedtrades.entry_id(i), "ORBJ") and et != lastT
+                n += 1
+                lastT := et
+    int no = strategy.opentrades
+    if no > 0
+        for i = 0 to no - 1
+            int et = strategy.opentrades.entry_time(i)
+            if et >= dayStartT and str.startswith(strategy.opentrades.entry_id(i), "ORBJ") and et != lastT
+                n += 1
+                lastT := et
+    n
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LUXALGO ENGINE — functions and types
+// ═══════════════════════════════════════════════════════════════════════════
+
+invis = color.rgb(0, 0, 0, 100)
+
+fz(_val) =>
+    _val == 0 ? 1 : _val
+
+day_ma(_start, _type, s, l) =>
+    bs_nd = fz(ta.barssince(_start))
+    v_len = bs_nd < l ? bs_nd : l
+    var float ma = na
+    if _type == "EMA"
+        k = 2.0 / (v_len + 1)
+        ma := (s * k) + (nz(ma[1]) * (1 - k))
+    if _type == "RMA"
+        a = 1.0 / v_len
+        ma := a * s + (1 - a) * nz(ma[1])
+    if _type == "SMA"
+        ma := ta.sma(s, v_len)
+    if _type == "WMA"
+        ma := ta.wma(s, v_len)
+    if _type == "VWMA"
+        ma := ta.vwma(s, v_len)
+    ma
+
+linestyle(_input) =>
+    _input == "___" ? line.style_solid :
+     _input == "- - -" ? line.style_dashed :
+     _input == ". . ." ? line.style_dotted : na
+
+get_1up(_val) =>
+    (_val - math.floor(_val)) > 0 ? int(math.floor(_val) + 1) : int(_val)
+
+type target
+    line ln
+    label lab
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LUXALGO ENGINE — state
+// ═══════════════════════════════════════════════════════════════════════════
+
+var up_targs   = array.new<target>()
+var down_targs = array.new<target>()
+var signals    = array.new_label()
+
+var bool  or_sesh  = false
+var bool  or_token = false
+var float orh      = na
+var float orl      = na
+var float hst      = na
+var float lst      = na
+var float prev_orm = na
+var int   up_count   = na
+var int   down_count = na
+var box   or_bx      = na
+var int   day_dir    = 0
+var bool  down_check = false
+var bool  up_check   = false
+bool down_signal = false
+bool up_signal   = false
+
+var target h_ln = target.new(na, na)
+var target l_ln = target.new(na, na)
+var line   m_ln = na
+
+var int orStartMin = na
+var int orDay      = na
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LUXALGO ENGINE — opening range
+// ═══════════════════════════════════════════════════════════════════════════
+
+orm = math.avg(orh, orl)
+orw = math.abs(orh - orl)
+
+h_src = tSrc == "Close" ? close : high
+l_src = tSrc == "Close" ? close : low
+
+new_tf = timeframe.change(orTF)
+if crTog
+    or_sesh := not na(time(timeframe.period, crSesh, crTz))
+else
+    if session.isfirstbar
+        or_sesh := true
+    else if not session.isfirstbar and new_tf
+        or_sesh := false
+
+or_start = or_sesh and not or_sesh[1]
+or_end   = or_sesh[1] and not or_sesh
+
+if or_start
+    for targ in up_targs
+        if showHist == false
+            targ.ln.delete()
+        targ.lab.delete()
+    for targ in down_targs
+        if showHist == false
+            targ.ln.delete()
+        targ.lab.delete()
+    for lab in signals
+        if showHist == false
+            lab.delete()
+    if showHist == false
+        or_bx.delete()
+        h_ln.ln.delete()
+        l_ln.ln.delete()
+        m_ln.delete()
+    h_ln.lab.delete()
+    l_ln.lab.delete()
+    up_targs.clear()
+    down_targs.clear()
+
+    orh        := high
+    orl        := low
+    prev_orm   := orm[1]
+    up_count   := 0
+    down_count := 0
+    up_check   := true
+    down_check := true
+    or_bx      := box.new(bar_index, high, bar_index, low, bgcolor = orFillColor, border_width = 0)
+    or_token   := false
+    orStartMin := nyMin
+    orDay      := time_tradingday
+
+if or_sesh
+    if high > orh
+        orh := high
+    if low < orl
+        orl := low
+    or_bx.set_top(orh)
+    or_bx.set_bottom(orl)
+    or_bx.set_right(bar_index)
+    if orh != orl
+        or_token := true
+
+if or_end and or_token
+    h_ln := target.new(line.new(bar_index, orh, bar_index, orh, color = orColor), label.new(bar_index, orh, text = "ORH", tooltip = str.tostring(orh, format.mintick), style = label.style_label_left, color = invis, textcolor = color.new(orColor, 0), size = txtSize))
+    l_ln := target.new(line.new(bar_index, orl, bar_index, orl, color = orColor), label.new(bar_index, orl, text = "ORL", tooltip = str.tostring(orl, format.mintick), style = label.style_label_left, color = invis, textcolor = color.new(orColor, 0), size = txtSize))
+    m_ln := line.new(bar_index, orm, bar_index, orm, style = line.style_dashed, color = orColor)
+    hst  := orh + (orw * tPer)
+    lst  := orl - (orw * tPer)
+    day_dir := orm > prev_orm ? 1 : orm < prev_orm ? -1 : 0
+    linefill.new(h_ln.ln, l_ln.ln, day_dir == 1 ? greenFill : day_dir == -1 ? redFill : invis)
+
+if not or_sesh and or_token
+    h_ln.ln.set_x2(bar_index)
+    l_ln.ln.set_x2(bar_index)
+    h_ln.lab.set_x(bar_index)
+    l_ln.lab.set_x(bar_index)
+    m_ln.set_x2(bar_index)
+
+if h_src > hst
+    hst := h_src
+if l_src < lst
+    lst := l_src
+
+up_max   = get_1up((hst - orh) / (orw * tPer))
+down_max = get_1up((orl - lst) / (orw * tPer))
+up_cur   = math.max(0, get_1up((h_src - orh) / (orw * tPer)))
+down_cur = math.max(0, get_1up((orl - l_src) / (orw * tPer)))
+
+bool orToday = orDay == time_tradingday
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LUXALGO ENGINE — signals (faithful)
+// ═══════════════════════════════════════════════════════════════════════════
+
+if close > orm and down_check == false
+    down_check := true
+
+xdown  = ta.crossunder(close, orl)
+xdown2 = ta.crossunder(close, orl - orw * tPer)
+if (useBias ? ((day_dir != 1 and xdown) or (day_dir == 1 and xdown2)) : xdown) and down_check
+    down_signal := true
+    down_check  := false
+
+if close < orm and up_check == false
+    up_check := true
+
+xup  = ta.crossover(close, orh)
+xup2 = ta.crossover(close, orh + orw * tPer)
+if (useBias ? ((day_dir != -1 and xup) or (day_dir == -1 and xup2)) : xup) and up_check
+    up_signal := true
+    up_check  := false
+
+// ═══════════════════════════════════════════════════════════════════════════
+// LUXALGO ENGINE — display
+// ═══════════════════════════════════════════════════════════════════════════
+
+if not or_sesh and or_token
+    if up_count < up_max and tTog
+        for i = (up_count + 1) to up_max
+            up_targs.push(target.new(
+              line.new(bar_index - 1, (orh + orw * tPer * i), bar_index, (orh + (orw * tPer * i)), color = green, style = linestyle(tStyle)),
+              label.new(bar_index, (orh + orw * tPer * i), text = str.tostring(i), tooltip = str.tostring(orh + orw * tPer * i, format.mintick), style = label.style_label_left, color = invis, textcolor = color.new(green, 0), size = txtSize)
+              ))
+            if i == up_max
+                up_count := up_max
+    if down_count < down_max and tTog
+        for i = (down_count + 1) to down_max
+            down_targs.push(target.new(
+              line.new(bar_index - 1, (orl - orw * tPer * i), bar_index, (orl - (orw * tPer * i)), color = red, style = linestyle(tStyle)),
+              label.new(bar_index, (orl - orw * tPer * i), text = str.tostring(i), tooltip = str.tostring(orl - orw * tPer * i, format.mintick), style = label.style_label_left, color = invis, textcolor = color.new(red, 0), size = txtSize)
+              ))
+            if i == down_max
+                down_count := down_max
+
+if tDispType == "Extended" and tTog
+    for targ in up_targs
+        targ.ln.set_x2(bar_index)
+        targ.lab.set_x(bar_index)
+    for targ in down_targs
+        targ.ln.set_x2(bar_index)
+        targ.lab.set_x(bar_index)
+
+if tDispType == "Adaptive" and tTog
+    for targ in up_targs
+        if targ.ln.get_y1() <= (orh + (orw * tPer * (up_cur))) and targ.ln.get_y1() >= (orh + (orw * tPer * (up_cur - 2)))
+            targ.ln.set_x2(bar_index + 1)
+            targ.lab.set_x(bar_index + 1)
+    for targ in down_targs
+        if targ.ln.get_y1() <= (orl - (orw * tPer * (down_cur - 2))) and targ.ln.get_y1() >= (orl - (orw * tPer * (down_cur)))
+            targ.ln.set_x2(bar_index + 1)
+            targ.lab.set_x(bar_index + 1)
+
+ma = day_ma(or_start, maType, close, maLen)
+plot(or_start ? na : ma, style = plot.style_linebr, color = maColor, display = maTog ? display.all : display.none, title = "Moving Average", editable = false)
+
+if up_signal and sigTog
+    signals.push(label.new(bar_index, orl, style = label.style_label_center, text = "\n▲", color = invis, textcolor = upSigColor, size = sigSize))
+
+if down_signal and sigTog
+    signals.push(label.new(bar_index, orh, style = label.style_label_center, text = "▼\n", color = invis, textcolor = downSigColor, size = sigSize))
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CONFLUENCE FILTERS
+// ═══════════════════════════════════════════════════════════════════════════
+
+float atr   = ta.atr(14)
+float rsiV  = ta.rsi(close, rsiLen)
+float emaV  = ta.ema(close, emaLen)
+float wvfHi = ta.highest(close, wvfLen)
+float wvf   = wvfHi > 0 ? (wvfHi - low) / wvfHi * 100 : na
+[pdO, pdC] = request.security(syminfo.tickerid, "D", [open[1], close[1]], lookahead = barmerge.lookahead_on)
+
+string ltfTF = useNetVol ? volGran : timeframe.period
+[ltfC, ltfO, ltfV] = request.security_lower_tf(syminfo.tickerid, ltfTF, [close, open, volume])
+float buyV  = na
+float sellV = na
+int   nLtf  = array.size(ltfV)
+if useNetVol and nLtf > 0
+    buyV  := 0.0
+    sellV := 0.0
+    for i = 0 to nLtf - 1
+        float v = array.get(ltfV, i)
+        float c = array.get(ltfC, i)
+        float o = array.get(ltfO, i)
+        if c > o
+            buyV += v
+        else if c < o
+            sellV += v
+        else
+            buyV  += v * 0.5
+            sellV += v * 0.5
+float netV     = na(buyV) ? na : buyV - sellV
+bool  netAvail = not na(netV)
+
+int tfSec = timeframe.in_seconds()
+int n1    = math.max(1, math.round(rollWin * 60.0 / tfSec))
+int n2    = math.max(2, math.round(rollWin2 * 60.0 / tfSec))
+int nSlow = math.max(n1 + 1, n1 * maScale)
+
+bool  stdVolOK = volume > ta.sma(volume, n2) + stdMult * ta.stdev(volume, n2)
+bool  maVolOK  = ta.sma(volume, n1) > ta.sma(volume, nSlow)
+bool  emaVolOK = ta.ema(volume, n1) > ta.ema(volume, nSlow)
+float net1     = math.sum(nz(netV), n1) / n1
+float net2     = math.sum(nz(netV), n2) / n2
+bool  netUpOK  = net1 > net2 and net1 > 0
+bool  netDnOK  = net1 < net2 and net1 < 0
+
+bool volOkL = (not useStdVol or stdVolOK) and (not useMaVol or maVolOK) and (not useEmaVol or emaVolOK) and
+     (not useNetVol or not netAvail or netUpOK)
+bool volOkS = (not useStdVol or stdVolOK) and (not useMaVol or maVolOK) and (not useEmaVol or emaVolOK) and
+     (not useNetVol or not netAvail or netDnOK)
+
+bool confL = (not useRsi or rsiV > rsiLvl + rsiOff) and (not useEma or close > emaV) and
+     (not useWvf or wvf > wvfThr) and (not usePrevDay or pdC > pdO) and volOkL
+bool confS = (not useRsi or rsiV < rsiLvl - rsiOff) and (not useEma or close < emaV) and
+     (not useWvf or wvf < wvfThr) and (not usePrevDay or pdC < pdO) and volOkS
+
+// ═══════════════════════════════════════════════════════════════════════════
+// REPLICA HELPERS
+// ═══════════════════════════════════════════════════════════════════════════
+
+rpTarget(int dir, int k) =>
+    float st = math.abs(orh - orl) * tPer
+    math.round_to_mintick(dir == 1 ? orh + st * k : orl - st * k)
+
+rpFirstBeyond(int dir, float e) =>
+    float st   = math.abs(orh - orl) * tPer
+    float dist = dir == 1 ? e - orh : orl - e
+    st > 0 ? math.max(1, math.floor(dist / st) + 1) : 1
+
+rpOpenQty(string id) =>
+    float s = 0.0
+    int   n = strategy.opentrades
+    if n > 0 and id != ""
+        for i = 0 to n - 1
+            if strategy.opentrades.entry_id(i) == id
+                s += math.abs(strategy.opentrades.size(i))
+    s
+
+rpTPQty(float rem) =>
+    float q = math.max(1.0, math.round(rem * tpPct / 100.0))
+    math.min(q, rem)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// REPLICA STATE
+// ═══════════════════════════════════════════════════════════════════════════
+
+var string mainId      = ""
+var string runId       = ""
+var string dcaId       = ""
+var int    tradeSeq    = 0
+var int    tDir        = 0
+var float  tSl         = na
+var float  tEntry      = na
+var float  tOrw        = na
+var int    nextK       = 1
+var int    qMain       = 0
+var int    qRun        = 0
+var int    qDca        = 0
+var bool   dcaFilled   = false
+var bool   freeDone    = false
+var float  runExt      = na
+var float  runStop     = na
+var bool   pendLimit   = false
+var bool   tradeLive   = false
+var float  netAtSub    = 0.0
+var int    ctAtSub     = 0
+var float  lastMainRem = 0.0
+
+var float  dayStartNet = 0.0
+var bool   dayTraded   = false
+var int    dayEntries  = 0
+var int    lossStreak  = 0
+var int    winStreak   = 0
+
+var int    nSignals  = 0
+var int    nFiltered = 0
+var int    nTaken    = 0
+var int    nVolMiss  = 0
+var int    nShift    = 0
+var int    nPreOR    = 0
+var int    nGapCarry = 0
+var int    nPos      = 0
+var int    nWin      = 0
+var float  grossW    = 0.0
+var float  grossL    = 0.0
+var int    nGuard    = 0
+
+if newDate
+    if dayTraded
+        float dp = strategy.netprofit - dayStartNet
+        if dp < 0
+            lossStreak += 1
+            winStreak  := 0
+        else if dp > 0
+            winStreak  += 1
+            lossStreak := 0
+    dayStartNet := strategy.netprofit
+    dayTraded   := false
+    dayEntries  := 0
+
+float scaleMult = useDD and lossStreak > 0 ? math.pow(ddFactor, lossStreak) :
+     useLIR and winStreak > 0 ? math.pow(lirFactor, winStreak) : 1.0
+
+float ormNow = math.avg(orh, orl)
+float orwNow = math.abs(orh - orl)
+float trailDist = trailType == "% of ORB" ? nz(tOrw) * trailVal / 100.0 : trailType == "Points" ? trailVal : trailVal * atr
+
+// ═══════════════════════════════════════════════════════════════════════════
+// POSITION MANAGEMENT
+// ═══════════════════════════════════════════════════════════════════════════
+
+float mainRem = rpOpenQty(mainId)
+float runRem  = rpOpenQty(runId)
+float dcaRem  = rpOpenQty(dcaId)
+bool  inPos   = strategy.position_size != 0
+bool  opened  = inPos and strategy.position_size[1] == 0
+bool  closingNow = false
+
+if opened
+    tEntry    := strategy.position_avg_price
+    pendLimit := false
+    runExt    := tEntry
+    if mainRem >= qMain
+        int nk = skipBehind ? math.max(1, rpFirstBeyond(tDir, tEntry)) : 1
+        if nk > 1
+            nShift += 1
+        nextK := nk
+
+if inPos and tDir != 0 and not na(tEntry)
+    if tSrc == "Highs/Lows" and mainRem > 0 and mainRem < lastMainRem
+        nextK += 1
+
+    float fav = tDir == 1 ? high - tEntry : tEntry - low
+    if useFree and not freeDone and fav >= freeTrig * tOrw
+        float ns = tSl + freeMove * (tEntry - tSl)
+        tSl      := math.round_to_mintick(tDir == 1 ? math.max(tSl, ns) : math.min(tSl, ns))
+        freeDone := true
+
+    if runRem > 0
+        runExt := tDir == 1 ? math.max(nz(runExt, tEntry), high) : math.min(nz(runExt, tEntry), low)
+        float nrs = runMethod == "Trailing Stop" ? runExt - tDir * trailDist : na
+        if not runIgnore
+            nrs := na(nrs) ? tSl : (tDir == 1 ? math.max(nrs, tSl) : math.min(nrs, tSl))
+        if not na(nrs)
+            runStop := na(runStop) ? nrs : (tDir == 1 ? math.max(runStop, nrs) : math.min(runStop, nrs))
+        runStop := math.round_to_mintick(runStop)
+
+    if dcaRem > 0
+        dcaFilled := true
+
+    if tSrc == "Close" and mainRem > 0
+        float tpc  = rpTarget(tDir, nextK)
+        bool  hitC = tDir == 1 ? close >= tpc : close <= tpc
+        if hitC
+            strategy.close(mainId, qty = rpTPQty(mainRem), comment = "TP " + str.tostring(nextK))
+            nextK += 1
+
+lastMainRem := mainRem
+
+if gapExit
+    nGapCarry += 1
+if (pastExit or gapExit) and (strategy.position_size != 0 or pendLimit)
+    strategy.close_all(comment = gapExit ? "Gap Exit" : "Daily Exit", immediately = true)
+    strategy.cancel(mainId)
+    strategy.cancel(runId)
+    strategy.cancel(dcaId)
+    pendLimit  := false
+    closingNow := true
+
+if pendLimit and not closingNow
+    bool inval = not inEntryWin or (tDir == 1 ? close < ormNow : close > ormNow)
+    if inval
+        strategy.cancel(mainId)
+        strategy.cancel(runId)
+        pendLimit := false
+
+if useDca and not dcaFilled and not freeDone and mainRem > 0 and not closingNow and qDca > 0
+    float dcaLvl = math.round_to_mintick(tEntry - tDir * dcaTrig * math.abs(tEntry - tSl))
+    strategy.entry(dcaId, tDir == 1 ? strategy.long : strategy.short, qty = qDca, limit = dcaLvl, comment = "DCA")
+if not dcaFilled and (mainRem == 0 or freeDone) and dcaId != ""
+    strategy.cancel(dcaId)
+
+if tradeLive and strategy.position_size == 0 and not pendLimit
+    if strategy.closedtrades > ctAtSub
+        float pnl = strategy.netprofit - netAtSub
+        nPos += 1
+        if pnl > 0
+            nWin   += 1
+            grossW += pnl
+        else
+            grossL += -pnl
+    tradeLive := false
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ENTRY
+// ═══════════════════════════════════════════════════════════════════════════
+
+bool sigL = up_signal and entryDir != "Short Only" and confL
+bool sigS = down_signal and entryDir != "Long Only" and confS
+bool rangeOK = not reqToday or orToday
+int  entriesToday = f_entriesToday()
+
+if up_signal or down_signal
+    nSignals += 1
+    if not (sigL or sigS)
+        nFiltered += 1
+    if useNetVol and not netAvail
+        nVolMiss += 1
+    if reqToday and not orToday
+        nPreOR += 1
+
+bool submittedNow = false
+bool baseOK = barstate.isconfirmed and strategy.position_size == 0 and not pendLimit and not tradeLive and
+     not closingNow and inEntryWin and not pastExit and dayOK and or_token and not or_sesh and orwNow > 0 and rangeOK
+// v1.3 G: both counters must allow it (the var counter AND the strategy's own trade list)
+bool canEnter = baseOK and dayEntries < maxTrades and entriesToday < maxTrades
+if baseOK and (sigL or sigS) and not canEnter and (dayEntries >= maxTrades or entriesToday >= maxTrades)
+    nGuard += 1
+
+if canEnter and (sigL or sigS)
+    int   dir = sigL ? 1 : -1
+    float sl  = math.round_to_mintick(dir == 1 ? orl - slFactor * orwNow : orh + slFactor * orwNow)
+    float lim = na
+    if useRetest
+        lim := math.round_to_mintick(dir == 1 ? orh + (close - orh) * (1 - retestPct / 100.0) : orl - (orl - close) * (1 - retestPct / 100.0))
+    float eEst = useRetest ? lim : close
+
+    int qb = nContracts
+    if sizeMode == "Risk %"
+        float ticks = math.abs(eEst - sl) / syminfo.mintick
+        qb := ticks > 0 ? int(math.floor(acctSize * riskPct / 100.0 / (ticks * tickVal))) : 0
+    int qRunWant = useRun ? runQty : 0
+    // v1.3 G: main + runners never above the cap; skip the trade if nothing fits
+    int qm = math.min(maxScale - qRunWant, math.round(qb * scaleMult))
+
+    if qm >= 1
+        tradeSeq  += 1
+        mainId    := dir == 1 ? "ORBJ-L" : "ORBJ-S"
+        runId     := dir == 1 ? "RUN-L" : "RUN-S"
+        dcaId     := dir == 1 ? "DCA-L" : "DCA-S"
+        tDir      := dir
+        tSl       := sl
+        tOrw      := orwNow
+        tEntry    := eEst
+        qMain     := qm
+        qRun      := qRunWant
+        qDca      := useDca ? math.max(1, math.min(maxScale - qm - qRunWant, math.round(qm * dcaSize))) : 0
+        nextK     := skipBehind ? math.max(1, rpFirstBeyond(dir, eEst)) : 1
+        freeDone  := false
+        dcaFilled := false
+        runExt    := eEst
+
+        float td0 = trailType == "% of ORB" ? orwNow * trailVal / 100.0 : trailType == "Points" ? trailVal : trailVal * atr
+        float rs0 = runMethod == "Trailing Stop" ? eEst - dir * td0 : na
+        if not runIgnore
+            rs0 := na(rs0) ? sl : (dir == 1 ? math.max(rs0, sl) : math.min(rs0, sl))
+        runStop := math.round_to_mintick(rs0)
+
+        string cm = (dir == 1 ? "Long" : "Short") + " x" + str.tostring(qm) + (scaleMult != 1.0 ? " scale " + str.tostring(scaleMult, "#.##") : "")
+        if useRetest
+            strategy.entry(mainId, dir == 1 ? strategy.long : strategy.short, qty = qm, limit = lim, comment = cm + " retest")
+            if qRun > 0
+                strategy.entry(runId, dir == 1 ? strategy.long : strategy.short, qty = qRun, limit = lim, comment = "Runner")
+            pendLimit := true
+        else
+            strategy.entry(mainId, dir == 1 ? strategy.long : strategy.short, qty = qm, comment = cm)
+            if qRun > 0
+                strategy.entry(runId, dir == 1 ? strategy.long : strategy.short, qty = qRun, comment = "Runner")
+
+        alert("TP ORB-J Replica | " + syminfo.ticker + " | " + (dir == 1 ? "BUY" : "SELL") + " " + str.tostring(qm) +
+             (qRun > 0 ? " + runner " + str.tostring(qRun) : "") + " | stop " + str.tostring(sl), alert.freq_once_per_bar_close)
+
+        tradeLive    := true
+        netAtSub     := strategy.netprofit
+        ctAtSub      := strategy.closedtrades
+        dayEntries   += 1
+        dayTraded    := true
+        lastMainRem  := qm
+        nTaken       += 1
+        submittedNow := true
+
+// ═══════════════════════════════════════════════════════════════════════════
+// EXIT ORDERS — re-issued every bar; IDs unique per trade
+// ═══════════════════════════════════════════════════════════════════════════
+
+if (tradeLive or strategy.position_size != 0) and not closingNow and tDir != 0
+    string sfx  = "#" + str.tostring(tradeSeq)
+    float  mRem = mainRem > 0 ? mainRem : (submittedNow or pendLimit ? qMain : 0)
+    if mRem > 0
+        if tSrc == "Highs/Lows"
+            // v1.3 G: never place a take-profit at or behind the actual entry (it would fill at a loss)
+            float eRef = strategy.position_size != 0 ? strategy.position_avg_price : tEntry
+            int guardK = 0
+            while tDir * (rpTarget(tDir, nextK) - eRef) <= 0 and guardK < 50
+                nextK += 1
+                guardK += 1
+            float qTP  = rpTPQty(mRem)
+            float tpPx = rpTarget(tDir, nextK)
+            strategy.exit("TP" + str.tostring(nextK) + "-" + mainId + sfx, from_entry = mainId, qty = qTP, limit = tpPx, stop = tSl,
+                 comment_profit = "TP " + str.tostring(nextK), comment_loss = freeDone ? "Free SL" : "SL")
+            if mRem - qTP > 0
+                strategy.exit("SL-" + mainId + sfx, from_entry = mainId, qty = mRem - qTP, stop = tSl, comment_loss = freeDone ? "Free SL" : "SL")
+            else
+                strategy.cancel("SL-" + mainId + sfx)
+        else
+            strategy.exit("SL-" + mainId + sfx, from_entry = mainId, stop = tSl, comment_loss = freeDone ? "Free SL" : "SL")
+
+    float rRem = runRem > 0 ? runRem : (submittedNow or pendLimit ? qRun : 0)
+    if rRem > 0 and not na(runStop)
+        strategy.exit("RX-" + runId + sfx, from_entry = runId, stop = runStop,
+             comment_loss = runMethod == "Trailing Stop" ? "Runner Trail" : "Runner SL")
+
+    if dcaRem > 0
+        strategy.exit("DX-" + dcaId + sfx, from_entry = dcaId, limit = rpTarget(tDir, nextK), stop = tSl,
+             comment_profit = "DCA TP", comment_loss = "DCA SL")
+
+plot(strategy.position_size != 0 ? tSl : na, "Main Stop", color.new(color.red, 20), 1, plot.style_linebr)
+plot(runRem > 0 ? runStop : na, "Runner Stop", color.new(color.orange, 20), 1, plot.style_linebr)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// REPLICA PANEL
+// ═══════════════════════════════════════════════════════════════════════════
+
+var table p = table.new(position.bottom_right, 2, 18, border_width = 1, frame_width = 1)
+
+if showPanel and barstate.islast
+    color  hc      = color.new(color.purple, 20)
+    string startTx = na(orStartMin) ? "—" : str.format("{0,number,00}:{1,number,00} ET", math.floor(orStartMin / 60), orStartMin % 60)
+    bool   globex  = not crTog and not na(orStartMin) and orStartMin != 570
+    float  maxDD   = strategy.max_drawdown
+    bool   tvBad   = tickOvr > 0 and math.abs(tickOvr - trueTV) > 0.0001
+    bool   stuck   = strategy.opentrades > 0 and strategy.opentrades.entry_time(0) < time_tradingday
+    bool   compare = not skipBehind and not reqToday
+
+    table.cell(p, 0, 0, "ORB-J REPLICA v1.3", text_color = color.white, bgcolor = hc, text_size = size.small)
+    table.cell(p, 1, 0, syminfo.ticker + " " + timeframe.period + (compare ? " · COMPARE MODE" : ""), text_color = color.white, bgcolor = hc, text_size = size.small)
+    table.cell(p, 0, 1, "OR starts", text_size = size.tiny)
+    table.cell(p, 1, 1, startTx + (globex ? "  NOT CASH OPEN" : ""), text_size = size.tiny, text_color = globex ? color.orange : color.green)
+    table.cell(p, 0, 2, "OR width", text_size = size.tiny)
+    table.cell(p, 1, 2, str.tostring(orwNow, "#.##") + " pts · " + (atr > 0 ? str.tostring(orwNow / atr, "#.#") + " ATR" : "—"), text_size = size.tiny)
+    table.cell(p, 0, 3, "Stop from breakout", text_size = size.tiny)
+    table.cell(p, 1, 3, str.tostring(1 + slFactor, "#.##") + " × range", text_size = size.tiny)
+    table.cell(p, 0, 4, "Targets / partials", text_size = size.tiny)
+    table.cell(p, 1, 4, str.tostring(tPer * 100, "#") + "% · close " + str.tostring(tpPct, "#") + "% · " + tSrc, text_size = size.tiny)
+    table.cell(p, 0, 5, "Runners / Free / DCA", text_size = size.tiny)
+    table.cell(p, 1, 5, (useRun ? str.tostring(runQty) + " trail" : "off") + " / " + (useFree ? "on" : "off") + " / " + (useDca ? "ON" : "off"),
+         text_size = size.tiny, text_color = useDca ? color.red : color.white)
+    table.cell(p, 0, 6, "Size multiplier", text_size = size.tiny)
+    table.cell(p, 1, 6, str.tostring(scaleMult, "#.##") + "× · L" + str.tostring(lossStreak) + " W" + str.tostring(winStreak), text_size = size.tiny,
+         text_color = scaleMult > 1 ? color.red : color.white)
+    table.cell(p, 0, 7, "Signals / filtered / taken", text_size = size.tiny)
+    table.cell(p, 1, 7, str.tostring(nSignals) + " / " + str.tostring(nFiltered) + " / " + str.tostring(nTaken), text_size = size.tiny)
+    table.cell(p, 0, 8, "Pre-range signals blocked", text_size = size.tiny)
+    table.cell(p, 1, 8, reqToday ? str.tostring(nPreOR) : "fix OFF", text_size = size.tiny, text_color = nPreOR > 0 ? color.orange : color.gray)
+    table.cell(p, 0, 9, "Carried through a gap", text_size = size.tiny)
+    table.cell(p, 1, 9, str.tostring(nGapCarry) + (nGapCarry > 0 ? "  CHECK" : ""), text_size = size.tiny, text_color = nGapCarry > 0 ? color.red : color.green)
+    table.cell(p, 0, 10, "Position from a prior day", text_size = size.tiny)
+    table.cell(p, 1, 10, stuck ? "STUCK — CHECK" : "none", text_size = size.tiny, text_color = stuck ? color.red : color.green)
+    table.cell(p, 0, 11, "Net-volume data missing", text_size = size.tiny)
+    table.cell(p, 1, 11, useNetVol ? str.tostring(nVolMiss) + " signals" : "filter off", text_size = size.tiny, text_color = nVolMiss > 0 ? color.orange : color.gray)
+    table.cell(p, 0, 12, "Targets skipped behind entry", text_size = size.tiny)
+    table.cell(p, 1, 12, str.tostring(nShift) + (skipBehind ? "" : "  (fix OFF)"), text_size = size.tiny, text_color = nShift > 0 ? color.orange : color.gray)
+    table.cell(p, 0, 13, "Positions / win %", text_size = size.tiny)
+    table.cell(p, 1, 13, str.tostring(nPos) + " / " + (nPos > 0 ? str.tostring(100.0 * nWin / nPos, "#.#") + "%" : "—"), text_size = size.tiny,
+         text_color = nPos < 200 ? color.orange : color.green)
+    table.cell(p, 0, 14, "PF / $ per position", text_size = size.tiny)
+    table.cell(p, 1, 14, (grossL > 0 ? str.tostring(grossW / grossL, "#.##") : "—") + " / " + (nPos > 0 ? "$" + str.tostring((grossW - grossL) / nPos, "#.##") : "—"), text_size = size.tiny)
+    table.cell(p, 0, 15, "Max DD vs $2,000", text_size = size.tiny)
+    table.cell(p, 1, 15, "$" + str.tostring(maxDD, "#"), text_size = size.tiny, text_color = maxDD > 2000 ? color.red : color.green)
+    table.cell(p, 0, 16, "Tick value", text_size = size.tiny)
+    table.cell(p, 1, 16, tvBad ? "OVERRIDE $" + str.tostring(tickOvr) + " ≠ symbol $" + str.tostring(trueTV) : (tickOvr > 0 ? "override $" : "auto $") + str.tostring(tickVal),
+         text_size = size.tiny, text_color = tvBad ? color.red : color.green)
+    table.cell(p, 0, 17, "Extra entries blocked (v1.3 guard)", text_size = size.tiny)
+    table.cell(p, 1, 17, str.tostring(nGuard), text_size = size.tiny, text_color = nGuard > 0 ? color.orange : color.green)

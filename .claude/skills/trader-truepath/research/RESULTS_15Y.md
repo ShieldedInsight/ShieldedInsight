@@ -245,3 +245,22 @@ Tradeify purchase (pass % · days to pass · paid % · days to 1st payout · $, 
 - 2012–21 (choose): all PF 1.11–1.22; displacement-only best (1.22); among the sized variants, $800 is best
   (1.15).
 - The sized top-40% variants beat today's v1.9 on odds and $ per purchase at similar or faster speed.
+
+## ORB-J Replica (Dec 6) · `orbj_lab.py` · Pine `orbj/TruePath_ORBJ_Replica_v1.3.pine`
+
+The user's v1.2 export (MES1! 5m, Aug 25 – Dec 4 2026): 154 "trades" (partials) = 41 positions.
+- Win 56% (not 72.7%), PF 1.92, +$15,773. The top 5 positions made 118% of the net; the best day was 48%.
+- Losses up to −$2,151 (10 MES). Drawdown −$3,994.
+- Settings: Custom Range OFF, so the range was 18:00–18:30 Globex. "On order fill" on.
+- Anomalies: 5 positions on one day, a 20-contract position, partial "TP" exits at a loss.
+- 13 of 18 losing positions banked a partial and then hit the full stop (−$10,550 on the rest).
+
+15-year test of the core rules (ES 5m 2011–2026, $375 risk, costs $1.55 + 2 ticks per side, 16 configurations:
+cash / overnight range × 50%-close / 100%-touch targets × stop 0.5 / 1.0 × free trade off / on):
+- **No configuration made money.**
+  - Cash-open range: PF 0.49–0.59 in 2012–21, 0.80–0.95 in 2022–26.
+  - Overnight range: PF 0.27–0.65.
+- Before costs, the cash-open versions are about break-even (PF 0.94–1.16). Commissions and slippage on the many
+  partial exits take the rest.
+- Free trade (breakeven at +1 range) did not help: PF −0.01 to −0.05.
+- FAIL. v1.3 was built with the fixes and guards for research / paper use only.
