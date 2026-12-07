@@ -264,3 +264,16 @@ cash / overnight range × 50%-close / 100%-touch targets × stop 0.5 / 1.0 × fr
   partial exits take the rest.
 - Free trade (breakeven at +1 range) did not help: PF −0.01 to −0.05.
 - FAIL. v1.3 was built with the fixes and guards for research / paper use only.
+
+## H1 / H4 from the insider & institutional research report (Dec 7) · `h1h4_lab.py` → `h1h4_lab_output.txt`
+
+Pre-registered: in-sample 2010-18, out-of-sample 2019-26, one cell chosen on in-sample, filter criteria relative to the
+unfiltered MNQ ORB (OOS PF +0.10 with no worse drawdown, no worse in any sub-period, plateau, ≥100 OOS trades).
+- **H1 VIX/VIX3M regime filter: FAIL.** The in-sample choice (skip when prior-day ratio < 0.90) gave OOS PF 1.30 vs 1.24 (+0.06,
+  short of +0.10). It cut net profit by $11.7K per contract in 2019-26 and had a worse drawdown. In-sample, no cell had t above 0.1.
+  Ratio quintiles were not monotonic in-sample (Q4 best, Q5 worst). Out-of-sample, Q5 (highest ratio) was best ($35.5 a trade),
+  which is after-the-fact only.
+- **H4 turn of the month: dropped at the diagnostic.** The in-sample cash-session premium on days -1..+3 was negative on ES (-3.7bp)
+  and about zero on NQ (+0.5bp); the old premium was overnight. Out-of-sample it flipped into the cash session (+7-8bp, t 1.3-1.4),
+  which is not significant and was not pre-registered. The dash-for-cash mirror (skip longs on days -5..-3) failed: ΔPF +0.01 OOS.
+- No change to the bot.

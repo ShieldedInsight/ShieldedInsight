@@ -1,0 +1,48 @@
+MNQ ORB base trades: 3001 (2010-06-07 – 2026-11-24), per 1 contract
+
+=== H1 VIX/VIX3M regime filter on MNQ ORB ===
+  unfiltered ORB  IS n 1555 · PF 0.96 · $ -0.82/trade · net $  -1,278 · t -0.57 · maxDD $-2,745
+  unfiltered ORB OOS n 1446 · PF 1.24 · $+20.77/trade · net $ +30,037 · t +2.96 · maxDD $-5,428 · stress PF 1.21
+  in-sample grid (base cost):
+    skip if ratio < 0.85               n 1082 · PF 0.97 · $ -0.65/trade · net $    -698 · t -0.34 · maxDD $-2,031  ΔPF +0.01
+    half if ratio < 0.85               n 1555 · PF 0.96 · $ -0.64/trade · net $    -988 · t -0.47 · maxDD $-2,211  ΔPF +0.00
+    skip if ratio < 0.90               n  635 · PF 1.01 · $ +0.18/trade · net $    +117 · t +0.06 · maxDD $-981  ΔPF +0.05
+    half if ratio < 0.90               n 1555 · PF 0.98 · $ -0.37/trade · net $    -581 · t -0.30 · maxDD $-1,466  ΔPF +0.02
+    skip if ratio < 0.95               n  288 · PF 0.82 · $ -6.45/trade · net $  -1,857 · t -1.20 · maxDD $-2,578  ΔPF -0.14
+    half if ratio < 0.95               n 1555 · PF 0.93 · $ -1.01/trade · net $  -1,568 · t -0.90 · maxDD $-2,010  ΔPF -0.03
+    skip if ratio < 1.00               n  135 · PF 0.96 · $ -1.55/trade · net $    -209 · t -0.16 · maxDD $-1,023  ΔPF +0.00
+    half if ratio < 1.00               n 1555 · PF 0.96 · $ -0.48/trade · net $    -743 · t -0.47 · maxDD $-1,631  ΔPF +0.00
+  CHOSEN on in-sample: skip if ratio < 0.90
+  OUT-OF-SAMPLE (read once) base n  602 · PF 1.30 · $+30.51/trade · net $ +18,368 · t +2.34 · maxDD $-5,902 · stress PF 1.28
+  filtered − unfiltered net by sub-period: 2010-13 $+640 · 2014-18 $+754 · 2019-22 $-4,613 · 2023-26 $-7,056
+  F1 OOS PF +0.10 & DD no worse: FAIL (ΔPF +0.06, DD $-5,902 vs $-5,428)
+  F2 every sub-period >= unfiltered: FAIL
+  F3 plateau: 75% of in-sample cells beat unfiltered → PASS
+  F4 OOS trades 602 → PASS
+  absolute bars (report): OOS PF 1.30 base / 1.28 stress → PASS; in-sample t +0.06 (bar 2.6) → FAIL
+  VERDICT H1 VIX/VIX3M regime filter on MNQ ORB: FAIL
+  quintile breakpoints (in-sample): 0.831, 0.867, 0.901, 0.945
+  by ratio quintile, in-sample 2010-18: Q1 $-1.4 PF 0.92 n311 | Q2 $-2.1 PF 0.88 n311 | Q3 $-0.4 PF 0.98 n311 | Q4 $+5.2 PF 1.31 n311 | Q5 $-5.4 PF 0.84 n311
+  by ratio quintile, out-of-sample 2019-26: Q1 $+17.7 PF 1.28 n260 | Q2 $+10.8 PF 1.14 n317 | Q3 $+15.3 PF 1.18 n279 | Q4 $+24.0 PF 1.27 n279 | Q5 $+35.5 PF 1.31 n311
+
+=== H4 step 1: turn-of-month diagnostic (in-sample 2010-2018; out-of-sample shown for information) ===
+  ES IS: cash 09:30-16:00: TOM -1.5bp vs other +2.3bp (diff -3.7bp, t -0.92, n 340) · overnight: TOM +4.5bp vs other +2.5bp (diff +2.0bp, t +0.64, n 340)
+  ES OOS: cash 09:30-16:00: TOM +8.7bp vs other +1.4bp (diff +7.3bp, t +1.40, n 364) · overnight: TOM -1.7bp vs other +5.0bp (diff -6.7bp, t -1.57, n 364)
+  NQ IS: cash 09:30-16:00: TOM +2.0bp vs other +1.5bp (diff +0.5bp, t +0.11, n 412) · overnight: TOM +7.4bp vs other +4.3bp (diff +3.1bp, t +0.88, n 412)
+  NQ OOS: cash 09:30-16:00: TOM +9.5bp vs other +1.1bp (diff +8.4bp, t +1.25, n 380) · overnight: TOM -0.1bp vs other +7.0bp (diff -7.2bp, t -1.35, n 380)
+  diagnostic: FAIL → H4 dropped as pre-registered
+
+=== H4 mirror arm (dash for cash) ===
+  unfiltered ORB  IS n 1555 · PF 0.96 · $ -0.82/trade · net $  -1,278 · t -0.57 · maxDD $-2,745
+  unfiltered ORB OOS n 1446 · PF 1.24 · $+20.77/trade · net $ +30,037 · t +2.96 · maxDD $-5,428 · stress PF 1.21
+  in-sample grid (base cost):
+    skip longs on days -5..-3          n 1436 · PF 0.97 · $ -0.61/trade · net $    -882 · t -0.40 · maxDD $-2,185  ΔPF +0.01
+  CHOSEN on in-sample: skip longs on days -5..-3
+  OUT-OF-SAMPLE (read once) base n 1342 · PF 1.25 · $+21.41/trade · net $ +28,737 · t +2.93 · maxDD $-5,402 · stress PF 1.22
+  filtered − unfiltered net by sub-period: 2010-13 $+229 · 2014-18 $+167 · 2019-22 $-848 · 2023-26 $-451
+  F1 OOS PF +0.10 & DD no worse: FAIL (ΔPF +0.01, DD $-5,402 vs $-5,428)
+  F2 every sub-period >= unfiltered: FAIL
+  F3 plateau: 100% of in-sample cells beat unfiltered → PASS
+  F4 OOS trades 1342 → PASS
+  absolute bars (report): OOS PF 1.25 base / 1.22 stress → FAIL; in-sample t -0.40 (bar 2.6) → FAIL
+  VERDICT H4 mirror arm (dash for cash): FAIL
