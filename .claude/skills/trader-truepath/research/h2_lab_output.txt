@@ -1,0 +1,51 @@
+
+=== H2 MNQ · 2010-06-07 – 2026-11-24 · 4092 full sessions ===
+  in-sample grid (base cost):
+    k 0.0% · all days   · entry 15:30  n 2102 · PF 0.66 · $ -2.83/trade · net $  -5,955 · t -5.79 · maxDD $-6,918
+    k 0.0% · all days   · entry 15:45  n 2101 · PF 0.50 · $ -3.60/trade · net $  -7,557 · t -9.59 · maxDD $-7,607
+    k 0.0% · ratio>=0.95 · entry 15:30  n  368 · PF 1.26 · $ +3.16/trade · net $  +1,162 · t +1.41 · maxDD $-504
+    k 0.0% · ratio>=0.95 · entry 15:45  n  369 · PF 0.93 · $ -0.73/trade · net $    -269 · t -0.42 · maxDD $-709
+    k 0.5% · all days   · entry 15:30  n  947 · PF 0.83 · $ -1.61/trade · net $  -1,523 · t -1.72 · maxDD $-2,566
+    k 0.5% · all days   · entry 15:45  n  956 · PF 0.63 · $ -2.79/trade · net $  -2,667 · t -4.05 · maxDD $-2,908
+    k 0.5% · ratio>=0.95 · entry 15:30  n  240 · PF 1.39 · $ +5.02/trade · net $  +1,206 · t +1.61 · maxDD $-422
+    k 0.5% · ratio>=0.95 · entry 15:45  n  239 · PF 1.04 · $ +0.43/trade · net $    +102 · t +0.18 · maxDD $-390
+    k 1.0% · all days   · entry 15:30  n  382 · PF 1.13 · $ +1.28/trade · net $    +490 · t +0.68 · maxDD $-821
+    k 1.0% · all days   · entry 15:45  n  399 · PF 0.79 · $ -1.95/trade · net $    -779 · t -1.33 · maxDD $-1,040
+    k 1.0% · ratio>=0.95 · entry 15:30  n  133 · PF 1.58 · $ +7.80/trade · net $  +1,037 · t +1.63 · maxDD $-304
+    k 1.0% · ratio>=0.95 · entry 15:45  n  145 · PF 1.06 · $ +0.71/trade · net $    +104 · t +0.20 · maxDD $-309
+  CHOSEN on in-sample: k 1.0% · ratio>=0.95 · entry 15:30
+  OUT-OF-SAMPLE (read once) base n  189 · PF 0.89 · $ -6.23/trade · net $  -1,177 · t -0.57 · maxDD $-2,809 · stress PF 0.87
+  net by sub-period (base): 2010-13 $-147 · 2014-18 $+1,184 · 2019-22 $-929 · 2023-26 $-248
+  by year (base, chosen cell): 2011:-129 2012:+33 2013:-51 2014:-11 2015:+233 2016:-185 2018:+1147 2019:+45 2020:-676 2021:-92 2022:-206 2023:-68 2024:-169 2025:+144 2026:-156
+  OOS PF >= 1.25 base & >= 1.10 stress: FAIL · every sub-period > 0: FAIL · plateau 50% of cells PF>1: FAIL · in-sample t +1.63 >= 2.6: FAIL · OOS trades 189: PASS
+  VERDICT H2 stand-alone MNQ: FAIL
+
+=== H2 MES · 2011-12-12 – 2026-07-31 · 3641 full sessions ===
+  in-sample grid (base cost):
+    k 0.0% · all days   · entry 15:30  n 1707 · PF 0.54 · $ -4.47/trade · net $  -7,636 · t -7.90 · maxDD $-8,280
+    k 0.0% · all days   · entry 15:45  n 1722 · PF 0.40 · $ -4.99/trade · net $  -8,596 · t -12.29 · maxDD $-8,671
+    k 0.0% · ratio>=0.95 · entry 15:30  n  270 · PF 1.02 · $ +0.33/trade · net $     +90 · t +0.12 · maxDD $-1,066
+    k 0.0% · ratio>=0.95 · entry 15:45  n  272 · PF 0.74 · $ -3.21/trade · net $    -873 · t -1.62 · maxDD $-1,068
+    k 0.5% · all days   · entry 15:30  n  536 · PF 0.84 · $ -1.89/trade · net $  -1,011 · t -1.26 · maxDD $-1,799
+    k 0.5% · all days   · entry 15:45  n  542 · PF 0.67 · $ -3.02/trade · net $  -1,635 · t -2.95 · maxDD $-1,698
+    k 0.5% · ratio>=0.95 · entry 15:30  n  158 · PF 1.26 · $ +4.13/trade · net $    +653 · t +0.93 · maxDD $-555
+    k 0.5% · ratio>=0.95 · entry 15:45  n  152 · PF 1.00 · $ -0.02/trade · net $      -4 · t -0.01 · maxDD $-297
+    k 1.0% · all days   · entry 15:30  n  161 · PF 1.40 · $ +4.62/trade · net $    +743 · t +1.31 · maxDD $-367
+    k 1.0% · all days   · entry 15:45  n  168 · PF 1.04 · $ +0.38/trade · net $     +63 · t +0.14 · maxDD $-336
+    k 1.0% · ratio>=0.95 · entry 15:30  n   66 · PF 1.76 · $+12.05/trade · net $    +795 · t +1.53 · maxDD $-266
+    k 1.0% · ratio>=0.95 · entry 15:45  n   69 · PF 1.37 · $ +4.95/trade · net $    +341 · t +0.85 · maxDD $-216
+  CHOSEN on in-sample: k 1.0% · ratio>=0.95 · entry 15:30
+  OUT-OF-SAMPLE (read once) base n  137 · PF 0.95 · $ -2.18/trade · net $    -299 · t -0.22 · maxDD $-1,531 · stress PF 0.89
+  net by sub-period (base): 2010-13 $+66 · 2014-18 $+729 · 2019-22 $-257 · 2023-26 $-41
+  by year (base, chosen cell): 2012:+37 2013:+30 2014:-27 2015:+186 2016:-185 2018:+755 2019:+33 2020:-329 2021:-47 2022:+86 2023:+4 2024:-164 2025:+64 2026:+54
+  OOS PF >= 1.25 base & >= 1.10 stress: FAIL · every sub-period > 0: FAIL · plateau 50% of cells PF>1: FAIL · in-sample t +1.53 >= 2.6: FAIL · OOS trades 137: PASS
+  VERDICT H2 stand-alone MES: FAIL
+
+=== H2 ORB link (MNQ ORB, base cost; signal = chosen k/regime at 15:30): agree 170 · disagree 0 ===
+  in-sample 2010-18: ORB n 1555 · PF 0.96 · $ -0.82/trade · net $  -1,278 · t -0.57 · maxDD $-2,745
+  in-sample 2010-18: +link n 1555 · PF 0.97 · $ -0.70/trade · net $  -1,086 · t -0.48 · maxDD $-2,638 · ΔPF +0.01
+  out-of-sample 2019-26: ORB n 1446 · PF 1.24 · $+20.77/trade · net $ +30,037 · t +2.96 · maxDD $-5,428
+  out-of-sample 2019-26: +link n 1446 · PF 1.23 · $+20.21/trade · net $ +29,228 · t +2.89 · maxDD $-5,416 · ΔPF -0.01
+  change in net by sub-period: 2010-13 $+57 · 2014-18 $+134 · 2019-22 $-746 · 2023-26 $-62
+  F1 OOS ΔPF >= +0.10 & DD no worse: FAIL · F2 no sub-period worse: FAIL
+  VERDICT H2 ORB link: FAIL

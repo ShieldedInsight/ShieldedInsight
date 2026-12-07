@@ -277,3 +277,13 @@ unfiltered MNQ ORB (OOS PF +0.10 with no worse drawdown, no worse in any sub-per
   and about zero on NQ (+0.5bp); the old premium was overnight. Out-of-sample it flipped into the cash session (+7-8bp, t 1.3-1.4),
   which is not significant and was not pre-registered. The dash-for-cash mirror (skip longs on days -5..-3) failed: ΔPF +0.01 OOS.
 - No change to the bot.
+
+## H2 last-30-minute momentum, gamma-conditioned (Dec 7) · `h2_lab.py` → `h2_lab_output.txt`
+Pre-registered, 12 cells per market, in-sample 2010-18 / out-of-sample 2019-26, absolute pass bars from the report.
+- **MNQ stand-alone: FAIL.** The in-sample pick (|09:30→15:30 return| ≥ 1%, prior VIX/VIX3M ≥ 0.95, enter 15:30, exit 16:00):
+  in-sample PF 1.58 (t 1.63, 133 trades) → out-of-sample PF 0.89, −$1,177 per contract. The every-day version loses
+  (PF 0.66 in-sample); before costs it makes about +$1.3 a trade, and the $4.10 round trip takes all of it.
+- **MES stand-alone: FAIL.** Same pick: in-sample PF 1.76 (66 trades) → out-of-sample PF 0.95. Only 2018 was a big year.
+- **ORB link: FAIL.** Holding an ORB still open at 15:30 to 16:00 when the signal agrees changed out-of-sample PF by −0.01
+  (no disagreeing case occurred).
+- Agrees with Mesfin (MNQ) and Paz (SPY out-of-sample): no intraday momentum edge after costs. No change to the bot.
