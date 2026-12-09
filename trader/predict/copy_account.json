@@ -1,0 +1,98 @@
+{
+ "created": "2026-12-09T05:04:23Z",
+ "leader": {
+  "user": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+  "name": "0x2c33\u20260563",
+  "why": "Most consistent active top-10 trader: 93% of the last 29 days profitable, 75% of positions won (Dec 9, 2026)"
+ },
+ "rules": {
+  "start_cash": 1000.0,
+  "stake": 20.0,
+  "max_stake": 100.0,
+  "max_open": 40,
+  "chase": 0.02,
+  "min_leader_usd": 100.0,
+  "min_price": 0.03,
+  "max_price": 0.97
+ },
+ "cash": 979.3871,
+ "next_c": 2,
+ "last_seen_ts": 1796793906,
+ "positions": [
+  {
+   "id": "C0001",
+   "venue": "polymarket",
+   "market": "0x010a7bf5be9ecb07202a5c83cc737a3489000000000000000000000000000000",
+   "token": "470836859293298023113206269218213936941987379453121740389704859283833749504",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Spurs vs. Grizzlies: O/U 202.5",
+   "event": "nba-sas-mem-2026-12-08",
+   "shares": 32.2581,
+   "entry_price": 0.62,
+   "cost": 20.61,
+   "opened": "2026-12-09T05:04:24Z",
+   "leader_price": 0.65,
+   "leader_at": "2026-12-09T03:28:37Z"
+  }
+ ],
+ "closed": [],
+ "log": [
+  {
+   "at": "2026-12-09T05:04:23Z",
+   "kind": "start",
+   "text": "Copy book started: following 0x2c33\u20260563 with $20 per copy. Only trades from now on are copied. Seeded with the leader's last 2 hours of trades."
+  },
+  {
+   "at": "2026-12-09T05:04:24Z",
+   "kind": "copied",
+   "text": "C0001 bought Over 32.3 @ 0.620 (leader 0.650) for $20.61 - Spurs vs. Grizzlies: O/U 202.5",
+   "ref": "C0001",
+   "cost": 20.61
+  },
+  {
+   "at": "2026-12-09T05:04:24Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.460 (leader fill only $1) - Spurs vs. Grizzlies: O/U 210.5"
+  },
+  {
+   "at": "2026-12-09T05:04:24Z",
+   "kind": "skip",
+   "text": "skipped Under: leader paid 0.500, ask now above 0.520 - Spurs vs. Grizzlies: O/U 212.5"
+  },
+  {
+   "at": "2026-12-09T05:04:24Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.500 (leader fill only $20) - Spurs vs. Grizzlies: O/U 208.5"
+  },
+  {
+   "at": "2026-12-09T05:35:28Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.999 (leader price 0.999 outside 0.03-0.97) - Spread: Spurs (-13.5)"
+  },
+  {
+   "at": "2026-12-09T05:35:28Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.999 (leader fill only $53) - Spurs vs. Grizzlies: O/U 200.5"
+  },
+  {
+   "at": "2026-12-09T05:35:28Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.570 (leader fill only $48) - Will Arsenal FC win on 2026-12-09?"
+  }
+ ],
+ "last_summary": {
+  "updated": "2026-12-09T05:35:29Z",
+  "leader": "0x2c33\u20260563",
+  "cash": 979.39,
+  "equity": 979.39,
+  "total_pnl": -20.61,
+  "realized_pnl": 0,
+  "realized_today": 0,
+  "open_positions": 1,
+  "copied": 1,
+  "closed": 0,
+  "win_rate": null,
+  "skipped_today": 6
+ }
+}

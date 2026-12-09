@@ -42,6 +42,9 @@
   .rd-empty { padding: var(--cds-pad-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
   .rd-foot summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
   .rd-foot ul { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; }
+  .rd-tag { font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  .rd-tag[data-vs="against"] { color: var(--color-bad); }
+  .rd-tag[data-vs="with"] { color: var(--color-ok); }
 </style>
 
 <div class="rd">
@@ -89,6 +92,42 @@
     </div>
   </section>
 
+  <section id="copy">
+    <h2 class="rd-h2">Copy trader</h2>
+    <p class="rd-note" data-read lang="en">A separate $1,000 paper book that copies one Polymarket trader’s new buys at the live price, $20 a copy, and sells when they sell. Following <b class="dash-skeleton" data-draw="c-leader" data-source="copy_summary" data-field="leader" data-row="0">—</b>; last checked <span class="dash-skeleton" data-draw="c-updated" data-source="copy_summary" data-field="updated" data-row="0">—</span> UTC. The main account above is not affected.</p>
+    <div class="rd-kpis" id="copy-kpis">
+      <div class="rd-card" id="copy-equity"><div class="rd-label">Copy book value (open copies at the bid)</div><div class="rd-big dash-skeleton" data-draw="c-equity" data-source="copy_summary" data-field="equity" data-row="0">—</div></div>
+      <div class="rd-card" id="copy-total"><div class="rd-label">Total P&amp;L since start</div><div class="rd-big dash-skeleton" data-draw="c-total" data-source="copy_summary" data-field="total_pnl" data-row="0">—</div></div>
+      <div class="rd-card" id="copy-realized"><div class="rd-label">Realized P&amp;L, closed copies</div><div class="rd-big dash-skeleton" data-draw="c-realized" data-source="copy_summary" data-field="realized_pnl" data-row="0">—</div></div>
+      <div class="rd-card" id="copy-open"><div class="rd-label">Open copies</div><div class="rd-big dash-skeleton" data-draw="c-open" data-source="copy_summary" data-field="open_positions" data-row="0">—</div></div>
+      <div class="rd-card" id="copy-count"><div class="rd-label">Trades copied</div><div class="rd-big dash-skeleton" data-draw="c-copied" data-source="copy_summary" data-field="copied" data-row="0">—</div></div>
+      <div class="rd-card" id="copy-win"><div class="rd-label">Closed copies that won</div><div class="rd-big dash-skeleton" data-draw="c-win" data-source="copy_summary" data-field="win_rate" data-row="0">—</div></div>
+    </div>
+    <div class="rd-wrap" id="copy-log">
+      <table class="rd-table" data-source="copylog" data-row-key="id">
+        <thead><tr><th data-field="at">When (UTC)</th><th data-field="kind">What</th><th data-field="ref">ID</th><th data-field="text">Details</th><th class="rd-num" data-field="cost">Cost</th><th class="rd-num" data-field="pnl">Realized P&amp;L</th></tr></thead>
+        <tbody data-draw="copy-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="whales">
+    <h2 class="rd-h2">Whale watch</h2>
+    <p class="rd-note" data-read lang="en">This month’s ten most profitable Polymarket traders: each one’s biggest open positions, plus any position they hold in a market we hold, marked with or against our position. Public on-chain data, refreshed with this page.</p>
+    <div class="rd-row">
+      <select class="dash-select" id="whale-pick" aria-label="Show">
+        <option value="">All positions</option>
+        <option value="ours">Only markets we hold</option>
+      </select>
+    </div>
+    <div class="rd-wrap">
+      <table class="rd-table" data-source="whales" data-row-key="slot">
+        <thead><tr><th data-field="rank">Rank</th><th data-field="trader">Trader</th><th data-field="title">Market</th><th data-field="outcome">Holds</th><th class="rd-num" data-field="avg_price">Avg price</th><th class="rd-num" data-field="price">Now</th><th class="rd-num" data-field="value">Value</th><th class="rd-num" data-field="upnl">Unrealized</th><th data-field="vs_us">Vs us</th></tr></thead>
+        <tbody data-draw="whale-body"></tbody>
+      </table>
+    </div>
+  </section>
+
   <details class="rd-foot">
     <summary>About this page</summary>
     <ul data-read lang="en">
@@ -96,6 +135,7 @@
       <li>A market scanner files trade ideas every 2 hours at :10 UTC. The risk team reviews them at :40 and approves only ideas that pass every check. This page is updated at :50 with any new approvals, holds and closed positions.</li>
       <li>Realized P&amp;L counts only closed positions: sold at the bid, or settled when the market resolved. Account value includes open positions at the price you could sell them for now.</li>
       <li>"Mark all as read" is saved for you alone.</li>
+      <li>Copy trader: checked every hour. A copy is skipped when the price has already moved more than 2¢ past what the trader paid, when their fill was under $100, or when 40 copies are open.</li>
     </ul>
   </details>
 </div>
@@ -141,7 +181,7 @@
   dash.draw('k-worst', rdOne('worst_case', 'signed', true));
   dash.draw('k-ev', rdOne('expectancy', 'signed', true));
 
-  // Banner: how many alerts are newer than this reader's "mark all as read"
+  // Banner: how many alerts are newer than this reader's "mark all as read"; show the latest-alert box once there are alerts
   dash.onData(() => {
     const rows = rdSorted();
     const seen = rdSeenAt();
@@ -154,7 +194,7 @@
     el.textContent = n === 1 ? '1 new alert since you last marked them read' : `${n} new alerts since you last marked them read`;
   });
 
-  // Latest alert, shown at the top; when a new one arrives while the page is open it is announced here
+  // Latest alert at the top; one that arrives while the page is open is announced as New
   dash.draw('toast', {
     mount: () => ({ known: null }),
     update: (el, made) => {
@@ -223,4 +263,75 @@
       for (const p of document.querySelectorAll('#unsaved')) p.hidden = saved;
     });
   }
+</script>
+
+<script>
+  window.rdOneOf = (src, field, fmt, tone) => (el) => {
+    const d = dash.data(src);
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'error' ? 'Couldn’t load' : '—'; return; }
+    const v = d.data[0][field];
+    el.textContent = fmt === 'pct' ? (v == null ? '—' : d3.format('.0%')(v)) : fmt === 'text' ? (v == null ? '—' : String(v)) : rdFmt[fmt](v);
+    if (tone) { el.classList.toggle('rd-up', v > 0); el.classList.toggle('rd-down', v < 0); }
+  };
+  dash.draw('c-leader', rdOneOf('copy_summary', 'leader', 'text'));
+  dash.draw('c-updated', rdOneOf('copy_summary', 'updated', 'when'));
+  dash.draw('c-equity', rdOneOf('copy_summary', 'equity', 'usd'));
+  dash.draw('c-total', rdOneOf('copy_summary', 'total_pnl', 'signed', true));
+  dash.draw('c-realized', rdOneOf('copy_summary', 'realized_pnl', 'signed', true));
+  dash.draw('c-open', rdOneOf('copy_summary', 'open_positions', 'int'));
+  dash.draw('c-copied', rdOneOf('copy_summary', 'copied', 'int'));
+  dash.draw('c-win', rdOneOf('copy_summary', 'win_rate', 'pct'));
+
+  window.rdCells = (tr, cells) => {
+    for (const [text, cls, tone, attrs] of cells) {
+      const td = document.createElement('td');
+      if (cls) td.className = cls;
+      if (attrs) { const s = document.createElement('span'); s.className = 'rd-tag'; s.dataset.vs = attrs; s.textContent = text; td.append(s); }
+      else td.textContent = text;
+      if (typeof tone === 'number') td.classList.add(tone > 0 ? 'rd-up' : tone < 0 ? 'rd-down' : 'rd-flat');
+      tr.append(td);
+    }
+  };
+  window.rdNote = (tbody, cols, text) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; td.className = 'rd-empty'; td.textContent = text; tr.append(td); tbody.replaceChildren(tr); };
+
+  dash.draw('copy-body', (tbody) => {
+    const d = dash.data('copylog');
+    if (d.status === 'loading') { tbody.replaceChildren(); return; }
+    if (d.status !== 'ok') { rdNote(tbody, 6, d.status === 'error' ? 'Couldn’t load the copy trades.' : '—'); return; }
+    const rows = d.data.slice().sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, 60);
+    if (!rows.length) { rdNote(tbody, 6, 'No trades copied yet. The leader’s next buy will show here.'); return; }
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.id;
+      rdCells(tr, [[rdFmt.when(r.at)], [r.kind === 'copied' ? 'Copied' : 'Closed'], [r.ref || '—'], [r.text || '', 'rd-text'],
+        [rdFmt.usd(r.cost), 'rd-num'], [r.pnl == null ? '—' : rdFmt.signed(r.pnl), 'rd-num', r.pnl]]);
+      return tr;
+    }));
+  });
+
+  window.rdWhalePick = '';
+  for (const sel of document.querySelectorAll('#whale-pick')) {
+    sel.addEventListener('change', () => { window.rdWhalePick = sel.value; dash.draw('whale-body'); });
+  }
+  dash.draw('whale-body', (tbody) => {
+    const d = dash.data('whales');
+    if (d.status === 'loading') { tbody.replaceChildren(); return; }
+    if (d.status !== 'ok') { rdNote(tbody, 9, d.status === 'error' ? 'Couldn’t load the whale positions.' : '—'); return; }
+    const rows = d.data.filter((r) => r.title && (!window.rdWhalePick || r.vs_us))
+      .sort((a, b) => (a.rank - b.rank) || (b.value - a.value));
+    if (!rows.length) { rdNote(tbody, 9, window.rdWhalePick ? 'None of these traders holds a market we hold.' : 'No positions yet.'); return; }
+    const px = d3.format('.3f');
+    const short = (v) => (v == null ? '—' : (v < 0 ? '−' : '') + d3.format('$,.3~s')(Math.abs(v)).replace('G', 'B'));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.slot;
+      const vs = r.vs_us || '';
+      rdCells(tr, [[String(r.rank)], [r.trader], [r.title, 'rd-text'], [r.outcome || '—'],
+        [r.avg_price == null ? '—' : px(r.avg_price), 'rd-num'], [r.price == null ? '—' : px(r.price), 'rd-num'],
+        [short(r.value), 'rd-num'], [short(r.upnl), 'rd-num', r.upnl],
+        vs ? [vs, null, null, vs.startsWith('against') ? 'against' : 'with'] : ['—']]);
+      return tr;
+    }));
+  });
 </script>
