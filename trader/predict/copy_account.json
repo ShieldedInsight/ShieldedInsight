@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 882.885,
+ "cash": 914.135,
  "next_c": 8,
- "last_seen_ts": 1796826721,
+ "last_seen_ts": 1796834194,
  "positions": [
   {
    "id": "C0002",
@@ -92,24 +92,6 @@
    "leader_at": "2026-12-09T08:58:18Z",
    "grade": null,
    "confluences": null
-  },
-  {
-   "id": "C0007",
-   "venue": "polymarket",
-   "market": "0x0177c5e1722a23dd2c7edb32e1592490b5000000000000000000000000000000",
-   "token": "663933371333148652783266817026525397976094969551566818259545338709475852288",
-   "side": "yes",
-   "outcome": "Moise Kouame",
-   "title": "Next Gen ATP Finals, Group B: Moise Kouame vs Pierluigi Basile",
-   "event": "atp-kouame-basile-2026-12-09",
-   "shares": 31.25,
-   "entry_price": 0.64,
-   "cost": 20.56,
-   "opened": "2026-12-09T15:13:39Z",
-   "leader_price": 0.17,
-   "leader_at": "2026-12-09T13:53:55Z",
-   "grade": "A+",
-   "confluences": "+conviction: leader holds $12,013, fill $1,914; +payoff: ask 0.640: risk 1.78R; -news: X news unavailable (URLError); +ctx record: 205/287 won in 'atp' markets; -ctx liquidity: spread 0.030, $20 fillable within 1c; -ctx fresh: leader filled 80 min ago"
   }
  ],
  "closed": [
@@ -156,6 +138,29 @@
    "exit_fee": 0.0,
    "pnl": 6.0,
    "exit_reason": "resolved Daniel de Jonge won"
+  },
+  {
+   "id": "C0007",
+   "venue": "polymarket",
+   "market": "0x0177c5e1722a23dd2c7edb32e1592490b5000000000000000000000000000000",
+   "token": "663933371333148652783266817026525397976094969551566818259545338709475852288",
+   "side": "yes",
+   "outcome": "Moise Kouame",
+   "title": "Next Gen ATP Finals, Group B: Moise Kouame vs Pierluigi Basile",
+   "event": "atp-kouame-basile-2026-12-09",
+   "shares": 31.25,
+   "entry_price": 0.64,
+   "cost": 20.56,
+   "opened": "2026-12-09T15:13:39Z",
+   "leader_price": 0.17,
+   "leader_at": "2026-12-09T13:53:55Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $12,013, fill $1,914; +payoff: ask 0.640: risk 1.78R; -news: X news unavailable (URLError); +ctx record: 205/287 won in 'atp' markets; -ctx liquidity: spread 0.030, $20 fillable within 1c; -ctx fresh: leader filled 80 min ago",
+   "closed": "2026-12-09T17:02:05Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 10.69,
+   "exit_reason": "resolved Moise Kouame won"
   }
  ],
  "log": [
@@ -307,20 +312,32 @@
    "at": "2026-12-09T15:13:39Z",
    "kind": "skip",
    "text": "skipped Ivan Ivanov @ 0.690 (leader fill only $3) - Trnava 2: Ivan Ivanov vs Peter Makk"
+  },
+  {
+   "at": "2026-12-09T17:02:05Z",
+   "kind": "closed",
+   "text": "C0007 resolved Moise Kouame won: P&L $+10.69 - Next Gen ATP Finals, Group B: Moise Kouame vs Pierluigi Basile",
+   "ref": "C0007",
+   "pnl": 10.69
+  },
+  {
+   "at": "2026-12-09T17:02:05Z",
+   "kind": "skip",
+   "text": "skipped Alicia Reichel @ 0.430 (leader fill only $63) - W15 Mogi das Cruzes: Sol Ailin Larraya Guidi vs Alicia Reichel"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-09T15:52:07Z",
+  "updated": "2026-12-09T17:02:07Z",
   "leader": "0x2c33\u20260563",
-  "cash": 882.88,
-  "equity": 993.84,
-  "total_pnl": -6.16,
-  "realized_pnl": -14.61,
-  "realized_today": -14.61,
-  "open_positions": 5,
+  "cash": 914.13,
+  "equity": 993.85,
+  "total_pnl": -6.15,
+  "realized_pnl": -3.92,
+  "realized_today": -3.92,
+  "open_positions": 4,
   "copied": 7,
-  "closed": 2,
-  "win_rate": 0.5,
-  "skipped_today": 13
+  "closed": 3,
+  "win_rate": 0.667,
+  "skipped_today": 14
  }
 }
