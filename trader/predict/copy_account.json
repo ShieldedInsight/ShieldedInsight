@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 788.135,
- "next_c": 14,
- "last_seen_ts": 1796849377,
+ "cash": 747.1245,
+ "next_c": 16,
+ "last_seen_ts": 1796852731,
  "positions": [
   {
    "id": "C0002",
@@ -198,6 +198,42 @@
    "opened": "2026-12-09T20:56:39Z",
    "leader_price": 0.33,
    "leader_at": "2026-12-09T20:46:10Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0014",
+   "venue": "polymarket",
+   "market": "0x01cff62dabf8c66f6d7981afbb8a36e95ca41fcfe5862ff9ec06cb15354998ce",
+   "token": "18603941532868557644270241696878429704124918425810643132709444881360388954640",
+   "side": "no",
+   "outcome": "Arsenal FC",
+   "title": "Spread: Real Madrid CF (-1.5)",
+   "event": "ucl-ars-rma-2026-12-09-more-markets",
+   "shares": 134.16,
+   "entry_price": 0.1491,
+   "cost": 21.0,
+   "opened": "2026-12-09T21:51:40Z",
+   "leader_price": 0.45,
+   "leader_at": "2026-12-09T21:03:04Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0015",
+   "venue": "polymarket",
+   "market": "0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5",
+   "token": "75219721190829533004296881569889865263645607082195400521306397405990606723860",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Zohran Mamdani be TIME Person of the Year 2026?",
+   "event": "time-person-of-the-year-2026",
+   "shares": 21.0526,
+   "entry_price": 0.95,
+   "cost": 20.01,
+   "opened": "2026-12-09T21:51:40Z",
+   "leader_price": 0.91,
+   "leader_at": "2026-12-09T21:25:29Z",
    "grade": null,
    "confluences": null
   }
@@ -569,20 +605,50 @@
    "text": "C0013 bought Joel Schwaerzler 111.1 @ 0.180 (leader 0.330) for $21.00 - Next Gen ATP Finals, Group A: Martin Landaluce vs Joel Schwaerzler",
    "ref": "C0013",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-09T21:51:40Z",
+   "kind": "copied",
+   "text": "C0014 bought Arsenal FC 134.2 @ 0.149 (leader 0.450) for $21.00 - Spread: Real Madrid CF (-1.5)",
+   "ref": "C0014",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-09T21:51:40Z",
+   "kind": "copied",
+   "text": "C0015 bought Yes 21.1 @ 0.950 (leader 0.910) for $20.01 - Will Zohran Mamdani be TIME Person of the Year 2026?",
+   "ref": "C0015",
+   "cost": 20.01
+  },
+  {
+   "at": "2026-12-09T21:51:45Z",
+   "kind": "skip",
+   "text": "skipped No: leader paid 0.930, ask now above 0.970; grade B (+conviction: leader holds $520,227, fill $1,492; -payoff: ask 0.997: risk 332.33R; -news: X news unavailable (URLError); +ctx record: 34/45 won in 'ucl' markets; +ctx liquidity: spread 0.007, $20 fillable within 1c; +ctx fresh: leader filled 20 min ago) - Will Arsenal FC vs. Real Madrid CF end in a draw?",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-09T21:51:45Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.010 (leader fill only $61) - Will Arsenal FC win on 2026-12-09?"
+  },
+  {
+   "at": "2026-12-09T21:51:45Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.190 (leader fill only $62) - Will Club Atl\u00e9tico de Madrid win on 2026-12-09?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-09T20:56:43Z",
+  "updated": "2026-12-09T21:51:49Z",
   "leader": "0x2c33\u20260563",
-  "cash": 788.13,
-  "equity": 985.31,
-  "total_pnl": -14.69,
+  "cash": 747.12,
+  "equity": 998.69,
+  "total_pnl": -1.31,
   "realized_pnl": -3.92,
   "realized_today": -3.92,
-  "open_positions": 10,
-  "copied": 13,
+  "open_positions": 12,
+  "copied": 15,
   "closed": 3,
   "win_rate": 0.667,
-  "skipped_today": 32
+  "skipped_today": 35
  }
 }
