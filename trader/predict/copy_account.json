@@ -10,10 +10,11 @@
   "stake": 20.0,
   "max_stake": 100.0,
   "max_open": 40,
-  "chase": 0.02,
+  "chase": 0.1,
   "min_leader_usd": 100.0,
   "min_price": 0.03,
-  "max_price": 0.97
+  "max_price": 0.97,
+  "aplus_override": true
  },
  "cash": 979.3871,
  "next_c": 2,
@@ -79,10 +80,20 @@
    "at": "2026-12-09T05:35:28Z",
    "kind": "skip",
    "text": "skipped No @ 0.570 (leader fill only $48) - Will Arsenal FC win on 2026-12-09?"
+  },
+  {
+   "at": "2026-12-09T05:45:15Z",
+   "kind": "rules",
+   "text": "rule chase: 0.02 -> 0.1"
+  },
+  {
+   "at": "2026-12-09T05:45:15Z",
+   "kind": "rules",
+   "text": "rule aplus_override: None -> True"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-09T05:35:29Z",
+  "updated": "2026-12-09T05:45:16Z",
   "leader": "0x2c33\u20260563",
   "cash": 979.39,
   "equity": 979.39,

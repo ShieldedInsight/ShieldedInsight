@@ -135,7 +135,7 @@
       <li>A market scanner files trade ideas every 2 hours at :10 UTC. The risk team reviews them at :40 and approves only ideas that pass every check. This page is updated at :50 with any new approvals, holds and closed positions.</li>
       <li>Realized P&amp;L counts only closed positions: sold at the bid, or settled when the market resolved. Account value includes open positions at the price you could sell them for now.</li>
       <li>"Mark all as read" is saved for you alone.</li>
-      <li>Copy trader: checked every hour. A copy is skipped when the price has already moved more than 2¢ past what the trader paid, when their fill was under $100, or when 40 copies are open.</li>
+      <li>Copy trader: checked every hour. A copy is skipped when their fill was under $100 or when 40 copies are open. When the price has already moved more than 10¢ past what the trader paid, the trade is graded on six confluences (the trader’s conviction, their recent record in that kind of market, another top trader on the same side, risk at most 3× reward, liquidity, and a fill under an hour old) and copied only if it scores A+ (all six).</li>
     </ul>
   </details>
 </div>

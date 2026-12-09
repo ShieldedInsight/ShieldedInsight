@@ -11,10 +11,18 @@ Each run:
   1. settles positions whose market resolved, and sells ours at the live bid when the leader sold that outcome;
   2. reads the leader's trades since the last run (public data-api.polymarket.com/v2/trades);
   3. for each outcome the leader BOUGHT that we don't hold yet: buy $stake of the same outcome at the live ask,
-     walking the real book, but never more than CHASE above the leader's own price (copying is late; if the
-     price ran away, the copy is skipped and logged);
+     walking the real book, up to CHASE (10c) above the leader's own price. Past that, the trade is graded on six
+     confluences and taken anyway only if it is A+ (all six); otherwise it is skipped, with its grade logged:
+       conviction  the leader holds >= $5,000 of this outcome (or this fill alone is >= $5,000)
+       record      the leader won >= 65% of its last-30-day closed positions in this kind of market (slug prefix, n >= 20)
+       crowd       another of this month's top-10 traders holds the same outcome (>= $500)
+       payoff      at our price, risk <= 3x reward (0.03 <= ask <= 0.75), the main account's rule
+       liquidity   spread <= 3c and the stake fills within 1c of the best ask
+       fresh       the leader's fill is under 60 minutes old
+     Grades: A+ = 6/6, A = 5, B = 4, C = 3 or fewer.
   4. marks open positions at the live bid.
-Limits: $stake per copy (default $20, never over $100), <= 40 open copies, leader fill >= $100, price 0.03-0.97.
+Limits: $stake per copy (default $20, never over $100), <= 40 open copies, leader fill >= $100, price 0.03-0.97
+(an A+ override still never pays above 0.97).
 """
 
 from __future__ import annotations
@@ -30,14 +38,21 @@ from paper import book, fee, market_info, now, walk
 
 ROOT = Path(__file__).resolve().parents[2]
 BOOK = ROOT / "trader" / "predict" / "copy_account.json"
-RULES = {"start_cash": 1000.0, "stake": 20.0, "max_stake": 100.0, "max_open": 40, "chase": 0.02,
+RULES = {"start_cash": 1000.0, "stake": 20.0, "max_stake": 100.0, "max_open": 40,
+         "chase": 0.10,              # was 0.02 until Dec 9, 2026 (user)
+         "aplus_override": True,     # past the chase limit, an A+ grade (6/6 confluences) still takes the trade (user, Dec 9)
          "min_leader_usd": 100.0, "min_price": 0.03, "max_price": 0.97}
 
 
 def load() -> dict:
     if not BOOK.exists():
         raise SystemExit("No copy book yet: run `copytrade.py start --user 0x... --name ...` first.")
-    return json.loads(BOOK.read_text())
+    b = json.loads(BOOK.read_text())
+    for k in ("chase", "aplus_override"):  # rule changes made in code reach the saved book (stake stays as started)
+        if b["rules"].get(k) != RULES[k]:
+            log(b, "rules", f"rule {k}: {b['rules'].get(k)} -> {RULES[k]}")
+            b["rules"][k] = RULES[k]
+    return b
 
 
 def save(b: dict) -> None:
@@ -95,10 +110,70 @@ def settle_and_mirror_exits(b: dict, leader_sells: set[str]) -> None:
             sell_at_bid(b, pos, "leader sold; sold at bid")
 
 
+class Context:
+    """Leader/whale data fetched lazily, at most once per run, only when a trade is past the chase limit."""
+
+    def __init__(self, leader: str):
+        self.leader = leader
+        self._open = self._record = self._crowd = None
+
+    def leader_open(self) -> dict[str, float]:
+        if self._open is None:
+            self._open = {p["token_id"]: float(p.get("current_value") or 0) for p in whales.open_positions(self.leader)}
+        return self._open
+
+    def record(self) -> dict[str, list[int]]:
+        if self._record is None:
+            self._record = {}
+            for r in whales.closed_since(self.leader, int(time.time()) - 30 * 86400, max_rows=10000):
+                k = kind_of(r.get("slug") or r.get("event_slug") or "")
+                w = self._record.setdefault(k, [0, 0])
+                w[0] += float(r.get("realized_pnl") or 0) > 0
+                w[1] += 1
+        return self._record
+
+    def crowd(self) -> dict[str, float]:
+        """token_id -> largest holding among this month's top-10 traders other than the leader."""
+        if self._crowd is None:
+            self._crowd = {}
+            for r in whales.leaders("MONTH", 10):
+                if r["user_id"].lower() == self.leader:
+                    continue
+                for p in whales.open_positions(r["user_id"], max_rows=1000):
+                    v = float(p.get("current_value") or 0)
+                    self._crowd[p["token_id"]] = max(v, self._crowd.get(p["token_id"], 0))
+        return self._crowd
+
+
+def kind_of(slug: str) -> str:
+    """Market family from its slug: 'nba-bos-atl-...' -> 'nba', 'will-bitcoin-...' -> 'will'."""
+    return (slug.split("-") or [""])[0].lower()
+
+
+def grade(t: dict, levels_asks: list, levels_bids: list, stake: float, ctx: Context) -> tuple[str, dict]:
+    ask = levels_asks[0][0] if levels_asks else 1.0
+    bid = levels_bids[0][0] if levels_bids else 0.0
+    notional = float(t["size"]) * float(t["price"])
+    held = ctx.leader_open().get(t["token_id"], 0.0)
+    w, n = ctx.record().get(kind_of(t.get("slug") or t.get("event_slug") or ""), [0, 0])
+    crowd = ctx.crowd().get(t["token_id"], 0.0)
+    got, cost = walk(levels_asks, usd=stake, limit=ask + 0.01)
+    age_min = (time.time() - t["timestamp"]) / 60
+    c = {"conviction": (held >= 5000 or notional >= 5000, f"leader holds ${held:,.0f}, fill ${notional:,.0f}"),
+         "record": (n >= 20 and w / n >= 0.65, f"{w}/{n} won in '{kind_of(t.get('slug') or '')}' markets" if n else "no recent record here"),
+         "crowd": (crowd >= 500, f"another top-10 trader holds ${crowd:,.0f}" if crowd else "no other top-10 trader holds it"),
+         "payoff": (0.03 <= ask <= 0.75, f"ask {ask:.3f}: risk {ask / (1 - ask):.1f}x reward" if levels_asks and ask < 1 else "no sellers"),
+         "liquidity": (ask - bid <= 0.03 and cost >= stake * 0.99, f"spread {ask - bid:.3f}, ${cost:.0f} fillable within 1c"),
+         "fresh": (age_min < 60, f"leader filled {age_min:.0f} min ago")}
+    k = sum(ok for ok, _ in c.values())
+    return {6: "A+", 5: "A", 4: "B"}.get(k, "C"), c
+
+
 def copy_new(b: dict, fills: list[dict]) -> int:
     r = b["rules"]
     held = {p["token"] for p in b["positions"]}
     done, n = set(), 0
+    ctx = Context(b["leader"]["user"])
     for t in sorted(fills, key=lambda x: x["timestamp"]):
         if t["side"] != "BUY" or t["token_id"] in held or t["token_id"] in done:
             continue
@@ -127,10 +202,20 @@ def copy_new(b: dict, fills: list[dict]) -> int:
             log(b, "skip", f"skipped: {'market closed' if info['closed'] else 'token mismatch'} - {title[:70]}")
             continue
         limit = round(min(lead_px + r["chase"], r["max_price"]), 4)
-        shares, cost = walk(book(info, side)["asks"], usd=r["stake"], limit=limit)
+        bk = book(info, side)
+        shares, cost = walk(bk["asks"], usd=r["stake"], limit=limit)
+        tag, why_grade = None, None
         if shares <= 0 or cost < r["stake"] * 0.5:
-            log(b, "skip", f"skipped {t.get('outcome')}: leader paid {lead_px:.3f}, ask now above {limit:.3f} - {title[:70]}")
-            continue
+            g, conf = grade(t, bk["asks"], bk["bids"], r["stake"], ctx)
+            detail = "; ".join(f"{'+' if ok else '-'}{name}: {txt}" for name, (ok, txt) in conf.items())
+            if g == "A+" and r.get("aplus_override", False):
+                limit = r["max_price"]
+                shares, cost = walk(bk["asks"], usd=r["stake"], limit=limit)
+                tag, why_grade = "A+", detail
+            if not tag or shares <= 0 or cost < r["stake"] * 0.5:
+                log(b, "skip", f"skipped {t.get('outcome')}: leader paid {lead_px:.3f}, ask now above {limit:.3f}; grade {g} ({detail}) - {title[:70]}",
+                    grade=g)
+                continue
         avg = cost / shares
         f = fee(info, shares, avg)
         cid = f"C{b['next_c']:04d}"
@@ -139,11 +224,13 @@ def copy_new(b: dict, fills: list[dict]) -> int:
         pos = {"id": cid, "venue": "polymarket", "market": info["market"], "token": t["token_id"], "side": side,
                "outcome": t.get("outcome") or side.upper(), "title": title, "event": t.get("event_slug"),
                "shares": round(shares, 4), "entry_price": round(avg, 4), "cost": round(cost + f, 2), "opened": now(),
-               "leader_price": lead_px, "leader_at": datetime.fromtimestamp(t["timestamp"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+               "leader_price": lead_px, "leader_at": datetime.fromtimestamp(t["timestamp"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "grade": tag, "confluences": why_grade}
         b["positions"].append(pos)
         held.add(t["token_id"])
         n += 1
-        log(b, "copied", f"{cid} bought {pos['outcome']} {shares:,.1f} @ {avg:.3f} (leader {lead_px:.3f}) for ${cost + f:.2f} - {title[:70]}",
+        over = f", A+ override past the {r['chase'] * 100:.0f}c limit" if tag else ""
+        log(b, "copied", f"{cid} bought {pos['outcome']} {shares:,.1f} @ {avg:.3f} (leader {lead_px:.3f}{over}) for ${cost + f:.2f} - {title[:70]}",
             ref=cid, cost=pos["cost"])
     return n
 
