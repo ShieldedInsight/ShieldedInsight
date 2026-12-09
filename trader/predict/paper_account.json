@@ -11,7 +11,7 @@
       "price_sum"
     ]
   },
-  "cash": 654.8491000000001,
+  "cash": 704.8491000000001,
   "next_p": 11,
   "next_t": 11,
   "proposals": [
@@ -493,22 +493,6 @@
       "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps."
     },
     {
-      "id": "T0006",
-      "proposal": "P0006",
-      "basket": "P0006",
-      "opened": "2026-12-02T12:56:38Z",
-      "venue": "kalshi",
-      "market": "KXFEDDECISION-26DEC-H26",
-      "title": "Will the Federal Reserve Hike rates by >25bps at their December 2026 meeting? Hike >25bps",
-      "event": "fed-decision-in-december-20260729232808632",
-      "side": "no",
-      "shares": 50.0,
-      "entry_price": 0.95,
-      "cost": 47.67,
-      "fees": 0.17,
-      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps."
-    },
-    {
       "id": "T0007",
       "proposal": "P0009",
       "basket": "P0009",
@@ -573,7 +557,29 @@
       "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover.."
     }
   ],
-  "closed": [],
+  "closed": [
+    {
+      "id": "T0006",
+      "proposal": "P0006",
+      "basket": "P0006",
+      "opened": "2026-12-02T12:56:38Z",
+      "venue": "kalshi",
+      "market": "KXFEDDECISION-26DEC-H26",
+      "title": "Will the Federal Reserve Hike rates by >25bps at their December 2026 meeting? Hike >25bps",
+      "event": "fed-decision-in-december-20260729232808632",
+      "side": "no",
+      "shares": 50.0,
+      "entry_price": 0.95,
+      "cost": 47.67,
+      "fees": 0.17,
+      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps.",
+      "closed": "2026-12-09T20:50:29Z",
+      "exit_price": 1.0,
+      "exit_fee": 0.0,
+      "pnl": 2.33,
+      "exit_reason": "resolved NO"
+    }
+  ],
   "rules_changed": {
     "at": "2026-12-02",
     "note": "New trades must risk at most 3x their profit and name a measurable edge (cross_venue or price_sum). T0001-T0004 opened before this and are kept."
