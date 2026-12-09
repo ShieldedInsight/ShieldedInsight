@@ -11,7 +11,7 @@
       "price_sum"
     ]
   },
-  "cash": 704.8491000000001,
+  "cash": 730.9179000000001,
   "next_p": 11,
   "next_t": 11,
   "proposals": [
@@ -432,21 +432,6 @@
       "reason": "Longshot fade: YES (Trump is TIME Person of the Year 2026) at ~6.1c on 107k 24h volume. No inside information claimed; the bet is the longshot bias. TIME usually announces in early-to-mid December. Risk: a surprise pick loses the full stake."
     },
     {
-      "id": "T0002",
-      "proposal": "P0003",
-      "opened": "2026-12-02T12:41:02Z",
-      "venue": "polymarket",
-      "market": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
-      "title": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
-      "event": "fed-decision-in-december-20260729232808632",
-      "side": "no",
-      "shares": 26.0688,
-      "entry_price": 0.959,
-      "cost": 25.01,
-      "fees": 0.0107,
-      "reason": "Re-quote of missed P0001. YES (Fed hikes 50+ bps on Dec 9) has fallen to ~4.2c on $1.5M 24h volume; buying NO fades the longshot. Edge is smaller than when first proposed because the market moved our way. Resolves Dec 9. Risk: a surprise 50bp hike loses the full stake."
-    },
-    {
       "id": "T0003",
       "proposal": "P0004",
       "opened": "2026-12-02T12:41:03Z",
@@ -475,22 +460,6 @@
       "cost": 25.01,
       "fees": 0.0132,
       "reason": "Longshot fade: YES (Marco Rubio out as Secretary of State by Dec 31) at ~5c on $47k 24h volume, 1c spread. A cabinet exit in any given month is rare; no inside information claimed. Risk: a sudden resignation or firing loses the full stake."
-    },
-    {
-      "id": "T0005",
-      "proposal": "P0006",
-      "basket": "P0006",
-      "opened": "2026-12-02T12:56:38Z",
-      "venue": "polymarket",
-      "market": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
-      "title": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
-      "event": "fed-decision-in-december-20260729232808632",
-      "side": "yes",
-      "shares": 50.0,
-      "entry_price": 0.0418,
-      "cost": 2.11,
-      "fees": 0.0209,
-      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps."
     },
     {
       "id": "T0007",
@@ -577,6 +546,47 @@
       "exit_price": 1.0,
       "exit_fee": 0.0,
       "pnl": 2.33,
+      "exit_reason": "resolved NO"
+    },
+    {
+      "id": "T0002",
+      "proposal": "P0003",
+      "opened": "2026-12-02T12:41:02Z",
+      "venue": "polymarket",
+      "market": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+      "title": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+      "event": "fed-decision-in-december-20260729232808632",
+      "side": "no",
+      "shares": 26.0688,
+      "entry_price": 0.959,
+      "cost": 25.01,
+      "fees": 0.0107,
+      "reason": "Re-quote of missed P0001. YES (Fed hikes 50+ bps on Dec 9) has fallen to ~4.2c on $1.5M 24h volume; buying NO fades the longshot. Edge is smaller than when first proposed because the market moved our way. Resolves Dec 9. Risk: a surprise 50bp hike loses the full stake.",
+      "closed": "2026-12-09T22:50:37Z",
+      "exit_price": 1.0,
+      "exit_fee": 0.0,
+      "pnl": 1.06,
+      "exit_reason": "resolved NO"
+    },
+    {
+      "id": "T0005",
+      "proposal": "P0006",
+      "basket": "P0006",
+      "opened": "2026-12-02T12:56:38Z",
+      "venue": "polymarket",
+      "market": "0xa5f8a44504de30fa36fff2406b2b27b3d15476ed50448e4fc3ead4861d8a5e3e",
+      "title": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+      "event": "fed-decision-in-december-20260729232808632",
+      "side": "yes",
+      "shares": 50.0,
+      "entry_price": 0.0418,
+      "cost": 2.11,
+      "fees": 0.0209,
+      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: both settle on the FOMC upper-bound change announced Dec 9, 2026; Kalshi C26/H26 mean more than 25 bps, matching Polymarket 50+ bps.",
+      "closed": "2026-12-09T22:50:38Z",
+      "exit_price": 0.0,
+      "exit_fee": 0.0,
+      "pnl": -2.11,
       "exit_reason": "resolved NO"
     }
   ],
