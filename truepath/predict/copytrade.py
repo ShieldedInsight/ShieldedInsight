@@ -11,15 +11,15 @@ Each run:
   1. settles positions whose market resolved, and sells ours at the live bid when the leader sold that outcome;
   2. reads the leader's trades since the last run (public data-api.polymarket.com/v2/trades);
   3. for each outcome the leader BOUGHT that we don't hold yet: buy $stake of the same outcome at the live ask,
-     walking the real book, up to CHASE (10c) above the leader's own price. Past that, the trade is graded on six
-     confluences and taken anyway only if it is A+ (all six); otherwise it is skipped, with its grade logged:
+     walking the real book, up to CHASE (10c) above the leader's own price. Past that, the trade is taken anyway
+     only if it grades A+: at least 2 of these 3 (user, Dec 9, 2026):
        conviction  the leader holds >= $5,000 of this outcome (or this fill alone is >= $5,000)
-       record      the leader won >= 65% of its last-30-day closed positions in this kind of market (slug prefix, n >= 20)
-       crowd       another of this month's top-10 traders holds the same outcome (>= $500)
-       payoff      at our price, risk <= 3x reward (0.03 <= ask <= 0.75), the main account's rule
-       liquidity   spread <= 3c and the stake fills within 1c of the best ask
-       fresh       the leader's fill is under 60 minutes old
-     Grades: A+ = 6/6, A = 5, B = 4, C = 3 or fewer.
+       payoff      at our price, risk <= 2x reward (0.03 <= ask <= 0.667)
+       news        X (x.com) posts back the move: >= 5 recent posts on the market's subject since 2 hours before the
+                   leader's fill, and for a named outcome (a team, a player, Over/Under) >= 3 of them name it.
+                   Needs an X API key saved for api.x.com; without one this check fails, so A+ then needs the other two.
+     Grades: A+ = 2 or 3 of 3, B = 1, C = 0. Record, crowd, liquidity and freshness are still measured and logged
+     as context, but no longer decide the grade.
   4. marks open positions at the live bid.
 Limits: $stake per copy (default $20, never over $100), <= 40 open copies, leader fill >= $100, price 0.03-0.97
 (an A+ override still never pays above 0.97).
@@ -40,7 +40,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOK = ROOT / "trader" / "predict" / "copy_account.json"
 RULES = {"start_cash": 1000.0, "stake": 20.0, "max_stake": 100.0, "max_open": 40,
          "chase": 0.10,              # was 0.02 until Dec 9, 2026 (user)
-         "aplus_override": True,     # past the chase limit, an A+ grade (6/6 confluences) still takes the trade (user, Dec 9)
+         "aplus_override": True,     # past the chase limit, an A+ grade still takes the trade (user, Dec 9)
+         "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news",  # redefined by the user, Dec 9, 2026
          "min_leader_usd": 100.0, "min_price": 0.03, "max_price": 0.97}
 
 
@@ -48,7 +49,7 @@ def load() -> dict:
     if not BOOK.exists():
         raise SystemExit("No copy book yet: run `copytrade.py start --user 0x... --name ...` first.")
     b = json.loads(BOOK.read_text())
-    for k in ("chase", "aplus_override"):  # rule changes made in code reach the saved book (stake stays as started)
+    for k in ("chase", "aplus_override", "aplus_rule"):  # rule changes made in code reach the saved book (stake stays as started)
         if b["rules"].get(k) != RULES[k]:
             log(b, "rules", f"rule {k}: {b['rules'].get(k)} -> {RULES[k]}")
             b["rules"][k] = RULES[k]
@@ -150,23 +151,62 @@ def kind_of(slug: str) -> str:
     return (slug.split("-") or [""])[0].lower()
 
 
+X_SEARCH = "https://api.x.com/2/tweets/search/recent"
+STOP = {"will", "the", "a", "an", "of", "in", "on", "by", "be", "to", "vs", "vs.", "and", "or", "for", "at", "win", "after",
+        "before", "end", "next", "than", "more", "less", "o/u", "spread", "yes", "no", "who", "what", "is", "does", "do"}
+
+
+def x_terms(title: str) -> list[str]:
+    words = [w.strip("?:,.()'\"") for w in title.replace("/", " ").split()]
+    keep = [w for w in words if w and w.lower() not in STOP and not w.replace(".", "").isdigit() and len(w) > 2
+            and not w.startswith("$")
+            and not (len(w) == 10 and w[4] == "-")]
+    return keep[:4]
+
+
+def x_news(t: dict) -> tuple[bool, str]:
+    """Recent X posts on the market's subject since 2h before the leader's fill (X API v2 recent search)."""
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    terms = x_terms(t.get("title", ""))
+    if not terms:
+        return False, "X news: no search terms in the title"
+    start = datetime.fromtimestamp(max(t["timestamp"] - 7200, time.time() - 6 * 86400), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    q = " ".join(terms) + " -is:retweet lang:en"
+    url = f"{X_SEARCH}?{urllib.parse.urlencode({'query': q, 'start_time': start, 'max_results': 50, 'tweet.fields': 'created_at'})}"
+    # The environment's network proxy puts the saved X key in this header; the value here is a placeholder.
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer placeholder", "User-Agent": "truepath-copytrade"})
+    try:
+        posts = json.load(urllib.request.urlopen(req, timeout=20)).get("data") or []
+    except urllib.error.HTTPError as e:
+        return False, f"X news unavailable (HTTP {e.code}{': no X API key saved' if e.code in (401, 403) else ''})"
+    except Exception as e:
+        return False, f"X news unavailable ({type(e).__name__})"
+    out = (t.get("outcome") or "").strip()
+    named = out.lower() not in ("yes", "no", "")
+    hits = sum(out.lower() in p.get("text", "").lower() for p in posts) if named else len(posts)
+    ok = len(posts) >= 5 and (hits >= 3 if named else True)
+    return ok, f"{len(posts)} X posts on '{' '.join(terms)}'" + (f", {hits} name {out}" if named else "")
+
+
 def grade(t: dict, levels_asks: list, levels_bids: list, stake: float, ctx: Context) -> tuple[str, dict]:
+    """A+ = at least 2 of 3 core checks (conviction, payoff <= 2R, X news). The rest is context for the log."""
     ask = levels_asks[0][0] if levels_asks else 1.0
     bid = levels_bids[0][0] if levels_bids else 0.0
     notional = float(t["size"]) * float(t["price"])
     held = ctx.leader_open().get(t["token_id"], 0.0)
     w, n = ctx.record().get(kind_of(t.get("slug") or t.get("event_slug") or ""), [0, 0])
-    crowd = ctx.crowd().get(t["token_id"], 0.0)
     got, cost = walk(levels_asks, usd=stake, limit=ask + 0.01)
     age_min = (time.time() - t["timestamp"]) / 60
-    c = {"conviction": (held >= 5000 or notional >= 5000, f"leader holds ${held:,.0f}, fill ${notional:,.0f}"),
-         "record": (n >= 20 and w / n >= 0.65, f"{w}/{n} won in '{kind_of(t.get('slug') or '')}' markets" if n else "no recent record here"),
-         "crowd": (crowd >= 500, f"another top-10 trader holds ${crowd:,.0f}" if crowd else "no other top-10 trader holds it"),
-         "payoff": (0.03 <= ask <= 0.75, f"ask {ask:.3f}: risk {ask / (1 - ask):.1f}x reward" if levels_asks and ask < 1 else "no sellers"),
-         "liquidity": (ask - bid <= 0.03 and cost >= stake * 0.99, f"spread {ask - bid:.3f}, ${cost:.0f} fillable within 1c"),
-         "fresh": (age_min < 60, f"leader filled {age_min:.0f} min ago")}
-    k = sum(ok for ok, _ in c.values())
-    return {6: "A+", 5: "A", 4: "B"}.get(k, "C"), c
+    core = {"conviction": (held >= 5000 or notional >= 5000, f"leader holds ${held:,.0f}, fill ${notional:,.0f}"),
+            "payoff": (0.03 <= ask <= 2 / 3, f"ask {ask:.3f}: risk {ask / (1 - ask):.2f}R" if levels_asks and ask < 1 else "no sellers"),
+            "news": x_news(t)}
+    context = {"record": (n >= 20 and w / n >= 0.65, f"{w}/{n} won in '{kind_of(t.get('slug') or '')}' markets" if n else "no recent record here"),
+               "liquidity": (ask - bid <= 0.03 and cost >= stake * 0.99, f"spread {ask - bid:.3f}, ${cost:.0f} fillable within 1c"),
+               "fresh": (age_min < 60, f"leader filled {age_min:.0f} min ago")}
+    k = sum(ok for ok, _ in core.values())
+    return ("A+" if k >= 2 else "B" if k == 1 else "C"), {**core, **{f"ctx {k2}": v for k2, v in context.items()}}
 
 
 def copy_new(b: dict, fills: list[dict]) -> int:
@@ -241,7 +281,7 @@ def marks(b: dict) -> dict:
         try:
             bids = book(market_info("polymarket", pos["market"]), pos["side"])["bids"]
             m[pos["id"]] = bids[0][0] if bids else 0.0
-        except Exception:
+        except (Exception, SystemExit):  # a market the lookup can't find keeps its entry price as the mark
             m[pos["id"]] = pos["entry_price"]
     return m
 

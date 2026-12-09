@@ -14,12 +14,87 @@
   "min_leader_usd": 100.0,
   "min_price": 0.03,
   "max_price": 0.97,
-  "aplus_override": true
+  "aplus_override": true,
+  "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 979.3871,
- "next_c": 2,
- "last_seen_ts": 1796793906,
+ "cash": 897.4475,
+ "next_c": 6,
+ "last_seen_ts": 1796809384,
  "positions": [
+  {
+   "id": "C0002",
+   "venue": "polymarket",
+   "market": "0x7901fc349c7b816b81ab61a4b2b62ebe9320e3a95bb10cf598920489cd3acb73",
+   "token": "107709695727224321874035915782211204702295865256136829783753858862141871155492",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will FC Andorra vs. RCD Mallorca end in a draw?",
+   "event": "es2-and-rm-2026-11-08",
+   "shares": 28.169,
+   "entry_price": 0.71,
+   "cost": 20.41,
+   "opened": "2026-12-09T09:51:59Z",
+   "leader_price": 0.68,
+   "leader_at": "2026-12-09T07:50:45Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0003",
+   "venue": "polymarket",
+   "market": "0x10718138210e6c29cccfd297a5ed5aba6945b141eeb014d9c76d4752b8e1b952",
+   "token": "18173255676405123678273453603747838975996011273600655210259426855423504749172",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will RCD Mallorca win on 2026-11-08?",
+   "event": "es2-and-rm-2026-11-08",
+   "shares": 31.746,
+   "entry_price": 0.63,
+   "cost": 20.59,
+   "opened": "2026-12-09T09:51:59Z",
+   "leader_price": 0.63,
+   "leader_at": "2026-12-09T08:22:13Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0004",
+   "venue": "polymarket",
+   "market": "0xb8f3fbeb3ecc2e5291ddb9be6789fc5c440b3d9c4f0652ef5f96aba8c9cb913a",
+   "token": "24842028683337372625824947871278284871242981249900167161618033730770038809624",
+   "side": "no",
+   "outcome": "Under",
+   "title": "CD Castell\u00f3n vs. SD Eibar: O/U 3.5",
+   "event": "es2-cas-eib-2026-11-06-more-markets",
+   "shares": 30.303,
+   "entry_price": 0.66,
+   "cost": 20.52,
+   "opened": "2026-12-09T09:51:59Z",
+   "leader_price": 0.65,
+   "leader_at": "2026-12-09T08:56:27Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0005",
+   "venue": "polymarket",
+   "market": "0x0141b77692d894e8789599e42db3e7c1fe000000000000000000000000000000",
+   "token": "568424124113721882524402533978412698842267769700450608945745109251958767616",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Lincoln City FC vs. Stoke City FC: O/U 1.5",
+   "event": "elc-lin-sto-2026-12-09-more-markets",
+   "shares": 28.5714,
+   "entry_price": 0.7,
+   "cost": 20.43,
+   "opened": "2026-12-09T09:52:00Z",
+   "leader_price": 0.69,
+   "leader_at": "2026-12-09T08:58:18Z",
+   "grade": null,
+   "confluences": null
+  }
+ ],
+ "closed": [
   {
    "id": "C0001",
    "venue": "polymarket",
@@ -34,10 +109,14 @@
    "cost": 20.61,
    "opened": "2026-12-09T05:04:24Z",
    "leader_price": 0.65,
-   "leader_at": "2026-12-09T03:28:37Z"
+   "leader_at": "2026-12-09T03:28:37Z",
+   "closed": "2026-12-09T09:52:17Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.61,
+   "exit_reason": "resolved Over lost"
   }
  ],
- "closed": [],
  "log": [
   {
    "at": "2026-12-09T05:04:23Z",
@@ -90,20 +169,66 @@
    "at": "2026-12-09T05:45:15Z",
    "kind": "rules",
    "text": "rule aplus_override: None -> True"
+  },
+  {
+   "at": "2026-12-09T09:51:58Z",
+   "kind": "rules",
+   "text": "rule aplus_rule: None -> 2 of 3: conviction, payoff <= 2R, X news"
+  },
+  {
+   "at": "2026-12-09T09:51:59Z",
+   "kind": "copied",
+   "text": "C0002 bought No 28.2 @ 0.710 (leader 0.680) for $20.41 - Will FC Andorra vs. RCD Mallorca end in a draw?",
+   "ref": "C0002",
+   "cost": 20.41
+  },
+  {
+   "at": "2026-12-09T09:51:59Z",
+   "kind": "copied",
+   "text": "C0003 bought No 31.7 @ 0.630 (leader 0.630) for $20.59 - Will RCD Mallorca win on 2026-11-08?",
+   "ref": "C0003",
+   "cost": 20.59
+  },
+  {
+   "at": "2026-12-09T09:51:59Z",
+   "kind": "copied",
+   "text": "C0004 bought Under 30.3 @ 0.660 (leader 0.650) for $20.52 - CD Castell\u00f3n vs. SD Eibar: O/U 3.5",
+   "ref": "C0004",
+   "cost": 20.52
+  },
+  {
+   "at": "2026-12-09T09:52:00Z",
+   "kind": "copied",
+   "text": "C0005 bought Over 28.6 @ 0.700 (leader 0.690) for $20.43 - Lincoln City FC vs. Stoke City FC: O/U 1.5",
+   "ref": "C0005",
+   "cost": 20.43
+  },
+  {
+   "at": "2026-12-09T09:52:04Z",
+   "kind": "skip",
+   "text": "skipped Pablo Aunion Duran: leader paid 0.380, ask now above 0.480; grade B (-conviction: leader holds $261, fill $187; +payoff: ask 0.540: risk 1.17R; -news: X news unavailable (URLError); +ctx record: 17/24 won in 'itf' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 9 min ago) - M15 Sharm ElSheikh: Pablo Aunion Duran vs Benoit Torcq",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-09T09:52:17Z",
+   "kind": "closed",
+   "text": "C0001 resolved Over lost: P&L $-20.61 - Spurs vs. Grizzlies: O/U 202.5",
+   "ref": "C0001",
+   "pnl": -20.61
   }
  ],
  "last_summary": {
-  "updated": "2026-12-09T05:45:16Z",
+  "updated": "2026-12-09T09:52:19Z",
   "leader": "0x2c33\u20260563",
-  "cash": 979.39,
-  "equity": 979.39,
-  "total_pnl": -20.61,
-  "realized_pnl": 0,
-  "realized_today": 0,
-  "open_positions": 1,
-  "copied": 1,
-  "closed": 0,
-  "win_rate": null,
-  "skipped_today": 6
+  "cash": 897.45,
+  "equity": 976.26,
+  "total_pnl": -23.74,
+  "realized_pnl": -20.61,
+  "realized_today": -20.61,
+  "open_positions": 4,
+  "copied": 5,
+  "closed": 1,
+  "win_rate": 0.0,
+  "skipped_today": 7
  }
 }

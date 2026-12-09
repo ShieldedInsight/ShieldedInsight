@@ -67,6 +67,8 @@ def pm_market(key: str) -> dict:
     """Polymarket market by conditionId or slug."""
     q = {"condition_ids": key} if key.startswith("0x") else {"slug": key}
     found = get(f"{GAMMA}/markets", q)
+    if not found:  # Gamma leaves closed markets out unless asked, so a resolved market would never settle without this
+        found = get(f"{GAMMA}/markets", {**q, "closed": "true"})
     if not found:
         raise SystemExit(f"Polymarket market not found: {key}")
     return found[0]
