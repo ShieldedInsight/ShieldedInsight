@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 897.4475,
- "next_c": 6,
- "last_seen_ts": 1796815179,
+ "cash": 877.1317,
+ "next_c": 7,
+ "last_seen_ts": 1796823840,
  "positions": [
   {
    "id": "C0002",
@@ -90,6 +90,24 @@
    "opened": "2026-12-09T09:52:00Z",
    "leader_price": 0.69,
    "leader_at": "2026-12-09T08:58:18Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0006",
+   "venue": "polymarket",
+   "market": "0x01229aca58c38c1ac710abaa41f83ff6f6000000000000000000000000000000",
+   "token": "513453972980289120246004878204832242465395397554312350176642023295008374784",
+   "side": "yes",
+   "outcome": "Daniel de Jonge",
+   "title": "Copenhagen: Daniel de Jonge vs Carl Overbeck",
+   "event": "atp-jonge-overbec-2026-12-09",
+   "shares": 26.3158,
+   "entry_price": 0.76,
+   "cost": 20.32,
+   "opened": "2026-12-09T13:51:43Z",
+   "leader_price": 0.74,
+   "leader_at": "2026-12-09T13:44:00Z",
    "grade": null,
    "confluences": null
   }
@@ -220,20 +238,37 @@
    "at": "2026-12-09T11:51:34Z",
    "kind": "skip",
    "text": "skipped Dominik Recek @ 0.260 (leader fill only $93) - Trnava 2: Nikolai Barsukov vs Dominik Recek"
+  },
+  {
+   "at": "2026-12-09T13:51:43Z",
+   "kind": "skip",
+   "text": "skipped Jacopo Berrettini @ 0.460 (leader fill only $97) - Monastir 3: Jacopo Berrettini vs Pavel Lagutin"
+  },
+  {
+   "at": "2026-12-09T13:51:43Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.990 (leader price 0.990 outside 0.03-0.97) - Will Bhayangkara Presisi Lampung FC win on 2026-12-09?"
+  },
+  {
+   "at": "2026-12-09T13:51:43Z",
+   "kind": "copied",
+   "text": "C0006 bought Daniel de Jonge 26.3 @ 0.760 (leader 0.740) for $20.32 - Copenhagen: Daniel de Jonge vs Carl Overbeck",
+   "ref": "C0006",
+   "cost": 20.32
   }
  ],
  "last_summary": {
-  "updated": "2026-12-09T11:51:36Z",
+  "updated": "2026-12-09T13:51:45Z",
   "leader": "0x2c33\u20260563",
-  "cash": 897.45,
-  "equity": 975.97,
-  "total_pnl": -24.03,
+  "cash": 877.13,
+  "equity": 975.7,
+  "total_pnl": -24.3,
   "realized_pnl": -20.61,
   "realized_today": -20.61,
-  "open_positions": 4,
-  "copied": 5,
+  "open_positions": 5,
+  "copied": 6,
   "closed": 1,
   "win_rate": 0.0,
-  "skipped_today": 8
+  "skipped_today": 10
  }
 }
