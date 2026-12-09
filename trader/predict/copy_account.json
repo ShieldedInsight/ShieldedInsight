@@ -19,7 +19,7 @@
  },
  "cash": 897.4475,
  "next_c": 6,
- "last_seen_ts": 1796809384,
+ "last_seen_ts": 1796815179,
  "positions": [
   {
    "id": "C0002",
@@ -215,20 +215,25 @@
    "text": "C0001 resolved Over lost: P&L $-20.61 - Spurs vs. Grizzlies: O/U 202.5",
    "ref": "C0001",
    "pnl": -20.61
+  },
+  {
+   "at": "2026-12-09T11:51:34Z",
+   "kind": "skip",
+   "text": "skipped Dominik Recek @ 0.260 (leader fill only $93) - Trnava 2: Nikolai Barsukov vs Dominik Recek"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-09T09:52:19Z",
+  "updated": "2026-12-09T11:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 897.45,
-  "equity": 976.26,
-  "total_pnl": -23.74,
+  "equity": 975.97,
+  "total_pnl": -24.03,
   "realized_pnl": -20.61,
   "realized_today": -20.61,
   "open_positions": 4,
   "copied": 5,
   "closed": 1,
   "win_rate": 0.0,
-  "skipped_today": 7
+  "skipped_today": 8
  }
 }
