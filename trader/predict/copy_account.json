@@ -19,7 +19,7 @@
  },
  "cash": 866.2146,
  "next_c": 17,
- "last_seen_ts": 1796857445,
+ "last_seen_ts": 1796857898,
  "positions": [
   {
    "id": "C0002",
@@ -749,20 +749,25 @@
    "text": "C0016 bought Valentina Garcia Rojas 88.0 @ 0.227 (leader 0.430) for $21.00 - W15 Lima: Ava Rodriguez vs Valentina Garcia Rojas",
    "ref": "C0016",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-09T23:51:36Z",
+   "kind": "skip",
+   "text": "skipped Reece Falck @ 0.300 (leader fill only $34) - M15 Hamilton: Jack Loutit vs Reece Falck"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-09T23:11:33Z",
+  "updated": "2026-12-09T23:51:38Z",
   "leader": "0x2c33\u20260563",
   "cash": 866.21,
-  "equity": 993.78,
-  "total_pnl": -6.22,
+  "equity": 987.69,
+  "total_pnl": -12.31,
   "realized_pnl": -10.26,
   "realized_today": -10.26,
   "open_positions": 6,
   "copied": 16,
   "closed": 10,
   "win_rate": 0.5,
-  "skipped_today": 36
+  "skipped_today": 37
  }
 }
