@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 781.8557999999999,
- "next_c": 34,
- "last_seen_ts": 1796912895,
+ "cash": 739.895,
+ "next_c": 36,
+ "last_seen_ts": 1796916960,
  "positions": [
   {
    "id": "C0016",
@@ -198,6 +198,42 @@
    "opened": "2026-12-10T14:51:39Z",
    "leader_price": 0.69,
    "leader_at": "2026-12-10T14:28:15Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0034",
+   "venue": "polymarket",
+   "market": "0xa020841939ac41f2f6b5ddcf7a2f902492c3e992a5cb2507e53752ed54fd40dc",
+   "token": "110925581043790340289730400112158309361739170089360659605415882710651544326864",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Bulls vs. Magic: O/U 221.5",
+   "event": "nba-chi-orl-2026-12-10",
+   "shares": 39.2157,
+   "entry_price": 0.51,
+   "cost": 20.96,
+   "opened": "2026-12-10T15:51:34Z",
+   "leader_price": 0.46,
+   "leader_at": "2026-12-10T15:14:05Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0035",
+   "venue": "polymarket",
+   "market": "0x15e883c027ad4fbc1c48e008fbbb7d4c0ceb1a1631f9bf792511559841ed4c4c",
+   "token": "11292743874156078089623566039283714667976195295989054023177614917555927440689",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "SK Brann vs. SC Braga: O/U 3.5",
+   "event": "col-bra-scb-2026-12-10-more-markets",
+   "shares": 50.0,
+   "entry_price": 0.4,
+   "cost": 21.0,
+   "opened": "2026-12-10T15:51:34Z",
+   "leader_price": 0.39,
+   "leader_at": "2026-12-10T15:36:00Z",
    "grade": null,
    "confluences": null
   }
@@ -1420,18 +1456,32 @@
    "text": "C0033 bought Yes 28.6 @ 0.700 (leader 0.690) for $20.43 - Will Bayer 04 Leverkusen win on 2026-12-10?",
    "ref": "C0033",
    "cost": 20.43
+  },
+  {
+   "at": "2026-12-10T15:51:34Z",
+   "kind": "copied",
+   "text": "C0034 bought Over 39.2 @ 0.510 (leader 0.460) for $20.96 - Bulls vs. Magic: O/U 221.5",
+   "ref": "C0034",
+   "cost": 20.96
+  },
+  {
+   "at": "2026-12-10T15:51:34Z",
+   "kind": "copied",
+   "text": "C0035 bought Over 50.0 @ 0.400 (leader 0.390) for $21.00 - SK Brann vs. SC Braga: O/U 3.5",
+   "ref": "C0035",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T14:51:43Z",
+  "updated": "2026-12-10T15:51:39Z",
   "leader": "0x2c33\u20260563",
-  "cash": 781.86,
-  "equity": 950.62,
-  "total_pnl": -49.38,
+  "cash": 739.89,
+  "equity": 940.72,
+  "total_pnl": -59.28,
   "realized_pnl": -10.75,
   "realized_today": -0.49,
-  "open_positions": 10,
-  "copied": 33,
+  "open_positions": 12,
+  "copied": 35,
   "closed": 23,
   "win_rate": 0.522,
   "skipped_today": 16
