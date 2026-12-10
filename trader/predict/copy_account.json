@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 936.3855,
- "next_c": 18,
- "last_seen_ts": 1796882367,
+ "cash": 916.2221,
+ "next_c": 20,
+ "last_seen_ts": 1796887524,
  "positions": [
   {
    "id": "C0015",
@@ -58,20 +58,38 @@
    "confluences": null
   },
   {
-   "id": "C0017",
+   "id": "C0018",
    "venue": "polymarket",
-   "market": "0x2c5847ee7be0100b5512e8eb09a589926f130760c2318da20b1e4de59e966d10",
-   "token": "111268812645998218565810439387393018710302838681695826607605245106364031383051",
+   "market": "0x0206ec481e839720f018da688da7aacd8a000300000000000000000000000100",
+   "token": "916857536022707569332134999041488081870690717482396334877712984053068595457",
    "side": "no",
-   "outcome": "Saint Marys Gaels",
-   "title": "New Mexico State Aggies vs. Saint Mary's Gaels",
-   "event": "cbb-nmxst-stmry-2026-12-09",
-   "shares": 20.9424,
-   "entry_price": 0.955,
-   "cost": 20.05,
-   "opened": "2026-12-10T04:51:37Z",
-   "leader_price": 0.888,
-   "leader_at": "2026-12-10T04:49:40Z",
+   "outcome": "No",
+   "title": "Will Al Faisaly Saudi Club vs. Al Khaleej Saudi Club end in a draw?",
+   "event": "spl-fai-kha-2026-12-10",
+   "shares": 27.027,
+   "entry_price": 0.74,
+   "cost": 20.35,
+   "opened": "2026-12-10T07:51:46Z",
+   "leader_price": 0.72,
+   "leader_at": "2026-12-10T07:20:45Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0019",
+   "venue": "polymarket",
+   "market": "0x761a3f7b6d786c0f335bcc029ea4c9ba822689f010dff54e55ca050a3ff90150",
+   "token": "40323254542395221249939043524950907030890212663976315087560285631053889483178",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Brighton & Hove Albion FC vs. AS Monaco FC: O/U 2.5",
+   "event": "col-bha-asm-2026-12-10-more-markets",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-10T07:51:47Z",
+   "leader_price": 0.57,
+   "leader_at": "2026-12-10T07:25:24Z",
    "grade": null,
    "confluences": null
   }
@@ -396,6 +414,29 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved No lost"
+  },
+  {
+   "id": "C0017",
+   "venue": "polymarket",
+   "market": "0x2c5847ee7be0100b5512e8eb09a589926f130760c2318da20b1e4de59e966d10",
+   "token": "111268812645998218565810439387393018710302838681695826607605245106364031383051",
+   "side": "no",
+   "outcome": "Saint Marys Gaels",
+   "title": "New Mexico State Aggies vs. Saint Mary's Gaels",
+   "event": "cbb-nmxst-stmry-2026-12-09",
+   "shares": 20.9424,
+   "entry_price": 0.955,
+   "cost": 20.05,
+   "opened": "2026-12-10T04:51:37Z",
+   "leader_price": 0.888,
+   "leader_at": "2026-12-10T04:49:40Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-10T07:51:46Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 0.89,
+   "exit_reason": "resolved Saint Marys Gaels won"
   }
  ],
  "log": [
@@ -852,20 +893,41 @@
    "at": "2026-12-10T06:51:35Z",
    "kind": "skip",
    "text": "skipped Marat Sharipov @ 0.130 (leader fill only $0) - Nonthaburi 3: Filip Peliwo vs Marat Sharipov"
+  },
+  {
+   "at": "2026-12-10T07:51:46Z",
+   "kind": "closed",
+   "text": "C0017 resolved Saint Marys Gaels won: P&L $+0.89 - New Mexico State Aggies vs. Saint Mary's Gaels",
+   "ref": "C0017",
+   "pnl": 0.89
+  },
+  {
+   "at": "2026-12-10T07:51:46Z",
+   "kind": "copied",
+   "text": "C0018 bought No 27.0 @ 0.740 (leader 0.720) for $20.35 - Will Al Faisaly Saudi Club vs. Al Khaleej Saudi Club end in a draw?",
+   "ref": "C0018",
+   "cost": 20.35
+  },
+  {
+   "at": "2026-12-10T07:51:47Z",
+   "kind": "copied",
+   "text": "C0019 bought Over 35.1 @ 0.570 (leader 0.570) for $20.75 - Brighton & Hove Albion FC vs. AS Monaco FC: O/U 2.5",
+   "ref": "C0019",
+   "cost": 20.75
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T06:51:36Z",
+  "updated": "2026-12-10T07:51:48Z",
   "leader": "0x2c33\u20260563",
-  "cash": 936.39,
-  "equity": 989.54,
-  "total_pnl": -10.46,
-  "realized_pnl": -2.56,
-  "realized_today": 7.7,
-  "open_positions": 3,
-  "copied": 17,
-  "closed": 14,
-  "win_rate": 0.571,
+  "cash": 916.22,
+  "equity": 987.83,
+  "total_pnl": -12.17,
+  "realized_pnl": -1.67,
+  "realized_today": 8.59,
+  "open_positions": 4,
+  "copied": 19,
+  "closed": 15,
+  "win_rate": 0.6,
   "skipped_today": 5
  }
 }
