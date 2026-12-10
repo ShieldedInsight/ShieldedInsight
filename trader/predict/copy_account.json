@@ -19,7 +19,7 @@
  },
  "cash": 956.4326,
  "next_c": 17,
- "last_seen_ts": 1796866355,
+ "last_seen_ts": 1796869473,
  "positions": [
   {
    "id": "C0015",
@@ -807,20 +807,30 @@
    "at": "2026-12-10T01:51:45Z",
    "kind": "skip",
    "text": "skipped Michigan Wolverines @ 0.030 (leader fill only $0) - Michigan Wolverines vs. Rutgers Scarlet Knights"
+  },
+  {
+   "at": "2026-12-10T02:51:35Z",
+   "kind": "skip",
+   "text": "skipped Northeastern Huskies @ 0.030 (leader fill only $0) - Northeastern Huskies vs. Boston College Eagles"
+  },
+  {
+   "at": "2026-12-10T02:51:35Z",
+   "kind": "skip",
+   "text": "skipped Jacksonville Dolphins @ 0.017 (leader fill only $0) - Jacksonville Dolphins vs. South Florida Bulls"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T01:51:46Z",
+  "updated": "2026-12-10T02:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 956.43,
-  "equity": 991.02,
-  "total_pnl": -8.98,
+  "equity": 988.41,
+  "total_pnl": -11.59,
   "realized_pnl": -2.56,
   "realized_today": 7.7,
   "open_positions": 2,
   "copied": 16,
   "closed": 14,
   "win_rate": 0.571,
-  "skipped_today": 1
+  "skipped_today": 3
  }
 }
