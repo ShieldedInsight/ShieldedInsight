@@ -11,7 +11,7 @@
       "price_sum"
     ]
   },
-  "cash": 730.9179000000001,
+  "cash": 855.5136000000001,
   "next_p": 11,
   "next_t": 11,
   "proposals": [
@@ -417,21 +417,6 @@
   ],
   "positions": [
     {
-      "id": "T0001",
-      "proposal": "P0002",
-      "opened": "2026-12-02T12:32:06Z",
-      "venue": "polymarket",
-      "market": "0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d",
-      "title": "Will Donald Trump be TIME Person of the Year 2026?",
-      "event": "time-person-of-the-year-2026",
-      "side": "no",
-      "shares": 26.5957,
-      "entry_price": 0.94,
-      "cost": 25.02,
-      "fees": 0.016,
-      "reason": "Longshot fade: YES (Trump is TIME Person of the Year 2026) at ~6.1c on 107k 24h volume. No inside information claimed; the bet is the longshot bias. TIME usually announces in early-to-mid December. Risk: a surprise pick loses the full stake."
-    },
-    {
       "id": "T0003",
       "proposal": "P0004",
       "opened": "2026-12-02T12:41:03Z",
@@ -492,38 +477,6 @@
       "cost": 97.16,
       "fees": 0.14,
       "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: Checked Dec 2, 2026: both settle on the change in the upper bound of the fed funds target at the January 2027 FOMC meeting; Polymarket rounds an odd move up to the next 25 bps, so its 50+ bps matches Kalshi >25bps.."
-    },
-    {
-      "id": "T0009",
-      "proposal": "P0010",
-      "basket": "P0010",
-      "opened": "2026-12-02T21:21:26Z",
-      "venue": "polymarket",
-      "market": "0x2ec3186c25af8ca0e431db6fee3513489f6eddd7242c42eee59931b483d766ce",
-      "title": "Will Dario Amodei be TIME Person of the Year 2026?",
-      "event": "time-person-of-the-year-2026",
-      "side": "yes",
-      "shares": 98.0,
-      "entry_price": 0.039,
-      "cost": 3.86,
-      "fees": 0.0382,
-      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover.."
-    },
-    {
-      "id": "T0010",
-      "proposal": "P0010",
-      "basket": "P0010",
-      "opened": "2026-12-02T21:21:26Z",
-      "venue": "kalshi",
-      "market": "KXTIME-26-DAR",
-      "title": "Will Dario Amodei be Time Person of the Year in 2026? Dario Amodei",
-      "event": "time-person-of-the-year-2026",
-      "side": "no",
-      "shares": 98.0,
-      "entry_price": 0.95,
-      "cost": 93.43,
-      "fees": 0.33,
-      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover.."
     }
   ],
   "closed": [
@@ -588,6 +541,68 @@
       "exit_fee": 0.0,
       "pnl": -2.11,
       "exit_reason": "resolved NO"
+    },
+    {
+      "id": "T0001",
+      "proposal": "P0002",
+      "opened": "2026-12-02T12:32:06Z",
+      "venue": "polymarket",
+      "market": "0xba0808fbb35d07e14ecf98e22ca74bc4b5613947f614029432337298af267e4d",
+      "title": "Will Donald Trump be TIME Person of the Year 2026?",
+      "event": "time-person-of-the-year-2026",
+      "side": "no",
+      "shares": 26.5957,
+      "entry_price": 0.94,
+      "cost": 25.02,
+      "fees": 0.016,
+      "reason": "Longshot fade: YES (Trump is TIME Person of the Year 2026) at ~6.1c on 107k 24h volume. No inside information claimed; the bet is the longshot bias. TIME usually announces in early-to-mid December. Risk: a surprise pick loses the full stake.",
+      "closed": "2026-12-10T14:50:35Z",
+      "exit_price": 1.0,
+      "exit_fee": 0.0,
+      "pnl": 1.58,
+      "exit_reason": "resolved NO"
+    },
+    {
+      "id": "T0009",
+      "proposal": "P0010",
+      "basket": "P0010",
+      "opened": "2026-12-02T21:21:26Z",
+      "venue": "polymarket",
+      "market": "0x2ec3186c25af8ca0e431db6fee3513489f6eddd7242c42eee59931b483d766ce",
+      "title": "Will Dario Amodei be TIME Person of the Year 2026?",
+      "event": "time-person-of-the-year-2026",
+      "side": "yes",
+      "shares": 98.0,
+      "entry_price": 0.039,
+      "cost": 3.86,
+      "fees": 0.0382,
+      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover..",
+      "closed": "2026-12-10T14:50:37Z",
+      "exit_price": 1.0,
+      "exit_fee": 0.0,
+      "pnl": 94.14,
+      "exit_reason": "resolved YES"
+    },
+    {
+      "id": "T0010",
+      "proposal": "P0010",
+      "basket": "P0010",
+      "opened": "2026-12-02T21:21:26Z",
+      "venue": "kalshi",
+      "market": "KXTIME-26-DAR",
+      "title": "Will Dario Amodei be Time Person of the Year in 2026? Dario Amodei",
+      "event": "time-person-of-the-year-2026",
+      "side": "no",
+      "shares": 98.0,
+      "entry_price": 0.95,
+      "cost": 93.43,
+      "fees": 0.33,
+      "reason": "Locked-in price gap if the assumption holds: both venues settle this question the same way: Checked Dec 2, 2026: both pay YES if the person is explicitly named TIME Person of the Year 2026; both count every co-winner. Edge case differs slightly: if a group/concept wins, Polymarket counts a person 'directly associated' with it, Kalshi one pictured on a cover..",
+      "closed": "2026-12-10T14:50:37Z",
+      "exit_price": 0.0,
+      "exit_fee": 0.0,
+      "pnl": -93.43,
+      "exit_reason": "resolved YES"
     }
   ],
   "rules_changed": {
