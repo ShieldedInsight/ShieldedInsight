@@ -19,7 +19,7 @@
  },
  "cash": 956.4326,
  "next_c": 17,
- "last_seen_ts": 1796857898,
+ "last_seen_ts": 1796866355,
  "positions": [
   {
    "id": "C0015",
@@ -802,20 +802,25 @@
    "text": "C0012 resolved No lost: P&L $-21.00 - Will CD Tenerife win on 2026-11-07?",
    "ref": "C0012",
    "pnl": -21.0
+  },
+  {
+   "at": "2026-12-10T01:51:45Z",
+   "kind": "skip",
+   "text": "skipped Michigan Wolverines @ 0.030 (leader fill only $0) - Michigan Wolverines vs. Rutgers Scarlet Knights"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T00:56:32Z",
+  "updated": "2026-12-10T01:51:46Z",
   "leader": "0x2c33\u20260563",
   "cash": 956.43,
-  "equity": 989.93,
-  "total_pnl": -10.07,
+  "equity": 991.02,
+  "total_pnl": -8.98,
   "realized_pnl": -2.56,
   "realized_today": 7.7,
   "open_positions": 2,
   "copied": 16,
   "closed": 14,
   "win_rate": 0.571,
-  "skipped_today": 0
+  "skipped_today": 1
  }
 }
