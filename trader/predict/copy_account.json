@@ -19,7 +19,7 @@
  },
  "cash": 936.3855,
  "next_c": 18,
- "last_seen_ts": 1796878180,
+ "last_seen_ts": 1796880886,
  "positions": [
   {
    "id": "C0015",
@@ -842,20 +842,25 @@
    "text": "C0017 bought Saint Marys Gaels 20.9 @ 0.955 (leader 0.888) for $20.05 - New Mexico State Aggies vs. Saint Mary's Gaels",
    "ref": "C0017",
    "cost": 20.05
+  },
+  {
+   "at": "2026-12-10T05:51:35Z",
+   "kind": "skip",
+   "text": "skipped Yaroslav Demin @ 0.450 (leader fill only $2) - Nonthaburi 3: Yaroslav Demin vs Max Purcell"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T04:51:38Z",
+  "updated": "2026-12-10T05:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 936.39,
-  "equity": 989.02,
-  "total_pnl": -10.98,
+  "equity": 990.63,
+  "total_pnl": -9.37,
   "realized_pnl": -2.56,
   "realized_today": 7.7,
   "open_positions": 3,
   "copied": 17,
   "closed": 14,
   "win_rate": 0.571,
-  "skipped_today": 3
+  "skipped_today": 4
  }
 }
