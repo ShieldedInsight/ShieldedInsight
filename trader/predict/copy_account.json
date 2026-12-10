@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 811.9721,
- "next_c": 25,
- "last_seen_ts": 1796899575,
+ "cash": 769.9721,
+ "next_c": 27,
+ "last_seen_ts": 1796901439,
  "positions": [
   {
    "id": "C0015",
@@ -180,6 +180,42 @@
    "opened": "2026-12-10T10:51:33Z",
    "leader_price": 0.93,
    "leader_at": "2026-12-10T10:46:09Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0025",
+   "venue": "polymarket",
+   "market": "0x011d023855143297f73b19b5722b60342a000000000000000000000000000000",
+   "token": "503566735671400090915268124615684109011552180289966981330919498792459829248",
+   "side": "yes",
+   "outcome": "Juan Martin",
+   "title": "Monastir 3: Juan Martin vs Roberto Carballes Baena",
+   "event": "atp-ma-baena-2026-12-09",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-10T11:51:42Z",
+   "leader_price": 0.17,
+   "leader_at": "2026-12-10T11:15:55Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0026",
+   "venue": "polymarket",
+   "market": "0x014241d0546396ebd5dada116009f596b7000000000000000000000000000000",
+   "token": "569378984927289167126839185581602654392335901424133336638538581694073536513",
+   "side": "no",
+   "outcome": "Aziz Ouakaa",
+   "title": "Monastir 3: Duje Ajdukovic vs Aziz Ouakaa",
+   "event": "atp-ajdukov-ouakaa-2026-12-09",
+   "shares": 80.0,
+   "entry_price": 0.25,
+   "cost": 21.0,
+   "opened": "2026-12-10T11:51:43Z",
+   "leader_price": 0.53,
+   "leader_at": "2026-12-10T11:17:19Z",
    "grade": null,
    "confluences": null
   }
@@ -1060,20 +1096,40 @@
    "text": "C0024 bought G2 25.0 @ 0.800 (leader 0.930) for $20.25 - Counter-Strike: G2 vs NIP (BO3) - PGL Major Singapore Playoffs",
    "ref": "C0024",
    "cost": 20.25
+  },
+  {
+   "at": "2026-12-10T11:51:42Z",
+   "kind": "skip",
+   "text": "skipped Lui Maxted: leader paid 0.450, ask now above 0.550; grade B (+conviction: leader holds $41,511, fill $1,603; -payoff: ask 0.780: risk 3.55R; -news: X news unavailable (URLError); +ctx record: 201/279 won in 'atp' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 47 min ago) - Trnava 2: Lui Maxted vs Martin Borisiouk",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-10T11:51:42Z",
+   "kind": "copied",
+   "text": "C0025 bought Juan Martin 20,000.0 @ 0.001 (leader 0.170) for $21.00 - Monastir 3: Juan Martin vs Roberto Carballes Baena",
+   "ref": "C0025",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T11:51:43Z",
+   "kind": "copied",
+   "text": "C0026 bought Aziz Ouakaa 80.0 @ 0.250 (leader 0.530) for $21.00 - Monastir 3: Duje Ajdukovic vs Aziz Ouakaa",
+   "ref": "C0026",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T10:51:38Z",
+  "updated": "2026-12-10T11:51:46Z",
   "leader": "0x2c33\u20260563",
-  "cash": 811.97,
-  "equity": 958.19,
-  "total_pnl": -41.81,
+  "cash": 769.97,
+  "equity": 952.22,
+  "total_pnl": -47.78,
   "realized_pnl": -1.67,
   "realized_today": 8.59,
-  "open_positions": 9,
-  "copied": 24,
+  "open_positions": 11,
+  "copied": 26,
   "closed": 15,
   "win_rate": 0.6,
-  "skipped_today": 9
+  "skipped_today": 10
  }
 }
