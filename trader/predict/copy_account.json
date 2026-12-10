@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 769.9721,
- "next_c": 27,
- "last_seen_ts": 1796901439,
+ "cash": 801.2647999999999,
+ "next_c": 28,
+ "last_seen_ts": 1796906022,
  "positions": [
   {
    "id": "C0015",
@@ -130,24 +130,6 @@
    "confluences": null
   },
   {
-   "id": "C0022",
-   "venue": "polymarket",
-   "market": "0x019f5b3dabf1823a98073a63552dff3548000000000000000000000000000000",
-   "token": "733871253465086928918009878563056782013057987926368855044336975228392439808",
-   "side": "yes",
-   "outcome": "Isaro/Sornlaksup",
-   "title": "Nonthaburi 3 (Doubles): Isaro/Sornlaksup vs Delaney/Purcell",
-   "event": "atp-doubles-isarsor-delapur-2026-12-10",
-   "shares": 52.1795,
-   "entry_price": 0.3833,
-   "cost": 21.0,
-   "opened": "2026-12-10T10:51:33Z",
-   "leader_price": 0.07,
-   "leader_at": "2026-12-10T10:27:49Z",
-   "grade": "A+",
-   "confluences": "+conviction: leader holds $7,953, fill $1,796; +payoff: ask 0.380: risk 0.61R; -news: X news unavailable (URLError); +ctx record: 202/280 won in 'atp' markets; -ctx liquidity: spread 0.100, $20 fillable within 1c; +ctx fresh: leader filled 24 min ago"
-  },
-  {
    "id": "C0023",
    "venue": "polymarket",
    "market": "0x011a5582b772467f32c4a7cdc0683306ec000000000000000000000000000000",
@@ -184,24 +166,6 @@
    "confluences": null
   },
   {
-   "id": "C0025",
-   "venue": "polymarket",
-   "market": "0x011d023855143297f73b19b5722b60342a000000000000000000000000000000",
-   "token": "503566735671400090915268124615684109011552180289966981330919498792459829248",
-   "side": "yes",
-   "outcome": "Juan Martin",
-   "title": "Monastir 3: Juan Martin vs Roberto Carballes Baena",
-   "event": "atp-ma-baena-2026-12-09",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-10T11:51:42Z",
-   "leader_price": 0.17,
-   "leader_at": "2026-12-10T11:15:55Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0026",
    "venue": "polymarket",
    "market": "0x014241d0546396ebd5dada116009f596b7000000000000000000000000000000",
@@ -216,6 +180,24 @@
    "opened": "2026-12-10T11:51:43Z",
    "leader_price": 0.53,
    "leader_at": "2026-12-10T11:17:19Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0027",
+   "venue": "polymarket",
+   "market": "0x01504ce30370fa2742d8ed87d051956929000000000000000000000000000000",
+   "token": "594191266758199644350856999706525699425263361428007037264998775629467877376",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Al Diraiyah Saudi Club vs. Al Fayha Saudi Club: O/U 2.5",
+   "event": "spl-dir-fay-2026-12-10-more-markets",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-10T12:51:36Z",
+   "leader_price": 0.52,
+   "leader_at": "2026-12-10T12:26:48Z",
    "grade": null,
    "confluences": null
   }
@@ -563,6 +545,52 @@
    "exit_fee": 0.0,
    "pnl": 0.89,
    "exit_reason": "resolved Saint Marys Gaels won"
+  },
+  {
+   "id": "C0022",
+   "venue": "polymarket",
+   "market": "0x019f5b3dabf1823a98073a63552dff3548000000000000000000000000000000",
+   "token": "733871253465086928918009878563056782013057987926368855044336975228392439808",
+   "side": "yes",
+   "outcome": "Isaro/Sornlaksup",
+   "title": "Nonthaburi 3 (Doubles): Isaro/Sornlaksup vs Delaney/Purcell",
+   "event": "atp-doubles-isarsor-delapur-2026-12-10",
+   "shares": 52.1795,
+   "entry_price": 0.3833,
+   "cost": 21.0,
+   "opened": "2026-12-10T10:51:33Z",
+   "leader_price": 0.07,
+   "leader_at": "2026-12-10T10:27:49Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $7,953, fill $1,796; +payoff: ask 0.380: risk 0.61R; -news: X news unavailable (URLError); +ctx record: 202/280 won in 'atp' markets; -ctx liquidity: spread 0.100, $20 fillable within 1c; +ctx fresh: leader filled 24 min ago",
+   "closed": "2026-12-10T12:51:31Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 31.18,
+   "exit_reason": "resolved Isaro/Sornlaksup won"
+  },
+  {
+   "id": "C0025",
+   "venue": "polymarket",
+   "market": "0x011d023855143297f73b19b5722b60342a000000000000000000000000000000",
+   "token": "503566735671400090915268124615684109011552180289966981330919498792459829248",
+   "side": "yes",
+   "outcome": "Juan Martin",
+   "title": "Monastir 3: Juan Martin vs Roberto Carballes Baena",
+   "event": "atp-ma-baena-2026-12-09",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-10T11:51:42Z",
+   "leader_price": 0.17,
+   "leader_at": "2026-12-10T11:15:55Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-10T12:51:31Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Juan Martin lost"
   }
  ],
  "log": [
@@ -1116,20 +1144,52 @@
    "text": "C0026 bought Aziz Ouakaa 80.0 @ 0.250 (leader 0.530) for $21.00 - Monastir 3: Duje Ajdukovic vs Aziz Ouakaa",
    "ref": "C0026",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T12:51:31Z",
+   "kind": "closed",
+   "text": "C0022 resolved Isaro/Sornlaksup won: P&L $+31.18 - Nonthaburi 3 (Doubles): Isaro/Sornlaksup vs Delaney/Purcell",
+   "ref": "C0022",
+   "pnl": 31.18
+  },
+  {
+   "at": "2026-12-10T12:51:31Z",
+   "kind": "closed",
+   "text": "C0025 resolved Juan Martin lost: P&L $-21.00 - Monastir 3: Juan Martin vs Roberto Carballes Baena",
+   "ref": "C0025",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-10T12:51:36Z",
+   "kind": "skip",
+   "text": "skipped Remy Dugardin: leader paid 0.520, ask now above 0.620; grade B (+conviction: leader holds $5,968, fill $4,281; -payoff: ask 0.740: risk 2.85R; -news: X news unavailable (URLError); +ctx record: 18/25 won in 'itf' markets; -ctx liquidity: spread 0.030, $20 fillable within 1c; +ctx fresh: leader filled 56 min ago) - M15 Monastir: Remy Dugardin vs Amaury Raynel",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-10T12:51:36Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.510 (leader fill only $28) - Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapo"
+  },
+  {
+   "at": "2026-12-10T12:51:36Z",
+   "kind": "copied",
+   "text": "C0027 bought Over 37.7 @ 0.530 (leader 0.520) for $20.89 - Al Diraiyah Saudi Club vs. Al Fayha Saudi Club: O/U 2.5",
+   "ref": "C0027",
+   "cost": 20.89
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T11:51:46Z",
+  "updated": "2026-12-10T12:51:40Z",
   "leader": "0x2c33\u20260563",
-  "cash": 769.97,
-  "equity": 952.22,
-  "total_pnl": -47.78,
-  "realized_pnl": -1.67,
-  "realized_today": 8.59,
-  "open_positions": 11,
-  "copied": 26,
-  "closed": 15,
-  "win_rate": 0.6,
-  "skipped_today": 10
+  "cash": 801.26,
+  "equity": 979.25,
+  "total_pnl": -20.75,
+  "realized_pnl": 8.51,
+  "realized_today": 18.77,
+  "open_positions": 10,
+  "copied": 27,
+  "closed": 17,
+  "win_rate": 0.588,
+  "skipped_today": 12
  }
 }
