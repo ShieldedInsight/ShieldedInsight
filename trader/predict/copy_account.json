@@ -19,7 +19,7 @@
  },
  "cash": 936.3855,
  "next_c": 18,
- "last_seen_ts": 1796880886,
+ "last_seen_ts": 1796882367,
  "positions": [
   {
    "id": "C0015",
@@ -847,20 +847,25 @@
    "at": "2026-12-10T05:51:35Z",
    "kind": "skip",
    "text": "skipped Yaroslav Demin @ 0.450 (leader fill only $2) - Nonthaburi 3: Yaroslav Demin vs Max Purcell"
+  },
+  {
+   "at": "2026-12-10T06:51:35Z",
+   "kind": "skip",
+   "text": "skipped Marat Sharipov @ 0.130 (leader fill only $0) - Nonthaburi 3: Filip Peliwo vs Marat Sharipov"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T05:51:36Z",
+  "updated": "2026-12-10T06:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 936.39,
-  "equity": 990.63,
-  "total_pnl": -9.37,
+  "equity": 989.54,
+  "total_pnl": -10.46,
   "realized_pnl": -2.56,
   "realized_today": 7.7,
   "open_positions": 3,
   "copied": 17,
   "closed": 14,
   "win_rate": 0.571,
-  "skipped_today": 4
+  "skipped_today": 5
  }
 }
