@@ -19,7 +19,7 @@
  },
  "cash": 916.2221,
  "next_c": 20,
- "last_seen_ts": 1796887524,
+ "last_seen_ts": 1796889199,
  "positions": [
   {
    "id": "C0015",
@@ -917,11 +917,11 @@
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T07:51:48Z",
+  "updated": "2026-12-10T08:51:37Z",
   "leader": "0x2c33\u20260563",
   "cash": 916.22,
-  "equity": 987.83,
-  "total_pnl": -12.17,
+  "equity": 973.5,
+  "total_pnl": -26.5,
   "realized_pnl": -1.67,
   "realized_today": 8.59,
   "open_positions": 4,
