@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 746.3091000000001,
- "next_c": 37,
- "last_seen_ts": 1796924918,
+ "cash": 705.1976000000001,
+ "next_c": 39,
+ "last_seen_ts": 1796928489,
  "positions": [
   {
    "id": "C0019",
@@ -198,6 +198,42 @@
    "opened": "2026-12-10T17:51:37Z",
    "leader_price": 0.61,
    "leader_at": "2026-12-10T17:20:38Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0037",
+   "venue": "polymarket",
+   "market": "0x64913fae35e64df8636c3e6da5e4f709e3b4416826e1a06c6ab6c7c3517538d5",
+   "token": "52142807991157586611692986930620983454696547138541121636470116628746931588569",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Javokhir Sindarov vs. Gukesh Dommaraju end in a draw on 2026-12-10?",
+   "event": "chess-jsinda-gdomma-2026-12-10-r13",
+   "shares": 33.6572,
+   "entry_price": 0.5942,
+   "cost": 20.68,
+   "opened": "2026-12-10T18:51:42Z",
+   "leader_price": 0.5196153846,
+   "leader_at": "2026-12-10T18:46:35Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0038",
+   "venue": "polymarket",
+   "market": "0x01501ba27120beda4255a6a619d3a61347000000000000000000000000000000",
+   "token": "593851340342020241634533726810607742573707000593610281361646051843467378688",
+   "side": "yes",
+   "outcome": "Federico Cina",
+   "title": "Next Gen ATP Finals, Group A: Federico Cina vs Joel Schwaerzler",
+   "event": "atp-cina-schwaer-2026-12-09",
+   "shares": 28.5714,
+   "entry_price": 0.7,
+   "cost": 20.43,
+   "opened": "2026-12-10T18:51:47Z",
+   "leader_price": 0.7,
+   "leader_at": "2026-12-10T18:48:09Z",
    "grade": null,
    "confluences": null
   }
@@ -1531,20 +1567,40 @@
    "text": "C0036 bought Over 32.3 @ 0.620 (leader 0.610) for $20.61 - SK Iberia 1999 vs. FK Crvena zvezda: O/U 2.5",
    "ref": "C0036",
    "cost": 20.61
+  },
+  {
+   "at": "2026-12-10T18:51:42Z",
+   "kind": "copied",
+   "text": "C0037 bought Yes 33.7 @ 0.594 (leader 0.520) for $20.68 - Will Javokhir Sindarov vs. Gukesh Dommaraju end in a draw on 2026-12-1",
+   "ref": "C0037",
+   "cost": 20.68
+  },
+  {
+   "at": "2026-12-10T18:51:46Z",
+   "kind": "skip",
+   "text": "skipped Victoria Hu: leader paid 0.160, ask now above 0.260; grade B (-conviction: leader holds $3,111, fill $1,581; +payoff: ask 0.320: risk 0.47R; -news: X news unavailable (URLError); +ctx record: 18/25 won in 'itf' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 5 min ago) - W35 Weston, FL: Hanna Chang vs Victoria Hu",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-10T18:51:47Z",
+   "kind": "copied",
+   "text": "C0038 bought Federico Cina 28.6 @ 0.700 (leader 0.700) for $20.43 - Next Gen ATP Finals, Group A: Federico Cina vs Joel Schwaerzler",
+   "ref": "C0038",
+   "cost": 20.43
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T17:51:40Z",
+  "updated": "2026-12-10T18:51:51Z",
   "leader": "0x2c33\u20260563",
-  "cash": 746.31,
-  "equity": 939.46,
-  "total_pnl": -60.54,
+  "cash": 705.2,
+  "equity": 919.95,
+  "total_pnl": -80.05,
   "realized_pnl": -46.07,
   "realized_today": -35.81,
-  "open_positions": 10,
-  "copied": 36,
+  "open_positions": 12,
+  "copied": 38,
   "closed": 26,
   "win_rate": 0.5,
-  "skipped_today": 16
+  "skipped_today": 17
  }
 }
