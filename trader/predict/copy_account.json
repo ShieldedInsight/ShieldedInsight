@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 705.1976000000001,
- "next_c": 39,
- "last_seen_ts": 1796928489,
+ "cash": 663.4735000000001,
+ "next_c": 41,
+ "last_seen_ts": 1796931834,
  "positions": [
   {
    "id": "C0019",
@@ -234,6 +234,42 @@
    "opened": "2026-12-10T18:51:47Z",
    "leader_price": 0.7,
    "leader_at": "2026-12-10T18:48:09Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0039",
+   "venue": "polymarket",
+   "market": "0x01e0edc11b56419106e9bb79a3ea19f32b000000000000000000000000000000",
+   "token": "849727511126436186246670325437463295527356804957234298378577257315159769089",
+   "side": "no",
+   "outcome": "Jessica Hinojosa Gomez",
+   "title": "W35 Weston, FL: Rasheeda McAdoo vs Jessica Hinojosa Gomez",
+   "event": "itf-mcadoo1-gomez4-2026-12-10",
+   "shares": 48.7805,
+   "entry_price": 0.41,
+   "cost": 21.0,
+   "opened": "2026-12-10T19:51:34Z",
+   "leader_price": 0.44,
+   "leader_at": "2026-12-10T19:05:39Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0040",
+   "venue": "polymarket",
+   "market": "0xda446c061f616d8e6e17698b54d74f6e0de82420a36c923e28ac6bb5e09d8ad4",
+   "token": "36139493292893871893052229630548047867920257443750188706506819744807751095492",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will PFK Levski Sofia win on 2026-12-10?",
+   "event": "uel-lev2-lil1-2026-12-10",
+   "shares": 34.4828,
+   "entry_price": 0.58,
+   "cost": 20.72,
+   "opened": "2026-12-10T19:51:38Z",
+   "leader_price": 0.57,
+   "leader_at": "2026-12-10T19:43:51Z",
    "grade": null,
    "confluences": null
   }
@@ -1587,20 +1623,45 @@
    "text": "C0038 bought Federico Cina 28.6 @ 0.700 (leader 0.700) for $20.43 - Next Gen ATP Finals, Group A: Federico Cina vs Joel Schwaerzler",
    "ref": "C0038",
    "cost": 20.43
+  },
+  {
+   "at": "2026-12-10T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.670 (leader fill only $92) - Will RC Celta de Vigo win on 2026-12-10?"
+  },
+  {
+   "at": "2026-12-10T19:51:34Z",
+   "kind": "copied",
+   "text": "C0039 bought Jessica Hinojosa Gomez 48.8 @ 0.410 (leader 0.440) for $21.00 - W35 Weston, FL: Rasheeda McAdoo vs Jessica Hinojosa Gomez",
+   "ref": "C0039",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T19:51:38Z",
+   "kind": "skip",
+   "text": "skipped Kosner Baskonia: leader paid 0.350, ask now above 0.450; grade B (+conviction: leader holds $48,633, fill $17,133; -payoff: ask 0.999: risk 999.00R; -news: X news unavailable (URLError); -ctx record: no recent record here; +ctx liquidity: spread 0.011, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Zalgiris Kaunas vs. Kosner Baskonia",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-10T19:51:38Z",
+   "kind": "copied",
+   "text": "C0040 bought Yes 34.5 @ 0.580 (leader 0.570) for $20.72 - Will PFK Levski Sofia win on 2026-12-10?",
+   "ref": "C0040",
+   "cost": 20.72
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T18:51:51Z",
+  "updated": "2026-12-10T19:51:43Z",
   "leader": "0x2c33\u20260563",
-  "cash": 705.2,
-  "equity": 919.95,
-  "total_pnl": -80.05,
+  "cash": 663.47,
+  "equity": 898.0,
+  "total_pnl": -102.0,
   "realized_pnl": -46.07,
   "realized_today": -35.81,
-  "open_positions": 12,
-  "copied": 38,
+  "open_positions": 14,
+  "copied": 40,
   "closed": 26,
   "win_rate": 0.5,
-  "skipped_today": 17
+  "skipped_today": 19
  }
 }
