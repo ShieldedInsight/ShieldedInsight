@@ -1,0 +1,187 @@
+// TruePath SMC-ORB v1.0 (Dec 10 2026) · RESEARCH / PAPER ONLY
+// Market-structure logic ported from "Smart Money Concepts [LuxAlgo]" (© LuxAlgo), licensed CC BY-NC-SA 4.0
+// https://creativecommons.org/licenses/by-nc-sa/4.0/ . This derivative carries the same license: share it only under
+// CC BY-NC-SA 4.0, keep this attribution, and do not sell it.
+//
+// What it does: the locked TruePath MNQ ORB (09:00-10:00 ET range, opening-candle side, first break must be on that side,
+// stop at the other edge, 3R target, flat 15:55) taken ONLY when LuxAlgo's swing bias (50-bar structure) AND internal
+// bias (5-bar structure), as of the 09:55 bar's close, both point the same way as the ORB side.
+//
+// 15-year test (research/smc_lab.py, NQ 5-min, per MNQ contract, $4.10 round trip):
+//   2010-18 PF 1.04 (unfiltered 0.96) · 2019-26 PF 1.49, +$32.0K, max DD $3.3K (unfiltered PF 1.24, +$30.0K, DD $5.4K)
+//   It FAILED the pre-registered rules: worse than the unfiltered ORB in 2019-22 (-$4.6K) and in-sample t only 0.45.
+//   Treat it as a forward-test candidate, not a proven edge. Order-block entries (retest or market) lost on MNQ and MES.
+//
+// Chart: MNQ1! 5-minute. Properties: keep "Recalculate on order fills" OFF.
+//@version=6
+strategy("TruePath_SMC_ORB_v1.0", shorttitle = "TP SMC-ORB", overlay = true,
+     initial_capital = 50000, currency = currency.USD, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 1.55, slippage = 1,
+     pyramiding = 0, calc_on_order_fills = false, calc_on_every_tick = false, process_orders_on_close = false,
+     use_bar_magnifier = true, margin_long = 0, margin_short = 0, max_labels_count = 500)
+
+G1 = "ORB (locked rules)"
+G2 = "SMC filter (LuxAlgo structure)"
+G3 = "Risk & alerts"
+i_or     = input.session("0900-1000", "Opening Range (NY)", group = G1)
+i_win    = input.session("1000-1500", "Entry Window (NY)", group = G1)
+i_tgtR   = input.float(3.0, "Target (R)", minval = 0.5, step = 0.5, group = G1)
+i_flatH  = input.int(15, "Flat at (H : M)", inline = "f", group = G1)
+i_flatM  = input.int(55, "", inline = "f", group = G1)
+i_filter = input.string("Swing + internal agree (tested)", "SMC filter",
+     options = ["Swing + internal agree (tested)", "Internal agrees", "Swing agrees", "Off (plain ORB)"], group = G2)
+i_swLen  = input.int(50, "Swing structure length", minval = 10, group = G2)
+i_inLen  = input.int(5, "Internal structure length", minval = 2, group = G2)
+i_show   = input.bool(true, "Show BOS / CHoCH labels", group = G2)
+i_risk   = input.float(400, "Risk per trade ($)", minval = 50, group = G3)
+i_maxCt  = input.int(40, "Max contracts", minval = 1, group = G3)
+i_live   = input.bool(false, "Live Mode: send TradersPost JSON alerts", group = G3)
+i_tick   = input.string("MNQ", "Bridge ticker", group = G3)
+
+string NY = "America/New_York"
+float pv   = syminfo.pointvalue
+float cost = 2 * (1.55 + syminfo.mintick * pv)                 // round trip per contract, matches Properties
+
+// ── LuxAlgo SMC structure (ported: leg(), pivots, BOS / CHoCH on close) ──
+leg(int size) =>
+    var int lg = 0
+    if high[size] > ta.highest(size)
+        lg := 0
+    else if low[size] < ta.lowest(size)
+        lg := 1
+    lg
+
+int legS = leg(i_swLen)
+int legI = leg(i_inLen)
+var float sHi = na
+var float sLo = na
+var bool  sHx = false
+var bool  sLx = false
+var float iHi = na
+var float iLo = na
+var bool  iHx = false
+var bool  iLx = false
+if ta.change(legS) == 1
+    sLo := low[i_swLen]
+    sLx := false
+if ta.change(legS) == -1
+    sHi := high[i_swLen]
+    sHx := false
+if ta.change(legI) == 1
+    iLo := low[i_inLen]
+    iLx := false
+if ta.change(legI) == -1
+    iHi := high[i_inLen]
+    iHx := false
+
+var int iBias = 0
+var int sBias = 0
+bool xiU = ta.crossover(close, iHi)
+bool xiD = ta.crossunder(close, iLo)
+bool xsU = ta.crossover(close, sHi)
+bool xsD = ta.crossunder(close, sLo)
+if xiU and not iHx and iHi != sHi
+    if i_show
+        label.new(bar_index, iHi, iBias == -1 ? "iCHoCH" : "iBOS", style = label.style_none, textcolor = color.new(color.teal, 30), size = size.tiny)
+    iHx := true
+    iBias := 1
+if xiD and not iLx and iLo != sLo
+    if i_show
+        label.new(bar_index, iLo, iBias == 1 ? "iCHoCH" : "iBOS", style = label.style_none, textcolor = color.new(color.red, 30), size = size.tiny)
+    iLx := true
+    iBias := -1
+if xsU and not sHx
+    if i_show
+        label.new(bar_index, sHi, sBias == -1 ? "CHoCH" : "BOS", style = label.style_label_down, color = color.new(color.teal, 70), textcolor = color.white, size = size.small)
+    sHx := true
+    sBias := 1
+if xsD and not sLx
+    if i_show
+        label.new(bar_index, sLo, sBias == 1 ? "CHoCH" : "BOS", style = label.style_label_up, color = color.new(color.red, 70), textcolor = color.white, size = size.small)
+    sLx := true
+    sBias := -1
+
+// ── ORB ──
+bool inOR   = not na(time(timeframe.period, i_or, NY))
+bool inWin  = not na(time(timeframe.period, i_win, NY))
+int  nyMin  = hour(time, NY) * 60 + minute(time, NY)
+bool flatNow = nyMin >= i_flatH * 60 + i_flatM or session.islastbar_regular
+var float orH = na
+var float orL = na
+var float orO = na
+var int side = 0
+var bool armed = false
+var bool done = false
+var int smcAt10 = 0
+var float stopPx = na
+var float tgtPx = na
+var string why = ""
+
+if inOR and not inOR[1]
+    orH := high
+    orL := low
+    orO := open
+    side := 0
+    armed := false
+    done := false
+    why := "range forming"
+else if inOR
+    orH := math.max(orH, high)
+    orL := math.min(orL, low)
+
+// range complete at the close of its last bar (09:55 on 5-min): decide side, filter and size; the stop order works from 10:00
+int  nyCloseMin = hour(time_close, NY) * 60 + minute(time_close, NY)
+bool orDone = inOR and nyCloseMin == 600
+if orDone
+    side := close > orO ? 1 : close < orO ? -1 : 0
+    bool agS = sBias == side
+    bool agI = iBias == side
+    bool pass = i_filter == "Off (plain ORB)" ? true : i_filter == "Swing agrees" ? agS : i_filter == "Internal agrees" ? agI : (agS and agI)
+    float w = orH - orL
+    int q = w > 0 ? int(math.floor(i_risk / (w * pv + cost))) : 0
+    q := math.min(q, i_maxCt)
+    armed := side != 0 and pass and q > 0
+    why := side == 0 ? "flat opening candle" : not pass ? "SMC bias disagrees (swing " + str.tostring(sBias) + ", internal " + str.tostring(iBias) + ")" : q == 0 ? "range too wide for 1 contract" : "armed x" + str.tostring(q)
+    if armed
+        stopPx := side == 1 ? orL : orH
+        float e = side == 1 ? orH : orL
+        tgtPx := e + side * i_tgtR * w
+        strategy.entry("SMC-ORB", side == 1 ? strategy.long : strategy.short, qty = q, stop = e)
+        strategy.exit("SMC-ORB X", "SMC-ORB", stop = stopPx, limit = tgtPx)
+        if i_live
+            alert('{"ticker":"' + i_tick + '","action":"' + (side == 1 ? "buy" : "sell") + '","orderType":"stop","stopPrice":' +
+                 str.tostring(e) + ',"quantity":' + str.tostring(q) + ',"stopLoss":{"type":"stop","stopPrice":' + str.tostring(stopPx) +
+                 '},"takeProfit":{"limitPrice":' + str.tostring(tgtPx) + '}}', alert.freq_once_per_bar)
+
+// first break must be on the side: the other edge touched before the fill cancels the day
+if armed and strategy.position_size == 0 and not orDone
+    bool other = side == 1 ? low <= orL : high >= orH
+    if other or not inWin
+        strategy.cancel("SMC-ORB")
+        armed := false
+        why := other ? "other edge broke first: cancelled" : "no break before 15:00"
+        if i_live
+            alert('{"ticker":"' + i_tick + '","action":"cancel"}', alert.freq_once_per_bar)
+if strategy.position_size != 0
+    armed := false
+
+if flatNow and strategy.position_size != 0
+    strategy.close_all(comment = "Flat 15:55", immediately = true)
+    if i_live
+        alert('{"ticker":"' + i_tick + '","action":"exit"}', alert.freq_once_per_bar)
+
+plot(armed or strategy.position_size != 0 ? orH : na, "OR high", color.new(color.teal, 0), 1, plot.style_linebr)
+plot(armed or strategy.position_size != 0 ? orL : na, "OR low", color.new(color.red, 0), 1, plot.style_linebr)
+
+var table t = table.new(position.top_right, 2, 5, border_width = 1)
+if barstate.islast
+    table.cell(t, 0, 0, "TP SMC-ORB v1.0 · paper", bgcolor = color.new(color.purple, 20), text_color = color.white, text_size = size.small)
+    table.cell(t, 1, 0, syminfo.ticker, bgcolor = color.new(color.purple, 20), text_color = color.white, text_size = size.small)
+    table.cell(t, 0, 1, "Swing / internal bias", text_size = size.tiny)
+    table.cell(t, 1, 1, (sBias == 1 ? "bull" : sBias == -1 ? "bear" : "—") + " / " + (iBias == 1 ? "bull" : iBias == -1 ? "bear" : "—"), text_size = size.tiny)
+    table.cell(t, 0, 2, "Today", text_size = size.tiny)
+    table.cell(t, 1, 2, why, text_size = size.tiny)
+    table.cell(t, 0, 3, "Filter", text_size = size.tiny)
+    table.cell(t, 1, 3, i_filter, text_size = size.tiny)
+    table.cell(t, 0, 4, "15-yr verdict", text_size = size.tiny)
+    table.cell(t, 1, 4, "failed pre-registered test · forward-test only", text_size = size.tiny, text_color = color.orange)

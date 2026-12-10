@@ -287,3 +287,16 @@ Pre-registered, 12 cells per market, in-sample 2010-18 / out-of-sample 2019-26, 
 - **ORB link: FAIL.** Holding an ORB still open at 15:30 to 16:00 when the signal agrees changed out-of-sample PF by −0.01
   (no disagreeing case occurred).
 - Agrees with Mesfin (MNQ) and Paz (SPY out-of-sample): no intraday momentum edge after costs. No change to the bot.
+
+## LuxAlgo Smart Money Concepts (Dec 10) · `smc_lab.py` → `smc_lab_output.txt` · Pine `TruePath_SMC_ORB_v1.0.pine`
+The structure logic was ported bar for bar (legs 50 / 5, BOS / CHoCH on close, internal order blocks with ATR(200) parsing).
+- **S1 order-block trades: FAIL on MNQ and MES.** Retest entries at the order block lose even before costs (PF 0.85-0.95,
+  2,000+ trades in-sample). Market entries on the break are break-even before costs (PF 0.99-1.08), and costs make every
+  cell lose in-sample (PF 0.65-0.83).
+  - MNQ's in-sample pick (market entry, swing filter, 3R) made PF 1.07 in 2019-26.
+  - MES's pick made PF 0.93 in 2019-26.
+- **S2 SMC bias as an ORB filter: FAIL on the pre-registered rules, but the best filter result so far.**
+  - "Swing + internal bias agree at 09:55": 2010-18 PF 1.04 vs 0.96.
+  - 2019-26 PF 1.49 vs 1.24, net +$32.0K vs +$30.0K, max drawdown $3.3K vs $5.4K.
+  - It fails because 2019-22 was $4.6K worse than the unfiltered ORB and the in-sample t was 0.45.
+  - Forward-test candidate only. The Pine version is for paper use.
