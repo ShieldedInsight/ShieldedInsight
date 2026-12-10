@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 663.4735000000001,
- "next_c": 41,
- "last_seen_ts": 1796931834,
+ "cash": 517.2469,
+ "next_c": 48,
+ "last_seen_ts": 1796935542,
  "positions": [
   {
    "id": "C0019",
@@ -36,24 +36,6 @@
    "opened": "2026-12-10T07:51:47Z",
    "leader_price": 0.57,
    "leader_at": "2026-12-10T07:25:24Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0027",
-   "venue": "polymarket",
-   "market": "0x01504ce30370fa2742d8ed87d051956929000000000000000000000000000000",
-   "token": "594191266758199644350856999706525699425263361428007037264998775629467877376",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Al Diraiyah Saudi Club vs. Al Fayha Saudi Club: O/U 2.5",
-   "event": "spl-dir-fay-2026-12-10-more-markets",
-   "shares": 37.7358,
-   "entry_price": 0.53,
-   "cost": 20.89,
-   "opened": "2026-12-10T12:51:36Z",
-   "leader_price": 0.52,
-   "leader_at": "2026-12-10T12:26:48Z",
    "grade": null,
    "confluences": null
   },
@@ -270,6 +252,132 @@
    "opened": "2026-12-10T19:51:38Z",
    "leader_price": 0.57,
    "leader_at": "2026-12-10T19:43:51Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0041",
+   "venue": "polymarket",
+   "market": "0xf3ecddb24c8b20a1da042b302d40b7b02d24837b7ef80f75c930b1d1aa80536a",
+   "token": "53447705963931556727952923249290300587929940353170757938015965519494692123048",
+   "side": "yes",
+   "outcome": "Bayer 04 Leverkusen",
+   "title": "Spread: Bayer 04 Leverkusen (-1.5)",
+   "event": "uel-lev-bes-2026-12-10-more-markets",
+   "shares": 31.746,
+   "entry_price": 0.63,
+   "cost": 20.59,
+   "opened": "2026-12-10T20:51:32Z",
+   "leader_price": 0.47,
+   "leader_at": "2026-12-10T19:56:30Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $33,820, fill $18,891; +payoff: ask 0.630: risk 1.70R; -news: X news unavailable (URLError); -ctx record: 3/3 won in 'uel' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 55 min ago"
+  },
+  {
+   "id": "C0042",
+   "venue": "polymarket",
+   "market": "0x0135bf1c06ac02dc5597a6a93bf5c004d6000000000000000000000000000000",
+   "token": "547274732149899478655897717380368400249459709982792549644783783201113899008",
+   "side": "yes",
+   "outcome": "Hanna Chang",
+   "title": "W35 Weston, FL: Hanna Chang vs Victoria Hu",
+   "event": "itf-chang4-hu4-2026-12-10",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-10T20:51:33Z",
+   "leader_price": 0.12,
+   "leader_at": "2026-12-10T20:00:05Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0043",
+   "venue": "polymarket",
+   "market": "0x3925a70bd7e97227eba3233f7d99c00b87c29a60226962aa7a09848a84f8fd10",
+   "token": "68799074014134709580444652633179866057613149849752723957004935811608930748108",
+   "side": "no",
+   "outcome": "FK Kauno \u017dalgiris",
+   "title": "Spread: KF Egnatia Rrogozhin\u00eb (-1.5)",
+   "event": "col-egn-kau-2026-12-10-more-markets",
+   "shares": 66.6667,
+   "entry_price": 0.3,
+   "cost": 21.0,
+   "opened": "2026-12-10T20:51:33Z",
+   "leader_price": 0.39,
+   "leader_at": "2026-12-10T20:12:12Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0044",
+   "venue": "polymarket",
+   "market": "0x851a307aa0f21d013fbc8aa776164f78ea6cd0cb4a7b2dea7561679543c79380",
+   "token": "98738306297438420110720294903073800712364359399290125774801289158858739817124",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Real Sociedad de F\u00fatbol win on 2026-12-10?",
+   "event": "uel-rso-ut-2026-12-10",
+   "shares": 45.4545,
+   "entry_price": 0.44,
+   "cost": 21.0,
+   "opened": "2026-12-10T20:51:34Z",
+   "leader_price": 0.14,
+   "leader_at": "2026-12-10T20:32:33Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $22,888, fill $7,366; +payoff: ask 0.440: risk 0.79R; -news: X news unavailable (URLError); -ctx record: 3/3 won in 'uel' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 19 min ago"
+  },
+  {
+   "id": "C0045",
+   "venue": "polymarket",
+   "market": "0x01e4926919d5218d97df6c88444171f7e1000000000000000000000000000000",
+   "token": "856164467834253815790458020229800789550948498956234623730141303650331394048",
+   "side": "yes",
+   "outcome": "Martin Landaluce",
+   "title": "Next Gen ATP Finals, Group A: Martin Landaluce vs Darwin Blanch",
+   "event": "atp-landalu-blanc-2026-12-10",
+   "shares": 32.7869,
+   "entry_price": 0.61,
+   "cost": 20.64,
+   "opened": "2026-12-10T20:51:34Z",
+   "leader_price": 0.65,
+   "leader_at": "2026-12-10T20:43:24Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0046",
+   "venue": "polymarket",
+   "market": "0x01b56d573040de295c15aafe8e443c5a0f000000000000000000000000000000",
+   "token": "772866808256989238459183250250428425575176935031970488585429356688860774400",
+   "side": "yes",
+   "outcome": "Natus Vincere",
+   "title": "Dota 2: Natus Vincere vs Team Liquid (BO3) - DreamLeague Playoffs",
+   "event": "dota2-navi-liquid-2026-12-10",
+   "shares": 47.881,
+   "entry_price": 0.4177,
+   "cost": 21.0,
+   "opened": "2026-12-10T20:51:35Z",
+   "leader_price": 0.46,
+   "leader_at": "2026-12-10T20:45:39Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0047",
+   "venue": "polymarket",
+   "market": "0x015dfd41801f9487c9f2856b507e313e49000000000000000000000000000000",
+   "token": "618377533322892181539956898799558808344887579779823937725225427095720558592",
+   "side": "yes",
+   "outcome": "Jake Fellows",
+   "title": "M15 San Diego, CA: Jake Fellows vs Vincent Marysko",
+   "event": "itf-fellow1-marysk1-2026-12-10",
+   "shares": 58.8235,
+   "entry_price": 0.34,
+   "cost": 21.0,
+   "opened": "2026-12-10T20:51:35Z",
+   "leader_price": 0.33,
+   "leader_at": "2026-12-10T20:45:42Z",
    "grade": null,
    "confluences": null
   }
@@ -870,6 +978,29 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved FUT Esports lost"
+  },
+  {
+   "id": "C0027",
+   "venue": "polymarket",
+   "market": "0x01504ce30370fa2742d8ed87d051956929000000000000000000000000000000",
+   "token": "594191266758199644350856999706525699425263361428007037264998775629467877376",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Al Diraiyah Saudi Club vs. Al Fayha Saudi Club: O/U 2.5",
+   "event": "spl-dir-fay-2026-12-10-more-markets",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-10T12:51:36Z",
+   "leader_price": 0.52,
+   "leader_at": "2026-12-10T12:26:48Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-10T20:51:26Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.89,
+   "exit_reason": "resolved Over lost"
   }
  ],
  "log": [
@@ -1648,20 +1779,92 @@
    "text": "C0040 bought Yes 34.5 @ 0.580 (leader 0.570) for $20.72 - Will PFK Levski Sofia win on 2026-12-10?",
    "ref": "C0040",
    "cost": 20.72
+  },
+  {
+   "at": "2026-12-10T20:51:26Z",
+   "kind": "closed",
+   "text": "C0027 resolved Over lost: P&L $-20.89 - Al Diraiyah Saudi Club vs. Al Fayha Saudi Club: O/U 2.5",
+   "ref": "C0027",
+   "pnl": -20.89
+  },
+  {
+   "at": "2026-12-10T20:51:32Z",
+   "kind": "copied",
+   "text": "C0041 bought Bayer 04 Leverkusen 31.7 @ 0.630 (leader 0.470, A+ override past the 10c limit) for $20.59 - Spread: Bayer 04 Leverkusen (-1.5)",
+   "ref": "C0041",
+   "cost": 20.59
+  },
+  {
+   "at": "2026-12-10T20:51:33Z",
+   "kind": "copied",
+   "text": "C0042 bought Hanna Chang 20,000.0 @ 0.001 (leader 0.120) for $21.00 - W35 Weston, FL: Hanna Chang vs Victoria Hu",
+   "ref": "C0042",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T20:51:33Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.790 (leader fill only $8) - Will Sunderland AFC win on 2026-12-10?"
+  },
+  {
+   "at": "2026-12-10T20:51:33Z",
+   "kind": "copied",
+   "text": "C0043 bought FK Kauno \u017dalgiris 66.7 @ 0.300 (leader 0.390) for $21.00 - Spread: KF Egnatia Rrogozhin\u00eb (-1.5)",
+   "ref": "C0043",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T20:51:33Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.130 (leader fill only $50) - Will AFC Bournemouth win on 2026-12-10?"
+  },
+  {
+   "at": "2026-12-10T20:51:34Z",
+   "kind": "skip",
+   "text": "skipped Joel Schwaerzler: leader paid 0.920, ask now above 0.970; grade B (+conviction: leader holds $77,618, fill $71,444; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 204/281 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 31 min ago) - Next Gen ATP Finals, Group A: Federico Cina vs Joel Schwaerzler",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-10T20:51:34Z",
+   "kind": "copied",
+   "text": "C0044 bought No 45.5 @ 0.440 (leader 0.140, A+ override past the 10c limit) for $21.00 - Will Real Sociedad de F\u00fatbol win on 2026-12-10?",
+   "ref": "C0044",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T20:51:34Z",
+   "kind": "copied",
+   "text": "C0045 bought Martin Landaluce 32.8 @ 0.610 (leader 0.650) for $20.64 - Next Gen ATP Finals, Group A: Martin Landaluce vs Darwin Blanch",
+   "ref": "C0045",
+   "cost": 20.64
+  },
+  {
+   "at": "2026-12-10T20:51:35Z",
+   "kind": "copied",
+   "text": "C0046 bought Natus Vincere 47.9 @ 0.418 (leader 0.460) for $21.00 - Dota 2: Natus Vincere vs Team Liquid (BO3) - DreamLeague Playoffs",
+   "ref": "C0046",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T20:51:35Z",
+   "kind": "copied",
+   "text": "C0047 bought Jake Fellows 58.8 @ 0.340 (leader 0.330) for $21.00 - M15 San Diego, CA: Jake Fellows vs Vincent Marysko",
+   "ref": "C0047",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T19:51:43Z",
+  "updated": "2026-12-10T20:51:42Z",
   "leader": "0x2c33\u20260563",
-  "cash": 663.47,
-  "equity": 898.0,
-  "total_pnl": -102.0,
-  "realized_pnl": -46.07,
-  "realized_today": -35.81,
-  "open_positions": 14,
-  "copied": 40,
-  "closed": 26,
-  "win_rate": 0.5,
-  "skipped_today": 19
+  "cash": 517.25,
+  "equity": 838.47,
+  "total_pnl": -161.53,
+  "realized_pnl": -66.96,
+  "realized_today": -56.7,
+  "open_positions": 20,
+  "copied": 47,
+  "closed": 27,
+  "win_rate": 0.481,
+  "skipped_today": 22
  }
 }
