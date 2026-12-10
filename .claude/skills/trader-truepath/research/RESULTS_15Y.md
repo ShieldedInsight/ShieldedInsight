@@ -300,3 +300,29 @@ The structure logic was ported bar for bar (legs 50 / 5, BOS / CHoCH on close, i
   - 2019-26 PF 1.49 vs 1.24, net +$32.0K vs +$30.0K, max drawdown $3.3K vs $5.4K.
   - It fails because 2019-22 was $4.6K worse than the unfiltered ORB and the in-sample t was 0.45.
   - Forward-test candidate only. The Pine version is for paper use.
+
+## TruePath SMC Day v1.0 (Dec 11): sweep + FVG / IFVG, 5 years · `smc_day/smc_day.py` → `smc_day/smc_day_output.txt`
+- **Grid:** 96 cells (MNQ / MES × 1 / 3 / 5 / 15 min × FVG / IFVG × CHoCH off / on × 1 / 2 / 3R).
+- **Split:** in-sample Dec 2021-2024, out-of-sample 2025-26.
+- **Selection:** the highest in-sample PF with at least 50 trades. **Nothing passed.**
+- **MNQ pick (15-min FVG 2R):**
+  - In-sample PF 1.28 (t 0.91, 80 trades); out-of-sample PF 1.69, but only 31 trades.
+  - 2023 lost money.
+  - Same settings on MES: out-of-sample PF below 1.
+  - Random entries matched 93% of the time, short of the 95% bar.
+- **MES pick (3-min IFVG 3R):**
+  - In-sample PF 1.22 (t 0.96); out-of-sample PF 1.31 (85 trades).
+  - 2024 lost money.
+  - It beat 100% of random-entry runs.
+  - Tradeify 50K Monte Carlo at $400: 32% pass / 67% fail.
+- **Robustness by family:**
+
+  | Family (CHoCH off) | In-sample cells PF > 1 | Out-of-sample cells PF > 1 |
+  |---|---|---|
+  | MES IFVG | 6 / 12 | 9 / 12 (the only consistent pattern) |
+  | MNQ IFVG | 5 / 12 | 0 / 12 |
+  | MNQ FVG | 4 / 12 | 3 / 12 |
+  | MES FVG | 2 / 12 | 2 / 12 |
+
+- **CHoCH filter:** leaves 1-32 trades in-sample, too few to judge.
+- **Verdict:** FAIL. MES IFVG is the one family worth watching on paper.

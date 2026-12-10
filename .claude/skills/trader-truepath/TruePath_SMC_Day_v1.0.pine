@@ -1,0 +1,441 @@
+// TruePath SMC Day Trading Strategy v1.0 (Dec 2026) · RESEARCH / PAPER ONLY
+// Liquidity sweep of a fresh key level -> FVG or IFVG limit entry -> stop beyond the sweep extreme -> fixed R target.
+// Python twin: research/smc_day/smc_day.py · Playbook: research/smc_day/PLAYBOOK.md
+// The optional CHoCH filter uses market-structure logic ported from "Smart Money Concepts [LuxAlgo]" (© LuxAlgo),
+// licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). This script carries the same license:
+// keep this attribution, share only under CC BY-NC-SA 4.0, do not sell.
+//
+// Chart: NQ1! / ES1! (or MNQ1! / MES1!), 1, 3, 5 or 15 minutes, ETH session. Orders are sized in micros (MNQ / MES).
+// Properties: keep "Recalculate on order fills" OFF. Differences from the Python twin (small): TradingView fills a limit
+// on touch (Python needs 1 tick through), stop / target are set from the limit price, early-close days are not skipped
+// (the script flattens on the session's last bar instead).
+//@version=6
+strategy("TruePath_SMC_Day_v1.0", shorttitle = "TP SMC Day", overlay = true,
+     initial_capital = 50000, currency = currency.USD, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 1.55, slippage = 1,
+     pyramiding = 0, calc_on_order_fills = false, calc_on_every_tick = false, process_orders_on_close = false,
+     use_bar_magnifier = true, margin_long = 0, margin_short = 0, max_labels_count = 500, max_lines_count = 500)
+
+// ───────── Inputs ─────────
+G1 = "Key levels"
+G2 = "Sweep"
+G3 = "Entry"
+G4 = "Risk & session"
+G5 = "Alerts"
+i_pd   = input.bool(true, "Prior-day RTH high / low", group = G1)
+i_on   = input.bool(true, "Overnight high / low (18:00-09:30)", group = G1)
+i_as   = input.bool(true, "Asia high / low (20:00-00:00)", group = G1)
+i_lo   = input.bool(true, "London high / low (02:00-05:00)", group = G1)
+i_or   = input.bool(true, "Opening range high / low (09:30-10:00)", group = G1)
+i_pw   = input.bool(true, "Prior-week high / low", group = G1)
+i_swB  = input.int(3, "Reclaim within (bars)", minval = 1, group = G2)
+i_dep  = input.float(1.0, "Max sweep depth (x ATR)", minval = 0.1, step = 0.1, group = G2)
+i_entry = input.string("FVG", "Entry type", options = ["FVG", "IFVG"], group = G3)
+i_choch = input.bool(false, "Require LuxAlgo internal CHoCH", group = G3)
+i_conf = input.int(6, "Arm within (bars after reclaim)", minval = 1, group = G3)
+i_pre  = input.int(10, "IFVG: source gap within (bars before reclaim)", minval = 1, group = G3)
+i_fill = input.int(6, "Limit order valid (bars)", minval = 1, group = G3)
+i_gap  = input.float(0.25, "Min gap size (x ATR)", minval = 0, step = 0.05, group = G3)
+i_body = input.float(0.6, "Middle candle min body (% of range / 100)", minval = 0, maxval = 1, step = 0.05, group = G3)
+i_R    = input.float(2.0, "Target (R)", minval = 0.5, step = 0.5, group = G4)
+i_minS = input.float(0.5, "Min stop distance (x ATR)", minval = 0, step = 0.1, group = G4)
+i_risk = input.float(400, "Risk per trade ($)", minval = 50, group = G4)
+i_maxC = input.int(50, "Max contracts (micros)", minval = 1, group = G4)
+i_maxT = input.int(2, "Max trades per day", minval = 1, group = G4)
+i_stopL = input.bool(true, "Stop for the day after a loss", group = G4)
+i_w1   = input.session("0930-1130", "Entry window 1 (NY)", group = G4)
+i_w2   = input.session("1330-1500", "Entry window 2 (NY)", group = G4)
+i_flH  = input.int(15, "Flat at (H : M)", inline = "f", group = G4)
+i_flM  = input.int(55, "", inline = "f", group = G4)
+i_live = input.bool(false, "Live Mode: TradersPost JSON alerts", group = G5)
+i_tick = input.string("", "Bridge ticker (blank = MNQ / MES from chart)", group = G5)
+
+// ───────── Basics ─────────
+string NY = "America/New_York"
+float  TK = syminfo.mintick
+string root = syminfo.root
+bool   isNQ = str.contains(root, "NQ")
+float  pvMicro = isNQ ? 2.0 : 5.0                      // executions in micros
+float  costRT  = 2 * (1.55 + TK * pvMicro)
+string bridge  = i_tick != "" ? i_tick : (isNQ ? "MNQ" : "MES")
+int    mi   = hour(time, NY) * 60 + minute(time, NY)
+float  atr  = ta.atr(14)
+bool   inWin = not na(time(timeframe.period, i_w1, NY)) or not na(time(timeframe.period, i_w2, NY))
+bool   newDay = timeframe.change("D")
+bool   newWeek = timeframe.change("W")
+var int dayId = 0
+if newDay
+    dayId += 1
+
+// ───────── Key levels ─────────
+var array<float>  lvP = array.new<float>()
+var array<int>    lvS = array.new<int>()            // +1 high, -1 low
+var array<string> lvN = array.new<string>()
+var array<int>    lvE = array.new<int>()            // expiry dayId; 1e9 = week level
+f_add(float p, int s, string n, int e) =>
+    lvP.push(p)
+    lvS.push(s)
+    lvN.push(n)
+    lvE.push(e)
+
+// session accumulators: rth, on, asia, ldn, or
+inRTH  = mi >= 570 and mi < 960
+inON   = mi >= 1080 or mi < 570
+inAS   = mi >= 1200
+inLO   = mi >= 120 and mi < 300
+inOR   = mi >= 570 and mi < 600
+var float rH = na
+var float rL = na
+var float oH = na
+var float oL = na
+var float aH = na
+var float aL = na
+var float lH = na
+var float lL = na
+var float qH = na
+var float qL = na
+var float wH = na
+var float wL = na
+var float pwH = na
+var float pwL = na
+
+// 1) publish sessions that ended before this bar
+if not na(rH) and (newDay or not inRTH)
+    if i_pd
+        f_add(rH, 1, "PDH", (newDay ? dayId - 1 : dayId) + 1)
+        f_add(rL, -1, "PDL", (newDay ? dayId - 1 : dayId) + 1)
+    rH := na
+    rL := na
+if not na(oH) and (newDay or not inON)
+    if i_on
+        f_add(oH, 1, "ONH", newDay ? dayId - 1 : dayId)
+        f_add(oL, -1, "ONL", newDay ? dayId - 1 : dayId)
+    oH := na
+    oL := na
+if not na(aH) and (newDay or not inAS)
+    if i_as
+        f_add(aH, 1, "ASH", newDay ? dayId - 1 : dayId)
+        f_add(aL, -1, "ASL", newDay ? dayId - 1 : dayId)
+    aH := na
+    aL := na
+if not na(lH) and (newDay or not inLO)
+    if i_lo
+        f_add(lH, 1, "LOH", newDay ? dayId - 1 : dayId)
+        f_add(lL, -1, "LOL", newDay ? dayId - 1 : dayId)
+    lH := na
+    lL := na
+if not na(qH) and (newDay or not inOR)
+    if i_or
+        f_add(qH, 1, "ORH", newDay ? dayId - 1 : dayId)
+        f_add(qL, -1, "ORL", newDay ? dayId - 1 : dayId)
+    qH := na
+    qL := na
+// 2) new day: expire levels; new week: publish prior-week levels
+if newDay and lvP.size() > 0
+    for k = lvP.size() - 1 to 0
+        if lvE.get(k) < dayId
+            lvP.remove(k)
+            lvS.remove(k)
+            lvN.remove(k)
+            lvE.remove(k)
+if newWeek and not na(wH)
+    if lvP.size() > 0
+        for k = lvP.size() - 1 to 0
+            if lvE.get(k) == 1000000000
+                lvP.remove(k)
+                lvS.remove(k)
+                lvN.remove(k)
+                lvE.remove(k)
+    if i_pw
+        f_add(wH, 1, "PWH", 1000000000)
+        f_add(wL, -1, "PWL", 1000000000)
+    wH := na
+    wL := na
+
+// ───────── LuxAlgo internal structure (for the CHoCH filter) ─────────
+leg(int size) =>
+    var int lg = 0
+    if high[size] > ta.highest(size)
+        lg := 0
+    else if low[size] < ta.lowest(size)
+        lg := 1
+    lg
+int legS = leg(50)
+int legI = leg(5)
+var float sHi = na
+var float sLo = na
+var float iHi = na
+var float iLo = na
+var bool  iHx = false
+var bool  iLx = false
+var int   iBias = 0
+var int   chUp = -1
+var int   chDn = -1
+if ta.change(legS) == 1
+    sLo := low[50]
+if ta.change(legS) == -1
+    sHi := high[50]
+if ta.change(legI) == 1
+    iLo := low[5]
+    iLx := false
+if ta.change(legI) == -1
+    iHi := high[5]
+    iHx := false
+bool xU = ta.crossover(close, iHi)
+bool xD = ta.crossunder(close, iLo)
+if xU and not iHx and iHi != sHi
+    if iBias == -1
+        chUp := bar_index
+    iHx := true
+    iBias := 1
+if xD and not iLx and iLo != sLo
+    if iBias == 1
+        chDn := bar_index
+    iLx := true
+    iBias := -1
+
+// ───────── Sweeps ─────────
+var array<float>  swL = array.new<float>()      // level
+var array<int>    swS = array.new<int>()        // side
+var array<string> swN = array.new<string>()
+var array<int>    swT = array.new<int>()        // t0 bar_index
+var array<float>  swX = array.new<float>()      // extreme
+var array<int>    swK = array.new<int>()        // bars seen
+var array<float>  swA = array.new<float>()      // ATR at t0-1
+int   evDir = 0                                  // sweep event this bar: +1 long, -1 short
+float evLvl = na
+float evExt = na
+int   evT0 = na
+string evName = ""
+f_event(int dir, float lvl, float ext, int t0, string n) =>
+    // keep the outermost level per direction (returns true if this one should replace the current event)
+    evDir == 0 or (dir == evDir and (lvl - evLvl) * (-dir) > 0)
+
+// 3) sweeps in progress
+if swL.size() > 0
+    for k = swL.size() - 1 to 0
+        float lvl = swL.get(k)
+        int   sd  = swS.get(k)
+        float ext = sd == 1 ? math.max(swX.get(k), high) : math.min(swX.get(k), low)
+        bool  drop = false
+        if (ext - lvl) * sd > i_dep * swA.get(k)
+            drop := true
+        else if (sd == 1 and close < lvl) or (sd == -1 and close > lvl)
+            if f_event(-sd, lvl, ext, swT.get(k), swN.get(k))
+                evDir := -sd
+                evLvl := lvl
+                evExt := ext
+                evT0 := swT.get(k)
+                evName := swN.get(k)
+            drop := true
+        else if swK.get(k) + 1 >= i_swB
+            drop := true
+        if drop
+            swL.remove(k)
+            swS.remove(k)
+            swN.remove(k)
+            swT.remove(k)
+            swX.remove(k)
+            swK.remove(k)
+            swA.remove(k)
+        else
+            swX.set(k, ext)
+            swK.set(k, swK.get(k) + 1)
+// 4) new pierces of fresh levels
+if lvP.size() > 0 and not na(atr[1])
+    for k = lvP.size() - 1 to 0
+        float p  = lvP.get(k)
+        int   sd = lvS.get(k)
+        bool pierced = sd == 1 ? high >= p + TK : low <= p - TK
+        if pierced
+            float ext = sd == 1 ? high : low
+            if (ext - p) * sd <= i_dep * atr[1]
+                if (sd == 1 and close < p) or (sd == -1 and close > p)
+                    if f_event(-sd, p, ext, bar_index, lvN.get(k))
+                        evDir := -sd
+                        evLvl := p
+                        evExt := ext
+                        evT0 := bar_index
+                        evName := lvN.get(k)
+                else if i_swB > 1
+                    swL.push(p)
+                    swS.push(sd)
+                    swN.push(lvN.get(k))
+                    swT.push(bar_index)
+                    swX.push(ext)
+                    swK.push(1)
+                    swA.push(atr[1])
+            lvP.remove(k)
+            lvS.remove(k)
+            lvN.remove(k)
+            lvE.remove(k)
+// 5) accumulate sessions and week
+if inRTH
+    rH := na(rH) ? high : math.max(rH, high)
+    rL := na(rL) ? low : math.min(rL, low)
+if inON
+    oH := na(oH) ? high : math.max(oH, high)
+    oL := na(oL) ? low : math.min(oL, low)
+if inAS
+    aH := na(aH) ? high : math.max(aH, high)
+    aL := na(aL) ? low : math.min(aL, low)
+if inLO
+    lH := na(lH) ? high : math.max(lH, high)
+    lL := na(lL) ? low : math.min(lL, low)
+if inOR
+    qH := na(qH) ? high : math.max(qH, high)
+    qL := na(qL) ? low : math.min(qL, low)
+wH := na(wH) ? high : math.max(wH, high)
+wL := na(wL) ? low : math.min(wL, low)
+
+// ───────── FVG helper: gap whose 3rd candle is `off` bars ago ─────────
+f_fvg(int off, int sd) =>
+    float bot = na
+    float top = na
+    float a = atr[off]
+    float rng = high[off + 1] - low[off + 1]
+    float body = math.abs(close[off + 1] - open[off + 1])
+    if not na(a) and rng > 0 and body >= i_body * rng
+        if sd == 1 and low[off] > high[off + 2] and close[off + 1] > open[off + 1] and low[off] - high[off + 2] >= i_gap * a
+            bot := high[off + 2]
+            top := low[off]
+        if sd == -1 and high[off] < low[off + 2] and close[off + 1] < open[off + 1] and low[off + 2] - high[off] >= i_gap * a
+            bot := high[off]
+            top := low[off + 2]
+    [bot, top]
+
+// ───────── Watches (one per direction; a newer sweep replaces the older) ─────────
+var int   wDir = 0
+var int   wT0 = na
+var int   wTr = na
+var float wExt = na
+var string wName = ""
+var array<float> cB = array.new<float>()       // IFVG candidates: bottom, top, bar_index (most recent last)
+var array<float> cT = array.new<float>()
+var array<int>   cI = array.new<int>()
+if evDir != 0
+    wDir := evDir
+    wT0 := evT0
+    wTr := bar_index
+    wExt := evExt
+    wName := evName
+    cB.clear()
+    cT.clear()
+    cI.clear()
+    if i_entry == "IFVG"
+        for off = math.min(i_pre, bar_index - 2) to 0
+            [b0, t0_] = f_fvg(off, -evDir)
+            if not na(b0)
+                // drop gaps already closed through before the reclaim
+                bool pre = false
+                if off > 1
+                    for q = off - 1 to 1
+                        if (evDir == 1 and close[q] > t0_) or (evDir == -1 and close[q] < b0)
+                            pre := true
+                if not pre
+                    cB.push(b0)
+                    cT.push(t0_)
+                    cI.push(bar_index - off)
+
+// ───────── Arming ─────────
+var int   oDir = 0
+var float oLim = na
+var float oInv = na
+var float oStop = na
+var float oTgt = na
+var int   oArm = na
+var int   oQty = 0
+bool armNow = false
+if wDir != 0 and bar_index <= wTr + i_conf
+    float lim = na
+    float inv = na
+    if i_entry == "FVG"
+        if bar_index - 2 >= wT0
+            [b1, t1] = f_fvg(0, wDir)
+            if not na(b1)
+                lim := wDir == 1 ? t1 : b1
+                inv := wDir == 1 ? b1 : t1
+    else if cB.size() > 0
+        for k = cB.size() - 1 to 0
+            if cI.get(k) < bar_index and na(lim)
+                if (wDir == 1 and close > cT.get(k)) or (wDir == -1 and close < cB.get(k))
+                    lim := wDir == 1 ? cT.get(k) : cB.get(k)
+                    inv := wDir == 1 ? cB.get(k) : cT.get(k)
+    if not na(lim)
+        bool chOk = not i_choch or (wDir == 1 ? chUp >= wT0 : chDn >= wT0)
+        if chOk
+            float stp = wDir == 1 ? math.min(wExt - TK, lim - i_minS * atr) : math.max(wExt + TK, lim + i_minS * atr)
+            float rsk = math.abs(lim - stp)
+            int q = rsk > 0 ? int(math.floor(i_risk / (rsk * pvMicro + costRT))) : 0
+            q := math.min(q, i_maxC)
+            if q >= 1 and strategy.position_size == 0
+                if oDir != 0 and oDir != wDir and strategy.position_size == 0
+                    strategy.cancel("SMC")                  // opposite setups armed together: cancel both
+                    oDir := 0
+                else
+                    oDir := wDir
+                    oLim := lim
+                    oInv := inv
+                    oStop := stp
+                    oTgt := lim + wDir * i_R * rsk
+                    oArm := bar_index
+                    oQty := q
+                    armNow := true
+        wDir := 0
+if wDir != 0 and bar_index > wTr + i_conf
+    wDir := 0
+
+// ───────── Daily limits ─────────
+var int   tToday = 0
+var bool  lossToday = false
+var int   lastClosed = 0
+if newDay
+    tToday := 0
+    lossToday := false
+if strategy.closedtrades > lastClosed
+    for k = lastClosed to strategy.closedtrades - 1
+        if strategy.closedtrades.profit(k) < 0
+            lossToday := true
+    lastClosed := strategy.closedtrades
+bool dayOK = tToday < i_maxT and not (i_stopL and lossToday)
+
+// ───────── Orders ─────────
+bool flatNow = mi >= i_flH * 60 + i_flM and mi < 1080 or session.islastbar_regular
+if armNow and strategy.position_size == 0 and dayOK and not flatNow
+    strategy.entry("SMC", oDir == 1 ? strategy.long : strategy.short, qty = oQty, limit = oLim)
+    strategy.exit("SMC X", "SMC", stop = oStop, limit = oTgt)
+    if i_live
+        alert('{"ticker":"' + bridge + '","action":"' + (oDir == 1 ? "buy" : "sell") + '","orderType":"limit","limitPrice":' +
+             str.tostring(oLim) + ',"quantity":' + str.tostring(oQty) + ',"stopLoss":{"type":"stop","stopPrice":' + str.tostring(oStop) +
+             '},"takeProfit":{"limitPrice":' + str.tostring(oTgt) + '}}', alert.freq_once_per_bar_close)
+// pending order management: invalidation, expiry, window
+if oDir != 0 and strategy.position_size == 0 and not armNow
+    bool inval = oDir == 1 ? close < oInv : close > oInv
+    if inval or bar_index >= oArm + i_fill or not inWin or not dayOK
+        strategy.cancel("SMC")
+        oDir := 0
+        if i_live
+            alert('{"ticker":"' + bridge + '","action":"cancel"}', alert.freq_once_per_bar_close)
+if strategy.position_size != 0 and strategy.position_size[1] == 0
+    tToday += 1
+    oDir := 0
+if flatNow and strategy.position_size != 0
+    strategy.close_all(comment = "Flat", immediately = true)
+    if i_live
+        alert('{"ticker":"' + bridge + '","action":"exit"}', alert.freq_once_per_bar_close)
+
+// ───────── Visuals ─────────
+plotshape(evDir == 1, "Sell-side sweep", shape.triangleup, location.belowbar, color.new(color.teal, 0), size = size.tiny)
+plotshape(evDir == -1, "Buy-side sweep", shape.triangledown, location.abovebar, color.new(color.red, 0), size = size.tiny)
+plot(strategy.position_size != 0 ? oStop : na, "Stop", color.red, 1, plot.style_linebr)
+plot(strategy.position_size != 0 ? oTgt : na, "Target", color.teal, 1, plot.style_linebr)
+var table tb = table.new(position.top_right, 2, 4, border_width = 1)
+if barstate.islast
+    table.cell(tb, 0, 0, "TP SMC Day v1.0 · paper", bgcolor = color.new(color.purple, 20), text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, syminfo.ticker + " → " + bridge, bgcolor = color.new(color.purple, 20), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 1, "Setup", text_size = size.tiny)
+    table.cell(tb, 1, 1, i_entry + (i_choch ? " + CHoCH" : "") + " · " + str.tostring(i_R) + "R · $" + str.tostring(i_risk), text_size = size.tiny)
+    table.cell(tb, 0, 2, "Fresh levels / trades today", text_size = size.tiny)
+    table.cell(tb, 1, 2, str.tostring(lvP.size()) + " / " + str.tostring(tToday), text_size = size.tiny)
+    table.cell(tb, 0, 3, "Status", text_size = size.tiny)
+    table.cell(tb, 1, 3, lossToday ? "stopped for the day" : oDir != 0 ? "order working" : "watching", text_size = size.tiny)
