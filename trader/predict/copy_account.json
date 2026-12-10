@@ -17,28 +17,10 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 823.2843999999999,
- "next_c": 32,
- "last_seen_ts": 1796910140,
+ "cash": 781.8557999999999,
+ "next_c": 34,
+ "last_seen_ts": 1796912895,
  "positions": [
-  {
-   "id": "C0015",
-   "venue": "polymarket",
-   "market": "0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5",
-   "token": "75219721190829533004296881569889865263645607082195400521306397405990606723860",
-   "side": "yes",
-   "outcome": "Yes",
-   "title": "Will Zohran Mamdani be TIME Person of the Year 2026?",
-   "event": "time-person-of-the-year-2026",
-   "shares": 21.0526,
-   "entry_price": 0.95,
-   "cost": 20.01,
-   "opened": "2026-12-09T21:51:40Z",
-   "leader_price": 0.91,
-   "leader_at": "2026-12-09T21:25:29Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0016",
    "venue": "polymarket",
@@ -180,6 +162,42 @@
    "opened": "2026-12-10T13:51:44Z",
    "leader_price": 0.54,
    "leader_at": "2026-12-10T13:31:05Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0032",
+   "venue": "polymarket",
+   "market": "0x49dacf86868fc2c22d378e51ea9630f73b046f3370f0ac78c5038cea809ffd73",
+   "token": "36804080276243316265687526983958281784798204276648178490021884902272723495430",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Bulls vs. Magic: O/U 220.5",
+   "event": "nba-chi-orl-2026-12-10",
+   "shares": 40.8163,
+   "entry_price": 0.49,
+   "cost": 21.0,
+   "opened": "2026-12-10T14:51:39Z",
+   "leader_price": 0.49,
+   "leader_at": "2026-12-10T14:28:11Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0033",
+   "venue": "polymarket",
+   "market": "0xe990bef89d492c13b0f2975d90e66e804fc178fe9a38c03b45361b2844f6cd0e",
+   "token": "83425814119694330020432560556931544387779089276995418005477348445027436666858",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Bayer 04 Leverkusen win on 2026-12-10?",
+   "event": "uel-lev-bes-2026-12-10",
+   "shares": 28.5714,
+   "entry_price": 0.7,
+   "cost": 20.43,
+   "opened": "2026-12-10T14:51:39Z",
+   "leader_price": 0.69,
+   "leader_at": "2026-12-10T14:28:15Z",
    "grade": null,
    "confluences": null
   }
@@ -688,6 +706,29 @@
    "exit_fee": 0.0,
    "pnl": 59.0,
    "exit_reason": "resolved Aziz Ouakaa won"
+  },
+  {
+   "id": "C0015",
+   "venue": "polymarket",
+   "market": "0x9c08dd09883c33419b3dc35ee73720c0f69c33246c1c8370f9572279707a40d5",
+   "token": "75219721190829533004296881569889865263645607082195400521306397405990606723860",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Zohran Mamdani be TIME Person of the Year 2026?",
+   "event": "time-person-of-the-year-2026",
+   "shares": 21.0526,
+   "entry_price": 0.95,
+   "cost": 20.01,
+   "opened": "2026-12-09T21:51:40Z",
+   "leader_price": 0.91,
+   "leader_at": "2026-12-09T21:25:29Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-10T14:51:37Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.01,
+   "exit_reason": "resolved Yes lost"
   }
  ],
  "log": [
@@ -1353,20 +1394,46 @@
    "at": "2026-12-10T13:51:44Z",
    "kind": "skip",
    "text": "skipped No @ 0.410 (leader fill only $92) - Will Abha Saudi Club win on 2026-12-10?"
+  },
+  {
+   "at": "2026-12-10T14:51:37Z",
+   "kind": "closed",
+   "text": "C0015 resolved Yes lost: P&L $-20.01 - Will Zohran Mamdani be TIME Person of the Year 2026?",
+   "ref": "C0015",
+   "pnl": -20.01
+  },
+  {
+   "at": "2026-12-10T14:51:38Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.770 (leader fill only $4) - Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapo"
+  },
+  {
+   "at": "2026-12-10T14:51:39Z",
+   "kind": "copied",
+   "text": "C0032 bought Over 40.8 @ 0.490 (leader 0.490) for $21.00 - Bulls vs. Magic: O/U 220.5",
+   "ref": "C0032",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-10T14:51:39Z",
+   "kind": "copied",
+   "text": "C0033 bought Yes 28.6 @ 0.700 (leader 0.690) for $20.43 - Will Bayer 04 Leverkusen win on 2026-12-10?",
+   "ref": "C0033",
+   "cost": 20.43
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T13:51:47Z",
+  "updated": "2026-12-10T14:51:43Z",
   "leader": "0x2c33\u20260563",
-  "cash": 823.28,
-  "equity": 973.78,
-  "total_pnl": -26.22,
-  "realized_pnl": 9.26,
-  "realized_today": 19.52,
-  "open_positions": 9,
-  "copied": 31,
-  "closed": 22,
-  "win_rate": 0.545,
-  "skipped_today": 15
+  "cash": 781.86,
+  "equity": 950.62,
+  "total_pnl": -49.38,
+  "realized_pnl": -10.75,
+  "realized_today": -0.49,
+  "open_positions": 10,
+  "copied": 33,
+  "closed": 23,
+  "win_rate": 0.522,
+  "skipped_today": 16
  }
 }
