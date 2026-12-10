@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 956.4326,
- "next_c": 17,
- "last_seen_ts": 1796869473,
+ "cash": 936.3855,
+ "next_c": 18,
+ "last_seen_ts": 1796878180,
  "positions": [
   {
    "id": "C0015",
@@ -54,6 +54,24 @@
    "opened": "2026-12-09T23:11:31Z",
    "leader_price": 0.43,
    "leader_at": "2026-12-09T23:04:05Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0017",
+   "venue": "polymarket",
+   "market": "0x2c5847ee7be0100b5512e8eb09a589926f130760c2318da20b1e4de59e966d10",
+   "token": "111268812645998218565810439387393018710302838681695826607605245106364031383051",
+   "side": "no",
+   "outcome": "Saint Marys Gaels",
+   "title": "New Mexico State Aggies vs. Saint Mary's Gaels",
+   "event": "cbb-nmxst-stmry-2026-12-09",
+   "shares": 20.9424,
+   "entry_price": 0.955,
+   "cost": 20.05,
+   "opened": "2026-12-10T04:51:37Z",
+   "leader_price": 0.888,
+   "leader_at": "2026-12-10T04:49:40Z",
    "grade": null,
    "confluences": null
   }
@@ -817,18 +835,25 @@
    "at": "2026-12-10T02:51:35Z",
    "kind": "skip",
    "text": "skipped Jacksonville Dolphins @ 0.017 (leader fill only $0) - Jacksonville Dolphins vs. South Florida Bulls"
+  },
+  {
+   "at": "2026-12-10T04:51:37Z",
+   "kind": "copied",
+   "text": "C0017 bought Saint Marys Gaels 20.9 @ 0.955 (leader 0.888) for $20.05 - New Mexico State Aggies vs. Saint Mary's Gaels",
+   "ref": "C0017",
+   "cost": 20.05
   }
  ],
  "last_summary": {
-  "updated": "2026-12-10T03:51:41Z",
+  "updated": "2026-12-10T04:51:38Z",
   "leader": "0x2c33\u20260563",
-  "cash": 956.43,
-  "equity": 989.08,
-  "total_pnl": -10.92,
+  "cash": 936.39,
+  "equity": 989.02,
+  "total_pnl": -10.98,
   "realized_pnl": -2.56,
   "realized_today": 7.7,
-  "open_positions": 2,
-  "copied": 16,
+  "open_positions": 3,
+  "copied": 17,
   "closed": 14,
   "win_rate": 0.571,
   "skipped_today": 3
