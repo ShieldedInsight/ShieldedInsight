@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 421.8560999999999,
- "next_c": 91,
- "last_seen_ts": 1797021928,
+ "cash": 400.8560999999999,
+ "next_c": 92,
+ "last_seen_ts": 1797025674,
  "positions": [
   {
    "id": "C0068",
@@ -94,38 +94,20 @@
    "confluences": null
   },
   {
-   "id": "C0088",
+   "id": "C0091",
    "venue": "polymarket",
-   "market": "0x02a155c417345bbf52733c72501cdc222d000300000000000000000000000000",
-   "token": "1189680009628598313189012503604182887037960423408995114625700277018408517633",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will FC Viktoria Cologne win on 2026-12-11?",
-   "event": "bl3-vik-f95-2026-12-11",
-   "shares": 43.4783,
-   "entry_price": 0.46,
+   "market": "0x017cfe6f5663d12546e2aa7e409c699ad4000000000000000000000000000000",
+   "token": "673157929839870307496416224502917130857259225018460189523900474793681485824",
+   "side": "yes",
+   "outcome": "Zayah Baker",
+   "title": "W15 Hamilton: Zayah Baker vs Junhan Zhang",
+   "event": "itf-baker5-zhang3-2026-12-10",
+   "shares": 46.5116,
+   "entry_price": 0.43,
    "cost": 21.0,
-   "opened": "2026-12-11T17:51:37Z",
-   "leader_price": 0.44,
-   "leader_at": "2026-12-11T17:19:13Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0089",
-   "venue": "polymarket",
-   "market": "0x013fb0f7528b3c04959e037036b0dd1a5f000000000000000000000000000000",
-   "token": "564845588821052171819957452002897514666310540843536898897581581691158265857",
-   "side": "no",
-   "outcome": "Federico Cina",
-   "title": "Next Gen ATP Finals, Group A: Martin Landaluce vs Federico Cina",
-   "event": "atp-landalu-cina-2026-12-10",
-   "shares": 1052.6316,
-   "entry_price": 0.019,
-   "cost": 21.0,
-   "opened": "2026-12-11T19:51:40Z",
-   "leader_price": 0.18,
-   "leader_at": "2026-12-11T18:47:52Z",
+   "opened": "2026-12-11T21:51:36Z",
+   "leader_price": 0.47,
+   "leader_at": "2026-12-11T21:47:54Z",
    "grade": null,
    "confluences": null
   }
@@ -2060,6 +2042,52 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Valerio Aboian lost"
+  },
+  {
+   "id": "C0088",
+   "venue": "polymarket",
+   "market": "0x02a155c417345bbf52733c72501cdc222d000300000000000000000000000000",
+   "token": "1189680009628598313189012503604182887037960423408995114625700277018408517633",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will FC Viktoria Cologne win on 2026-12-11?",
+   "event": "bl3-vik-f95-2026-12-11",
+   "shares": 43.4783,
+   "entry_price": 0.46,
+   "cost": 21.0,
+   "opened": "2026-12-11T17:51:37Z",
+   "leader_price": 0.44,
+   "leader_at": "2026-12-11T17:19:13Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T21:51:35Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved No lost"
+  },
+  {
+   "id": "C0089",
+   "venue": "polymarket",
+   "market": "0x013fb0f7528b3c04959e037036b0dd1a5f000000000000000000000000000000",
+   "token": "564845588821052171819957452002897514666310540843536898897581581691158265857",
+   "side": "no",
+   "outcome": "Federico Cina",
+   "title": "Next Gen ATP Finals, Group A: Martin Landaluce vs Federico Cina",
+   "event": "atp-landalu-cina-2026-12-10",
+   "shares": 1052.6316,
+   "entry_price": 0.019,
+   "cost": 21.0,
+   "opened": "2026-12-11T19:51:40Z",
+   "leader_price": 0.18,
+   "leader_at": "2026-12-11T18:47:52Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T21:51:36Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Federico Cina lost"
   }
  ],
  "log": [
@@ -3863,20 +3891,51 @@
    "at": "2026-12-11T20:51:35Z",
    "kind": "skip",
    "text": "skipped Lorenzo Joaquin Rodriguez @ 0.340 (leader fill only $25) - Rio de Janeiro: Leonardo Storck vs Lorenzo Joaquin Rodriguez"
+  },
+  {
+   "at": "2026-12-11T21:51:35Z",
+   "kind": "closed",
+   "text": "C0088 resolved No lost: P&L $-21.00 - Will FC Viktoria Cologne win on 2026-12-11?",
+   "ref": "C0088",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T21:51:36Z",
+   "kind": "closed",
+   "text": "C0089 resolved Federico Cina lost: P&L $-21.00 - Next Gen ATP Finals, Group A: Martin Landaluce vs Federico Cina",
+   "ref": "C0089",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T21:51:36Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.010 (leader fill only $19) - Will AJ Auxerre win on 2026-12-11?"
+  },
+  {
+   "at": "2026-12-11T21:51:36Z",
+   "kind": "skip",
+   "text": "skipped Leonardo Storck @ 0.490 (leader fill only $9) - Rio de Janeiro: Leonardo Storck vs Lorenzo Joaquin Rodriguez"
+  },
+  {
+   "at": "2026-12-11T21:51:36Z",
+   "kind": "copied",
+   "text": "C0091 bought Zayah Baker 46.5 @ 0.430 (leader 0.470) for $21.00 - W15 Hamilton: Zayah Baker vs Junhan Zhang",
+   "ref": "C0091",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T20:51:37Z",
+  "updated": "2026-12-11T21:51:38Z",
   "leader": "0x2c33\u20260563",
-  "cash": 421.86,
-  "equity": 489.54,
-  "total_pnl": -510.46,
-  "realized_pnl": -453.88,
-  "realized_today": -253.22,
-  "open_positions": 6,
-  "copied": 90,
-  "closed": 84,
-  "win_rate": 0.393,
-  "skipped_today": 47
+  "cash": 400.86,
+  "equity": 447.52,
+  "total_pnl": -552.48,
+  "realized_pnl": -495.88,
+  "realized_today": -295.22,
+  "open_positions": 5,
+  "copied": 91,
+  "closed": 86,
+  "win_rate": 0.384,
+  "skipped_today": 49
  }
 }
