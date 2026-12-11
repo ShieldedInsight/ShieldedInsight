@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 576.0195,
- "next_c": 72,
- "last_seen_ts": 1796971407,
+ "cash": 514.6809,
+ "next_c": 75,
+ "last_seen_ts": 1796973675,
  "positions": [
   {
    "id": "C0068",
@@ -72,6 +72,60 @@
    "opened": "2026-12-11T06:51:47Z",
    "leader_price": 0.52,
    "leader_at": "2026-12-11T06:43:27Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0072",
+   "venue": "polymarket",
+   "market": "0x02e333d77627055241106ce3a4128b4fb2000300000000000000000000000200",
+   "token": "1306057778766348413034333863266994117288641589923909005436672183466549314049",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Albacete Balompi\u00e9 win on 2026-12-11?",
+   "event": "es2-alm-alb-2026-12-11",
+   "shares": 25.974,
+   "entry_price": 0.77,
+   "cost": 20.3,
+   "opened": "2026-12-11T07:51:35Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-11T07:07:49Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0073",
+   "venue": "polymarket",
+   "market": "0x02e333d77627055241106ce3a4128b4fb2000300000000000000000000000100",
+   "token": "1306057778766348413034333863266994117288641589923909005436672183466549313793",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
+   "event": "es2-alm-alb-2026-12-11",
+   "shares": 26.3158,
+   "entry_price": 0.76,
+   "cost": 20.32,
+   "opened": "2026-12-11T07:51:36Z",
+   "leader_price": 0.74,
+   "leader_at": "2026-12-11T07:08:15Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0074",
+   "venue": "polymarket",
+   "market": "0x01937aa0e8201a905c05c1bb360458f309000000000000000000000000000000",
+   "token": "712885718197122467818525495913619010653633526447230183240345224041069543424",
+   "side": "yes",
+   "outcome": "Al Qadisiyah Saudi Club",
+   "title": "Spread: Al Qadisiyah Saudi Club (-1.5)",
+   "event": "spl-qad-fat-2026-12-11-more-markets",
+   "shares": 34.4828,
+   "entry_price": 0.58,
+   "cost": 20.72,
+   "opened": "2026-12-11T07:51:36Z",
+   "leader_price": 0.58,
+   "leader_at": "2026-12-11T07:21:15Z",
    "grade": null,
    "confluences": null
   }
@@ -3126,18 +3180,39 @@
    "text": "C0071 bought Max Purcell 32.3 @ 0.620 (leader 0.520) for $20.61 - Nonthaburi 3: Max Purcell vs Filip Peliwo",
    "ref": "C0071",
    "cost": 20.61
+  },
+  {
+   "at": "2026-12-11T07:51:35Z",
+   "kind": "copied",
+   "text": "C0072 bought No 26.0 @ 0.770 (leader 0.750) for $20.30 - Will Albacete Balompi\u00e9 win on 2026-12-11?",
+   "ref": "C0072",
+   "cost": 20.3
+  },
+  {
+   "at": "2026-12-11T07:51:36Z",
+   "kind": "copied",
+   "text": "C0073 bought No 26.3 @ 0.760 (leader 0.740) for $20.32 - Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
+   "ref": "C0073",
+   "cost": 20.32
+  },
+  {
+   "at": "2026-12-11T07:51:36Z",
+   "kind": "copied",
+   "text": "C0074 bought Al Qadisiyah Saudi Club 34.5 @ 0.580 (leader 0.580) for $20.72 - Spread: Al Qadisiyah Saudi Club (-1.5)",
+   "ref": "C0074",
+   "cost": 20.72
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T06:51:48Z",
+  "updated": "2026-12-11T07:51:38Z",
   "leader": "0x2c33\u20260563",
-  "cash": 576.02,
-  "equity": 635.33,
-  "total_pnl": -364.67,
+  "cash": 514.68,
+  "equity": 645.67,
+  "total_pnl": -354.33,
   "realized_pnl": -361.83,
   "realized_today": -161.17,
-  "open_positions": 3,
-  "copied": 71,
+  "open_positions": 6,
+  "copied": 74,
   "closed": 68,
   "win_rate": 0.412,
   "skipped_today": 34
