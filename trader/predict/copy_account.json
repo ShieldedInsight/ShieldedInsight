@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 446.0946,
- "next_c": 67,
- "last_seen_ts": 1796960616,
+ "cash": 461.7815,
+ "next_c": 70,
+ "last_seen_ts": 1796964460,
  "positions": [
   {
    "id": "C0051",
@@ -54,42 +54,6 @@
    "opened": "2026-12-11T02:51:47Z",
    "leader_price": 0.31,
    "leader_at": "2026-12-11T01:54:36Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0060",
-   "venue": "polymarket",
-   "market": "0x715f66199c91b6be83c328efc77c0fa0fe89f4e19c4f11657f6c5774a8e5eb85",
-   "token": "20825082152307516598481124154394705820493243922648625295359827875270282833891",
-   "side": "no",
-   "outcome": "Patriots",
-   "title": "Spread: Vikings (-4.5)",
-   "event": "nfl-min-ne-2026-12-11",
-   "shares": 30.303,
-   "entry_price": 0.66,
-   "cost": 20.52,
-   "opened": "2026-12-11T02:51:47Z",
-   "leader_price": 0.6200138856,
-   "leader_at": "2026-12-11T02:06:37Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0061",
-   "venue": "polymarket",
-   "market": "0x0111a3531db1697663b5daeef7100420c2000000000000000000000000000000",
-   "token": "483476474141638664063859996751719419443920291783844821770982669758687608833",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Trail Blazers vs. Mavericks: O/U 234.5",
-   "event": "nba-por-dal-2026-12-10",
-   "shares": 47.805,
-   "entry_price": 0.4184,
-   "cost": 21.0,
-   "opened": "2026-12-11T02:51:48Z",
-   "leader_price": 0.5,
-   "leader_at": "2026-12-11T02:39:18Z",
    "grade": null,
    "confluences": null
   },
@@ -130,24 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0065",
-   "venue": "polymarket",
-   "market": "0xe629dd80d1b1dec48977193342f18153290d5e65994a4091c3dcc8e08e0c811e",
-   "token": "5883849307655384022155164154274208385746913223851879082346698185438278911162",
-   "side": "no",
-   "outcome": "Patriots",
-   "title": "Vikings vs. Patriots",
-   "event": "nfl-min-ne-2026-12-11",
-   "shares": 62.5,
-   "entry_price": 0.32,
-   "cost": 21.0,
-   "opened": "2026-12-11T03:51:46Z",
-   "leader_price": 0.2941549172,
-   "leader_at": "2026-12-11T03:29:27Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0066",
    "venue": "polymarket",
    "market": "0xcebaba8d1ae40774f080cbdbcd9589f28f888714b441051b20437c1d4816be4d",
@@ -162,6 +108,60 @@
    "opened": "2026-12-11T03:51:47Z",
    "leader_price": 0.51,
    "leader_at": "2026-12-11T03:43:36Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0067",
+   "venue": "polymarket",
+   "market": "0x84c849d31102d55207a0e27931adbed8443329c0c0d7f81ffc0eff05a82fca74",
+   "token": "54579435730412650762753875771556565052108553484189161737155493974043998509244",
+   "side": "no",
+   "outcome": "Clippers",
+   "title": "Spread: Rockets (-15.5)",
+   "event": "nba-hou-lac-2026-12-10",
+   "shares": 42.5532,
+   "entry_price": 0.47,
+   "cost": 21.0,
+   "opened": "2026-12-11T04:51:41Z",
+   "leader_price": 0.52,
+   "leader_at": "2026-12-11T04:26:04Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0068",
+   "venue": "polymarket",
+   "market": "0x01d8b3be177a399d7a58bc0d4f7ad918aa000000000000000000000000000000",
+   "token": "835192352033802854451365904724348732408957527532711546281112252579848388608",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "KRC Genk vs. Oud-Heverlee Leuven: O/U 2.5",
+   "event": "bel1-gen-ohl-2026-12-11-more-markets",
+   "shares": 33.3333,
+   "entry_price": 0.6,
+   "cost": 20.67,
+   "opened": "2026-12-11T04:51:42Z",
+   "leader_price": 0.58,
+   "leader_at": "2026-12-11T04:40:36Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0069",
+   "venue": "polymarket",
+   "market": "0x4652e14242659760b3a70029508f33b798a89bb0e05ee5fc893a26224e8c43ea",
+   "token": "93827161078193781987960460025085964360140829036782520814061424393846726176024",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Rockets vs. Clippers: O/U 232.5",
+   "event": "nba-hou-lac-2026-12-10",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-11T04:51:42Z",
+   "leader_price": 0.53,
+   "leader_at": "2026-12-11T04:47:12Z",
    "grade": null,
    "confluences": null
   }
@@ -1498,6 +1498,75 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Pelicans lost"
+  },
+  {
+   "id": "C0060",
+   "venue": "polymarket",
+   "market": "0x715f66199c91b6be83c328efc77c0fa0fe89f4e19c4f11657f6c5774a8e5eb85",
+   "token": "20825082152307516598481124154394705820493243922648625295359827875270282833891",
+   "side": "no",
+   "outcome": "Patriots",
+   "title": "Spread: Vikings (-4.5)",
+   "event": "nfl-min-ne-2026-12-11",
+   "shares": 30.303,
+   "entry_price": 0.66,
+   "cost": 20.52,
+   "opened": "2026-12-11T02:51:47Z",
+   "leader_price": 0.6200138856,
+   "leader_at": "2026-12-11T02:06:37Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T04:51:40Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 9.78,
+   "exit_reason": "resolved Patriots won"
+  },
+  {
+   "id": "C0061",
+   "venue": "polymarket",
+   "market": "0x0111a3531db1697663b5daeef7100420c2000000000000000000000000000000",
+   "token": "483476474141638664063859996751719419443920291783844821770982669758687608833",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Trail Blazers vs. Mavericks: O/U 234.5",
+   "event": "nba-por-dal-2026-12-10",
+   "shares": 47.805,
+   "entry_price": 0.4184,
+   "cost": 21.0,
+   "opened": "2026-12-11T02:51:48Z",
+   "leader_price": 0.5,
+   "leader_at": "2026-12-11T02:39:18Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T04:51:40Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 26.8,
+   "exit_reason": "resolved Under won"
+  },
+  {
+   "id": "C0065",
+   "venue": "polymarket",
+   "market": "0xe629dd80d1b1dec48977193342f18153290d5e65994a4091c3dcc8e08e0c811e",
+   "token": "5883849307655384022155164154274208385746913223851879082346698185438278911162",
+   "side": "no",
+   "outcome": "Patriots",
+   "title": "Vikings vs. Patriots",
+   "event": "nfl-min-ne-2026-12-11",
+   "shares": 62.5,
+   "entry_price": 0.32,
+   "cost": 21.0,
+   "opened": "2026-12-11T03:51:46Z",
+   "leader_price": 0.2941549172,
+   "leader_at": "2026-12-11T03:29:27Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T04:51:41Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Patriots lost"
   }
  ],
  "log": [
@@ -2780,20 +2849,97 @@
    "text": "C0066 bought Rockets 38.8 @ 0.515 (leader 0.510) for $20.94 - Spread: Rockets (-10.5)",
    "ref": "C0066",
    "cost": 20.94
+  },
+  {
+   "at": "2026-12-11T04:51:40Z",
+   "kind": "closed",
+   "text": "C0060 resolved Patriots won: P&L $+9.78 - Spread: Vikings (-4.5)",
+   "ref": "C0060",
+   "pnl": 9.78
+  },
+  {
+   "at": "2026-12-11T04:51:40Z",
+   "kind": "closed",
+   "text": "C0061 resolved Under won: P&L $+26.80 - Trail Blazers vs. Mavericks: O/U 234.5",
+   "ref": "C0061",
+   "pnl": 26.8
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "closed",
+   "text": "C0065 resolved Patriots lost: P&L $-21.00 - Vikings vs. Patriots",
+   "ref": "C0065",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Vikings vs. Patriots"
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "skip",
+   "text": "skipped Vikings @ 0.840 (leader fill only $59) - Vikings vs. Patriots"
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "skip",
+   "text": "skipped Patriots @ 0.800 (leader fill only $32) - Spread: Vikings (-4.5)"
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.090 (leader fill only $3) - Will CF Cruz Azul win on 2026-12-10?"
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "copied",
+   "text": "C0067 bought Clippers 42.6 @ 0.470 (leader 0.520) for $21.00 - Spread: Rockets (-15.5)",
+   "ref": "C0067",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "skip",
+   "text": "skipped Kings @ 0.010 (leader fill only $3) - Spread: Kings (-14.5)"
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "skip",
+   "text": "skipped Warriors @ 0.510 (leader fill only $41) - Spread: Warriors (-8.5)"
+  },
+  {
+   "at": "2026-12-11T04:51:41Z",
+   "kind": "skip",
+   "text": "skipped Jazz @ 0.400 (leader fill only $20) - Jazz vs. Lakers"
+  },
+  {
+   "at": "2026-12-11T04:51:42Z",
+   "kind": "copied",
+   "text": "C0068 bought Over 33.3 @ 0.600 (leader 0.580) for $20.67 - KRC Genk vs. Oud-Heverlee Leuven: O/U 2.5",
+   "ref": "C0068",
+   "cost": 20.67
+  },
+  {
+   "at": "2026-12-11T04:51:42Z",
+   "kind": "copied",
+   "text": "C0069 bought Over 35.1 @ 0.570 (leader 0.530) for $20.75 - Rockets vs. Clippers: O/U 232.5",
+   "ref": "C0069",
+   "cost": 20.75
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T03:51:50Z",
+  "updated": "2026-12-11T04:51:44Z",
   "leader": "0x2c33\u20260563",
-  "cash": 446.09,
-  "equity": 612.54,
-  "total_pnl": -387.46,
-  "realized_pnl": -386.55,
-  "realized_today": -185.89,
+  "cash": 461.78,
+  "equity": 588.07,
+  "total_pnl": -411.93,
+  "realized_pnl": -370.97,
+  "realized_today": -170.31,
   "open_positions": 8,
-  "copied": 66,
-  "closed": 58,
-  "win_rate": 0.379,
-  "skipped_today": 14
+  "copied": 69,
+  "closed": 61,
+  "win_rate": 0.393,
+  "skipped_today": 21
  }
 }
