@@ -1,0 +1,104 @@
+
+################ ES (executed on MES) · 5-min · 2021-11-29 – 2026-07-31
+
+  PART 1 · trades the rules blocked (only the EXTRA trades each relaxation adds; per contract, after costs)
+
+  deeper sweeps allowed (<= 1.5 ATR)  (sweeps 4,442 -> 4,891)
+    IFVG T1 2R: extra trades 2022-24 n   42 avg -0.30R PF 0.53  |  2025-26 n   15 avg -0.24R PF 0.49  (displaced 3 baseline trades)
+    IFVG T3: extra trades 2022-24 n   26 avg -0.29R PF 0.43  |  2025-26 n    9 avg -0.17R PF 0.54
+    FVG  T1 2R: extra trades 2022-24 n   39 avg -0.12R PF 0.83  |  2025-26 n   11 avg -0.39R PF 0.88  (displaced 2 baseline trades)
+    FVG  T3: extra trades 2022-24 n   24 avg -0.35R PF 0.58  |  2025-26 n    5 avg -0.71R PF 0.37  (displaced 1 baseline trades)
+
+  deeper sweeps allowed (<= 2.0 ATR)  (sweeps 4,442 -> 5,053)
+    IFVG T1 2R: extra trades 2022-24 n   51 avg -0.26R PF 0.63  |  2025-26 n   25 avg -0.10R PF 0.85  (displaced 4 baseline trades)
+    IFVG T3: extra trades 2022-24 n   29 avg -0.32R PF 0.40  |  2025-26 n   13 avg -0.21R PF 0.52  (displaced 2 baseline trades)
+    FVG  T1 2R: extra trades 2022-24 n   48 avg -0.12R PF 0.79  |  2025-26 n   15 avg -0.37R PF 0.81  (displaced 3 baseline trades)
+    FVG  T3: extra trades 2022-24 n   30 avg -0.24R PF 0.85  |  2025-26 n    7 avg -0.79R PF 0.20  (displaced 2 baseline trades)
+
+  slower reclaim (within 6 bars)  (sweeps 4,442 -> 4,621)
+    IFVG T1 2R: extra trades 2022-24 n   11 avg +0.14R PF 1.32  |  2025-26 n    6 avg +0.04R PF 1.58
+    IFVG T3: extra trades 2022-24 n   10 avg -0.05R PF 1.24  |  2025-26 n    3 avg +1.34R PF 9.74
+    FVG  T1 2R: extra trades 2022-24 n    9 avg -0.08R PF 0.94  |  2025-26 n    5 avg +0.02R PF 0.94
+    FVG  T3: extra trades 2022-24 n    7 avg -0.26R PF 0.24  |  2025-26 n    3 avg +2.42R PF 13.15
+
+  sweep-then-break re-anchored (stop beyond new extreme)  (sweeps 4,442 -> 4,442)
+    IFVG T1 2R: extra trades 2022-24 n   29 avg -0.12R PF 1.06  |  2025-26 n   15 avg -0.08R PF 0.87  (displaced 5 baseline trades)
+    IFVG T3: extra trades 2022-24 n   14 avg -0.07R PF 1.24  |  2025-26 n   11 avg -0.57R PF 0.09
+    FVG  T1 2R: extra trades 2022-24 n   48 avg -0.10R PF 1.01  |  2025-26 n   32 avg -0.14R PF 0.73  (displaced 4 baseline trades)
+    FVG  T3: extra trades 2022-24 n   26 avg -0.14R PF 0.41  |  2025-26 n   21 avg -0.24R PF 0.51
+
+  same level swept again (2 sweeps / level / day)  (sweeps 4,442 -> 6,143)
+    IFVG T1 2R: extra trades 2022-24 n   34 avg +0.12R PF 1.32  |  2025-26 n   19 avg -0.49R PF 0.35  (displaced 5 baseline trades)
+    IFVG T3: extra trades 2022-24 n   18 avg -0.04R PF 0.92  |  2025-26 n   16 avg -0.57R PF 0.16  (displaced 12 baseline trades)
+    FVG  T1 2R: extra trades 2022-24 n   34 avg -0.21R PF 0.82  |  2025-26 n   25 avg +0.08R PF 0.96  (displaced 3 baseline trades)
+    FVG  T3: extra trades 2022-24 n   22 avg -0.20R PF 0.24  |  2025-26 n   15 avg +0.03R PF 1.17  (displaced 9 baseline trades)
+
+  pre-NY window 05:00-09:30 tradable  (sweeps 4,442 -> 4,442)
+    IFVG T1 2R: extra trades 2022-24 n   75 avg -0.10R PF 1.06  |  2025-26 n   33 avg -0.07R PF 1.04  (displaced 1 baseline trades)
+    IFVG T3: extra trades 2022-24 n   68 avg -0.16R PF 0.75  |  2025-26 n   26 avg -0.11R PF 0.77
+    FVG  T1 2R: extra trades 2022-24 n   77 avg -0.11R PF 1.07  |  2025-26 n   32 avg -0.12R PF 0.98  (displaced 1 baseline trades)
+    FVG  T3: extra trades 2022-24 n   68 avg -0.16R PF 0.87  |  2025-26 n   27 avg -0.21R PF 0.66
+
+  PART 2 · grade criteria re-test (baseline IFVG T1 2R + FVG T1 2R pooled; avg R when the criterion passes vs fails)
+    level                2022-24: pass +0.18R (n 134) vs fail -0.28R (n 162) → helps  ·  2025-26: pass -0.03R (n 78) vs fail -0.08R (n 68) → helps
+    time                 2022-24: pass +0.02R (n 219) vs fail -0.32R (n 77) → helps  ·  2025-26: pass -0.18R (n 102) vs fail +0.24R (n 44) → hurts
+    clean                2022-24: pass -0.07R (n 159) vs fail -0.07R (n 137) → flat  ·  2025-26: pass -0.07R (n 62) vs fail -0.04R (n 84) → flat
+    disp                 2022-24: pass -0.06R (n 177) vs fail -0.09R (n 119) → flat  ·  2025-26: pass -0.05R (n 106) vs fail -0.04R (n 40) → flat
+    room                 2022-24: pass -0.25R (n 137) vs fail +0.09R (n 159) → hurts  ·  2025-26: pass +0.05R (n 67) vs fail -0.13R (n 79) → helps
+    discount             2022-24: pass -0.15R (n 173) vs fail +0.04R (n 123) → hurts  ·  2025-26: pass -0.03R (n 92) vs fail -0.09R (n 54) → helps
+    NY session           2022-24: pass +0.03R (n 220) vs fail -0.37R (n 76) → helps  ·  2025-26: pass -0.08R (n 105) vs fail +0.02R (n 41) → hurts
+    wide ATR (>=1.5x)    2022-24: pass +0.07R (n 197) vs fail -0.34R (n 99) → helps  ·  2025-26: pass -0.01R (n 84) vs fail -0.10R (n 62) → helps
+    HTF trend agrees     2022-24: pass -0.05R (n 132) vs fail -0.09R (n 164) → flat  ·  2025-26: pass +0.07R (n 64) vs fail -0.14R (n 82) → helps
+    IFVG entry           2022-24: pass -0.06R (n 159) vs fail -0.08R (n 137) → flat  ·  2025-26: pass +0.00R (n 72) vs fail -0.10R (n 74) → helps
+
+################ NQ (executed on MNQ) · 5-min · 2021-11-29 – 2026-11-24
+
+  PART 1 · trades the rules blocked (only the EXTRA trades each relaxation adds; per contract, after costs)
+
+  deeper sweeps allowed (<= 1.5 ATR)  (sweeps 4,733 -> 5,206)
+    IFVG T1 2R: extra trades 2022-24 n   39 avg -0.08R PF 0.97  |  2025-26 n   24 avg -0.62R PF 0.27  (displaced 1 baseline trades)
+    IFVG T3: extra trades 2022-24 n   22 avg -0.09R PF 0.98  |  2025-26 n   17 avg -0.61R PF 0.17
+    FVG  T1 2R: extra trades 2022-24 n   25 avg -0.30R PF 0.75  |  2025-26 n   17 avg -0.56R PF 0.31  (displaced 1 baseline trades)
+    FVG  T3: extra trades 2022-24 n   12 avg -0.14R PF 1.97  |  2025-26 n   10 avg -0.40R PF 0.30
+
+  deeper sweeps allowed (<= 2.0 ATR)  (sweeps 4,733 -> 5,416)
+    IFVG T1 2R: extra trades 2022-24 n   53 avg -0.05R PF 0.96  |  2025-26 n   39 avg -0.39R PF 0.39  (displaced 2 baseline trades)
+    IFVG T3: extra trades 2022-24 n   30 avg -0.02R PF 1.11  |  2025-26 n   30 avg -0.39R PF 0.26  (displaced 1 baseline trades)
+    FVG  T1 2R: extra trades 2022-24 n   36 avg -0.12R PF 0.85  |  2025-26 n   27 avg -0.25R PF 0.62  (displaced 1 baseline trades)
+    FVG  T3: extra trades 2022-24 n   18 avg -0.04R PF 1.98  |  2025-26 n   17 avg -0.34R PF 0.22
+
+  slower reclaim (within 6 bars)  (sweeps 4,733 -> 4,900)
+    IFVG T1 2R: extra trades 2022-24 n    9 avg +0.14R PF 1.54  |  2025-26 n    5 avg +0.15R PF 1.32
+    IFVG T3: extra trades 2022-24 n    8 avg +0.04R PF 1.37  |  2025-26 n    4 avg -0.19R PF 0.29
+    FVG  T1 2R: extra trades 2022-24 n    6 avg +0.18R PF 1.47  |  2025-26 n    4 avg -0.78R PF 0.00
+    FVG  T3: extra trades 2022-24 n    5 avg +0.06R PF 2.41  |  2025-26 n    3 avg -1.00R PF 0.00
+
+  sweep-then-break re-anchored (stop beyond new extreme)  (sweeps 4,733 -> 4,733)
+    IFVG T1 2R: extra trades 2022-24 n   41 avg +0.27R PF 1.46  |  2025-26 n   16 avg +0.24R PF 1.50  (displaced 4 baseline trades)
+    IFVG T3: extra trades 2022-24 n   24 avg -0.07R PF 0.85  |  2025-26 n    9 avg +0.09R PF 0.82
+    FVG  T1 2R: extra trades 2022-24 n   59 avg -0.18R PF 0.74  |  2025-26 n   37 avg -0.03R PF 0.84  (displaced 8 baseline trades)
+    FVG  T3: extra trades 2022-24 n   39 avg -0.14R PF 0.69  |  2025-26 n   27 avg +0.06R PF 0.91  (displaced 3 baseline trades)
+
+  same level swept again (2 sweeps / level / day)  (sweeps 4,733 -> 6,711)
+    IFVG T1 2R: extra trades 2022-24 n   49 avg -0.09R PF 0.81  |  2025-26 n   21 avg +0.04R PF 1.36  (displaced 4 baseline trades)
+    IFVG T3: extra trades 2022-24 n   30 avg -0.15R PF 0.68  |  2025-26 n   13 avg -0.25R PF 0.61  (displaced 4 baseline trades)
+    FVG  T1 2R: extra trades 2022-24 n   34 avg -0.31R PF 0.78  |  2025-26 n   16 avg +0.13R PF 1.08  (displaced 1 baseline trades)
+    FVG  T3: extra trades 2022-24 n   22 avg -0.26R PF 0.58  |  2025-26 n   10 avg +0.44R PF 2.35  (displaced 2 baseline trades)
+
+  pre-NY window 05:00-09:30 tradable  (sweeps 4,733 -> 4,733)
+    IFVG T1 2R: extra trades 2022-24 n   68 avg +0.17R PF 1.60  |  2025-26 n   43 avg -0.09R PF 0.80
+    IFVG T3: extra trades 2022-24 n   60 avg -0.05R PF 1.15  |  2025-26 n   40 avg +0.00R PF 1.10
+    FVG  T1 2R: extra trades 2022-24 n   79 avg +0.00R PF 1.20  |  2025-26 n   40 avg +0.05R PF 0.82
+    FVG  T3: extra trades 2022-24 n   71 avg -0.12R PF 0.98  |  2025-26 n   34 avg +0.07R PF 1.11  (displaced 1 baseline trades)
+
+  PART 2 · grade criteria re-test (baseline IFVG T1 2R + FVG T1 2R pooled; avg R when the criterion passes vs fails)
+    level                2022-24: pass -0.14R (n 162) vs fail -0.34R (n 120) → helps  ·  2025-26: pass -0.35R (n 98) vs fail +0.01R (n 81) → hurts
+    time                 2022-24: pass -0.21R (n 207) vs fail -0.27R (n 75) → helps  ·  2025-26: pass -0.25R (n 130) vs fail -0.01R (n 49) → hurts
+    clean                2022-24: pass -0.31R (n 133) vs fail -0.16R (n 149) → hurts  ·  2025-26: pass -0.32R (n 94) vs fail -0.04R (n 85) → hurts
+    disp                 2022-24: pass -0.28R (n 161) vs fail -0.16R (n 121) → hurts  ·  2025-26: pass -0.11R (n 107) vs fail -0.29R (n 72) → helps
+    room                 2022-24: pass -0.35R (n 117) vs fail -0.14R (n 165) → hurts  ·  2025-26: pass -0.13R (n 83) vs fail -0.23R (n 96) → helps
+    discount             2022-24: pass -0.12R (n 171) vs fail -0.39R (n 111) → helps  ·  2025-26: pass -0.26R (n 113) vs fail -0.06R (n 66) → hurts
+    NY session           2022-24: pass -0.22R (n 225) vs fail -0.24R (n 57) → flat  ·  2025-26: pass -0.33R (n 128) vs fail +0.17R (n 51) → hurts
+    wide ATR (>=1.5x)    2022-24: pass -0.21R (n 195) vs fail -0.26R (n 87) → flat  ·  2025-26: pass -0.34R (n 103) vs fail +0.02R (n 76) → hurts
+    HTF trend agrees     2022-24: pass -0.39R (n 111) vs fail -0.12R (n 171) → hurts  ·  2025-26: pass -0.08R (n 73) vs fail -0.26R (n 106) → helps
+    IFVG entry           2022-24: pass -0.21R (n 147) vs fail -0.25R (n 135) → flat  ·  2025-26: pass -0.19R (n 94) vs fail -0.17R (n 85) → flat

@@ -379,3 +379,28 @@ last 10 weeks only).
 - **ATR regime (ES):** normal days -0.19 R, wide days +0.10 R, very wide days +0.11 R. The wider stops the 150K allows did not
   hurt.
 - **RTY / GC / CL:** only 5-10 trades each in 10 weeks. The logic runs on these markets; the edge cannot be judged.
+
+## SMC v2.0: blocked trades and grade criteria re-test (Dec 11) · `smc_day/missed_and_grades.py` → `missed_and_grades_output.txt`
+- **Blocked trades.** Each sweep / break rule was relaxed one at a time, and only the extra trades it adds were measured.
+  - **Rules confirmed (the extra trades lose):**
+    - deeper sweeps (1-1.5 or 1-2 ATR): ES -0.12 to -0.35 R; NQ mostly negative in 2025-26;
+    - the 05:00-09:30 window: ES about -0.1 R, NQ inconsistent;
+    - re-sweeping the same level: inconsistent.
+  - **Small consistent pockets:**
+    - **slower reclaim (4-6 bars), IFVG 2R:** ES +0.14 / +0.04 R, NQ +0.14 / +0.15 R. About 3-4 trades a year per market.
+    - **NQ sweep-then-break re-anchored (stop beyond the new extreme), IFVG 2R:** +0.27 R (41 trades) / +0.24 R (16 trades).
+      ES: -0.1 R.
+- **Grade criteria (pass vs fail, both periods).**
+  - **Consistent on ES:** Tier-1 level (+0.18 vs -0.28 R; -0.03 vs -0.08 R) and wide ATR ≥ 1.5× (+0.07 vs -0.34 R; -0.01 vs
+    -0.10 R).
+  - **Not consistent anywhere:** clean sweep, displacement, room, discount.
+  - **NQ:** no criterion is consistent.
+  - **3-tier ES grade (A = Tier-1 level + wide ATR; B = one of the two; C = neither), FVG + IFVG at 2R:**
+
+    | Grade | 2022-24 | 2025-26 |
+    |---|---|---|
+    | A | +0.21 R, PF 1.61, 114 trades | +0.07 R, PF 1.30, 56 trades |
+    | B | -0.10 R | -0.21 R |
+    | C | -0.44 R | -0.01 R |
+
+  - The criteria were chosen after looking at both periods, so only forward data can confirm this.

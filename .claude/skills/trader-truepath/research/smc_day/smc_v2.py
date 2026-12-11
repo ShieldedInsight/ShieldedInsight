@@ -32,6 +32,9 @@ FLAT = 955
 SWEEP_BARS, MAX_DEPTH_ATR, CONF_BARS, PRE_BARS, FILL_BARS = 3, 1.0, 6, 10, 6
 GAP_ATR, BODY, MIN_STOP_ATR = 0.25, 0.6, 0.5
 MAX_CT = 150                      # micros (15 minis) on the 150K
+FAIL_MODE = "cancel"              # "cancel": new extreme after the reclaim kills the setup; "reanchor": stop moves beyond it
+RESWEEP = 1                       # sweeps allowed per level per day (1 = fresh levels only)
+EXTRA_WINDOWS = ()                # extra entry windows (start, end, label)
 IS_END = pd.Timestamp("2024-12-31").date()
 TIER1 = ("OR", "PD", "LO")
 GRADES = ((6, "A+"), (5, "A"), (4, "B"), (3, "C"), (2, "D"), (0, "F"))
@@ -71,6 +74,9 @@ class Bars:
 
 
 def session_of(B, m):
+    for a, b, lab in EXTRA_WINDOWS:
+        if a <= m < b:
+            return lab
     if ASIA[0] <= m < ASIA[1]:
         return "Asia"
     if LONDON[0] <= m < LONDON[1]:
@@ -126,17 +132,19 @@ def key_levels(B):
             prev_week = w
         still = []
         for p in pending:
-            lvl, side, name, t0, ext, k = p
+            lvl, side, name, t0, ext, k = p[:6]
             ext = max(ext, H[i]) if side == 1 else min(ext, L[i])
             if (ext - lvl) * side > MAX_DEPTH_ATR * atr[t0 - 1]:
                 continue
             if (side == 1 and C[i] < lvl) or (side == -1 and C[i] > lvl):
                 opp = sorted(lv[0] for lv in active if lv[1] == -side)
                 events.append(dict(t0=t0, tr=i, dir=-side, level=lvl, name=name, ext=ext, opp=opp))
+                if p[6] + 1 < RESWEEP:
+                    active.append([lvl, side, name, p[7], p[6] + 1])
                 continue
             if k + 1 >= SWEEP_BARS:
                 continue
-            still.append([lvl, side, name, t0, ext, k + 1])
+            still.append([lvl, side, name, t0, ext, k + 1, p[6], p[7]])
         pending = still
         a1 = atr[i - 1] if i > 0 else np.nan
         keep = []
@@ -149,10 +157,13 @@ def key_levels(B):
             ext = H[i] if side == 1 else L[i]
             if (ext - price) * side > MAX_DEPTH_ATR * a1:
                 continue
+            cnt = lv[4] if len(lv) > 4 else 0
             if (side == 1 and C[i] < price) or (side == -1 and C[i] > price):
                 events.append(dict(t0=i, tr=i, dir=-side, level=price, name=lv[2], ext=ext, opp=None))
+                if cnt + 1 < RESWEEP:
+                    keep.append([price, side, lv[2], lv[3], cnt + 1])
             else:
-                pending.append([price, side, lv[2], i, ext, 1])
+                pending.append([price, side, lv[2], i, ext, 1, cnt, lv[3]])
         active = keep
         for e in events[-4:]:
             if e["opp"] is None and e["tr"] == i:
@@ -243,10 +254,14 @@ def simulate(B, sets, tmodel, R, sp):
         a, d = s["arm"], day[s["arm"]]
         if d not in B.full or losses[d] >= 2 or per_day[d] >= 3 or a < busy:
             continue
+        ext = s["ext"]
         if s["tr"] < a:
             seg = slice(s["tr"] + 1, a + 1)
-            if (s["dir"] == 1 and L[seg].min() < s["ext"]) or (s["dir"] == -1 and H[seg].max() > s["ext"]):
+            broke = (s["dir"] == 1 and L[seg].min() < ext) or (s["dir"] == -1 and H[seg].max() > ext)
+            if broke and FAIL_MODE == "cancel":
                 continue
+            if broke:
+                ext = L[seg].min() if s["dir"] == 1 else H[seg].max()
         fill = None
         for b in range(a + 1, min(a + 1 + FILL_BARS, B.n)):
             ss = session_of(B, m[b])
@@ -273,7 +288,7 @@ def simulate(B, sets, tmodel, R, sp):
         if per_sess[(d, sess)] >= 1:
             continue
         atr = B.atr[a]
-        stop = min(s["ext"] - tick, e - MIN_STOP_ATR * atr) if s["dir"] == 1 else max(s["ext"] + tick, e + MIN_STOP_ATR * atr)
+        stop = min(ext - tick, e - MIN_STOP_ATR * atr) if s["dir"] == 1 else max(ext + tick, e + MIN_STOP_ATR * atr)
         stop = (math.floor(stop / tick + 1e-9) if s["dir"] == 1 else math.ceil(stop / tick - 1e-9)) * tick
         risk = abs(e - stop)
         if risk <= 0:
