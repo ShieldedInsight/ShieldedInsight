@@ -194,6 +194,7 @@ def setups(B, events, entry, choch, ibrk):
                 if g:
                     bot, top = g
                     arm, lim, inval = k, (top if s == 1 else bot), (bot if s == 1 else top)
+                    gbar = k
                     break
         else:   # IFVG: gaps against the trade formed in the run into the level, inverted after the reclaim
             cands = []
@@ -210,9 +211,11 @@ def setups(B, events, entry, choch, ibrk):
                         before = B.C[g_i + 1:j]
                         if s == 1 and B.C[j] > top and not (before > top).any():
                             hit = (bot, top)
+                            gbar = g_i
                             break
                         if s == -1 and B.C[j] < bot and not (before < bot).any():
                             hit = (bot, top)
+                            gbar = g_i
                             break
                     if hit:
                         bot, top = hit
@@ -224,7 +227,8 @@ def setups(B, events, entry, choch, ibrk):
             ok = any(ibrk[c] is not None and ibrk[c][0] == s and ibrk[c][1] == "CHoCH" for c in range(t0, arm + 1))
             if not ok:
                 continue
-        out.append(dict(arm=arm, dir=s, limit=lim, inval=inval, ext=e["ext"], name=e["name"], t0=t0))
+        out.append(dict(arm=arm, dir=s, limit=lim, inval=inval, ext=e["ext"], name=e["name"], t0=t0, tr=tr,
+                        level=e["level"], gbar=gbar))
     return out
 
 
@@ -303,7 +307,7 @@ def simulate(B, sets, R, mk):
             continue
         pts = s["dir"] * (x - e)
         trades.append(dict(day=d, dir=s["dir"], pts=pts, risk=risk, qty=q, name=s["name"], eb=b, xb=xb, entry=e,
-                           stop=stop, tgt=tgt, R=R))
+                           stop=stop, tgt=tgt, R=R, setup=s, exit=x))
         busy_until = xb
         dcount[d] += 1
         if pts * mk["pv"] - mk["base"] < 0:
