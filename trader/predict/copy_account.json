@@ -19,7 +19,7 @@
  },
  "cash": 421.8560999999999,
  "next_c": 91,
- "last_seen_ts": 1797017128,
+ "last_seen_ts": 1797021928,
  "positions": [
   {
    "id": "C0068",
@@ -126,24 +126,6 @@
    "opened": "2026-12-11T19:51:40Z",
    "leader_price": 0.18,
    "leader_at": "2026-12-11T18:47:52Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0090",
-   "venue": "polymarket",
-   "market": "0x01be07fa24e02271899e068e6b465235da000000000000000000000000000000",
-   "token": "788068846985699836459024631282428060562698631943149774352975927936840368128",
-   "side": "yes",
-   "outcome": "Valerio Aboian",
-   "title": "La Paz: Valerio Aboian vs Mateus Cardoso Alves",
-   "event": "atp-aboian-alve-2026-12-11",
-   "shares": 250.0,
-   "entry_price": 0.08,
-   "cost": 21.0,
-   "opened": "2026-12-11T19:51:41Z",
-   "leader_price": 0.19,
-   "leader_at": "2026-12-11T19:25:28Z",
    "grade": null,
    "confluences": null
   }
@@ -2055,6 +2037,29 @@
    "exit_fee": 0.0,
    "pnl": -20.67,
    "exit_reason": "resolved Spirit lost"
+  },
+  {
+   "id": "C0090",
+   "venue": "polymarket",
+   "market": "0x01be07fa24e02271899e068e6b465235da000000000000000000000000000000",
+   "token": "788068846985699836459024631282428060562698631943149774352975927936840368128",
+   "side": "yes",
+   "outcome": "Valerio Aboian",
+   "title": "La Paz: Valerio Aboian vs Mateus Cardoso Alves",
+   "event": "atp-aboian-alve-2026-12-11",
+   "shares": 250.0,
+   "entry_price": 0.08,
+   "cost": 21.0,
+   "opened": "2026-12-11T19:51:41Z",
+   "leader_price": 0.19,
+   "leader_at": "2026-12-11T19:25:28Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T20:51:35Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Valerio Aboian lost"
   }
  ],
  "log": [
@@ -3841,20 +3846,37 @@
    "text": "C0090 bought Valerio Aboian 250.0 @ 0.080 (leader 0.190) for $21.00 - La Paz: Valerio Aboian vs Mateus Cardoso Alves",
    "ref": "C0090",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T20:51:35Z",
+   "kind": "closed",
+   "text": "C0090 resolved Valerio Aboian lost: P&L $-21.00 - La Paz: Valerio Aboian vs Mateus Cardoso Alves",
+   "ref": "C0090",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T20:51:35Z",
+   "kind": "skip",
+   "text": "skipped Darwin Blanch @ 0.830 (leader fill only $9) - Next Gen ATP Finals, Group A: Darwin Blanch vs Joel Schwaerzler"
+  },
+  {
+   "at": "2026-12-11T20:51:35Z",
+   "kind": "skip",
+   "text": "skipped Lorenzo Joaquin Rodriguez @ 0.340 (leader fill only $25) - Rio de Janeiro: Leonardo Storck vs Lorenzo Joaquin Rodriguez"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T19:51:43Z",
+  "updated": "2026-12-11T20:51:37Z",
   "leader": "0x2c33\u20260563",
   "cash": 421.86,
-  "equity": 535.2,
-  "total_pnl": -464.8,
-  "realized_pnl": -432.88,
-  "realized_today": -232.22,
-  "open_positions": 7,
+  "equity": 489.54,
+  "total_pnl": -510.46,
+  "realized_pnl": -453.88,
+  "realized_today": -253.22,
+  "open_positions": 6,
   "copied": 90,
-  "closed": 83,
-  "win_rate": 0.398,
-  "skipped_today": 45
+  "closed": 84,
+  "win_rate": 0.393,
+  "skipped_today": 47
  }
 }
