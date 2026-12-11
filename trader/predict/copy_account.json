@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 623.3701,
- "next_c": 54,
- "last_seen_ts": 1796949945,
+ "cash": 519.0085,
+ "next_c": 59,
+ "last_seen_ts": 1796953176,
  "positions": [
   {
    "id": "C0032",
@@ -108,6 +108,96 @@
    "opened": "2026-12-11T00:51:52Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-11T00:43:00Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0054",
+   "venue": "polymarket",
+   "market": "0x6b6498e383cd73bd549a39bd6dd9645e1761991e33d449e9db195475e19f651a",
+   "token": "15151896071012683235385226506307560692913558086430822286426375152114935867224",
+   "side": "yes",
+   "outcome": "Pacers",
+   "title": "Pacers vs. Wizards",
+   "event": "nba-ind-was-2026-12-10",
+   "shares": 33.3333,
+   "entry_price": 0.6,
+   "cost": 20.67,
+   "opened": "2026-12-11T01:51:37Z",
+   "leader_price": 0.77,
+   "leader_at": "2026-12-11T00:48:51Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0055",
+   "venue": "polymarket",
+   "market": "0x0149e6e70a847eb6dd5ea891a05b8c8f3d000000000000000000000000000000",
+   "token": "582886314827158575033042292094146550552370522307007185936133905131585404929",
+   "side": "no",
+   "outcome": "76ers",
+   "title": "Pistons vs. 76ers",
+   "event": "nba-det-phi-2026-12-10",
+   "shares": 880.3174,
+   "entry_price": 0.0227,
+   "cost": 21.0,
+   "opened": "2026-12-11T01:51:42Z",
+   "leader_price": 0.13,
+   "leader_at": "2026-12-11T01:11:34Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0056",
+   "venue": "polymarket",
+   "market": "0x99920ffc34ec07e5e2e3d13fc8851b449819c1d6a5ae635680dc901047ed9ea3",
+   "token": "10035374182836834690201490944073033300271807173693173392840961627557714456678",
+   "side": "no",
+   "outcome": "Bucks",
+   "title": "Raptors vs. Bucks",
+   "event": "nba-tor-mil-2026-12-10",
+   "shares": 153.8462,
+   "entry_price": 0.13,
+   "cost": 21.0,
+   "opened": "2026-12-11T01:51:42Z",
+   "leader_price": 0.31,
+   "leader_at": "2026-12-11T01:16:55Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0057",
+   "venue": "polymarket",
+   "market": "0x422aea37a7efc981706dc8fa0393c84cb33840375db4cbede7d4d6051882e307",
+   "token": "5159615384860592230290835849961424918513816523309588052859660462561258506544",
+   "side": "no",
+   "outcome": "Magic",
+   "title": "Bulls vs. Magic",
+   "event": "nba-chi-orl-2026-12-10",
+   "shares": 57.1429,
+   "entry_price": 0.35,
+   "cost": 21.0,
+   "opened": "2026-12-11T01:51:43Z",
+   "leader_price": 0.71,
+   "leader_at": "2026-12-11T01:22:10Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0058",
+   "venue": "polymarket",
+   "market": "0x01ccd18837295881e8cd2bb5fd79c78d20000000000000000000000000000000",
+   "token": "814195787146467441412383976375090611725380049437441563681279438812107243521",
+   "side": "no",
+   "outcome": "Panthers",
+   "title": "Penguins vs. Panthers",
+   "event": "nhl-pit-fla-2026-12-10",
+   "shares": 33.8983,
+   "entry_price": 0.59,
+   "cost": 20.69,
+   "opened": "2026-12-11T01:51:43Z",
+   "leader_price": 0.55,
+   "leader_at": "2026-12-11T01:23:42Z",
    "grade": null,
    "confluences": null
   }
@@ -2286,20 +2376,72 @@
    "text": "C0053 bought Over 40.8 @ 0.490 (leader 0.470) for $21.00 - Cavaliers vs. Heat: O/U 235.5",
    "ref": "C0053",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T01:51:37Z",
+   "kind": "copied",
+   "text": "C0054 bought Pacers 33.3 @ 0.600 (leader 0.770) for $20.67 - Pacers vs. Wizards",
+   "ref": "C0054",
+   "cost": 20.67
+  },
+  {
+   "at": "2026-12-11T01:51:41Z",
+   "kind": "skip",
+   "text": "skipped Heat: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $8,689, fill $4,634; -payoff: ask 0.910: risk 10.11R; -news: X news unavailable (URLError); +ctx record: 532/718 won in 'nba' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; -ctx fresh: leader filled 62 min ago) - Spread: Heat (-7.5)",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-11T01:51:42Z",
+   "kind": "skip",
+   "text": "skipped Under: leader paid 0.550, ask now above 0.650; grade C (-conviction: leader holds $2,203, fill $1,769; -payoff: ask 0.690: risk 2.23R; -news: X news unavailable (URLError); +ctx record: 532/718 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 58 min ago) - Cavaliers vs. Heat: O/U 235.5",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-11T01:51:42Z",
+   "kind": "copied",
+   "text": "C0055 bought 76ers 880.3 @ 0.023 (leader 0.130) for $21.00 - Pistons vs. 76ers",
+   "ref": "C0055",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T01:51:42Z",
+   "kind": "copied",
+   "text": "C0056 bought Bucks 153.8 @ 0.130 (leader 0.310) for $21.00 - Raptors vs. Bucks",
+   "ref": "C0056",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T01:51:43Z",
+   "kind": "copied",
+   "text": "C0057 bought Magic 57.1 @ 0.350 (leader 0.710) for $21.00 - Bulls vs. Magic",
+   "ref": "C0057",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T01:51:43Z",
+   "kind": "copied",
+   "text": "C0058 bought Panthers 33.9 @ 0.590 (leader 0.550) for $20.69 - Penguins vs. Panthers",
+   "ref": "C0058",
+   "cost": 20.69
+  },
+  {
+   "at": "2026-12-11T01:51:43Z",
+   "kind": "skip",
+   "text": "skipped Vikings @ 0.470 (leader fill only $25) - Spread: Vikings (-4.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T00:51:54Z",
+  "updated": "2026-12-11T01:51:47Z",
   "leader": "0x2c33\u20260563",
-  "cash": 623.37,
-  "equity": 706.42,
-  "total_pnl": -293.58,
+  "cash": 519.01,
+  "equity": 700.74,
+  "total_pnl": -299.26,
   "realized_pnl": -271.74,
   "realized_today": -71.08,
-  "open_positions": 5,
-  "copied": 53,
+  "open_positions": 10,
+  "copied": 58,
   "closed": 48,
   "win_rate": 0.417,
-  "skipped_today": 5
+  "skipped_today": 8
  }
 }
