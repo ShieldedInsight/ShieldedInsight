@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 485.36809999999997,
- "next_c": 78,
- "last_seen_ts": 1796985892,
+ "cash": 464.36809999999997,
+ "next_c": 79,
+ "last_seen_ts": 1796988949,
  "positions": [
   {
    "id": "C0068",
@@ -162,6 +162,24 @@
    "opened": "2026-12-11T10:51:38Z",
    "leader_price": 0.79,
    "leader_at": "2026-12-11T10:32:30Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0078",
+   "venue": "polymarket",
+   "market": "0x0169cd59c939590af753c0fc0cccad6f77000000000000000000000000000000",
+   "token": "639249069012704336606158766688063479669981541163208728025836700026787594240",
+   "side": "yes",
+   "outcome": "Aziz Ouakaa",
+   "title": "Monastir 3: Aziz Ouakaa vs Roberto Carballes Baena",
+   "event": "atp-ouakaa-baena-2026-12-11",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-11T11:51:44Z",
+   "leader_price": 0.07,
+   "leader_at": "2026-12-11T11:14:22Z",
    "grade": null,
    "confluences": null
   }
@@ -3299,20 +3317,43 @@
    "text": "C0077 bought Vitality 27.0 @ 0.740 (leader 0.790) for $20.35 - Counter-Strike: THE ONE vs Vitality - Map 2 Winner",
    "ref": "C0077",
    "cost": 20.35
+  },
+  {
+   "at": "2026-12-11T11:51:44Z",
+   "kind": "skip",
+   "text": "skipped THE ONE: leader paid 0.450, ask now above 0.550; grade C (-conviction: leader holds $2,660, fill $228; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 182/262 won in 'cs2' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 43 min ago) - Counter-Strike: THE ONE vs Vitality - Map 2 Winner",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-11T11:51:44Z",
+   "kind": "copied",
+   "text": "C0078 bought Aziz Ouakaa 20,000.0 @ 0.001 (leader 0.070) for $21.00 - Monastir 3: Aziz Ouakaa vs Roberto Carballes Baena",
+   "ref": "C0078",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T11:51:44Z",
+   "kind": "skip",
+   "text": "skipped Xtreme Gaming @ 0.300 (leader fill only $31) - Dota 2: DO KONCA vs Xtreme Gaming - Game 1 Winner"
+  },
+  {
+   "at": "2026-12-11T11:51:44Z",
+   "kind": "skip",
+   "text": "skipped Milos Karol @ 0.630 (leader fill only $63) - Trnava 2: Milos Karol vs Oskari Paldanius"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T10:51:41Z",
+  "updated": "2026-12-11T11:51:48Z",
   "leader": "0x2c33\u20260563",
-  "cash": 485.37,
-  "equity": 657.5,
-  "total_pnl": -342.5,
+  "cash": 464.37,
+  "equity": 651.96,
+  "total_pnl": -348.04,
   "realized_pnl": -350.18,
   "realized_today": -149.52,
-  "open_positions": 8,
-  "copied": 77,
+  "open_positions": 9,
+  "copied": 78,
   "closed": 69,
   "win_rate": 0.42,
-  "skipped_today": 36
+  "skipped_today": 39
  }
 }
