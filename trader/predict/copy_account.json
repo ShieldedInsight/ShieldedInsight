@@ -17,7 +17,7 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 514.6809,
+ "cash": 546.939,
  "next_c": 75,
  "last_seen_ts": 1796973675,
  "positions": [
@@ -54,24 +54,6 @@
    "opened": "2026-12-11T06:51:46Z",
    "leader_price": 0.53,
    "leader_at": "2026-12-11T06:38:33Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0071",
-   "venue": "polymarket",
-   "market": "0x01597c4e915a0c3c77577299522da544e8000000000000000000000000000000",
-   "token": "610420172078710468655185300595959388476781882916373734942308429631139610624",
-   "side": "yes",
-   "outcome": "Max Purcell",
-   "title": "Nonthaburi 3: Max Purcell vs Filip Peliwo",
-   "event": "atp-purcell-peliwo-2026-12-10",
-   "shares": 32.2581,
-   "entry_price": 0.62,
-   "cost": 20.61,
-   "opened": "2026-12-11T06:51:47Z",
-   "leader_price": 0.52,
-   "leader_at": "2026-12-11T06:43:27Z",
    "grade": null,
    "confluences": null
   },
@@ -1692,6 +1674,29 @@
    "exit_fee": 0.0,
    "pnl": 14.34,
    "exit_reason": "resolved Over won"
+  },
+  {
+   "id": "C0071",
+   "venue": "polymarket",
+   "market": "0x01597c4e915a0c3c77577299522da544e8000000000000000000000000000000",
+   "token": "610420172078710468655185300595959388476781882916373734942308429631139610624",
+   "side": "yes",
+   "outcome": "Max Purcell",
+   "title": "Nonthaburi 3: Max Purcell vs Filip Peliwo",
+   "event": "atp-purcell-peliwo-2026-12-10",
+   "shares": 32.2581,
+   "entry_price": 0.62,
+   "cost": 20.61,
+   "opened": "2026-12-11T06:51:47Z",
+   "leader_price": 0.52,
+   "leader_at": "2026-12-11T06:43:27Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T08:51:28Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 11.65,
+   "exit_reason": "resolved Max Purcell won"
   }
  ],
  "log": [
@@ -3201,20 +3206,27 @@
    "text": "C0074 bought Al Qadisiyah Saudi Club 34.5 @ 0.580 (leader 0.580) for $20.72 - Spread: Al Qadisiyah Saudi Club (-1.5)",
    "ref": "C0074",
    "cost": 20.72
+  },
+  {
+   "at": "2026-12-11T08:51:28Z",
+   "kind": "closed",
+   "text": "C0071 resolved Max Purcell won: P&L $+11.65 - Nonthaburi 3: Max Purcell vs Filip Peliwo",
+   "ref": "C0071",
+   "pnl": 11.65
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T07:51:38Z",
+  "updated": "2026-12-11T08:51:30Z",
   "leader": "0x2c33\u20260563",
-  "cash": 514.68,
-  "equity": 645.67,
-  "total_pnl": -354.33,
-  "realized_pnl": -361.83,
-  "realized_today": -161.17,
-  "open_positions": 6,
+  "cash": 546.94,
+  "equity": 645.36,
+  "total_pnl": -354.64,
+  "realized_pnl": -350.18,
+  "realized_today": -149.52,
+  "open_positions": 5,
   "copied": 74,
-  "closed": 68,
-  "win_rate": 0.412,
+  "closed": 69,
+  "win_rate": 0.42,
   "skipped_today": 34
  }
 }
