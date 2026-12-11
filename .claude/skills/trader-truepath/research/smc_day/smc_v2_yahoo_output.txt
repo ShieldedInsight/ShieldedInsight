@@ -1,0 +1,36 @@
+
+=== RTY (executed on M2K) · Yahoo 5-min, last ~10 weeks (logic check only) · 2026-10-02 – 2026-12-11 · 174 sweeps ===
+  FVG T1 1R   n   8 · win  62% · avg +0.134 R · PF 1.71 · sessions {'Asia': 0, 'London': 2, 'New York': 6}
+  FVG T1 2R   n   8 · win  25% · avg -0.257 R · PF 0.58 · sessions {'Asia': 0, 'London': 2, 'New York': 6}
+  FVG T1 3R   n   8 · win  12% · avg -0.402 R · PF 0.35 · sessions {'Asia': 0, 'London': 2, 'New York': 6}
+  FVG T2      n   5 · win  40% · avg +0.021 R · PF 0.98 · sessions {'Asia': 0, 'London': 1, 'New York': 4}
+  FVG T3      n   5 · win  60% · avg +0.156 R · PF 1.99 · sessions {'Asia': 0, 'London': 1, 'New York': 4}
+  IFVG T1 1R  n   9 · win  44% · avg -0.235 R · PF 0.57 · sessions {'Asia': 0, 'London': 2, 'New York': 7}
+  IFVG T1 2R  n   9 · win  22% · avg -0.359 R · PF 0.20 · sessions {'Asia': 0, 'London': 2, 'New York': 7}
+  IFVG T1 3R  n   9 · win  22% · avg -0.183 R · PF 0.32 · sessions {'Asia': 0, 'London': 2, 'New York': 7}
+  IFVG T2     n   6 · win  50% · avg +0.768 R · PF 3.63 · sessions {'Asia': 0, 'London': 2, 'New York': 4}
+  IFVG T3     n   6 · win  50% · avg -0.009 R · PF 1.92 · sessions {'Asia': 0, 'London': 2, 'New York': 4}
+
+=== GC (executed on MGC) · Yahoo 5-min, last ~10 weeks (logic check only) · 2026-10-02 – 2026-12-11 · 168 sweeps ===
+  FVG T1 1R   n   7 · win  71% · avg +0.369 R · PF 3.25 · sessions {'Asia': 0, 'London': 2, 'New York': 5}
+  FVG T1 2R   n   7 · win  43% · avg -0.036 R · PF 1.02 · sessions {'Asia': 0, 'London': 2, 'New York': 5}
+  FVG T1 3R   n   7 · win  43% · avg +0.095 R · PF 1.14 · sessions {'Asia': 0, 'London': 2, 'New York': 5}
+  FVG T2      n   6 · win  50% · avg +1.686 R · PF 3.95 · sessions {'Asia': 0, 'London': 2, 'New York': 4}
+  FVG T3      n   6 · win  67% · avg +0.213 R · PF 4.02 · sessions {'Asia': 0, 'London': 2, 'New York': 4}
+  IFVG T1 1R  n   9 · win  56% · avg +0.050 R · PF 0.94 · sessions {'Asia': 3, 'London': 0, 'New York': 6}
+  IFVG T1 2R  n   9 · win  44% · avg +0.265 R · PF 1.43 · sessions {'Asia': 3, 'London': 0, 'New York': 6}
+  IFVG T1 3R  n   9 · win  22% · avg -0.155 R · PF 0.85 · sessions {'Asia': 3, 'London': 0, 'New York': 6}
+  IFVG T2     n   6 · win  17% · avg -0.312 R · PF 0.48 · sessions {'Asia': 3, 'London': 0, 'New York': 3}
+  IFVG T3     n   6 · win  67% · avg +0.213 R · PF 1.53 · sessions {'Asia': 3, 'London': 0, 'New York': 3}
+
+=== CL (executed on MCL) · Yahoo 5-min, last ~10 weeks (logic check only) · 2026-10-02 – 2026-12-11 · 193 sweeps ===
+  FVG T1 1R   n  10 · win  50% · avg -0.110 R · PF 0.58 · sessions {'Asia': 0, 'London': 4, 'New York': 6}
+  FVG T1 2R   n  10 · win  50% · avg +0.124 R · PF 0.91 · sessions {'Asia': 0, 'London': 4, 'New York': 6}
+  FVG T1 3R   n  10 · win  40% · avg +0.061 R · PF 1.02 · sessions {'Asia': 0, 'London': 4, 'New York': 6}
+  FVG T2      n   7 · win  43% · avg -0.083 R · PF 0.85 · sessions {'Asia': 0, 'London': 2, 'New York': 5}
+  FVG T3      n   7 · win  57% · avg +0.023 R · PF 0.85 · sessions {'Asia': 0, 'London': 2, 'New York': 5}
+  IFVG T1 1R  n   8 · win  75% · avg +0.300 R · PF 2.07 · sessions {'Asia': 0, 'London': 3, 'New York': 5}
+  IFVG T1 2R  n   8 · win  38% · avg -0.164 R · PF 0.62 · sessions {'Asia': 0, 'London': 3, 'New York': 5}
+  IFVG T1 3R  n   8 · win  38% · avg -0.141 R · PF 0.61 · sessions {'Asia': 0, 'London': 3, 'New York': 5}
+  IFVG T2     n   5 · win  40% · avg -0.169 R · PF 0.74 · sessions {'Asia': 0, 'London': 2, 'New York': 3}
+  IFVG T3     n   5 · win  80% · avg +0.084 R · PF 1.33 · sessions {'Asia': 0, 'London': 2, 'New York': 3}

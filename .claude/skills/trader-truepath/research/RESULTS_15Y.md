@@ -358,3 +358,24 @@ The structure logic was ported bar for bar (legs 50 / 5, BOS / CHoCH on close, i
     - It beat 100% of random-entry runs.
     - But it fails on only 32-35 OOS trades, in-sample t 2.1, 2025 -$23, and it does not hold on MNQ.
   - Conclusion: MES 5-min IFVG with the v1.2 filters is the only candidate; paper-watch only. MNQ: no edge.
+
+## TruePath SMC v2.0 (Dec 11): Asia + London + NY sessions, A+..F grade (score only), targets T1/T2/T3, 150K sizing
+`smc_day/smc_v2.py` → `smc_v2_output.txt` (ES / NQ, 5 years, 5-min) and `smc_v2_yahoo_output.txt` (RTY / GC / CL, Yahoo,
+last 10 weeks only).
+- **Verdict: FAIL on both markets.**
+- **ES (MES):**
+  - The pick from 2022-24 was IFVG 1R: in-sample PF 1.12 (avg -0.06 R, t -0.85); 2025-26 PF 1.38. 2023 was negative.
+  - IFVG T2 / T3 were strong in 2025-26 (PF 1.99 / 2.26) but negative in 2022-24.
+  - Sized result: P&L about -$800 over 5 years at any risk, Sharpe about 0. 2025-26 alone: Sharpe about 1.0.
+- **NQ (MNQ):** every cell negative. 5-year P&L -$28K to -$66K, Sharpe about -1.0, Tradeify 150K fail rate 85-92%.
+- **Grades:**
+  - A+ was only 4-5 trades per market, all losers. Grades do not rise from F to A+.
+  - The grade does not sort trades, so it adds nothing yet.
+  - Single criteria on ES, measured over all years (so in-sample-contaminated):
+    - Tier-1 level: +0.13 R vs -0.11 R.
+    - Prime time: +0.07 R vs -0.16 R.
+    - Clean sweep and room-to-target pointed the wrong way.
+- **Sessions:** ES New York +0.10 R, London -0.26 R, Asia -0.54 R (3 trades). NQ: all sessions negative.
+- **ATR regime (ES):** normal days -0.19 R, wide days +0.10 R, very wide days +0.11 R. The wider stops the 150K allows did not
+  hurt.
+- **RTY / GC / CL:** only 5-10 trades each in 10 weeks. The logic runs on these markets; the edge cannot be judged.
