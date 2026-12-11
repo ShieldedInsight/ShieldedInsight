@@ -416,3 +416,26 @@ The entry definitions were fixed before running. 5-min, 2022-24 | 2025-26, per c
 - **ES IFVG grade A (2R) for comparison:** +0.27 R, PF 1.95 (62 trades) | +0.32 R, PF 1.96 (30 trades).
 - **ES candidate (forward test, not yet proven):** grade A (Tier-1 level and ATR ≥ 1.5× its 20-day median), IFVG or
   continuation entries, 2R.
+
+## SMC v2 critical diagnosis (Dec 11) · `smc_day/diagnose.py` → `diagnose_output.txt` (5-min, 2022-26, descriptive)
+1. **The sweep itself has no reversal edge.**
+   - 12 bars after the reclaim close, price has moved slightly in the breakout direction: ES -0.06 ATR, NQ -0.12 ATR (random:
+     about 0).
+   - The sweep extreme is taken out within 12 bars 70% of the time.
+   - By session: New York is worst (ES -0.14, NQ -0.24 ATR). ES Asia is the exception (+0.58 ATR, 81 sweeps); London is
+     about +0.05 to +0.08.
+2. **The losses come from the wrong side of trend days.**
+
+   | Trade on a trend day (RTH move ≥ 8 ATR) | ES | NQ |
+   |---|---|---|
+   | Against the trend | -0.68 R (13% wins) | -0.89 R (4% wins) |
+   | With the trend | +1.04 R | +0.83 R |
+
+   - Normal days: -0.11 / -0.19 R.
+3. **Exits.**
+   - 25% / 20% of stopped trades were first up 1R.
+   - 30% / 26% of stopped trades reached the target later the same day.
+   - Median maximum favourable move: 1.06 / 0.82 R. Only 29% / 22% of trades ever reach 2R.
+4. **Costs (ES).**
+   - Median cost is 10% of risk; London and Asia trades about 18-20%.
+   - Trades where cost is over 10% of risk: -0.15 R, against +0.06 R for the rest.
