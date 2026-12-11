@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 464.36809999999997,
- "next_c": 79,
- "last_seen_ts": 1796988949,
+ "cash": 422.7014,
+ "next_c": 81,
+ "last_seen_ts": 1796992207,
  "positions": [
   {
    "id": "C0068",
@@ -180,6 +180,42 @@
    "opened": "2026-12-11T11:51:44Z",
    "leader_price": 0.07,
    "leader_at": "2026-12-11T11:14:22Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0079",
+   "venue": "polymarket",
+   "market": "0x0209e0b74d45ac6bbdafb8c873cd5bc00b000300000000000000000000000200",
+   "token": "922078253739167892305655541024302275063844650886845220589153348090821870080",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Al Fateh Saudi Club win on 2026-12-11?",
+   "event": "spl-qad-fat-2026-12-11",
+   "shares": 191.4286,
+   "entry_price": 0.1045,
+   "cost": 21.0,
+   "opened": "2026-12-11T12:51:37Z",
+   "leader_price": 0.09,
+   "leader_at": "2026-12-11T12:24:01Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0080",
+   "venue": "polymarket",
+   "market": "0x01a74ef4ea8ad51c3f614669868d0b5b1c000000000000000000000000000000",
+   "token": "747921247543481632931576307790588580630641755632817666420376361163248631808",
+   "side": "yes",
+   "outcome": "FURIA",
+   "title": "Counter-Strike: FURIA vs Spirit (BO3) - PGL Major Singapore Playoffs",
+   "event": "cs2-furia-ts7-2026-12-11",
+   "shares": 33.3333,
+   "entry_price": 0.6,
+   "cost": 20.67,
+   "opened": "2026-12-11T12:51:37Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-11T12:30:07Z",
    "grade": null,
    "confluences": null
   }
@@ -3340,18 +3376,32 @@
    "at": "2026-12-11T11:51:44Z",
    "kind": "skip",
    "text": "skipped Milos Karol @ 0.630 (leader fill only $63) - Trnava 2: Milos Karol vs Oskari Paldanius"
+  },
+  {
+   "at": "2026-12-11T12:51:37Z",
+   "kind": "copied",
+   "text": "C0079 bought Yes 191.4 @ 0.104 (leader 0.090) for $21.00 - Will Al Fateh Saudi Club win on 2026-12-11?",
+   "ref": "C0079",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T12:51:37Z",
+   "kind": "copied",
+   "text": "C0080 bought FURIA 33.3 @ 0.600 (leader 0.510) for $20.67 - Counter-Strike: FURIA vs Spirit (BO3) - PGL Major Singapore Playoffs",
+   "ref": "C0080",
+   "cost": 20.67
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T11:51:48Z",
+  "updated": "2026-12-11T12:51:41Z",
   "leader": "0x2c33\u20260563",
-  "cash": 464.37,
-  "equity": 651.96,
-  "total_pnl": -348.04,
+  "cash": 422.7,
+  "equity": 636.58,
+  "total_pnl": -363.42,
   "realized_pnl": -350.18,
   "realized_today": -149.52,
-  "open_positions": 9,
-  "copied": 78,
+  "open_positions": 11,
+  "copied": 80,
   "closed": 69,
   "win_rate": 0.42,
   "skipped_today": 39
