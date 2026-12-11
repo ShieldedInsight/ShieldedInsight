@@ -19,7 +19,7 @@
  },
  "cash": 430.5227999999999,
  "next_c": 89,
- "last_seen_ts": 1797011242,
+ "last_seen_ts": 1797013695,
  "positions": [
   {
    "id": "C0068",
@@ -126,24 +126,6 @@
    "opened": "2026-12-11T15:51:43Z",
    "leader_price": 0.5,
    "leader_at": "2026-12-11T15:41:21Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0087",
-   "venue": "polymarket",
-   "market": "0x016ce687b7210f9980123da8a69c95682a000000000000000000000000000000",
-   "token": "644723392117643646527195073218692898679097443857606427811365039869851074560",
-   "side": "yes",
-   "outcome": "Elmer Moeller",
-   "title": "Copenhagen: Elmer Moeller vs Arthur Cazaux",
-   "event": "atp-moeller-cazaux-2026-12-11",
-   "shares": 181.8182,
-   "entry_price": 0.11,
-   "cost": 21.0,
-   "opened": "2026-12-11T16:51:24Z",
-   "leader_price": 0.11,
-   "leader_at": "2026-12-11T16:44:37Z",
    "grade": null,
    "confluences": null
   },
@@ -2004,6 +1986,29 @@
    "exit_fee": 0.0,
    "pnl": 5.71,
    "exit_reason": "resolved FURIA won"
+  },
+  {
+   "id": "C0087",
+   "venue": "polymarket",
+   "market": "0x016ce687b7210f9980123da8a69c95682a000000000000000000000000000000",
+   "token": "644723392117643646527195073218692898679097443857606427811365039869851074560",
+   "side": "yes",
+   "outcome": "Elmer Moeller",
+   "title": "Copenhagen: Elmer Moeller vs Arthur Cazaux",
+   "event": "atp-moeller-cazaux-2026-12-11",
+   "shares": 181.8182,
+   "entry_price": 0.11,
+   "cost": 21.0,
+   "opened": "2026-12-11T16:51:24Z",
+   "leader_price": 0.11,
+   "leader_at": "2026-12-11T16:44:37Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T18:51:42Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Elmer Moeller lost"
   }
  ],
  "log": [
@@ -3744,20 +3749,38 @@
    "kind": "skip",
    "text": "skipped Team Spirit: leader paid 0.880, ask now above 0.970; grade B (+conviction: leader holds $7,275, fill $815; -payoff: ask 0.980: risk 49.00R; -news: X news unavailable (URLError); +ctx record: 35/43 won in 'dota2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 4 min ago) - Dota 2: Team Spirit vs LGD Gaming (BO3) - DreamLeague Playoffs",
    "grade": "B"
+  },
+  {
+   "at": "2026-12-11T18:51:42Z",
+   "kind": "closed",
+   "text": "C0087 resolved Elmer Moeller lost: P&L $-21.00 - Copenhagen: Elmer Moeller vs Arthur Cazaux",
+   "ref": "C0087",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T18:51:45Z",
+   "kind": "skip",
+   "text": "skipped Yes: leader paid 0.150, ask now above 0.250; grade C (-conviction: leader holds $3,408, fill $686; -payoff: ask 0.750: risk 3.00R; -news: X news unavailable (URLError); -ctx record: 6/6 won in 'bl2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 37 min ago) - Will DSC Arminia Bielefeld win on 2026-12-11?",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-11T18:51:45Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.340 (leader fill only $7) - \u00c7orum FK vs. Amed Sportif: O/U 4.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T17:51:41Z",
+  "updated": "2026-12-11T18:51:48Z",
   "leader": "0x2c33\u20260563",
   "cash": 430.52,
-  "equity": 563.0,
-  "total_pnl": -437.0,
-  "realized_pnl": -403.87,
-  "realized_today": -203.21,
-  "open_positions": 8,
+  "equity": 566.56,
+  "total_pnl": -433.44,
+  "realized_pnl": -424.87,
+  "realized_today": -224.21,
+  "open_positions": 7,
   "copied": 88,
-  "closed": 80,
-  "win_rate": 0.4,
-  "skipped_today": 43
+  "closed": 81,
+  "win_rate": 0.395,
+  "skipped_today": 45
  }
 }
