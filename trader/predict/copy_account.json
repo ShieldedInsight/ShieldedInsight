@@ -17,28 +17,10 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 400.8560999999999,
- "next_c": 92,
- "last_seen_ts": 1797026910,
+ "cash": 406.0443999999999,
+ "next_c": 93,
+ "last_seen_ts": 1797032746,
  "positions": [
-  {
-   "id": "C0072",
-   "venue": "polymarket",
-   "market": "0x02e333d77627055241106ce3a4128b4fb2000300000000000000000000000200",
-   "token": "1306057778766348413034333863266994117288641589923909005436672183466549314049",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will Albacete Balompi\u00e9 win on 2026-12-11?",
-   "event": "es2-alm-alb-2026-12-11",
-   "shares": 25.974,
-   "entry_price": 0.77,
-   "cost": 20.3,
-   "opened": "2026-12-11T07:51:35Z",
-   "leader_price": 0.75,
-   "leader_at": "2026-12-11T07:07:49Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0073",
    "venue": "polymarket",
@@ -58,24 +40,6 @@
    "confluences": null
   },
   {
-   "id": "C0086",
-   "venue": "polymarket",
-   "market": "0x02e4561fe3f59377b87a0ea055fadbe256000300000000000000000000000200",
-   "token": "1308061237887089408336568630487550859902029591309881411151236366709024621056",
-   "side": "yes",
-   "outcome": "Yes",
-   "title": "Will Sevilla FC win on 2026-12-11?",
-   "event": "lal-elc-sev-2026-12-11",
-   "shares": 39.2157,
-   "entry_price": 0.51,
-   "cost": 20.96,
-   "opened": "2026-12-11T15:51:43Z",
-   "leader_price": 0.5,
-   "leader_at": "2026-12-11T15:41:21Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0091",
    "venue": "polymarket",
    "market": "0x017cfe6f5663d12546e2aa7e409c699ad4000000000000000000000000000000",
@@ -90,6 +54,24 @@
    "opened": "2026-12-11T21:51:36Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-11T21:47:54Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0092",
+   "venue": "polymarket",
+   "market": "0x018ae231aed3f7043d461c9971412bc5d4000000000000000000000000000000",
+   "token": "697698877645980839688543441283969136008751713719430680351219554467008479232",
+   "side": "yes",
+   "outcome": "Spurs",
+   "title": "Spurs vs. Celtics",
+   "event": "nba-sas-bos-2026-12-11",
+   "shares": 35.7143,
+   "entry_price": 0.56,
+   "cost": 20.79,
+   "opened": "2026-12-11T23:51:39Z",
+   "leader_price": 0.55,
+   "leader_at": "2026-12-11T23:45:46Z",
    "grade": null,
    "confluences": null
   }
@@ -2093,6 +2075,52 @@
    "exit_fee": 0.0,
    "pnl": -20.67,
    "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0072",
+   "venue": "polymarket",
+   "market": "0x02e333d77627055241106ce3a4128b4fb2000300000000000000000000000200",
+   "token": "1306057778766348413034333863266994117288641589923909005436672183466549314049",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Albacete Balompi\u00e9 win on 2026-12-11?",
+   "event": "es2-alm-alb-2026-12-11",
+   "shares": 25.974,
+   "entry_price": 0.77,
+   "cost": 20.3,
+   "opened": "2026-12-11T07:51:35Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-11T07:07:49Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T23:51:38Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 5.67,
+   "exit_reason": "resolved No won"
+  },
+  {
+   "id": "C0086",
+   "venue": "polymarket",
+   "market": "0x02e4561fe3f59377b87a0ea055fadbe256000300000000000000000000000200",
+   "token": "1308061237887089408336568630487550859902029591309881411151236366709024621056",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Sevilla FC win on 2026-12-11?",
+   "event": "lal-elc-sev-2026-12-11",
+   "shares": 39.2157,
+   "entry_price": 0.51,
+   "cost": 20.96,
+   "opened": "2026-12-11T15:51:43Z",
+   "leader_price": 0.5,
+   "leader_at": "2026-12-11T15:41:21Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T23:51:39Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.96,
+   "exit_reason": "resolved Yes lost"
   }
  ],
  "log": [
@@ -3945,20 +3973,41 @@
    "kind": "skip",
    "text": "skipped Darwin Blanch: leader paid 0.770, ask now above 0.870; grade B (+conviction: leader holds $106,586, fill $82,104; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 192/262 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 56 min ago) - Next Gen ATP Finals, Group A: Darwin Blanch vs Joel Schwaerzler",
    "grade": "B"
+  },
+  {
+   "at": "2026-12-11T23:51:38Z",
+   "kind": "closed",
+   "text": "C0072 resolved No won: P&L $+5.67 - Will Albacete Balompi\u00e9 win on 2026-12-11?",
+   "ref": "C0072",
+   "pnl": 5.67
+  },
+  {
+   "at": "2026-12-11T23:51:39Z",
+   "kind": "closed",
+   "text": "C0086 resolved Yes lost: P&L $-20.96 - Will Sevilla FC win on 2026-12-11?",
+   "ref": "C0086",
+   "pnl": -20.96
+  },
+  {
+   "at": "2026-12-11T23:51:39Z",
+   "kind": "copied",
+   "text": "C0092 bought Spurs 35.7 @ 0.560 (leader 0.550) for $20.79 - Spurs vs. Celtics",
+   "ref": "C0092",
+   "cost": 20.79
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T22:51:39Z",
+  "updated": "2026-12-11T23:51:40Z",
   "leader": "0x2c33\u20260563",
-  "cash": 400.86,
-  "equity": 456.67,
-  "total_pnl": -543.33,
-  "realized_pnl": -516.55,
-  "realized_today": -315.89,
-  "open_positions": 4,
-  "copied": 91,
-  "closed": 87,
-  "win_rate": 0.379,
+  "cash": 406.04,
+  "equity": 425.69,
+  "total_pnl": -574.31,
+  "realized_pnl": -531.84,
+  "realized_today": -331.18,
+  "open_positions": 3,
+  "copied": 92,
+  "closed": 89,
+  "win_rate": 0.382,
   "skipped_today": 51
  }
 }
