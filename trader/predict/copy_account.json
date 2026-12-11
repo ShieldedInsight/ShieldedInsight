@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 425.51499999999993,
- "next_c": 88,
- "last_seen_ts": 1797007477,
+ "cash": 430.5227999999999,
+ "next_c": 89,
+ "last_seen_ts": 1797011242,
  "positions": [
   {
    "id": "C0068",
@@ -94,24 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0083",
-   "venue": "polymarket",
-   "market": "0x01f106d38e1de1ff930de58aeb49af37de000000000000000000000000000000",
-   "token": "878170105188323014272980739316155720190147928011598576719475429643493834753",
-   "side": "no",
-   "outcome": "Spirit",
-   "title": "Counter-Strike: FURIA vs Spirit - Map 2 Winner",
-   "event": "cs2-furia-ts7-2026-12-11",
-   "shares": 82.9876,
-   "entry_price": 0.241,
-   "cost": 21.0,
-   "opened": "2026-12-11T14:51:29Z",
-   "leader_price": 0.33,
-   "leader_at": "2026-12-11T13:56:46Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0084",
    "venue": "polymarket",
    "market": "0x01a74ef4ea8ad51c3f614669868d0b5b1c000000000000000000000000000000",
@@ -126,24 +108,6 @@
    "opened": "2026-12-11T14:51:29Z",
    "leader_price": 0.68,
    "leader_at": "2026-12-11T14:02:01Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0085",
-   "venue": "polymarket",
-   "market": "0x01f106d38e1de1ff930de58aeb49af37de000000000000000000000000000000",
-   "token": "878170105188323014272980739316155720190147928011598576719475429643493834752",
-   "side": "yes",
-   "outcome": "FURIA",
-   "title": "Counter-Strike: FURIA vs Spirit - Map 2 Winner",
-   "event": "cs2-furia-ts7-2026-12-11",
-   "shares": 26.0078,
-   "entry_price": 0.769,
-   "cost": 20.3,
-   "opened": "2026-12-11T14:51:29Z",
-   "leader_price": 0.7099275711,
-   "leader_at": "2026-12-11T14:08:43Z",
    "grade": null,
    "confluences": null
   },
@@ -180,6 +144,24 @@
    "opened": "2026-12-11T16:51:24Z",
    "leader_price": 0.11,
    "leader_at": "2026-12-11T16:44:37Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0088",
+   "venue": "polymarket",
+   "market": "0x02a155c417345bbf52733c72501cdc222d000300000000000000000000000000",
+   "token": "1189680009628598313189012503604182887037960423408995114625700277018408517633",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will FC Viktoria Cologne win on 2026-12-11?",
+   "event": "bl3-vik-f95-2026-12-11",
+   "shares": 43.4783,
+   "entry_price": 0.46,
+   "cost": 21.0,
+   "opened": "2026-12-11T17:51:37Z",
+   "leader_price": 0.44,
+   "leader_at": "2026-12-11T17:19:13Z",
    "grade": null,
    "confluences": null
   }
@@ -1976,6 +1958,52 @@
    "exit_fee": 0.0,
    "pnl": 22.48,
    "exit_reason": "resolved Johannus Monday won"
+  },
+  {
+   "id": "C0083",
+   "venue": "polymarket",
+   "market": "0x01f106d38e1de1ff930de58aeb49af37de000000000000000000000000000000",
+   "token": "878170105188323014272980739316155720190147928011598576719475429643493834753",
+   "side": "no",
+   "outcome": "Spirit",
+   "title": "Counter-Strike: FURIA vs Spirit - Map 2 Winner",
+   "event": "cs2-furia-ts7-2026-12-11",
+   "shares": 82.9876,
+   "entry_price": 0.241,
+   "cost": 21.0,
+   "opened": "2026-12-11T14:51:29Z",
+   "leader_price": 0.33,
+   "leader_at": "2026-12-11T13:56:46Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T17:51:31Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Spirit lost"
+  },
+  {
+   "id": "C0085",
+   "venue": "polymarket",
+   "market": "0x01f106d38e1de1ff930de58aeb49af37de000000000000000000000000000000",
+   "token": "878170105188323014272980739316155720190147928011598576719475429643493834752",
+   "side": "yes",
+   "outcome": "FURIA",
+   "title": "Counter-Strike: FURIA vs Spirit - Map 2 Winner",
+   "event": "cs2-furia-ts7-2026-12-11",
+   "shares": 26.0078,
+   "entry_price": 0.769,
+   "cost": 20.3,
+   "opened": "2026-12-11T14:51:29Z",
+   "leader_price": 0.7099275711,
+   "leader_at": "2026-12-11T14:08:43Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T17:51:32Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 5.71,
+   "exit_reason": "resolved FURIA won"
   }
  ],
  "log": [
@@ -3683,20 +3711,53 @@
    "text": "C0087 bought Elmer Moeller 181.8 @ 0.110 (leader 0.110) for $21.00 - Copenhagen: Elmer Moeller vs Arthur Cazaux",
    "ref": "C0087",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T17:51:31Z",
+   "kind": "closed",
+   "text": "C0083 resolved Spirit lost: P&L $-21.00 - Counter-Strike: FURIA vs Spirit - Map 2 Winner",
+   "ref": "C0083",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T17:51:32Z",
+   "kind": "closed",
+   "text": "C0085 resolved FURIA won: P&L $+5.71 - Counter-Strike: FURIA vs Spirit - Map 2 Winner",
+   "ref": "C0085",
+   "pnl": 5.71
+  },
+  {
+   "at": "2026-12-11T17:51:37Z",
+   "kind": "skip",
+   "text": "skipped Denver Pioneers: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $66,011, fill $38,878; -payoff: ask 0.820: risk 4.56R; -news: X news unavailable (URLError); +ctx record: 21/28 won in 'cbb' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 53 min ago) - Denver Pioneers vs. UTSA Roadrunners",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-11T17:51:37Z",
+   "kind": "copied",
+   "text": "C0088 bought No 43.5 @ 0.460 (leader 0.440) for $21.00 - Will FC Viktoria Cologne win on 2026-12-11?",
+   "ref": "C0088",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T17:51:38Z",
+   "kind": "skip",
+   "text": "skipped Team Spirit: leader paid 0.880, ask now above 0.970; grade B (+conviction: leader holds $7,275, fill $815; -payoff: ask 0.980: risk 49.00R; -news: X news unavailable (URLError); +ctx record: 35/43 won in 'dota2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 4 min ago) - Dota 2: Team Spirit vs LGD Gaming (BO3) - DreamLeague Playoffs",
+   "grade": "B"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T16:51:27Z",
+  "updated": "2026-12-11T17:51:41Z",
   "leader": "0x2c33\u20260563",
-  "cash": 425.51,
-  "equity": 582.25,
-  "total_pnl": -417.75,
-  "realized_pnl": -388.58,
-  "realized_today": -187.92,
-  "open_positions": 9,
-  "copied": 87,
-  "closed": 78,
-  "win_rate": 0.397,
-  "skipped_today": 41
+  "cash": 430.52,
+  "equity": 563.0,
+  "total_pnl": -437.0,
+  "realized_pnl": -403.87,
+  "realized_today": -203.21,
+  "open_positions": 8,
+  "copied": 88,
+  "closed": 80,
+  "win_rate": 0.4,
+  "skipped_today": 43
  }
 }
