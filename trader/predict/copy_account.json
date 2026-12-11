@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 403.03669999999994,
- "next_c": 87,
- "last_seen_ts": 1797003940,
+ "cash": 425.51499999999993,
+ "next_c": 88,
+ "last_seen_ts": 1797007477,
  "positions": [
   {
    "id": "C0068",
@@ -94,42 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0081",
-   "venue": "polymarket",
-   "market": "0x01a72b000474396bdf33160959cd0e1dca000000000000000000000000000000",
-   "token": "747673083963229637084383872340456995646734956380392413231458507420749266944",
-   "side": "yes",
-   "outcome": "FURIA",
-   "title": "Counter-Strike: FURIA vs Spirit - Map 1 Winner",
-   "event": "cs2-furia-ts7-2026-12-11",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-11T13:51:34Z",
-   "leader_price": 0.53,
-   "leader_at": "2026-12-11T13:03:39Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0082",
-   "venue": "polymarket",
-   "market": "0x012f53cf60b7343ad479daddb4158e64b0000000000000000000000000000000",
-   "token": "535933096468939932579567202532559662517474616902889498397982578767181119489",
-   "side": "no",
-   "outcome": "Johannus Monday",
-   "title": "Copenhagen: Kenta Miyoshi vs Johannus Monday",
-   "event": "atp-miyoshi-monday-2026-12-11",
-   "shares": 43.4783,
-   "entry_price": 0.46,
-   "cost": 21.0,
-   "opened": "2026-12-11T13:51:34Z",
-   "leader_price": 0.57,
-   "leader_at": "2026-12-11T13:45:33Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0083",
    "venue": "polymarket",
    "market": "0x01f106d38e1de1ff930de58aeb49af37de000000000000000000000000000000",
@@ -198,6 +162,24 @@
    "opened": "2026-12-11T15:51:43Z",
    "leader_price": 0.5,
    "leader_at": "2026-12-11T15:41:21Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0087",
+   "venue": "polymarket",
+   "market": "0x016ce687b7210f9980123da8a69c95682a000000000000000000000000000000",
+   "token": "644723392117643646527195073218692898679097443857606427811365039869851074560",
+   "side": "yes",
+   "outcome": "Elmer Moeller",
+   "title": "Copenhagen: Elmer Moeller vs Arthur Cazaux",
+   "event": "atp-moeller-cazaux-2026-12-11",
+   "shares": 181.8182,
+   "entry_price": 0.11,
+   "cost": 21.0,
+   "opened": "2026-12-11T16:51:24Z",
+   "leader_price": 0.11,
+   "leader_at": "2026-12-11T16:44:37Z",
    "grade": null,
    "confluences": null
   }
@@ -1948,6 +1930,52 @@
    "exit_fee": 0.0,
    "pnl": -20.72,
    "exit_reason": "resolved Al Qadisiyah Saudi Club lost"
+  },
+  {
+   "id": "C0081",
+   "venue": "polymarket",
+   "market": "0x01a72b000474396bdf33160959cd0e1dca000000000000000000000000000000",
+   "token": "747673083963229637084383872340456995646734956380392413231458507420749266944",
+   "side": "yes",
+   "outcome": "FURIA",
+   "title": "Counter-Strike: FURIA vs Spirit - Map 1 Winner",
+   "event": "cs2-furia-ts7-2026-12-11",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-11T13:51:34Z",
+   "leader_price": 0.53,
+   "leader_at": "2026-12-11T13:03:39Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T16:51:23Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved FURIA lost"
+  },
+  {
+   "id": "C0082",
+   "venue": "polymarket",
+   "market": "0x012f53cf60b7343ad479daddb4158e64b0000000000000000000000000000000",
+   "token": "535933096468939932579567202532559662517474616902889498397982578767181119489",
+   "side": "no",
+   "outcome": "Johannus Monday",
+   "title": "Copenhagen: Kenta Miyoshi vs Johannus Monday",
+   "event": "atp-miyoshi-monday-2026-12-11",
+   "shares": 43.4783,
+   "entry_price": 0.46,
+   "cost": 21.0,
+   "opened": "2026-12-11T13:51:34Z",
+   "leader_price": 0.57,
+   "leader_at": "2026-12-11T13:45:33Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T16:51:23Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 22.48,
+   "exit_reason": "resolved Johannus Monday won"
   }
  ],
  "log": [
@@ -3629,20 +3657,46 @@
    "text": "C0086 bought Yes 39.2 @ 0.510 (leader 0.500) for $20.96 - Will Sevilla FC win on 2026-12-11?",
    "ref": "C0086",
    "cost": 20.96
+  },
+  {
+   "at": "2026-12-11T16:51:23Z",
+   "kind": "closed",
+   "text": "C0081 resolved FURIA lost: P&L $-21.00 - Counter-Strike: FURIA vs Spirit - Map 1 Winner",
+   "ref": "C0081",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T16:51:23Z",
+   "kind": "closed",
+   "text": "C0082 resolved Johannus Monday won: P&L $+22.48 - Copenhagen: Kenta Miyoshi vs Johannus Monday",
+   "ref": "C0082",
+   "pnl": 22.48
+  },
+  {
+   "at": "2026-12-11T16:51:24Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.440 (leader fill only $9) - Will Al Hilal Saudi Club win on 2026-12-11?"
+  },
+  {
+   "at": "2026-12-11T16:51:24Z",
+   "kind": "copied",
+   "text": "C0087 bought Elmer Moeller 181.8 @ 0.110 (leader 0.110) for $21.00 - Copenhagen: Elmer Moeller vs Arthur Cazaux",
+   "ref": "C0087",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T15:51:47Z",
+  "updated": "2026-12-11T16:51:27Z",
   "leader": "0x2c33\u20260563",
-  "cash": 403.04,
-  "equity": 561.29,
-  "total_pnl": -438.71,
-  "realized_pnl": -390.06,
-  "realized_today": -189.4,
-  "open_positions": 10,
-  "copied": 86,
-  "closed": 76,
-  "win_rate": 0.395,
-  "skipped_today": 40
+  "cash": 425.51,
+  "equity": 582.25,
+  "total_pnl": -417.75,
+  "realized_pnl": -388.58,
+  "realized_today": -187.92,
+  "open_positions": 9,
+  "copied": 87,
+  "closed": 78,
+  "win_rate": 0.397,
+  "skipped_today": 41
  }
 }
