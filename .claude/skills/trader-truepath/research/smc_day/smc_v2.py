@@ -199,6 +199,24 @@ def fvg(B, k, side):
     return None
 
 
+def break_reclaim(B, k, s, bot, top, window=6, look=12):
+    """After a gap that supports side s formed at bar k: a close through its far edge, then within `window` bars a close
+    back beyond its near edge. Returns (arm bar, extreme of the break) or (None, None)."""
+    near, far = (top, bot) if s == 1 else (bot, top)
+    broken, bx = None, None
+    for j in range(k + 1, min(k + 1 + look, B.n)):
+        if broken is None:
+            if (s == 1 and B.C[j] < far) or (s == -1 and B.C[j] > far):
+                broken, bx = j, (B.L[j] if s == 1 else B.H[j])
+            continue
+        bx = min(bx, B.L[j]) if s == 1 else max(bx, B.H[j])
+        if j - broken > window:
+            return None, None
+        if (s == 1 and B.C[j] > near) or (s == -1 and B.C[j] < near):
+            return j, bx
+    return None, None
+
+
 def setups(B, events, entry):
     out = []
     for e in events:
@@ -213,7 +231,7 @@ def setups(B, events, entry):
                     bot, top = g
                     arm, gbar, disp = k, k, (top - bot) / B.atr[k] >= 0.5
                     break
-        else:
+        elif entry == "IFVG":
             cands = [(g_i, fvg(B, g_i, -s)) for g_i in range(max(2, tr - PRE_BARS), tr + 1)]
             cands = [(g_i, g) for g_i, g in cands if g]
             for j in range(tr, min(tr + CONF_BARS + 1, B.n)) if cands else ():
@@ -231,7 +249,55 @@ def setups(B, events, entry):
                     rng = B.H[j] - B.L[j]
                     arm, disp = j, rng > 0 and abs(B.C[j] - B.O[j]) >= 0.6 * rng
                     break
+        if arm is None and entry in ("FVG_RECLAIM", "CONT"):
+            for k in range(tr, min(tr + CONF_BARS + 1, B.n)):
+                if k - 2 < t0:
+                    continue
+                g = fvg(B, k, s)
+                if g:
+                    bot, top = g
+                    gbar, disp = k, (top - bot) / B.atr[k] >= 0.5
+                    arm = None
+                    if entry == "FVG_RECLAIM":
+                        arm, stopref = break_reclaim(B, k, s, bot, top)
+                    else:
+                        near = top if s == 1 else bot
+                        for j in range(k + 1, min(k + 1 + CONF_BARS, B.n)):
+                            if (s == 1 and B.L[j] <= near) or (s == -1 and B.H[j] >= near):
+                                break                       # pulled back into the gap: the normal FVG trade, not continuation
+                            ext_since = B.H[k:j].max() if s == 1 else B.L[k:j].min()
+                            if (s == 1 and B.C[j] > ext_since) or (s == -1 and B.C[j] < ext_since):
+                                arm, stopref = j, (bot if s == 1 else top)
+                                break
+                    break
+        if arm is None and entry == "IFVG_RECLAIM":
+            cands = [(g_i, fvg(B, g_i, -s)) for g_i in range(max(2, tr - PRE_BARS), tr + 1)]
+            cands = [(g_i, g) for g_i, g in cands if g]
+            for j in range(tr, min(tr + CONF_BARS + 1, B.n)) if cands else ():
+                hit = None
+                for g_i, (bot, top) in reversed(cands):
+                    if g_i >= j:
+                        continue
+                    before = B.C[g_i + 1:j]
+                    if (s == 1 and B.C[j] > top and not (before > top).any()) or \
+                       (s == -1 and B.C[j] < bot and not (before < bot).any()):
+                        hit = (g_i, bot, top)
+                        break
+                if hit:
+                    gbar, bot, top = hit
+                    rng = B.H[j] - B.L[j]
+                    disp = rng > 0 and abs(B.C[j] - B.O[j]) >= 0.6 * rng
+                    arm, stopref = break_reclaim(B, j, s, bot, top)
+                    break
         if arm is None:
+            continue
+        if entry in ("FVG_RECLAIM", "IFVG_RECLAIM", "CONT"):
+            rng = B.H[tr] - B.L[tr]
+            pos = (B.C[tr] - B.L[tr]) / rng if rng > 0 else 0.5
+            clean = abs(e["ext"] - e["level"]) <= 0.5 * B.atr[tr] and ((pos >= 0.5) if s == 1 else (pos <= 0.5))
+            out.append(dict(arm=arm, dir=s, limit=1e12 * s, inval=-1e12 * s, ext=e["ext"], name=e["name"], t0=t0, tr=tr,
+                            level=e["level"], gbar=gbar, disp=bool(disp), clean=bool(clean), opp=e["opp"] or [],
+                            stopref=stopref, gap=(bot, top), kind=entry))
             continue
         lim, inval = (top, bot) if s == 1 else (bot, top)
         rng = B.H[tr] - B.L[tr]
@@ -288,7 +354,8 @@ def simulate(B, sets, tmodel, R, sp):
         if per_sess[(d, sess)] >= 1:
             continue
         atr = B.atr[a]
-        stop = min(ext - tick, e - MIN_STOP_ATR * atr) if s["dir"] == 1 else max(ext + tick, e + MIN_STOP_ATR * atr)
+        ref = s.get("stopref", ext)
+        stop = min(ref - tick, e - MIN_STOP_ATR * atr) if s["dir"] == 1 else max(ref + tick, e + MIN_STOP_ATR * atr)
         stop = (math.floor(stop / tick + 1e-9) if s["dir"] == 1 else math.ceil(stop / tick - 1e-9)) * tick
         risk = abs(e - stop)
         if risk <= 0:

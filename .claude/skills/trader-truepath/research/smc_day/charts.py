@@ -57,7 +57,7 @@ def chart_trade(B, t, title, steps, path, tf):
                 xytext=(0, 18 if t["dir"] == -1 else -22), textcoords="offset points", ha="center", fontsize=8,
                 color="#b26a00", arrowprops=dict(arrowstyle="-", color="#b26a00", lw=0.8))
     # gap box (FVG: candles gbar-2..gbar; IFVG: source gap)
-    lo, hi = sorted((s["limit"], s["inval"]))
+    lo, hi = sorted(s["gap"]) if "gap" in s else sorted((s["limit"], s["inval"]))
     g = s["gbar"]
     gx0 = X(g - 2) - 0.4
     ax.add_patch(Rectangle((gx0, lo), X(t["eb"]) - gx0 + 0.4, hi - lo, color="#8957e5", alpha=0.22, zorder=1))

@@ -1,0 +1,24 @@
+
+######## ES -> MES · 5-min · 2021-11-29 – 2026-07-31
+  FVG          T1 2R | 2022-24 n  137 win  37% avg -0.08R PF 0.90 | 2025-26 n   74 win  38% avg -0.10R PF 0.70 (stress PF 0.66) | grade A: n   52 win  46% avg +0.13R PF 1.27 / n   26 win  38% avg -0.22R PF 0.73 | sessions A/L/NY 5/51/155
+  FVG          T3    | 2022-24 n   86 win  43% avg -0.20R PF 0.65 | 2025-26 n   39 win  56% avg +0.06R PF 1.00 (stress PF 0.92) | grade A: n   23 win  52% avg -0.11R PF 0.88 / n    7 win  43% avg +0.10R PF 1.60 | sessions A/L/NY 5/45/75
+  IFVG         T1 2R | 2022-24 n  159 win  37% avg -0.06R PF 1.10 | 2025-26 n   72 win  39% avg +0.00R PF 1.25 (stress PF 1.19) | grade A: n   62 win  50% avg +0.27R PF 1.95 / n   30 win  53% avg +0.32R PF 1.96 | sessions A/L/NY 3/58/170
+  IFVG         T3    | 2022-24 n  104 win  43% avg -0.28R PF 0.65 | 2025-26 n   47 win  64% avg +0.25R PF 2.26 (stress PF 2.09) | grade A: n   29 win  48% avg -0.14R PF 1.07 / n   13 win  69% avg +0.68R PF 3.84 | sessions A/L/NY 3/52/96
+  FVG_RECLAIM  T1 2R | 2022-24 n   30 win  30% avg -0.19R PF 0.87 | 2025-26 n   18 win  39% avg -0.02R PF 0.92 (stress PF 0.85) | grade A: n   16 win  38% avg +0.05R PF 1.46 / n    8 win  50% avg +0.24R PF 1.76 | sessions A/L/NY 0/10/38
+  FVG_RECLAIM  T3    | 2022-24 n   17 win  41% avg -0.25R PF 0.61 | 2025-26 n   10 win  50% avg -0.11R PF 0.96 (stress PF 0.88) | grade A: n   10 win  40% avg -0.18R PF 0.77 / n    4 win  75% avg +0.13R PF 3.00 | sessions A/L/NY 0/7/20
+  IFVG_RECLAIM T1 2R | 2022-24 n   39 win  31% avg -0.22R PF 0.95 | 2025-26 n   20 win  35% avg -0.05R PF 1.02 (stress PF 0.96) | grade A: n   11 win  45% avg +0.16R PF 2.29 / n    6 win  83% avg +1.18R PF 19.17 | sessions A/L/NY 3/15/41
+  IFVG_RECLAIM T3    | 2022-24 n   24 win  29% avg -0.39R PF 0.40 | 2025-26 n   10 win  40% avg -0.38R PF 0.42 (stress PF 0.37) | grade A: n    3 win   0% avg -1.00R PF 0.00 / n    0 | sessions A/L/NY 3/14/17
+  CONT         T1 2R | 2022-24 n   90 win  40% avg -0.04R PF 1.34 | 2025-26 n   44 win  45% avg +0.17R PF 1.49 (stress PF 1.42) | grade A: n   35 win  54% avg +0.31R PF 2.40 / n   20 win  50% avg +0.23R PF 1.87 | sessions A/L/NY 7/30/97
+  CONT         T3    | 2022-24 n   37 win  51% avg -0.06R PF 1.78 | 2025-26 n   22 win  45% avg +0.03R PF 1.40 (stress PF 1.33) | grade A: n   10 win  70% avg +0.33R PF 4.96 / n    8 win  50% avg +0.11R PF 2.19 | sessions A/L/NY 7/17/35
+
+######## NQ -> MNQ · 5-min · 2021-11-29 – 2026-11-24
+  FVG          T1 2R | 2022-24 n  135 win  29% avg -0.25R PF 0.58 | 2025-26 n   85 win  33% avg -0.17R PF 0.86 (stress PF 0.85) | grade A: n   56 win  38% avg -0.08R PF 0.85 / n   37 win  27% avg -0.44R PF 0.46 | sessions A/L/NY 9/48/163
+  FVG          T3    | 2022-24 n   59 win  44% avg -0.19R PF 0.66 | 2025-26 n   46 win  41% avg -0.30R PF 0.68 (stress PF 0.67) | grade A: n   17 win  53% avg +0.01R PF 0.93 / n   12 win  33% avg -0.49R PF 0.67 | sessions A/L/NY 8/34/63
+  IFVG         T1 2R | 2022-24 n  147 win  29% avg -0.21R PF 0.67 | 2025-26 n   94 win  31% avg -0.19R PF 0.51 (stress PF 0.50) | grade A: n   74 win  34% avg -0.08R PF 0.88 / n   32 win  22% avg -0.42R PF 0.33 | sessions A/L/NY 10/41/190
+  IFVG         T3    | 2022-24 n   96 win  43% avg -0.23R PF 0.63 | 2025-26 n   62 win  55% avg +0.02R PF 1.00 (stress PF 0.98) | grade A: n   41 win  51% avg -0.03R PF 1.07 / n   15 win  53% avg +0.04R PF 1.27 | sessions A/L/NY 10/37/111
+  FVG_RECLAIM  T1 2R | 2022-24 n   30 win  33% avg -0.14R PF 0.98 | 2025-26 n   17 win  47% avg +0.17R PF 1.23 (stress PF 1.21) | grade A: n   10 win  50% avg +0.33R PF 2.14 / n    9 win  33% avg -0.21R PF 1.11 | sessions A/L/NY 0/12/35
+  FVG_RECLAIM  T3    | 2022-24 n   20 win  35% avg -0.40R PF 0.64 | 2025-26 n   10 win  60% avg +0.25R PF 1.20 (stress PF 1.18) | grade A: n    6 win  33% avg -0.52R PF 0.32 / n    4 win  50% avg -0.07R PF 1.06 | sessions A/L/NY 0/11/19
+  IFVG_RECLAIM T1 2R | 2022-24 n   30 win  17% avg -0.56R PF 0.50 | 2025-26 n   23 win  39% avg +0.00R PF 0.58 (stress PF 0.57) | grade A: n   11 win  18% avg -0.54R PF 0.93 / n    9 win  22% avg -0.54R PF 0.15 | sessions A/L/NY 4/14/35
+  IFVG_RECLAIM T3    | 2022-24 n   20 win  40% avg -0.41R PF 0.22 | 2025-26 n   15 win  53% avg -0.07R PF 0.95 (stress PF 0.93) | grade A: n    4 win  50% avg -0.32R PF 0.38 / n    5 win  20% avg -0.71R PF 0.17 | sessions A/L/NY 4/12/19
+  CONT         T1 2R | 2022-24 n   87 win  33% avg -0.16R PF 0.88 | 2025-26 n   41 win  46% avg +0.22R PF 1.66 (stress PF 1.65) | grade A: n   39 win  33% avg -0.19R PF 0.78 / n   18 win  56% avg +0.52R PF 2.12 | sessions A/L/NY 3/33/92
+  CONT         T3    | 2022-24 n   37 win  49% avg -0.05R PF 0.76 | 2025-26 n   18 win  67% avg +0.43R PF 4.08 (stress PF 4.04) | grade A: n   17 win  41% avg -0.25R PF 0.73 / n    9 win  78% avg +0.73R PF 7.35 | sessions A/L/NY 3/14/38

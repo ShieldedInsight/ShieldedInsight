@@ -404,3 +404,15 @@ last 10 weeks only).
     | C | -0.44 R | -0.01 R |
 
   - The criteria were chosen after looking at both periods, so only forward data can confirm this.
+
+## SMC v2: new entries (Dec 11) · `smc_day/study_reclaim.py` → `study_reclaim_output.txt` · charts `smc_day/charts/new_entries/`
+The entry definitions were fixed before running. 5-min, 2022-24 | 2025-26, per contract.
+- **Continuation** (gap never retested, then a close beyond the high / low since the gap; stop beyond the gap):
+  - **ES 2R:** PF 1.34 | 1.49 (stress 1.42), 90 | 44 trades.
+  - **ES grade A:** +0.31 R, PF 2.40 (35 trades) | +0.23 R, PF 1.87 (20 trades).
+  - **NQ:** PF 0.88 | 1.66, so not consistent.
+- **FVG / IFVG break & reclaim:** rare (30-40 trades in 3 years) and mostly negative on both markets. ES grade-A samples are
+  too small (6-16 trades). Not used.
+- **ES IFVG grade A (2R) for comparison:** +0.27 R, PF 1.95 (62 trades) | +0.32 R, PF 1.96 (30 trades).
+- **ES candidate (forward test, not yet proven):** grade A (Tier-1 level and ATR ≥ 1.5× its 20-day median), IFVG or
+  continuation entries, 2R.
