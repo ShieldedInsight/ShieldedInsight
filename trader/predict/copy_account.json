@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 423.99749999999995,
- "next_c": 86,
- "last_seen_ts": 1797000480,
+ "cash": 403.03669999999994,
+ "next_c": 87,
+ "last_seen_ts": 1797003940,
  "positions": [
   {
    "id": "C0068",
@@ -72,24 +72,6 @@
    "opened": "2026-12-11T07:51:36Z",
    "leader_price": 0.74,
    "leader_at": "2026-12-11T07:08:15Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0074",
-   "venue": "polymarket",
-   "market": "0x01937aa0e8201a905c05c1bb360458f309000000000000000000000000000000",
-   "token": "712885718197122467818525495913619010653633526447230183240345224041069543424",
-   "side": "yes",
-   "outcome": "Al Qadisiyah Saudi Club",
-   "title": "Spread: Al Qadisiyah Saudi Club (-1.5)",
-   "event": "spl-qad-fat-2026-12-11-more-markets",
-   "shares": 34.4828,
-   "entry_price": 0.58,
-   "cost": 20.72,
-   "opened": "2026-12-11T07:51:36Z",
-   "leader_price": 0.58,
-   "leader_at": "2026-12-11T07:21:15Z",
    "grade": null,
    "confluences": null
   },
@@ -198,6 +180,24 @@
    "opened": "2026-12-11T14:51:29Z",
    "leader_price": 0.7099275711,
    "leader_at": "2026-12-11T14:08:43Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0086",
+   "venue": "polymarket",
+   "market": "0x02e4561fe3f59377b87a0ea055fadbe256000300000000000000000000000200",
+   "token": "1308061237887089408336568630487550859902029591309881411151236366709024621056",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Sevilla FC win on 2026-12-11?",
+   "event": "lal-elc-sev-2026-12-11",
+   "shares": 39.2157,
+   "entry_price": 0.51,
+   "cost": 20.96,
+   "opened": "2026-12-11T15:51:43Z",
+   "leader_price": 0.5,
+   "leader_at": "2026-12-11T15:41:21Z",
    "grade": null,
    "confluences": null
   }
@@ -1925,6 +1925,29 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Yes lost"
+  },
+  {
+   "id": "C0074",
+   "venue": "polymarket",
+   "market": "0x01937aa0e8201a905c05c1bb360458f309000000000000000000000000000000",
+   "token": "712885718197122467818525495913619010653633526447230183240345224041069543424",
+   "side": "yes",
+   "outcome": "Al Qadisiyah Saudi Club",
+   "title": "Spread: Al Qadisiyah Saudi Club (-1.5)",
+   "event": "spl-qad-fat-2026-12-11-more-markets",
+   "shares": 34.4828,
+   "entry_price": 0.58,
+   "cost": 20.72,
+   "opened": "2026-12-11T07:51:36Z",
+   "leader_price": 0.58,
+   "leader_at": "2026-12-11T07:21:15Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T15:51:42Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.72,
+   "exit_reason": "resolved Al Qadisiyah Saudi Club lost"
   }
  ],
  "log": [
@@ -3592,20 +3615,34 @@
    "at": "2026-12-11T14:51:29Z",
    "kind": "skip",
    "text": "skipped England A Women @ 0.010 (leader fill only $0) - England A Women Tour of India Unofficial ODIs: India A Women vs Englan"
+  },
+  {
+   "at": "2026-12-11T15:51:42Z",
+   "kind": "closed",
+   "text": "C0074 resolved Al Qadisiyah Saudi Club lost: P&L $-20.72 - Spread: Al Qadisiyah Saudi Club (-1.5)",
+   "ref": "C0074",
+   "pnl": -20.72
+  },
+  {
+   "at": "2026-12-11T15:51:43Z",
+   "kind": "copied",
+   "text": "C0086 bought Yes 39.2 @ 0.510 (leader 0.500) for $20.96 - Will Sevilla FC win on 2026-12-11?",
+   "ref": "C0086",
+   "cost": 20.96
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T14:51:32Z",
+  "updated": "2026-12-11T15:51:47Z",
   "leader": "0x2c33\u20260563",
-  "cash": 424.0,
-  "equity": 595.79,
-  "total_pnl": -404.21,
-  "realized_pnl": -369.34,
-  "realized_today": -168.68,
+  "cash": 403.04,
+  "equity": 561.29,
+  "total_pnl": -438.71,
+  "realized_pnl": -390.06,
+  "realized_today": -189.4,
   "open_positions": 10,
-  "copied": 85,
-  "closed": 75,
-  "win_rate": 0.4,
+  "copied": 86,
+  "closed": 76,
+  "win_rate": 0.395,
   "skipped_today": 40
  }
 }
