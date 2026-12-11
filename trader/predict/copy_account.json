@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 519.0085,
- "next_c": 59,
- "last_seen_ts": 1796953176,
+ "cash": 435.49330000000003,
+ "next_c": 63,
+ "last_seen_ts": 1796957485,
  "positions": [
   {
    "id": "C0032",
@@ -36,24 +36,6 @@
    "opened": "2026-12-10T14:51:39Z",
    "leader_price": 0.49,
    "leader_at": "2026-12-10T14:28:11Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0034",
-   "venue": "polymarket",
-   "market": "0xa020841939ac41f2f6b5ddcf7a2f902492c3e992a5cb2507e53752ed54fd40dc",
-   "token": "110925581043790340289730400112158309361739170089360659605415882710651544326864",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Bulls vs. Magic: O/U 221.5",
-   "event": "nba-chi-orl-2026-12-10",
-   "shares": 39.2157,
-   "entry_price": 0.51,
-   "cost": 20.96,
-   "opened": "2026-12-10T15:51:34Z",
-   "leader_price": 0.46,
-   "leader_at": "2026-12-10T15:14:05Z",
    "grade": null,
    "confluences": null
   },
@@ -108,24 +90,6 @@
    "opened": "2026-12-11T00:51:52Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-11T00:43:00Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0054",
-   "venue": "polymarket",
-   "market": "0x6b6498e383cd73bd549a39bd6dd9645e1761991e33d449e9db195475e19f651a",
-   "token": "15151896071012683235385226506307560692913558086430822286426375152114935867224",
-   "side": "yes",
-   "outcome": "Pacers",
-   "title": "Pacers vs. Wizards",
-   "event": "nba-ind-was-2026-12-10",
-   "shares": 33.3333,
-   "entry_price": 0.6,
-   "cost": 20.67,
-   "opened": "2026-12-11T01:51:37Z",
-   "leader_price": 0.77,
-   "leader_at": "2026-12-11T00:48:51Z",
    "grade": null,
    "confluences": null
   },
@@ -198,6 +162,78 @@
    "opened": "2026-12-11T01:51:43Z",
    "leader_price": 0.55,
    "leader_at": "2026-12-11T01:23:42Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0059",
+   "venue": "polymarket",
+   "market": "0x01833e4704af5746901825f522dd4c2786000000000000000000000000000000",
+   "token": "684199636992329355796168700443376943484495927605324293684707311986818416641",
+   "side": "no",
+   "outcome": "Canucks",
+   "title": "Predators vs. Canucks",
+   "event": "nhl-nsh-van-2026-12-10",
+   "shares": 1041.218,
+   "entry_price": 0.0192,
+   "cost": 21.0,
+   "opened": "2026-12-11T02:51:47Z",
+   "leader_price": 0.31,
+   "leader_at": "2026-12-11T01:54:36Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0060",
+   "venue": "polymarket",
+   "market": "0x715f66199c91b6be83c328efc77c0fa0fe89f4e19c4f11657f6c5774a8e5eb85",
+   "token": "20825082152307516598481124154394705820493243922648625295359827875270282833891",
+   "side": "no",
+   "outcome": "Patriots",
+   "title": "Spread: Vikings (-4.5)",
+   "event": "nfl-min-ne-2026-12-11",
+   "shares": 30.303,
+   "entry_price": 0.66,
+   "cost": 20.52,
+   "opened": "2026-12-11T02:51:47Z",
+   "leader_price": 0.6200138856,
+   "leader_at": "2026-12-11T02:06:37Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0061",
+   "venue": "polymarket",
+   "market": "0x0111a3531db1697663b5daeef7100420c2000000000000000000000000000000",
+   "token": "483476474141638664063859996751719419443920291783844821770982669758687608833",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Trail Blazers vs. Mavericks: O/U 234.5",
+   "event": "nba-por-dal-2026-12-10",
+   "shares": 47.805,
+   "entry_price": 0.4184,
+   "cost": 21.0,
+   "opened": "2026-12-11T02:51:48Z",
+   "leader_price": 0.5,
+   "leader_at": "2026-12-11T02:39:18Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0062",
+   "venue": "polymarket",
+   "market": "0xc99c9fe2fb1715e7d5295853682e8565640262424c7e7d93a31ad10530fa4800",
+   "token": "46115006596899770617209595255328073517266445585898807402333190326171945911497",
+   "side": "yes",
+   "outcome": "Pelicans",
+   "title": "Pelicans vs. Nets",
+   "event": "nba-nop-bkn-2026-12-10",
+   "shares": 111.1111,
+   "entry_price": 0.18,
+   "cost": 21.0,
+   "opened": "2026-12-11T02:51:48Z",
+   "leader_price": 0.24,
+   "leader_at": "2026-12-11T02:49:51Z",
    "grade": null,
    "confluences": null
   }
@@ -1304,6 +1340,52 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved No lost"
+  },
+  {
+   "id": "C0034",
+   "venue": "polymarket",
+   "market": "0xa020841939ac41f2f6b5ddcf7a2f902492c3e992a5cb2507e53752ed54fd40dc",
+   "token": "110925581043790340289730400112158309361739170089360659605415882710651544326864",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Bulls vs. Magic: O/U 221.5",
+   "event": "nba-chi-orl-2026-12-10",
+   "shares": 39.2157,
+   "entry_price": 0.51,
+   "cost": 20.96,
+   "opened": "2026-12-10T15:51:34Z",
+   "leader_price": 0.46,
+   "leader_at": "2026-12-10T15:14:05Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T02:51:45Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.96,
+   "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0054",
+   "venue": "polymarket",
+   "market": "0x6b6498e383cd73bd549a39bd6dd9645e1761991e33d449e9db195475e19f651a",
+   "token": "15151896071012683235385226506307560692913558086430822286426375152114935867224",
+   "side": "yes",
+   "outcome": "Pacers",
+   "title": "Pacers vs. Wizards",
+   "event": "nba-ind-was-2026-12-10",
+   "shares": 33.3333,
+   "entry_price": 0.6,
+   "cost": 20.67,
+   "opened": "2026-12-11T01:51:37Z",
+   "leader_price": 0.77,
+   "leader_at": "2026-12-11T00:48:51Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T02:51:46Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.67,
+   "exit_reason": "resolved Pacers lost"
   }
  ],
  "log": [
@@ -2428,20 +2510,77 @@
    "at": "2026-12-11T01:51:43Z",
    "kind": "skip",
    "text": "skipped Vikings @ 0.470 (leader fill only $25) - Spread: Vikings (-4.5)"
+  },
+  {
+   "at": "2026-12-11T02:51:45Z",
+   "kind": "closed",
+   "text": "C0034 resolved Over lost: P&L $-20.96 - Bulls vs. Magic: O/U 221.5",
+   "ref": "C0034",
+   "pnl": -20.96
+  },
+  {
+   "at": "2026-12-11T02:51:46Z",
+   "kind": "closed",
+   "text": "C0054 resolved Pacers lost: P&L $-20.67 - Pacers vs. Wizards",
+   "ref": "C0054",
+   "pnl": -20.67
+  },
+  {
+   "at": "2026-12-11T02:51:47Z",
+   "kind": "skip",
+   "text": "skipped: market not found - Bulls vs. Magic: O/U 217.5"
+  },
+  {
+   "at": "2026-12-11T02:51:47Z",
+   "kind": "skip",
+   "text": "skipped Hornets @ 0.620 (leader fill only $3) - Knicks vs. Hornets"
+  },
+  {
+   "at": "2026-12-11T02:51:47Z",
+   "kind": "copied",
+   "text": "C0059 bought Canucks 1,041.2 @ 0.019 (leader 0.310) for $21.00 - Predators vs. Canucks",
+   "ref": "C0059",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T02:51:47Z",
+   "kind": "copied",
+   "text": "C0060 bought Patriots 30.3 @ 0.660 (leader 0.620) for $20.52 - Spread: Vikings (-4.5)",
+   "ref": "C0060",
+   "cost": 20.52
+  },
+  {
+   "at": "2026-12-11T02:51:47Z",
+   "kind": "skip",
+   "text": "skipped Nets @ 0.010 (leader fill only $4) - Spread: Nets (-13.5)"
+  },
+  {
+   "at": "2026-12-11T02:51:48Z",
+   "kind": "copied",
+   "text": "C0061 bought Under 47.8 @ 0.418 (leader 0.500) for $21.00 - Trail Blazers vs. Mavericks: O/U 234.5",
+   "ref": "C0061",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T02:51:48Z",
+   "kind": "copied",
+   "text": "C0062 bought Pelicans 111.1 @ 0.180 (leader 0.240) for $21.00 - Pelicans vs. Nets",
+   "ref": "C0062",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T01:51:47Z",
+  "updated": "2026-12-11T02:51:52Z",
   "leader": "0x2c33\u20260563",
-  "cash": 519.01,
-  "equity": 700.74,
-  "total_pnl": -299.26,
-  "realized_pnl": -271.74,
-  "realized_today": -71.08,
-  "open_positions": 10,
-  "copied": 58,
-  "closed": 48,
-  "win_rate": 0.417,
-  "skipped_today": 8
+  "cash": 435.49,
+  "equity": 636.64,
+  "total_pnl": -363.36,
+  "realized_pnl": -313.37,
+  "realized_today": -112.71,
+  "open_positions": 12,
+  "copied": 62,
+  "closed": 50,
+  "win_rate": 0.4,
+  "skipped_today": 11
  }
 }
