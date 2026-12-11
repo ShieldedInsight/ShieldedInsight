@@ -326,3 +326,35 @@ The structure logic was ported bar for bar (legs 50 / 5, BOS / CHoCH on close, i
 
 - **CHoCH filter:** leaves 1-32 trades in-sample, too few to judge.
 - **Verdict:** FAIL. MES IFVG is the one family worth watching on paper.
+
+## TruePath SMC Day v1.1 / v1.2 (Dec 11) · logic fixes from the chart audit, then in-sample feature filters
+- **Chart audit (25 charts).** In v1.0, 31% of NQ FVG trades and 13% of ES IFVG trades already had price beyond the stop
+  before the fill (the sweep had failed). Some stops also sat off the tick grid.
+- **v1.1 fixes:**
+  - a new extreme beyond the sweep before the order arms cancels the setup;
+  - stops are rounded to the tick;
+  - the position is flattened at the open of the first bar that ends after 15:55.
+  - All flagged errors are now 0.
+  - The proposed rules "max stop 1.5 ATR" (it cut about 75% of trades; the median stop is about 2 ATR) and "rejection-half
+    reclaim" (no gain) are now inputs, off by default.
+  - **v1.1 grid: FAIL.**
+    - MNQ pick (15-min FVG 2R): OOS PF 2.26 on 20 trades.
+    - MES pick (3-min IFVG 3R): OOS PF 1.10.
+- **Feature study, in-sample 2022-24 only** (449 clean trades, `smc_day/features_is_output.txt`):
+  - Entries before 10:00: -0.37 R a trade.
+  - Overnight levels: -0.26 R. Prior-week levels: -0.67 R.
+  - Opening-range levels and entries 10:00-11:30: about 0 R.
+  - VWAP side, SMC bias, gap size, stop size and rejection strength: nothing consistent.
+- **v1.2 (pre-registered: fills from 10:00, overnight and prior-week levels skipped): FAIL.**
+  - MNQ got worse: OOS PF 0.55.
+  - MES 5-min IFVG improved across every R:
+
+    | Target | In-sample PF | OOS PF |
+    |---|---|---|
+    | 1R | 1.74 | 1.13 |
+    | 2R | 1.65 | 1.48 |
+    | 3R | 1.61 | 1.74 |
+
+    - It beat 100% of random-entry runs.
+    - But it fails on only 32-35 OOS trades, in-sample t 2.1, 2025 -$23, and it does not hold on MNQ.
+  - Conclusion: MES 5-min IFVG with the v1.2 filters is the only candidate; paper-watch only. MNQ: no edge.

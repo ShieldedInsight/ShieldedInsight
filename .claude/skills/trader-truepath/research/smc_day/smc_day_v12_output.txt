@@ -1,0 +1,154 @@
+
+=== MNQ (signals on NQ) · 1-min · 2021-11-29 – 2026-11-24 · 4,506 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   86 · win 48.8% · PF 0.84 · $  -5.75/ct · t -0.70 · net/ct $    -495  |  OOS PF 1.03 (stress 1.01) n 50 net/ct $+82
+  FVG  · CHoCH off · 2R  IS n   86 · win 30.2% · PF 0.77 · $ -11.69/ct · t -1.05 · net/ct $  -1,005  |  OOS PF 1.10 (stress 1.09) n 50 net/ct $+343
+  FVG  · CHoCH off · 3R  IS n   86 · win 23.3% · PF 0.74 · $ -14.40/ct · t -1.13 · net/ct $  -1,239  |  OOS PF 0.85 (stress 0.83) n 50 net/ct $-598
+  FVG  · CHoCH on  · 1R  IS n    4 · win 100.0% · PF inf · $ +98.03/ct · t +5.40 · net/ct $    +392  |  OOS PF 1.37 (stress 1.35) n 5 net/ct $+153
+  FVG  · CHoCH on  · 2R  IS n    4 · win 50.0% · PF 1.16 · $  +8.40/ct · t +0.10 · net/ct $     +34  |  OOS PF 2.75 (stress 2.73) n 5 net/ct $+731
+  FVG  · CHoCH on  · 3R  IS n    4 · win 50.0% · PF 1.70 · $ +38.02/ct · t +0.35 · net/ct $    +152  |  OOS PF 0.21 (stress 0.20) n 5 net/ct $-549
+  IFVG · CHoCH off · 1R  IS n   89 · win 46.1% · PF 0.75 · $  -9.10/ct · t -1.22 · net/ct $    -810  |  OOS PF 0.60 (stress 0.59) n 59 net/ct $-1,353
+  IFVG · CHoCH off · 2R  IS n   88 · win 30.7% · PF 0.71 · $ -13.80/ct · t -1.40 · net/ct $  -1,215  |  OOS PF 0.55 (stress 0.54) n 57 net/ct $-1,825
+  IFVG · CHoCH off · 3R  IS n   87 · win 19.5% · PF 0.55 · $ -24.66/ct · t -2.41 · net/ct $  -2,145  |  OOS PF 0.47 (stress 0.46) n 57 net/ct $-2,337
+  IFVG · CHoCH on  · 1R  IS n    0 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $      +0  |  OOS PF 0.00 (stress 0.00) n 2 net/ct $-255
+  IFVG · CHoCH on  · 2R  IS n    0 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $      +0  |  OOS PF 0.00 (stress 0.00) n 2 net/ct $-255
+  IFVG · CHoCH on  · 3R  IS n    0 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $      +0  |  OOS PF 0.00 (stress 0.00) n 2 net/ct $-255
+
+=== MNQ (signals on NQ) · 3-min · 2021-11-29 – 2026-11-24 · 4,738 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   86 · win 54.7% · PF 1.04 · $  +2.10/ct · t +0.17 · net/ct $    +180  |  OOS PF 0.55 (stress 0.54) n 45 net/ct $-2,057
+  FVG  · CHoCH off · 2R  IS n   86 · win 34.9% · PF 0.98 · $  -1.38/ct · t -0.08 · net/ct $    -119  |  OOS PF 0.60 (stress 0.59) n 43 net/ct $-1,978
+  FVG  · CHoCH off · 3R  IS n   86 · win 32.6% · PF 1.03 · $  +2.25/ct · t +0.12 · net/ct $    +193  |  OOS PF 0.65 (stress 0.65) n 43 net/ct $-1,740
+  FVG  · CHoCH on  · 1R  IS n    8 · win 37.5% · PF 0.58 · $ -27.29/ct · t -0.70 · net/ct $    -218  |  OOS PF 0.66 (stress 0.66) n 5 net/ct $-280
+  FVG  · CHoCH on  · 2R  IS n    8 · win 37.5% · PF 0.76 · $ -15.29/ct · t -0.33 · net/ct $    -122  |  OOS PF 0.53 (stress 0.53) n 5 net/ct $-463
+  FVG  · CHoCH on  · 3R  IS n    8 · win 37.5% · PF 0.53 · $ -30.04/ct · t -0.79 · net/ct $    -240  |  OOS PF 0.80 (stress 0.79) n 5 net/ct $-200
+  IFVG · CHoCH off · 1R  IS n   90 · win 50.0% · PF 1.03 · $  +1.64/ct · t +0.13 · net/ct $    +147  |  OOS PF 0.79 (stress 0.78) n 46 net/ct $-721
+  IFVG · CHoCH off · 2R  IS n   88 · win 30.7% · PF 0.89 · $  -7.85/ct · t -0.47 · net/ct $    -691  |  OOS PF 1.00 (stress 0.99) n 46 net/ct $+2
+  IFVG · CHoCH off · 3R  IS n   88 · win 25.0% · PF 0.91 · $  -6.88/ct · t -0.35 · net/ct $    -605  |  OOS PF 1.01 (stress 1.00) n 46 net/ct $+40
+  IFVG · CHoCH on  · 1R  IS n    3 · win 33.3% · PF 0.60 · $ -29.93/ct · t -0.37 · net/ct $     -90  |  OOS PF nan (stress nan) n 1 net/ct $-163
+  IFVG · CHoCH on  · 2R  IS n    3 · win 33.3% · PF 0.22 · $ -58.27/ct · t -1.09 · net/ct $    -175  |  OOS PF nan (stress nan) n 1 net/ct $-163
+  IFVG · CHoCH on  · 3R  IS n    3 · win 33.3% · PF 0.22 · $ -58.27/ct · t -1.09 · net/ct $    -175  |  OOS PF nan (stress nan) n 1 net/ct $-163
+
+=== MNQ (signals on NQ) · 5-min · 2021-11-29 – 2026-11-24 · 4,733 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   66 · win 50.0% · PF 0.79 · $ -14.21/ct · t -0.89 · net/ct $    -938  |  OOS PF 0.65 (stress 0.64) n 39 net/ct $-1,404
+  FVG  · CHoCH off · 2R  IS n   66 · win 37.9% · PF 0.92 · $  -6.41/ct · t -0.31 · net/ct $    -423  |  OOS PF 0.36 (stress 0.36) n 38 net/ct $-3,061
+  FVG  · CHoCH off · 3R  IS n   66 · win 34.8% · PF 0.87 · $ -10.03/ct · t -0.47 · net/ct $    -662  |  OOS PF 0.49 (stress 0.48) n 38 net/ct $-2,455
+  FVG  · CHoCH on  · 1R  IS n    7 · win 42.9% · PF 0.80 · $ -11.81/ct · t -0.24 · net/ct $     -83  |  OOS PF 1.32 (stress 1.31) n 4 net/ct $+135
+  FVG  · CHoCH on  · 2R  IS n    7 · win 42.9% · PF 1.51 · $ +29.69/ct · t +0.41 · net/ct $    +208  |  OOS PF 0.98 (stress 0.97) n 4 net/ct $-10
+  FVG  · CHoCH on  · 3R  IS n    7 · win 42.9% · PF 1.26 · $ +15.26/ct · t +0.24 · net/ct $    +107  |  OOS PF 1.48 (stress 1.47) n 4 net/ct $+258
+  IFVG · CHoCH off · 1R  IS n   86 · win 44.2% · PF 0.74 · $ -17.83/ct · t -1.23 · net/ct $  -1,534  |  OOS PF 0.41 (stress 0.40) n 41 net/ct $-3,109
+  IFVG · CHoCH off · 2R  IS n   85 · win 32.9% · PF 0.87 · $ -10.01/ct · t -0.53 · net/ct $    -851  |  OOS PF 0.32 (stress 0.32) n 41 net/ct $-4,193
+  IFVG · CHoCH off · 3R  IS n   84 · win 27.4% · PF 0.99 · $  -1.13/ct · t -0.05 · net/ct $     -95  |  OOS PF 0.31 (stress 0.30) n 41 net/ct $-4,300
+  IFVG · CHoCH on  · 1R  IS n    2 · win  0.0% · PF 0.00 · $ -42.85/ct · t -1.15 · net/ct $     -86  |  OOS PF nan (stress nan) n 1 net/ct $+303
+  IFVG · CHoCH on  · 2R  IS n    2 · win  0.0% · PF 0.00 · $ -42.85/ct · t -1.15 · net/ct $     -86  |  OOS PF nan (stress nan) n 1 net/ct $-312
+  IFVG · CHoCH on  · 3R  IS n    2 · win  0.0% · PF 0.00 · $ -42.85/ct · t -1.15 · net/ct $     -86  |  OOS PF nan (stress nan) n 1 net/ct $-312
+
+=== MNQ (signals on NQ) · 15-min · 2021-11-29 – 2026-11-24 · 4,657 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   41 · win 53.7% · PF 1.10 · $  +6.75/ct · t +0.27 · net/ct $    +277  |  OOS PF 2.78 (stress 2.75) n 10 net/ct $+874
+  FVG  · CHoCH off · 2R  IS n   41 · win 46.3% · PF 1.02 · $  +1.81/ct · t +0.06 · net/ct $     +74  |  OOS PF 4.21 (stress 4.17) n 10 net/ct $+1,578
+  FVG  · CHoCH off · 3R  IS n   41 · win 46.3% · PF 1.05 · $  +3.92/ct · t +0.13 · net/ct $    +161  |  OOS PF 2.99 (stress 2.96) n 10 net/ct $+978
+  FVG  · CHoCH on  · 1R  IS n    9 · win 22.2% · PF 0.41 · $ -71.77/ct · t -1.19 · net/ct $    -646  |  OOS PF nan (stress nan) n 0 net/ct $+0
+  FVG  · CHoCH on  · 2R  IS n    9 · win 22.2% · PF 0.46 · $ -64.99/ct · t -1.01 · net/ct $    -585  |  OOS PF nan (stress nan) n 0 net/ct $+0
+  FVG  · CHoCH on  · 3R  IS n    9 · win 22.2% · PF 0.46 · $ -64.99/ct · t -1.01 · net/ct $    -585  |  OOS PF nan (stress nan) n 0 net/ct $+0
+  IFVG · CHoCH off · 1R  IS n   45 · win 42.2% · PF 0.62 · $ -33.71/ct · t -1.40 · net/ct $  -1,517  |  OOS PF 0.74 (stress 0.73) n 18 net/ct $-531
+  IFVG · CHoCH off · 2R  IS n   44 · win 40.9% · PF 0.69 · $ -27.78/ct · t -1.00 · net/ct $  -1,222  |  OOS PF 0.39 (stress 0.38) n 18 net/ct $-1,598
+  IFVG · CHoCH off · 3R  IS n   44 · win 38.6% · PF 0.60 · $ -37.03/ct · t -1.36 · net/ct $  -1,629  |  OOS PF 0.40 (stress 0.40) n 18 net/ct $-1,558
+  IFVG · CHoCH on  · 1R  IS n    1 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $    -189  |  OOS PF 0.00 (stress 0.00) n 3 net/ct $-513
+  IFVG · CHoCH on  · 2R  IS n    1 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $    -189  |  OOS PF 0.00 (stress 0.00) n 3 net/ct $-513
+  IFVG · CHoCH on  · 3R  IS n    1 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $    -189  |  OOS PF 0.00 (stress 0.00) n 3 net/ct $-513
+
+=== MES (signals on ES) · 1-min · 2021-11-29 – 2026-07-31 · 3,940 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   70 · win 55.7% · PF 0.98 · $  -0.37/ct · t -0.08 · net/ct $     -26  |  OOS PF 0.98 (stress 0.88) n 34 net/ct $-14
+  FVG  · CHoCH off · 2R  IS n   69 · win 36.2% · PF 0.62 · $  -9.91/ct · t -1.77 · net/ct $    -684  |  OOS PF 1.29 (stress 1.19) n 34 net/ct $+293
+  FVG  · CHoCH off · 3R  IS n   69 · win 27.5% · PF 0.66 · $  -9.84/ct · t -1.51 · net/ct $    -679  |  OOS PF 1.03 (stress 0.97) n 34 net/ct $+43
+  FVG  · CHoCH on  · 1R  IS n    8 · win 37.5% · PF 0.32 · $ -18.10/ct · t -1.38 · net/ct $    -145  |  OOS PF 3.85 (stress 3.61) n 3 net/ct $+166
+  FVG  · CHoCH on  · 2R  IS n    8 · win 12.5% · PF 0.13 · $ -31.69/ct · t -2.88 · net/ct $    -254  |  OOS PF 7.90 (stress 7.49) n 3 net/ct $+401
+  FVG  · CHoCH on  · 3R  IS n    8 · win 12.5% · PF 0.20 · $ -29.04/ct · t -2.16 · net/ct $    -232  |  OOS PF 0.89 (stress 0.86) n 3 net/ct $-24
+  IFVG · CHoCH off · 1R  IS n   71 · win 40.8% · PF 0.51 · $ -12.03/ct · t -2.59 · net/ct $    -854  |  OOS PF 0.93 (stress 0.84) n 54 net/ct $-96
+  IFVG · CHoCH off · 2R  IS n   71 · win 35.2% · PF 0.72 · $  -7.61/ct · t -1.27 · net/ct $    -540  |  OOS PF 1.45 (stress 1.35) n 54 net/ct $+709
+  IFVG · CHoCH off · 3R  IS n   71 · win 31.0% · PF 0.93 · $  -2.08/ct · t -0.27 · net/ct $    -148  |  OOS PF 1.06 (stress 0.99) n 54 net/ct $+115
+  IFVG · CHoCH on  · 1R  IS n    3 · win 66.7% · PF 2.46 · $ +16.07/ct · t +0.64 · net/ct $     +48  |  OOS PF nan (stress nan) n 0 net/ct $+0
+  IFVG · CHoCH on  · 2R  IS n    3 · win 66.7% · PF 5.25 · $ +46.90/ct · t +1.15 · net/ct $    +141  |  OOS PF nan (stress nan) n 0 net/ct $+0
+  IFVG · CHoCH on  · 3R  IS n    3 · win 66.7% · PF 8.05 · $ +77.73/ct · t +1.37 · net/ct $    +233  |  OOS PF nan (stress nan) n 0 net/ct $+0
+
+=== MES (signals on ES) · 3-min · 2021-11-29 – 2026-07-31 · 4,375 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   75 · win 54.7% · PF 1.15 · $  +3.92/ct · t +0.52 · net/ct $    +294  |  OOS PF 0.76 (stress 0.70) n 39 net/ct $-360
+  FVG  · CHoCH off · 2R  IS n   75 · win 40.0% · PF 1.21 · $  +7.27/ct · t +0.68 · net/ct $    +545  |  OOS PF 0.77 (stress 0.73) n 37 net/ct $-395
+  FVG  · CHoCH off · 3R  IS n   75 · win 36.0% · PF 1.23 · $  +8.27/ct · t +0.69 · net/ct $    +620  |  OOS PF 0.73 (stress 0.70) n 37 net/ct $-523
+  FVG  · CHoCH on  · 1R  IS n    4 · win 25.0% · PF 0.07 · $ -69.04/ct · t -1.88 · net/ct $    -276  |  OOS PF inf (stress inf) n 2 net/ct $+121
+  FVG  · CHoCH on  · 2R  IS n    4 · win 25.0% · PF 0.16 · $ -62.47/ct · t -1.48 · net/ct $    -250  |  OOS PF inf (stress inf) n 2 net/ct $+146
+  FVG  · CHoCH on  · 3R  IS n    4 · win 25.0% · PF 0.25 · $ -55.91/ct · t -1.16 · net/ct $    -224  |  OOS PF inf (stress inf) n 2 net/ct $+146
+  IFVG · CHoCH off · 1R  IS n   87 · win 51.7% · PF 1.26 · $  +6.70/ct · t +0.96 · net/ct $    +583  |  OOS PF 0.86 (stress 0.80) n 51 net/ct $-253
+  IFVG · CHoCH off · 2R  IS n   87 · win 40.2% · PF 1.47 · $ +15.05/ct · t +1.44 · net/ct $  +1,309  |  OOS PF 1.14 (stress 1.08) n 51 net/ct $+307
+  IFVG · CHoCH off · 3R  IS n   87 · win 37.9% · PF 1.54 · $ +18.29/ct · t +1.56 · net/ct $  +1,592  |  OOS PF 1.07 (stress 1.02) n 51 net/ct $+174
+  IFVG · CHoCH on  · 1R  IS n    2 · win 50.0% · PF 3.11 · $ +37.53/ct · t +0.51 · net/ct $     +75  |  OOS PF nan (stress nan) n 0 net/ct $+0
+  IFVG · CHoCH on  · 2R  IS n    2 · win  0.0% · PF 0.00 · $ -78.72/ct · t -1.83 · net/ct $    -157  |  OOS PF nan (stress nan) n 0 net/ct $+0
+  IFVG · CHoCH on  · 3R  IS n    2 · win  0.0% · PF 0.00 · $ -78.72/ct · t -1.83 · net/ct $    -157  |  OOS PF nan (stress nan) n 0 net/ct $+0
+
+=== MES (signals on ES) · 5-min · 2021-11-29 – 2026-07-31 · 4,442 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   66 · win 59.1% · PF 1.24 · $  +6.71/ct · t +0.79 · net/ct $    +443  |  OOS PF 1.03 (stress 0.97) n 33 net/ct $+38
+  FVG  · CHoCH off · 2R  IS n   66 · win 47.0% · PF 1.19 · $  +7.11/ct · t +0.62 · net/ct $    +469  |  OOS PF 0.56 (stress 0.53) n 32 net/ct $-730
+  FVG  · CHoCH off · 3R  IS n   66 · win 43.9% · PF 1.28 · $ +10.93/ct · t +0.84 · net/ct $    +722  |  OOS PF 0.55 (stress 0.52) n 32 net/ct $-792
+  FVG  · CHoCH on  · 1R  IS n    6 · win 33.3% · PF 0.34 · $ -33.72/ct · t -1.22 · net/ct $    -202  |  OOS PF 4.16 (stress 3.90) n 3 net/ct $+179
+  FVG  · CHoCH on  · 2R  IS n    6 · win 16.7% · PF 0.43 · $ -29.14/ct · t -0.83 · net/ct $    -175  |  OOS PF 5.50 (stress 5.18) n 3 net/ct $+256
+  FVG  · CHoCH on  · 3R  IS n    6 · win 16.7% · PF 0.27 · $ -37.68/ct · t -1.38 · net/ct $    -226  |  OOS PF 5.50 (stress 5.18) n 3 net/ct $+256
+  IFVG · CHoCH off · 1R  IS n   76 · win 61.8% · PF 1.74 · $ +18.61/ct · t +2.11 · net/ct $  +1,414  |  OOS PF 1.13 (stress 1.06) n 35 net/ct $+174
+  IFVG · CHoCH off · 2R  IS n   75 · win 46.7% · PF 1.65 · $ +22.45/ct · t +1.76 · net/ct $  +1,684  |  OOS PF 1.48 (stress 1.42) n 32 net/ct $+705
+  IFVG · CHoCH off · 3R  IS n   74 · win 41.9% · PF 1.61 · $ +22.47/ct · t +1.59 · net/ct $  +1,663  |  OOS PF 1.74 (stress 1.66) n 32 net/ct $+1,071
+  IFVG · CHoCH on  · 1R  IS n    0 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $      +0  |  OOS PF nan (stress nan) n 1 net/ct $+54
+  IFVG · CHoCH on  · 2R  IS n    0 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $      +0  |  OOS PF nan (stress nan) n 1 net/ct $-66
+  IFVG · CHoCH on  · 3R  IS n    0 · win  nan% · PF nan · $   +nan/ct · t +nan · net/ct $      +0  |  OOS PF nan (stress nan) n 1 net/ct $-66
+
+=== MES (signals on ES) · 15-min · 2021-11-29 – 2026-07-31 · 4,438 sweeps ===
+  FVG  · CHoCH off · 1R  IS n   38 · win 44.7% · PF 0.43 · $ -26.22/ct · t -1.95 · net/ct $    -997  |  OOS PF 0.96 (stress 0.91) n 23 net/ct $-50
+  FVG  · CHoCH off · 2R  IS n   37 · win 43.2% · PF 0.59 · $ -19.18/ct · t -1.14 · net/ct $    -710  |  OOS PF 0.85 (stress 0.81) n 23 net/ct $-200
+  FVG  · CHoCH off · 3R  IS n   37 · win 43.2% · PF 0.57 · $ -20.09/ct · t -1.29 · net/ct $    -743  |  OOS PF 0.83 (stress 0.79) n 23 net/ct $-226
+  FVG  · CHoCH on  · 1R  IS n    7 · win 42.9% · PF 0.27 · $ -28.99/ct · t -1.12 · net/ct $    -203  |  OOS PF 17.83 (stress 15.34) n 5 net/ct $+326
+  FVG  · CHoCH on  · 2R  IS n    7 · win 42.9% · PF 0.48 · $ -20.60/ct · t -0.66 · net/ct $    -144  |  OOS PF 14.22 (stress 12.13) n 5 net/ct $+256
+  FVG  · CHoCH on  · 3R  IS n    7 · win 42.9% · PF 0.48 · $ -20.42/ct · t -0.65 · net/ct $    -143  |  OOS PF 14.22 (stress 12.13) n 5 net/ct $+256
+  IFVG · CHoCH off · 1R  IS n   42 · win 47.6% · PF 0.72 · $ -12.89/ct · t -0.89 · net/ct $    -541  |  OOS PF 0.56 (stress 0.53) n 29 net/ct $-742
+  IFVG · CHoCH off · 2R  IS n   42 · win 45.2% · PF 0.75 · $ -11.34/ct · t -0.76 · net/ct $    -476  |  OOS PF 0.56 (stress 0.53) n 29 net/ct $-829
+  IFVG · CHoCH off · 3R  IS n   42 · win 42.9% · PF 0.74 · $ -12.45/ct · t -0.82 · net/ct $    -523  |  OOS PF 0.50 (stress 0.48) n 29 net/ct $-931
+  IFVG · CHoCH on  · 1R  IS n    4 · win 50.0% · PF 1.12 · $  +4.71/ct · t +0.09 · net/ct $     +19  |  OOS PF 0.67 (stress 0.62) n 3 net/ct $-46
+  IFVG · CHoCH on  · 2R  IS n    4 · win 50.0% · PF 1.26 · $ +10.34/ct · t +0.20 · net/ct $     +41  |  OOS PF 1.37 (stress 1.31) n 3 net/ct $+51
+  IFVG · CHoCH on  · 3R  IS n    4 · win 50.0% · PF 1.54 · $ +21.59/ct · t +0.37 · net/ct $     +86  |  OOS PF 1.07 (stress 1.01) n 3 net/ct $+9
+
+================ PRE-REGISTERED SELECTION (in-sample Dec 2021 – Dec 2024 only) ================
+
+MNQ: chosen 3-min · FVG · CHoCH off · 1R
+  in-sample  n   86 · win 54.7% · PF 1.04 · $  +2.10/ct · t +0.17 · net/ct $    +180
+  OUT-OF-SAMPLE 2025-26 (read once) n   45 · win 40.0% · PF 0.55 · $ -45.71/ct · t -1.80 · net/ct $  -2,057 · stress PF 0.54
+  by year (per contract): 2022 $+371 · 2023 $-99 · 2024 $-92 · 2025 $-618 · 2026 $-1,439
+    OOS PF >= 1.25 base & >= 1.10 stress     FAIL
+    every year > 0                           FAIL
+    in-sample t >= 3.2                       FAIL
+    neighbouring R profitable in-sample      FAIL
+    holds on MES (OOS PF > 1)                FAIL
+    OOS trades >= 100                        UNDERPOWERED
+  VERDICT MNQ: FAIL
+  Random-entry Monte Carlo: real $-14.33/ct vs random $-11.82/ct · real beats 40% of random runs (FAIL at 95%)
+  Tradeify 50K Monte Carlo (2025-26 days, $300 risk) · reference only, strategy failed: pass 0% · fail 31% · unfinished 69% · median nan days to pass · payout 0% · avg $0 withdrawn per $80 eval · eval max DD median $-1,597 / worst 5% $-2,185
+  Tradeify 50K Monte Carlo (2025-26 days, $400 risk) · reference only, strategy failed: pass 0% · fail 54% · unfinished 45% · median 184 days to pass · payout 0% · avg $0 withdrawn per $80 eval · eval max DD median $-2,018 / worst 5% $-2,288
+  Tradeify 50K Monte Carlo (2025-26 days, $600 risk) · reference only, strategy failed: pass 2% · fail 86% · unfinished 13% · median 152 days to pass · payout 0% · avg $4 withdrawn per $80 eval · eval max DD median $-2,175 / worst 5% $-2,513
+
+MES: chosen 5-min · IFVG · CHoCH off · 1R
+  in-sample  n   76 · win 61.8% · PF 1.74 · $ +18.61/ct · t +2.11 · net/ct $  +1,414
+  OUT-OF-SAMPLE 2025-26 (read once) n   35 · win 60.0% · PF 1.13 · $  +4.97/ct · t +0.32 · net/ct $    +174 · stress PF 1.06
+  by year (per contract): 2022 $+1,295 · 2023 $+42 · 2024 $+77 · 2025 $-23 · 2026 $+197
+    OOS PF >= 1.25 base & >= 1.10 stress     FAIL
+    every year > 0                           FAIL
+    in-sample t >= 3.2                       FAIL
+    neighbouring R profitable in-sample      PASS
+    holds on MNQ (OOS PF > 1)                FAIL
+    OOS trades >= 100                        UNDERPOWERED
+  VERDICT MES: FAIL
+  Random-entry Monte Carlo: real $+14.31/ct vs random $-4.20/ct · real beats 100% of random runs (PASS at 95%)
+  Tradeify 50K Monte Carlo (2025-26 days, $300 risk) · reference only, strategy failed: pass 1% · fail 2% · unfinished 97% · median 213 days to pass · payout 1% · avg $4 withdrawn per $80 eval · eval max DD median $-781 / worst 5% $-1,730
+  Tradeify 50K Monte Carlo (2025-26 days, $400 risk) · reference only, strategy failed: pass 7% · fail 12% · unfinished 81% · median 200 days to pass · payout 5% · avg $47 withdrawn per $80 eval · eval max DD median $-1,118 / worst 5% $-2,174
+  Tradeify 50K Monte Carlo (2025-26 days, $600 risk) · reference only, strategy failed: pass 27% · fail 33% · unfinished 40% · median 161 days to pass · payout 19% · avg $264 withdrawn per $80 eval · eval max DD median $-1,609 / worst 5% $-2,411
+
+Best out-of-sample cells (information only, NOT a selection):
+  MES 5-min IFVG CHoCH off 3R: IS PF 1.61 (n 74) · OOS PF 1.74 (n 32)
+  MES 5-min IFVG CHoCH off 2R: IS PF 1.65 (n 75) · OOS PF 1.48 (n 32)
+  MES 1-min IFVG CHoCH off 2R: IS PF 0.72 (n 71) · OOS PF 1.45 (n 54)
+  MES 1-min FVG CHoCH off 2R: IS PF 0.62 (n 69) · OOS PF 1.29 (n 34)
+  MES 3-min IFVG CHoCH off 2R: IS PF 1.47 (n 87) · OOS PF 1.14 (n 51)
+  MES 5-min IFVG CHoCH off 1R: IS PF 1.74 (n 76) · OOS PF 1.13 (n 35)

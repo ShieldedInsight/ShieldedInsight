@@ -1,0 +1,67 @@
+Logic-clean trades, in-sample Dec 2021-2024, 5-min, NQ+ES, FVG+IFVG, 2R: 449 · avg -0.104 R · win 35%
+
+mkt:
+  MES                                n  223 · avg +0.019 R (±0.082) · win  40%
+  MNQ                                n  226 · avg -0.225 R (±0.078) · win  30%
+
+entry:
+  FVG                                n  206 · avg -0.114 R (±0.082) · win  35%
+  IFVG                               n  243 · avg -0.095 R (±0.078) · win  35%
+
+side:
+  long                               n  222 · avg -0.101 R (±0.081) · win  36%
+  short                              n  227 · avg -0.106 R (±0.080) · win  33%
+
+level:
+  Asia                               n   36 · avg -0.196 R (±0.192) · win  33%
+  London                             n   53 · avg -0.047 R (±0.170) · win  40%
+  opening range                      n  193 · avg +0.026 R (±0.090) · win  40%
+  overnight                          n  123 · avg -0.262 R (±0.103) · win  28%
+  prior day                          n   31 · avg -0.033 R (±0.221) · win  39%
+  prior week                         n   13 · avg -0.666 R (±0.214) · win   8%
+
+time:
+  09:30-10:00                        n   82 · avg -0.370 R (±0.124) · win  24%
+  10:00-11:30                        n  330 · avg -0.029 R (±0.068) · win  38%
+  13:30-15:00                        n   37 · avg -0.183 R (±0.172) · win  35%
+
+swing_agree:
+  against                            n  287 · avg -0.114 R (±0.071) · win  33%
+  agrees                             n  162 · avg -0.085 R (±0.095) · win  38%
+
+internal_agree:
+  against                            n  322 · avg -0.136 R (±0.067) · win  34%
+  agrees                             n  127 · avg -0.022 R (±0.108) · win  39%
+
+prior_day:
+  against prior day                  n  216 · avg -0.114 R (±0.082) · win  35%
+  with prior day                     n  233 · avg -0.094 R (±0.079) · win  35%
+
+vwap_side:
+  entry on discount side of VWAP     n  207 · avg -0.027 R (±0.087) · win  38%
+  entry on premium side of VWAP      n  242 · avg -0.169 R (±0.075) · win  33%
+
+stop_atr:
+  high (>= 2.49)                     n  150 · avg -0.157 R (±0.088) · win  35%
+  low (< 1.86)                       n  150 · avg +0.005 R (±0.107) · win  37%
+  mid                                n  149 · avg -0.159 R (±0.098) · win  33%
+
+depth_atr:
+  high (>= 0.47)                     n  150 · avg -0.129 R (±0.099) · win  33%
+  low (< 0.24)                       n  150 · avg -0.028 R (±0.100) · win  38%
+  mid                                n  149 · avg -0.154 R (±0.096) · win  34%
+
+gap_atr:
+  high (>= 0.65)                     n  150 · avg -0.066 R (±0.098) · win  36%
+  low (< 0.41)                       n  150 · avg -0.180 R (±0.100) · win  31%
+  mid                                n  149 · avg -0.065 R (±0.097) · win  38%
+
+reject:
+  high (>= 0.87)                     n  150 · avg -0.062 R (±0.100) · win  35%
+  low (< 0.67)                       n  149 · avg -0.043 R (±0.099) · win  39%
+  mid                                n  150 · avg -0.205 R (±0.096) · win  31%
+
+bars_to_fill:
+  high (>= 5.00)                     n  208 · avg -0.066 R (±0.081) · win  38%
+  low (< 3.00)                       n   89 · avg +0.001 R (±0.137) · win  38%
+  mid                                n  152 · avg -0.216 R (±0.097) · win  29%

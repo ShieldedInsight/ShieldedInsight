@@ -29,7 +29,17 @@ FILL_BARS = 6
 GAP_ATR = 0.25
 BODY = 0.6
 MIN_STOP_ATR = 0.5
+# v1.1 logic fixes (Dec 11 2026, from the chart audit)
+VERSION = "1.1"
+REJECT_HALF = False       # design filter (input): reclaim candle closes in the reversal half - tested separately
+SWEEP_FAIL_CANCEL = True  # a new extreme beyond the sweep before the order is armed / filled cancels the setup
+MAX_STOP_ATR = 99.0       # design filter (input): max stop in ATR - off by default (median stop is ~2 ATR)
 WINDOWS = ((570, 690), (810, 900))     # 09:30-11:30, 13:30-15:00 (bar start time, ET minutes)
+EXCL_LEVELS = ()                        # level-name prefixes to skip
+# v1.2 (pre-registered Dec 11 2026 from in-sample features only): no fills before 10:00, skip overnight / prior-week levels
+if os.environ.get("SMC_VERSION") == "1.2":
+    WINDOWS = ((600, 690), (810, 900))
+    EXCL_LEVELS = ("ON", "PW")
 FLAT = 955                              # 15:55
 IS_END = pd.Timestamp("2024-12-31").date()
 FOMC = {"2022-01-26", "2022-03-16", "2022-05-04", "2022-06-15", "2022-07-27", "2022-09-21", "2022-11-02", "2022-12-14",
@@ -66,6 +76,14 @@ class Bars:
         for i in np.where((self.m >= 570) & (self.m < 960))[0]:
             last[self.day[i]] = max(last[self.day[i]], self.m[i])
         self.full = {d for d, v in last.items() if v >= 960 - step}
+
+
+def reclaimed(B, i, side, lvl):
+    """Bar i closes back inside the level (side +1 = high level swept); v1.1: and closes in the reversal half."""
+    mid = (B.H[i] + B.L[i]) / 2
+    if side == 1:
+        return B.C[i] < lvl and (not REJECT_HALF or B.C[i] <= mid)
+    return B.C[i] > lvl and (not REJECT_HALF or B.C[i] >= mid)
 
 
 SESS = {  # name: (label, in-session test on bar-start minute, expiry)
@@ -120,7 +138,7 @@ def key_levels(B):
             ext = max(ext, H[i]) if side == 1 else min(ext, L[i])
             if (ext - lvl) * side > MAX_DEPTH_ATR * atr[t0 - 1]:
                 continue                                   # too deep: breakout, level retired
-            if (side == 1 and C[i] < lvl) or (side == -1 and C[i] > lvl):
+            if reclaimed(B, i, side, lvl):
                 events.append(dict(t0=t0, tr=i, dir=-side, level=lvl, name=name, ext=ext))
                 continue
             if k + 1 >= SWEEP_BARS:
@@ -139,7 +157,7 @@ def key_levels(B):
             ext = H[i] if side == 1 else L[i]
             if (ext - price) * side > MAX_DEPTH_ATR * a1:
                 continue
-            if (side == 1 and C[i] < price) or (side == -1 and C[i] > price):
+            if reclaimed(B, i, side, price):
                 events.append(dict(t0=i, tr=i, dir=-side, level=price, name=lv[2], ext=ext))
             elif SWEEP_BARS > 1:
                 pending.append([price, side, lv[2], i, ext, 1])
@@ -185,6 +203,8 @@ def setups(B, events, entry, choch, ibrk):
     n = B.n
     for e in events:
         t0, tr, s = e["t0"], e["tr"], e["dir"]
+        if e["name"][:2] in EXCL_LEVELS:
+            continue
         arm = None
         if entry == "FVG":
             for k in range(tr, min(tr + CONF_BARS + 1, n)):
@@ -247,6 +267,10 @@ def simulate(B, sets, R, mk):
         a, d = s["arm"], day[s["arm"]]
         if d not in B.full or d in dstop or dcount[d] >= 2 or a < busy_until:
             continue
+        if SWEEP_FAIL_CANCEL and s["tr"] < a:
+            seg = slice(s["tr"] + 1, a + 1)
+            if (s["dir"] == 1 and L[seg].min() < s["ext"]) or (s["dir"] == -1 and H[seg].max() > s["ext"]):
+                continue                     # price made a new extreme beyond the sweep: the sweep failed
         # fill scan
         fill = None
         for b in range(a + 1, min(a + 1 + FILL_BARS, B.n)):
@@ -277,8 +301,9 @@ def simulate(B, sets, R, mk):
             stop = min(s["ext"] - TICK, e - MIN_STOP_ATR * a_atr)
         else:
             stop = max(s["ext"] + TICK, e + MIN_STOP_ATR * a_atr)
+        stop = (math.floor(stop / TICK + 1e-9) if s["dir"] == 1 else math.ceil(stop / TICK - 1e-9)) * TICK
         risk = abs(e - stop)
-        if risk <= 0:
+        if risk <= 0 or risk > MAX_STOP_ATR * a_atr:
             continue
         per = risk * mk["pv"] + mk["base"]
         q = min(MAX_CT, int(RISK_USD // per))
@@ -291,7 +316,7 @@ def simulate(B, sets, R, mk):
         else:
             j = b + 1
             while j < B.n:
-                if day[j] != d or m[j] >= FLAT:
+                if day[j] != d or m[j] + B.step > FLAT:
                     x, xb = (O[j] if day[j] == d else C[j - 1]), j
                     break
                 hs = L[j] <= stop if s["dir"] == 1 else H[j] >= stop
@@ -399,7 +424,7 @@ def random_entry_mc(B, trs, mk, runs=1000, seed=7):
                 x = None
                 j = b
                 while j < B.n:
-                    if day[j] != t["day"] or m[j] >= FLAT:
+                    if day[j] != t["day"] or m[j] + B.step > FLAT:
                         x = O[j] if day[j] == t["day"] else B.C[j - 1]
                         break
                     if (dr == 1 and L[j] <= stop) or (dr == -1 and H[j] >= stop):
