@@ -19,26 +19,8 @@
  },
  "cash": 400.8560999999999,
  "next_c": 92,
- "last_seen_ts": 1797025674,
+ "last_seen_ts": 1797026910,
  "positions": [
-  {
-   "id": "C0068",
-   "venue": "polymarket",
-   "market": "0x01d8b3be177a399d7a58bc0d4f7ad918aa000000000000000000000000000000",
-   "token": "835192352033802854451365904724348732408957527532711546281112252579848388608",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "KRC Genk vs. Oud-Heverlee Leuven: O/U 2.5",
-   "event": "bel1-gen-ohl-2026-12-11-more-markets",
-   "shares": 33.3333,
-   "entry_price": 0.6,
-   "cost": 20.67,
-   "opened": "2026-12-11T04:51:42Z",
-   "leader_price": 0.58,
-   "leader_at": "2026-12-11T04:40:36Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0072",
    "venue": "polymarket",
@@ -2088,6 +2070,29 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Federico Cina lost"
+  },
+  {
+   "id": "C0068",
+   "venue": "polymarket",
+   "market": "0x01d8b3be177a399d7a58bc0d4f7ad918aa000000000000000000000000000000",
+   "token": "835192352033802854451365904724348732408957527532711546281112252579848388608",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "KRC Genk vs. Oud-Heverlee Leuven: O/U 2.5",
+   "event": "bel1-gen-ohl-2026-12-11-more-markets",
+   "shares": 33.3333,
+   "entry_price": 0.6,
+   "cost": 20.67,
+   "opened": "2026-12-11T04:51:42Z",
+   "leader_price": 0.58,
+   "leader_at": "2026-12-11T04:40:36Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T22:51:33Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.67,
+   "exit_reason": "resolved Over lost"
   }
  ],
  "log": [
@@ -3922,20 +3927,38 @@
    "text": "C0091 bought Zayah Baker 46.5 @ 0.430 (leader 0.470) for $21.00 - W15 Hamilton: Zayah Baker vs Junhan Zhang",
    "ref": "C0091",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T22:51:33Z",
+   "kind": "closed",
+   "text": "C0068 resolved Over lost: P&L $-20.67 - KRC Genk vs. Oud-Heverlee Leuven: O/U 2.5",
+   "ref": "C0068",
+   "pnl": -20.67
+  },
+  {
+   "at": "2026-12-11T22:51:33Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.010 (leader fill only $95) - Will Elche CF vs. Sevilla FC end in a draw?"
+  },
+  {
+   "at": "2026-12-11T22:51:38Z",
+   "kind": "skip",
+   "text": "skipped Darwin Blanch: leader paid 0.770, ask now above 0.870; grade B (+conviction: leader holds $106,586, fill $82,104; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 192/262 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 56 min ago) - Next Gen ATP Finals, Group A: Darwin Blanch vs Joel Schwaerzler",
+   "grade": "B"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T21:51:38Z",
+  "updated": "2026-12-11T22:51:39Z",
   "leader": "0x2c33\u20260563",
   "cash": 400.86,
-  "equity": 447.52,
-  "total_pnl": -552.48,
-  "realized_pnl": -495.88,
-  "realized_today": -295.22,
-  "open_positions": 5,
+  "equity": 456.67,
+  "total_pnl": -543.33,
+  "realized_pnl": -516.55,
+  "realized_today": -315.89,
+  "open_positions": 4,
   "copied": 91,
-  "closed": 86,
-  "win_rate": 0.384,
-  "skipped_today": 49
+  "closed": 87,
+  "win_rate": 0.379,
+  "skipped_today": 51
  }
 }
