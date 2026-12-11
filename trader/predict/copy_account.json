@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 422.7014,
- "next_c": 81,
- "last_seen_ts": 1796992207,
+ "cash": 380.7014,
+ "next_c": 83,
+ "last_seen_ts": 1796996733,
  "positions": [
   {
    "id": "C0068",
@@ -166,24 +166,6 @@
    "confluences": null
   },
   {
-   "id": "C0078",
-   "venue": "polymarket",
-   "market": "0x0169cd59c939590af753c0fc0cccad6f77000000000000000000000000000000",
-   "token": "639249069012704336606158766688063479669981541163208728025836700026787594240",
-   "side": "yes",
-   "outcome": "Aziz Ouakaa",
-   "title": "Monastir 3: Aziz Ouakaa vs Roberto Carballes Baena",
-   "event": "atp-ouakaa-baena-2026-12-11",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-11T11:51:44Z",
-   "leader_price": 0.07,
-   "leader_at": "2026-12-11T11:14:22Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0079",
    "venue": "polymarket",
    "market": "0x0209e0b74d45ac6bbdafb8c873cd5bc00b000300000000000000000000000200",
@@ -216,6 +198,42 @@
    "opened": "2026-12-11T12:51:37Z",
    "leader_price": 0.51,
    "leader_at": "2026-12-11T12:30:07Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0081",
+   "venue": "polymarket",
+   "market": "0x01a72b000474396bdf33160959cd0e1dca000000000000000000000000000000",
+   "token": "747673083963229637084383872340456995646734956380392413231458507420749266944",
+   "side": "yes",
+   "outcome": "FURIA",
+   "title": "Counter-Strike: FURIA vs Spirit - Map 1 Winner",
+   "event": "cs2-furia-ts7-2026-12-11",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-11T13:51:34Z",
+   "leader_price": 0.53,
+   "leader_at": "2026-12-11T13:03:39Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0082",
+   "venue": "polymarket",
+   "market": "0x012f53cf60b7343ad479daddb4158e64b0000000000000000000000000000000",
+   "token": "535933096468939932579567202532559662517474616902889498397982578767181119489",
+   "side": "no",
+   "outcome": "Johannus Monday",
+   "title": "Copenhagen: Kenta Miyoshi vs Johannus Monday",
+   "event": "atp-miyoshi-monday-2026-12-11",
+   "shares": 43.4783,
+   "entry_price": 0.46,
+   "cost": 21.0,
+   "opened": "2026-12-11T13:51:34Z",
+   "leader_price": 0.57,
+   "leader_at": "2026-12-11T13:45:33Z",
    "grade": null,
    "confluences": null
   }
@@ -1805,6 +1823,29 @@
    "exit_fee": 0.0,
    "pnl": 11.65,
    "exit_reason": "resolved Max Purcell won"
+  },
+  {
+   "id": "C0078",
+   "venue": "polymarket",
+   "market": "0x0169cd59c939590af753c0fc0cccad6f77000000000000000000000000000000",
+   "token": "639249069012704336606158766688063479669981541163208728025836700026787594240",
+   "side": "yes",
+   "outcome": "Aziz Ouakaa",
+   "title": "Monastir 3: Aziz Ouakaa vs Roberto Carballes Baena",
+   "event": "atp-ouakaa-baena-2026-12-11",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-11T11:51:44Z",
+   "leader_price": 0.07,
+   "leader_at": "2026-12-11T11:14:22Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-11T13:51:33Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Aziz Ouakaa lost"
   }
  ],
  "log": [
@@ -3390,20 +3431,41 @@
    "text": "C0080 bought FURIA 33.3 @ 0.600 (leader 0.510) for $20.67 - Counter-Strike: FURIA vs Spirit (BO3) - PGL Major Singapore Playoffs",
    "ref": "C0080",
    "cost": 20.67
+  },
+  {
+   "at": "2026-12-11T13:51:33Z",
+   "kind": "closed",
+   "text": "C0078 resolved Aziz Ouakaa lost: P&L $-21.00 - Monastir 3: Aziz Ouakaa vs Roberto Carballes Baena",
+   "ref": "C0078",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-11T13:51:34Z",
+   "kind": "copied",
+   "text": "C0081 bought FURIA 20,000.0 @ 0.001 (leader 0.530) for $21.00 - Counter-Strike: FURIA vs Spirit - Map 1 Winner",
+   "ref": "C0081",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T13:51:34Z",
+   "kind": "copied",
+   "text": "C0082 bought Johannus Monday 43.5 @ 0.460 (leader 0.570) for $21.00 - Copenhagen: Kenta Miyoshi vs Johannus Monday",
+   "ref": "C0082",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T12:51:41Z",
+  "updated": "2026-12-11T13:51:39Z",
   "leader": "0x2c33\u20260563",
-  "cash": 422.7,
-  "equity": 636.58,
-  "total_pnl": -363.42,
-  "realized_pnl": -350.18,
-  "realized_today": -149.52,
-  "open_positions": 11,
-  "copied": 80,
-  "closed": 69,
-  "win_rate": 0.42,
+  "cash": 380.7,
+  "equity": 574.49,
+  "total_pnl": -425.51,
+  "realized_pnl": -371.18,
+  "realized_today": -170.52,
+  "open_positions": 12,
+  "copied": 82,
+  "closed": 70,
+  "win_rate": 0.414,
   "skipped_today": 39
  }
 }
