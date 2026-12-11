@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 546.939,
- "next_c": 75,
- "last_seen_ts": 1796973675,
+ "cash": 505.7195,
+ "next_c": 77,
+ "last_seen_ts": 1796981308,
  "positions": [
   {
    "id": "C0068",
@@ -108,6 +108,42 @@
    "opened": "2026-12-11T07:51:36Z",
    "leader_price": 0.58,
    "leader_at": "2026-12-11T07:21:15Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0075",
+   "venue": "polymarket",
+   "market": "0x016d9a63ecb4506c5ce19fb51b3bdfb836000000000000000000000000000000",
+   "token": "645964741544113849141430594145578751976509001006905704556184177974639067136",
+   "side": "yes",
+   "outcome": "THE ONE",
+   "title": "Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playoffs",
+   "event": "cs2-one6-vit-2026-12-11",
+   "shares": 105.2632,
+   "entry_price": 0.19,
+   "cost": 21.0,
+   "opened": "2026-12-11T09:51:45Z",
+   "leader_price": 0.12,
+   "leader_at": "2026-12-11T09:00:10Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0076",
+   "venue": "polymarket",
+   "market": "0x016d9a63ecb4506c5ce19fb51b3bdfb836000000000000000000000000000000",
+   "token": "645964741544113849141430594145578751976509001006905704556184177974639067137",
+   "side": "no",
+   "outcome": "Vitality",
+   "title": "Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playoffs",
+   "event": "cs2-one6-vit-2026-12-11",
+   "shares": 24.3902,
+   "entry_price": 0.82,
+   "cost": 20.22,
+   "opened": "2026-12-11T09:51:45Z",
+   "leader_price": 0.88,
+   "leader_at": "2026-12-11T09:04:13Z",
    "grade": null,
    "confluences": null
   }
@@ -3213,18 +3249,32 @@
    "text": "C0071 resolved Max Purcell won: P&L $+11.65 - Nonthaburi 3: Max Purcell vs Filip Peliwo",
    "ref": "C0071",
    "pnl": 11.65
+  },
+  {
+   "at": "2026-12-11T09:51:45Z",
+   "kind": "copied",
+   "text": "C0075 bought THE ONE 105.3 @ 0.190 (leader 0.120) for $21.00 - Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playof",
+   "ref": "C0075",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-11T09:51:45Z",
+   "kind": "copied",
+   "text": "C0076 bought Vitality 24.4 @ 0.820 (leader 0.880) for $20.22 - Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playof",
+   "ref": "C0076",
+   "cost": 20.22
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T08:51:30Z",
+  "updated": "2026-12-11T09:51:48Z",
   "leader": "0x2c33\u20260563",
-  "cash": 546.94,
-  "equity": 645.36,
-  "total_pnl": -354.64,
+  "cash": 505.72,
+  "equity": 642.84,
+  "total_pnl": -357.16,
   "realized_pnl": -350.18,
   "realized_today": -149.52,
-  "open_positions": 5,
-  "copied": 74,
+  "open_positions": 7,
+  "copied": 76,
   "closed": 69,
   "win_rate": 0.42,
   "skipped_today": 34
