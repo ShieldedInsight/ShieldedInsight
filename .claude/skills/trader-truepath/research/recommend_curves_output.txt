@@ -1,0 +1,20 @@
+A  ORB v1.8 rules, $400 (no ML)
+   2012-2017: 1096 trades ( 187/yr) · win  41% · PF 0.80 · net $ -36,624 · max DD $-40,224 · net/DD -0.9 · Sharpe -1.24 · positive years 0/6
+   2018-2021:  726 trades ( 184/yr) · win  46% · PF 1.08 · net $  +8,565 · max DD $-5,225 · net/DD 1.6 · Sharpe 0.44 · positive years 3/4
+   2022-2026:  902 trades ( 186/yr) · win  50% · PF 1.26 · net $ +30,402 · max DD $-4,159 · net/DD 7.3 · Sharpe 1.30 · positive years 5/5
+   2018-2026: 1628 trades ( 185/yr) · win  48% · PF 1.18 · net $ +38,967 · max DD $-5,225 · net/DD 7.5 · Sharpe 0.91 · positive years 8/9
+B  v1.9: ML top 60%, $400
+   2012-2017:  524 trades (  89/yr) · win  44% · PF 0.91 · net $  -7,880 · max DD $-11,568 · net/DD -0.7 · Sharpe -0.39 · positive years 2/6
+   2018-2021:  447 trades ( 113/yr) · win  49% · PF 1.16 · net $  +9,424 · max DD $-3,928 · net/DD 2.4 · Sharpe 0.65 · positive years 4/4
+   2022-2026:  546 trades ( 113/yr) · win  53% · PF 1.35 · net $ +22,848 · max DD $-3,055 · net/DD 7.5 · Sharpe 1.30 · positive years 5/5
+   2018-2026:  993 trades ( 113/yr) · win  51% · PF 1.26 · net $ +32,272 · max DD $-3,928 · net/DD 8.2 · Sharpe 1.00 · positive years 9/9
+C  v2.0: ML top 40%, $600 displacement / $400
+   2012-2017:  354 trades (  60/yr) · win  47% · PF 1.01 · net $    +916 · max DD $-6,676 · net/DD 0.1 · Sharpe 0.04 · positive years 2/6
+   2018-2021:  313 trades (  79/yr) · win  50% · PF 1.28 · net $ +13,679 · max DD $-5,135 · net/DD 2.7 · Sharpe 0.88 · positive years 3/4
+   2022-2026:  364 trades (  75/yr) · win  57% · PF 1.54 · net $ +26,268 · max DD $-2,291 · net/DD 11.5 · Sharpe 1.52 · positive years 5/5
+   2018-2026:  677 trades (  77/yr) · win  53% · PF 1.41 · net $ +39,947 · max DD $-5,135 · net/DD 7.8 · Sharpe 1.22 · positive years 8/9
+D  ML top 40%, displacement days only, $400
+   2012-2017:  168 trades (  29/yr) · win  50% · PF 0.97 · net $    -716 · max DD $-4,817 · net/DD -0.1 · Sharpe -0.07 · positive years 3/6
+   2018-2021:  163 trades (  41/yr) · win  57% · PF 1.57 · net $  +8,966 · max DD $-2,299 · net/DD 3.9 · Sharpe 1.16 · positive years 4/4
+   2022-2026:  222 trades (  46/yr) · win  60% · PF 1.72 · net $ +15,926 · max DD $-1,644 · net/DD 9.7 · Sharpe 1.50 · positive years 4/5
+   2018-2026:  385 trades (  44/yr) · win  59% · PF 1.66 · net $ +24,891 · max DD $-2,299 · net/DD 10.8 · Sharpe 1.35 · positive years 8/9

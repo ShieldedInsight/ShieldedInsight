@@ -593,3 +593,16 @@ ES / NQ 5-min, about 3,650 days 2012-26. Moves are measured in max(ATR, zone hei
   - ATR targets cap the winners, so 3R stays best. MES fails before 2022 with every target.
 - **Conclusion:** no key-level / price-action design built on these statistics gives a positive equity curve with low drawdown
   across 2012-2026. MNQ ORB at 3R is the only positive one: 2018-26 net about +$28K at $400 risk, max drawdown about $5.2K.
+
+## Recommendation numbers (Dec 12) · `recommend_curves.py` → `recommend_curves_output.txt`, chart `smc_day/recommended_orb_curves.png`
+MNQ ORB variants, after costs, walk-forward ML scores. 2018-26 figures:
+
+| Variant | Trades / yr | PF | Net | Max DD | Net / DD | Sharpe | Years positive |
+|---|---|---|---|---|---|---|---|
+| A: v1.8 rules, $400 | 185 | 1.18 | +$39.0K | -$5.2K | 7.5 | 0.91 | 8 / 9 |
+| B: v1.9 (ML top 60%), $400 | 113 | 1.26 | +$32.3K | -$3.9K | 8.2 | 1.00 | 9 / 9 |
+| C: v2.0 (ML top 40%, $600 displacement / $400) | 77 | 1.41 | +$39.9K | -$5.1K | 7.8 | 1.22 | 8 / 9 |
+| D: ML top 40%, displacement days only, $400 | 44 | 1.66 | +$24.9K | -$2.3K | 10.8 | 1.35 | 8 / 9 |
+
+- 2022-26 PF: A 1.26, B 1.35, C 1.54 (drawdown $2.3K), D 1.72.
+- 2012-17: A 0.80, B 0.91, C 1.01, D 0.97. Pre-2018 has no edge for any variant.
