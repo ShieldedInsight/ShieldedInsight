@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 114.83199999999988,
- "next_c": 110,
- "last_seen_ts": 1797054097,
+ "cash": 10.960199999999872,
+ "next_c": 115,
+ "last_seen_ts": 1797058052,
  "positions": [
   {
    "id": "C0098",
@@ -234,6 +234,96 @@
    "opened": "2026-12-12T05:52:07Z",
    "leader_price": 0.51,
    "leader_at": "2026-12-12T05:41:37Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0110",
+   "venue": "polymarket",
+   "market": "0x0140e6d26394722e6df0fdc16e6d25cd77000000000000000000000000000000",
+   "token": "566984134464628942959648131112955649328842055544245412806996223354545897473",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FCSB vs. Sepsi OSK: O/U 2.5",
+   "event": "rou1-fcs-sep-2026-12-12-more-markets",
+   "shares": 44.4444,
+   "entry_price": 0.45,
+   "cost": 21.0,
+   "opened": "2026-12-12T06:52:04Z",
+   "leader_price": 0.43,
+   "leader_at": "2026-12-12T06:31:14Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0111",
+   "venue": "polymarket",
+   "market": "0x01a5cea7605537fbf2e9e69db7e4a86392000000000000000000000000000000",
+   "token": "745268886475269008177386879098456398435858208288463017923656756765824909313",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FCSB vs. Sepsi OSK: O/U 3.5",
+   "event": "rou1-fcs-sep-2026-12-12-more-markets",
+   "shares": 29.8507,
+   "entry_price": 0.67,
+   "cost": 20.49,
+   "opened": "2026-12-12T06:52:05Z",
+   "leader_price": 0.66,
+   "leader_at": "2026-12-12T06:31:31Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0112",
+   "venue": "polymarket",
+   "market": "0x01f166a9797ff85c7f4730bf5d5c21d820000000000000000000000000000000",
+   "token": "878831538348647560606895895756200318866325866934099251869486604046328397825",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FC Corvinul 1921 Hunedoara vs. FC Boto\u015fani: O/U 2.5",
+   "event": "rou1-cor-fcb-2026-12-12-more-markets",
+   "shares": 40.8163,
+   "entry_price": 0.49,
+   "cost": 21.0,
+   "opened": "2026-12-12T06:52:05Z",
+   "leader_price": 0.48,
+   "leader_at": "2026-12-12T06:37:47Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0113",
+   "venue": "polymarket",
+   "market": "0x02a715dc04540389fb167cc98d50bb4d6f000300000000000000000000000200",
+   "token": "1199840025301882784079050520206559231747811420392947917649461445554067210753",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Cercle Brugge win on 2026-12-12?",
+   "event": "bel1-bev-cer-2026-12-12",
+   "shares": 29.8507,
+   "entry_price": 0.67,
+   "cost": 20.49,
+   "opened": "2026-12-12T06:52:06Z",
+   "leader_price": 0.65,
+   "leader_at": "2026-12-12T06:42:02Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0114",
+   "venue": "polymarket",
+   "market": "0x017152432d7fd73a788914545057c9e805000000000000000000000000000000",
+   "token": "652534321211731096426631736670680286816015757581800044255943173113500401665",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FK Cs\u00edkszereda Miercurea Ciuc vs. FCV Farul Constan\u0163a: O/U 2.5",
+   "event": "rou1-fcm-ffc-2026-12-12-more-markets",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-12T06:52:06Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-12T06:46:11Z",
    "grade": null,
    "confluences": null
   }
@@ -4559,20 +4649,60 @@
    "text": "C0109 bought Under 38.5 @ 0.520 (leader 0.510) for $20.92 - Cardiff City FC vs. Southampton FC: O/U 3.5",
    "ref": "C0109",
    "cost": 20.92
+  },
+  {
+   "at": "2026-12-12T06:52:04Z",
+   "kind": "copied",
+   "text": "C0110 bought Under 44.4 @ 0.450 (leader 0.430) for $21.00 - FCSB vs. Sepsi OSK: O/U 2.5",
+   "ref": "C0110",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T06:52:05Z",
+   "kind": "copied",
+   "text": "C0111 bought Under 29.9 @ 0.670 (leader 0.660) for $20.49 - FCSB vs. Sepsi OSK: O/U 3.5",
+   "ref": "C0111",
+   "cost": 20.49
+  },
+  {
+   "at": "2026-12-12T06:52:05Z",
+   "kind": "copied",
+   "text": "C0112 bought Under 40.8 @ 0.490 (leader 0.480) for $21.00 - FC Corvinul 1921 Hunedoara vs. FC Boto\u015fani: O/U 2.5",
+   "ref": "C0112",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T06:52:06Z",
+   "kind": "copied",
+   "text": "C0113 bought No 29.9 @ 0.670 (leader 0.650) for $20.49 - Will Cercle Brugge win on 2026-12-12?",
+   "ref": "C0113",
+   "cost": 20.49
+  },
+  {
+   "at": "2026-12-12T06:52:06Z",
+   "kind": "copied",
+   "text": "C0114 bought Under 37.7 @ 0.530 (leader 0.510) for $20.89 - FK Cs\u00edkszereda Miercurea Ciuc vs. FCV Farul Constan\u0163a: O/U 2.5",
+   "ref": "C0114",
+   "cost": 20.89
+  },
+  {
+   "at": "2026-12-12T06:52:06Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.570 (only $10.96 cash) - Will RAAL La Louviere win on 2026-12-12?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T05:52:11Z",
+  "updated": "2026-12-12T06:52:11Z",
   "leader": "0x2c33\u20260563",
-  "cash": 114.83,
-  "equity": 336.8,
-  "total_pnl": -663.2,
+  "cash": 10.96,
+  "equity": 319.3,
+  "total_pnl": -680.7,
   "realized_pnl": -635.61,
   "realized_today": -103.77,
-  "open_positions": 12,
-  "copied": 109,
+  "open_positions": 17,
+  "copied": 114,
   "closed": 97,
   "win_rate": 0.371,
-  "skipped_today": 8
+  "skipped_today": 9
  }
 }
