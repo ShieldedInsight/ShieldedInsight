@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 45.682199999999895,
- "next_c": 128,
- "last_seen_ts": 1797104360,
+ "cash": 24.682199999999895,
+ "next_c": 129,
+ "last_seen_ts": 1797107585,
  "positions": [
   {
    "id": "C0104",
@@ -112,24 +112,6 @@
    "confluences": null
   },
   {
-   "id": "C0120",
-   "venue": "polymarket",
-   "market": "0x01df1fcb1e9fe8f4767a4b9640a64c8569000000000000000000000000000000",
-   "token": "846539174259921933282078498978551107573772775312894825790485063007534579713",
-   "side": "no",
-   "outcome": "Rei Sakamoto",
-   "title": "Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
-   "event": "atp-landalu-sakamot-2026-12-12",
-   "shares": 76.9231,
-   "entry_price": 0.26,
-   "cost": 21.0,
-   "opened": "2026-12-12T18:51:37Z",
-   "leader_price": 0.15,
-   "leader_at": "2026-12-12T18:21:31Z",
-   "grade": "A+",
-   "confluences": "+conviction: leader holds $10,723, fill $6,308; +payoff: ask 0.260: risk 0.35R; -news: X news unavailable (URLError); +ctx record: 189/256 won in 'atp' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 30 min ago"
-  },
-  {
    "id": "C0121",
    "venue": "polymarket",
    "market": "0x013e01a4144964a4fe792dd91c9ca84e90000000000000000000000000000000",
@@ -144,24 +126,6 @@
    "opened": "2026-12-12T18:51:37Z",
    "leader_price": 0.21,
    "leader_at": "2026-12-12T18:35:08Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0122",
-   "venue": "polymarket",
-   "market": "0x0159f94d9ff4eedc3a008262a42d08c1d8000000000000000000000000000000",
-   "token": "611282864950200801624879404484416594744042483226634865493621347288543657985",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Manchester City FC vs. Chelsea FC: O/U 2.5",
-   "event": "epl-mac-che-2026-12-12-more-markets",
-   "shares": 78.8462,
-   "entry_price": 0.2537,
-   "cost": 21.0,
-   "opened": "2026-12-12T18:51:38Z",
-   "leader_price": 0.43,
-   "leader_at": "2026-12-12T18:39:40Z",
    "grade": null,
    "confluences": null
   },
@@ -202,42 +166,6 @@
    "confluences": null
   },
   {
-   "id": "C0125",
-   "venue": "polymarket",
-   "market": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000200",
-   "token": "1146263377325902295871553109808101753010463746461561174278788672177894851072",
-   "side": "yes",
-   "outcome": "Yes",
-   "title": "Will Chelsea FC win on 2026-12-12?",
-   "event": "epl-mac-che-2026-12-12",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-12T19:51:57Z",
-   "leader_price": 0.48,
-   "leader_at": "2026-12-12T19:12:43Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0126",
-   "venue": "polymarket",
-   "market": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000000",
-   "token": "1146263377325902295871553109808101753010463746461561174278788672177894850560",
-   "side": "yes",
-   "outcome": "Yes",
-   "title": "Will Manchester City FC win on 2026-12-12?",
-   "event": "epl-mac-che-2026-12-12",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-12T19:51:57Z",
-   "leader_price": 0.05,
-   "leader_at": "2026-12-12T19:14:49Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0127",
    "venue": "polymarket",
    "market": "0x0210dcfeba0729440bed5e35a951d44b4a000300000000000000000000000200",
@@ -252,6 +180,24 @@
    "opened": "2026-12-12T19:52:03Z",
    "leader_price": 0.77,
    "leader_at": "2026-12-12T19:39:20Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0128",
+   "venue": "polymarket",
+   "market": "0x010dc96f60d8820b2f1158ab35bc1107ce000000000000000000000000000000",
+   "token": "476672114194216560125004527108400009887155692204451791871673593808916840448",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Real Betis Balompi\u00e9 vs. Real Racing Club: O/U 3.5",
+   "event": "lal-bet-rrc-2026-12-12-more-markets",
+   "shares": 46.5116,
+   "entry_price": 0.43,
+   "cost": 21.0,
+   "opened": "2026-12-12T20:51:44Z",
+   "leader_price": 0.34,
+   "leader_at": "2026-12-12T20:33:05Z",
    "grade": null,
    "confluences": null
   }
@@ -2876,39 +2822,101 @@
    "exit_fee": 0.0,
    "pnl": -20.56,
    "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0120",
+   "venue": "polymarket",
+   "market": "0x01df1fcb1e9fe8f4767a4b9640a64c8569000000000000000000000000000000",
+   "token": "846539174259921933282078498978551107573772775312894825790485063007534579713",
+   "side": "no",
+   "outcome": "Rei Sakamoto",
+   "title": "Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
+   "event": "atp-landalu-sakamot-2026-12-12",
+   "shares": 76.9231,
+   "entry_price": 0.26,
+   "cost": 21.0,
+   "opened": "2026-12-12T18:51:37Z",
+   "leader_price": 0.15,
+   "leader_at": "2026-12-12T18:21:31Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $10,723, fill $6,308; +payoff: ask 0.260: risk 0.35R; -news: X news unavailable (URLError); +ctx record: 189/256 won in 'atp' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 30 min ago",
+   "closed": "2026-12-12T20:51:42Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Rei Sakamoto lost"
+  },
+  {
+   "id": "C0122",
+   "venue": "polymarket",
+   "market": "0x0159f94d9ff4eedc3a008262a42d08c1d8000000000000000000000000000000",
+   "token": "611282864950200801624879404484416594744042483226634865493621347288543657985",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Manchester City FC vs. Chelsea FC: O/U 2.5",
+   "event": "epl-mac-che-2026-12-12-more-markets",
+   "shares": 78.8462,
+   "entry_price": 0.2537,
+   "cost": 21.0,
+   "opened": "2026-12-12T18:51:38Z",
+   "leader_price": 0.43,
+   "leader_at": "2026-12-12T18:39:40Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T20:51:43Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0125",
+   "venue": "polymarket",
+   "market": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000200",
+   "token": "1146263377325902295871553109808101753010463746461561174278788672177894851072",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Chelsea FC win on 2026-12-12?",
+   "event": "epl-mac-che-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-12T19:51:57Z",
+   "leader_price": 0.48,
+   "leader_at": "2026-12-12T19:12:43Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T20:51:43Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Yes lost"
+  },
+  {
+   "id": "C0126",
+   "venue": "polymarket",
+   "market": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000000",
+   "token": "1146263377325902295871553109808101753010463746461561174278788672177894850560",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Manchester City FC win on 2026-12-12?",
+   "event": "epl-mac-che-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-12T19:51:57Z",
+   "leader_price": 0.05,
+   "leader_at": "2026-12-12T19:14:49Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T20:51:43Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Yes lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T21:51:40Z",
-   "kind": "copied",
-   "text": "C0015 bought Yes 21.1 @ 0.950 (leader 0.910) for $20.01 - Will Zohran Mamdani be TIME Person of the Year 2026?",
-   "ref": "C0015",
-   "cost": 20.01
-  },
-  {
-   "at": "2026-12-09T21:51:45Z",
-   "kind": "skip",
-   "text": "skipped No: leader paid 0.930, ask now above 0.970; grade B (+conviction: leader holds $520,227, fill $1,492; -payoff: ask 0.997: risk 332.33R; -news: X news unavailable (URLError); +ctx record: 34/45 won in 'ucl' markets; +ctx liquidity: spread 0.007, $20 fillable within 1c; +ctx fresh: leader filled 20 min ago) - Will Arsenal FC vs. Real Madrid CF end in a draw?",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-09T21:51:45Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.010 (leader fill only $61) - Will Arsenal FC win on 2026-12-09?"
-  },
-  {
-   "at": "2026-12-09T21:51:45Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.190 (leader fill only $62) - Will Club Atl\u00e9tico de Madrid win on 2026-12-09?"
-  },
-  {
-   "at": "2026-12-09T23:11:27Z",
-   "kind": "closed",
-   "text": "C0005 resolved Over won: P&L $+8.14 - Lincoln City FC vs. Stoke City FC: O/U 1.5",
-   "ref": "C0005",
-   "pnl": 8.14
-  },
   {
    "at": "2026-12-09T23:11:28Z",
    "kind": "closed",
@@ -5358,20 +5366,55 @@
    "text": "C0127 bought No 25.6 @ 0.780 (leader 0.770) for $20.28 - Will ES Troyes AC win on 2026-12-12?",
    "ref": "C0127",
    "cost": 20.28
+  },
+  {
+   "at": "2026-12-12T20:51:42Z",
+   "kind": "closed",
+   "text": "C0120 resolved Rei Sakamoto lost: P&L $-21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
+   "ref": "C0120",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T20:51:43Z",
+   "kind": "closed",
+   "text": "C0122 resolved Under lost: P&L $-21.00 - Manchester City FC vs. Chelsea FC: O/U 2.5",
+   "ref": "C0122",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T20:51:43Z",
+   "kind": "closed",
+   "text": "C0125 resolved Yes lost: P&L $-21.00 - Will Chelsea FC win on 2026-12-12?",
+   "ref": "C0125",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T20:51:43Z",
+   "kind": "closed",
+   "text": "C0126 resolved Yes lost: P&L $-21.00 - Will Manchester City FC win on 2026-12-12?",
+   "ref": "C0126",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T20:51:44Z",
+   "kind": "copied",
+   "text": "C0128 bought Over 46.5 @ 0.430 (leader 0.340) for $21.00 - Real Betis Balompi\u00e9 vs. Real Racing Club: O/U 3.5",
+   "ref": "C0128",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T19:52:08Z",
+  "updated": "2026-12-12T20:51:47Z",
   "leader": "0x2c33\u20260563",
-  "cash": 45.68,
-  "equity": 294.28,
-  "total_pnl": -705.72,
-  "realized_pnl": -684.6,
-  "realized_today": -152.76,
-  "open_positions": 13,
-  "copied": 127,
-  "closed": 114,
-  "win_rate": 0.386,
+  "cash": 24.68,
+  "equity": 315.76,
+  "total_pnl": -684.24,
+  "realized_pnl": -768.6,
+  "realized_today": -236.76,
+  "open_positions": 10,
+  "copied": 128,
+  "closed": 118,
+  "win_rate": 0.373,
   "skipped_today": 97
  }
 }
