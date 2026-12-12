@@ -5,8 +5,9 @@
 //
 // What it shows
 //  · MSB: a close through the last pivot (Pivot Lookback) with a momentum z-score beyond the threshold (unchanged logic).
-//  · Equilibrium (EQ) zones: on every new SIGNIFICANT pivot (Major Pivot Lookback, default 21), the 50% level between that
-//    pivot and the previous opposite significant pivot is drawn as a box projected into the future.
+//  · Equilibrium (EQ) zone, default source = PRIOR DAY 50%: at the start of each trading day the midpoint of the previous
+//    day's high-low range is drawn as a box that projects into the future for the whole day.
+//    Optional source: 50% between significant pivots (Major Pivot Lookback).
 //      grey   = the EQ of the current leg has not been touched yet
 //      yellow = price has touched it -> "READY 2 Look for MSB"
 //@version=6
@@ -24,16 +25,20 @@ bullColorInput   = input.color(#089981, "Bullish MSB", inline = "msbc", group = 
 bearColorInput   = input.color(#f23645, "Bearish MSB", inline = "msbc", group = MS_GROUP)
 
 showEqInput      = input.bool(true, "Show Equilibrium Zones", group = EQ_GROUP)
+srcInput         = input.string("Prior day 50%", "Zone Source", options = ["Prior day 50%", "Significant pivots 50%"], group = EQ_GROUP)
+pdRangeInput     = input.string("Full session (CME day)", "Prior Day Range", options = ["Full session (CME day)", "RTH 09:30-16:00 ET"], group = EQ_GROUP,
+     tooltip = "Full session = TradingView's daily bar (18:00-17:00 ET on CME futures). RTH = the 09:30-16:00 ET cash session only.")
+showPdLinesInput = input.bool(false, "Show Prior Day High / Low", group = EQ_GROUP)
 majorLenInput    = input.int(21, "Major Pivot Lookback", minval = 2, group = EQ_GROUP,
      tooltip = "Larger lookback used to find significant swing highs / lows. The EQ is the 50% level between a new significant pivot and the previous opposite one.")
 projInput        = input.int(10, "Zone Projection (bars)", minval = 1, group = EQ_GROUP,
      tooltip = "How many bars the current EQ zone extends past the current bar.")
-heightInput      = input.float(10, "Zone Height (% of leg)", minval = 0.5, maxval = 100, step = 0.5, group = EQ_GROUP,
+heightInput      = input.float(10, "Zone Height (% of leg / prior-day range)", minval = 0.5, maxval = 100, step = 0.5, group = EQ_GROUP,
      tooltip = "Total box height as a % of the leg between the two significant pivots, centred on the 50% level.")
 maxZonesInput    = input.int(5, "Zones Kept on Chart", minval = 1, maxval = 100, group = EQ_GROUP)
 startInput       = input.string("Confirmation bar", "Draw Zone From", options = ["Confirmation bar", "Pivot bar"], group = EQ_GROUP,
      tooltip = "A significant pivot is only known Major Pivot Lookback bars after it forms. 'Confirmation bar' starts the box when it became known (honest). 'Pivot bar' draws it back to the pivot itself.")
-showPivotsInput  = input.bool(true, "Mark Significant Pivots", group = EQ_GROUP)
+showPivotsInput  = input.bool(true, "Mark Significant Pivots (pivot source)", group = EQ_GROUP)
 waitColorInput   = input.color(color.new(color.gray, 75), "Not Touched", inline = "eqc", group = EQ_GROUP)
 readyColorInput  = input.color(color.new(color.yellow, 70), "Touched (READY)", inline = "eqc", group = EQ_GROUP)
 
@@ -101,14 +106,48 @@ f_newZone(float pNew, float pOld, int dir) =>
     float half = math.abs(pNew - pOld) * heightInput / 100.0 / 2.0
     float top  = eq + half
     float bot  = eq - half
-    int   left = startInput == "Pivot bar" ? pivBar : bar_index
+    int   left = startInput == "Pivot bar" and srcInput != "Prior day 50%" ? pivBar : bar_index
     box   b    = box.new(left, top, bar_index + projInput, bot, border_color = color.new(color.gray, 40), bgcolor = waitColorInput,
                          border_style = line.style_dashed, border_width = 1)
     label lb   = label.new(bar_index + projInput, eq, "EQ 50%", style = label.style_label_left, color = color.new(color.gray, 100),
                          textcolor = color.gray, size = size.tiny)
     EQZone.new(b, lb, top, bot, eq, false, dir)
 
-if showEqInput
+// prior-day range (full session via the daily bar; RTH tracked bar by bar)
+[pdHiFull, pdLoFull] = request.security(syminfo.tickerid, "D", [high[1], low[1]], lookahead = barmerge.lookahead_on)
+bool inRTH = not na(time(timeframe.period, "0930-1600", "America/New_York"))
+var float rthHi = na
+var float rthLo = na
+var float lastRthHi = na
+var float lastRthLo = na
+if inRTH and not inRTH[1]
+    rthHi := high
+    rthLo := low
+else if inRTH
+    rthHi := math.max(rthHi, high)
+    rthLo := math.min(rthLo, low)
+if not inRTH and inRTH[1]
+    lastRthHi := rthHi
+    lastRthLo := rthLo
+bool newDay = timeframe.change("D")
+float pdHi = pdRangeInput == "RTH 09:30-16:00 ET" ? lastRthHi : pdHiFull
+float pdLo = pdRangeInput == "RTH 09:30-16:00 ET" ? lastRthLo : pdLoFull
+plot(showPdLinesInput ? pdHi : na, "Prior Day High", color.new(color.gray, 40), 1, plot.style_linebr)
+plot(showPdLinesInput ? pdLo : na, "Prior Day Low", color.new(color.gray, 40), 1, plot.style_linebr)
+
+if showEqInput and srcInput == "Prior day 50%" and newDay and not na(pdHi) and not na(pdLo)
+    if not na(cur)
+        cur.b.set_right(bar_index)
+        cur.lb.set_x(bar_index)
+    cur := f_newZone(pdHi, pdLo, 0)
+    cur.lb.set_text("PD 50%")
+    zones.push(cur)
+    while zones.size() > maxZonesInput
+        EQZone old0 = zones.shift()
+        old0.b.delete()
+        old0.lb.delete()
+
+if showEqInput and srcInput == "Significant pivots 50%"
     if not na(mph)
         if showPivotsInput
             label.new(pivBar, mph, "SH", style = label.style_label_down, color = color.new(color.gray, 100), textcolor = color.gray, size = size.tiny)

@@ -43,8 +43,34 @@ def compute(df):
     if cur: cur["right"] = n - 1 + PROJ
     return msb, piv, zones
 
+def compute_pd(df):
+    """MSB as in compute(); zone = 50% of the prior CME trading day (18:00-17:00) range, height 10% of that range."""
+    msb, _, _ = compute(df)
+    h, l = df.high.to_numpy(float), df.low.to_numpy(float)
+    t = df.ts
+    day = (t + pd.to_timedelta(np.where(t.dt.hour >= 18, 1, 0), unit="D")).dt.date.to_numpy()
+    zones, cur, hi, lo, prev = [], None, None, None, None
+    for i in range(len(h)):
+        if i == 0 or day[i] != day[i - 1]:
+            if hi is not None:
+                prev = (hi, lo)
+            hi, lo = h[i], l[i]
+            if prev:
+                if cur: cur["right"] = i
+                eq = (prev[0] + prev[1]) / 2; half = (prev[0] - prev[1]) * HPCT / 200
+                cur = dict(left=i, right=None, top=eq + half, bot=eq - half, eq=eq, touched=None, pdh=prev[0], pdl=prev[1])
+                zones.append(cur)
+        else:
+            hi, lo = max(hi, h[i]), min(lo, l[i])
+        if cur and cur["touched"] is None and h[i] >= cur["bot"] and l[i] <= cur["top"]:
+            cur["touched"] = i
+    if cur: cur["right"] = len(h) - 1 + PROJ
+    return msb, [], zones
+
+MODE = "pd"
+
 def draw(df, a, b, title, path):
-    msb, piv, zones = compute(df)
+    msb, piv, zones = compute_pd(df) if MODE == "pd" else compute(df)
     zones = [z_ for z_ in zones if z_["left"] < b and (z_["right"] or b) > a][-KEEP:]
     o, h, l, c = (df[k].to_numpy(float) for k in ("open", "high", "low", "close")); t = df.ts
     fig, ax = plt.subplots(figsize=(14, 7), dpi=130); fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
@@ -61,8 +87,12 @@ def draw(df, a, b, title, path):
         ec = "#ffeb3b" if ready else "#787b86"
         ax.add_patch(Rectangle((X(max(zz["left"], a)), zz["bot"]), right - max(zz["left"], a), zz["top"] - zz["bot"],
                                facecolor=fc, edgecolor=ec, ls="--", lw=1, zorder=2))
-        ax.text(X(right) + 0.5, zz["eq"], "READY 2 Look for MSB" if ready else "EQ 50%", color="#ffeb3b" if ready else "#9598a1",
-                fontsize=8, va="center", zorder=6)
+        ax.text(X(right) + 0.5, zz["eq"], "READY 2 Look for MSB" if ready else ("PD 50%" if MODE == "pd" else "EQ 50%"),
+                color="#ffeb3b" if ready else "#9598a1", fontsize=8, va="center", zorder=6)
+        if MODE == "pd" and ready:
+            tx = X(max(zz["touched"], a))
+            ax.annotate("first touch", (tx, zz["eq"]), xytext=(tx, zz["top"] + (zz["top"] - zz["bot"]) * 2.5), color="#ffeb3b",
+                        fontsize=7, ha="center", arrowprops=dict(arrowstyle="->", color="#ffeb3b", lw=0.8), zorder=7)
     for li, i, p, d in msb:
         if a <= i < b:
             col = UP if d == 1 else DN
@@ -88,8 +118,8 @@ for f, nm in (("es_5m.parquet", "ES1!"), ("nq_5m.parquet", "NQ1!")):
     df = pd.read_parquet(os.path.join(data, f)).reset_index(drop=True)
     df["ts"] = df.ts.dt.tz_convert("America/New_York").dt.tz_localize(None)
     n = len(df)
-    for k, span in enumerate((288, 140), 1):
-        b = n - 1 - (k - 1) * 40; a = b - span
-        draw(df, a, b, f"{nm} · 5-min · TruePath MSB + Equilibrium Zones (defaults: pivot 7, z 0.5, major 21, projection 10, height 10%)",
-             os.path.join(out, f"{nm[:2].lower()}_preview_{k}.png"))
+    for k, span in enumerate((560, 280), 1):
+        b = n - 1 - (k - 1) * 30; a = b - span
+        draw(df, a, b, f"{nm} · 5-min · TruePath MSB + Equilibrium (zone = PRIOR-DAY 50%, height 10% of prior-day range)",
+             os.path.join(out, f"{nm[:2].lower()}_pd50_{k}.png"))
         print(nm, k, df.ts.iloc[a], "->", df.ts.iloc[b - 1])

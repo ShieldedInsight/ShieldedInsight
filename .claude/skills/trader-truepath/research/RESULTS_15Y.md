@@ -546,3 +546,26 @@ Strategies (5-min, sessions and limits as SMC v2, 2R):
 - HPZ order blocks are only slightly less bad than normal ones (e.g. ES S1 PF 0.69 vs 0.62).
 - New York is the least bad session.
 - S1 has no edge even before costs. S2 loses even before costs: order blocks get traded through more often than they hold.
+
+## Prior-day 50% zone benchmark (Dec 12) · `smc_day/pd50_benchmark.py` → `pd50_benchmark_output.txt`
+Zone = midpoint of the prior day's range, height 10% of the range. Tested on the CME full-session day and the RTH variant,
+ES / NQ 5-min, about 3,650 days 2012-26. Moves are measured in max(ATR, zone height). Control: the same zone placed at a random
+15-40% or 60-85% of the prior-day range.
+- **How often it is touched:** 54-57% of days (control 49-52%). Price opens inside the zone on 15-18% of days.
+- **What price does at the first touch:**
+
+  | | PD 50% | Control |
+  |---|---|---|
+  | Bounces (≥ 0.5 × max(ATR, zone)) | 77-82% | 73-81% |
+  | Clean break-through | 3-4% | about the same |
+  | Break, retest & go | 2-3% | about the same |
+  | Failed break | about 1% | about the same |
+  | Chop | 11-17% | about the same |
+
+  - By session: New York bounces most (87-90%); Asia chops most (16-31%).
+- **Follow-through** (+1 move the implied way before -1): 48-58% depending on trigger, with the control in the same range. The
+  only samples above about 55% are under 200 trades and are not consistent across periods.
+- **Zone to level:** after the touch, the prior-day extreme on the side price came from is reached first 53-57% of the time.
+  That is about what a random walk gives from the zone's position (PDH first 51.1-51.8% vs 50.5-50.8% random walk).
+- **Conclusion:** the prior-day 50% behaves like any level inside yesterday's range. It is fine as chart context but gives no
+  edge on its own.
