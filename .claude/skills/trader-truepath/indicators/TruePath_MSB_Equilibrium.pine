@@ -31,6 +31,8 @@ projInput        = input.int(10, "Zone Projection (bars)", minval = 1, group = E
 heightInput      = input.float(10, "Zone Height (% of leg)", minval = 0.5, maxval = 100, step = 0.5, group = EQ_GROUP,
      tooltip = "Total box height as a % of the leg between the two significant pivots, centred on the 50% level.")
 maxZonesInput    = input.int(5, "Zones Kept on Chart", minval = 1, maxval = 100, group = EQ_GROUP)
+startInput       = input.string("Confirmation bar", "Draw Zone From", options = ["Confirmation bar", "Pivot bar"], group = EQ_GROUP,
+     tooltip = "A significant pivot is only known Major Pivot Lookback bars after it forms. 'Confirmation bar' starts the box when it became known (honest). 'Pivot bar' draws it back to the pivot itself.")
 showPivotsInput  = input.bool(true, "Mark Significant Pivots", group = EQ_GROUP)
 waitColorInput   = input.color(color.new(color.gray, 75), "Not Touched", inline = "eqc", group = EQ_GROUP)
 readyColorInput  = input.color(color.new(color.yellow, 70), "Touched (READY)", inline = "eqc", group = EQ_GROUP)
@@ -99,7 +101,8 @@ f_newZone(float pNew, float pOld, int dir) =>
     float half = math.abs(pNew - pOld) * heightInput / 100.0 / 2.0
     float top  = eq + half
     float bot  = eq - half
-    box   b    = box.new(pivBar, top, bar_index + projInput, bot, border_color = color.new(color.gray, 40), bgcolor = waitColorInput,
+    int   left = startInput == "Pivot bar" ? pivBar : bar_index
+    box   b    = box.new(left, top, bar_index + projInput, bot, border_color = color.new(color.gray, 40), bgcolor = waitColorInput,
                          border_style = line.style_dashed, border_width = 1)
     label lb   = label.new(bar_index + projInput, eq, "EQ 50%", style = label.style_label_left, color = color.new(color.gray, 100),
                          textcolor = color.gray, size = size.tiny)
