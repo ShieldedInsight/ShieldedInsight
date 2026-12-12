@@ -17,28 +17,10 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 385.1212999999999,
- "next_c": 94,
- "last_seen_ts": 1797035459,
+ "cash": 323.0022999999999,
+ "next_c": 97,
+ "last_seen_ts": 1797040276,
  "positions": [
-  {
-   "id": "C0073",
-   "venue": "polymarket",
-   "market": "0x02e333d77627055241106ce3a4128b4fb2000300000000000000000000000100",
-   "token": "1306057778766348413034333863266994117288641589923909005436672183466549313793",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
-   "event": "es2-alm-alb-2026-12-11",
-   "shares": 26.3158,
-   "entry_price": 0.76,
-   "cost": 20.32,
-   "opened": "2026-12-11T07:51:36Z",
-   "leader_price": 0.74,
-   "leader_at": "2026-12-11T07:08:15Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0092",
    "venue": "polymarket",
@@ -72,6 +54,60 @@
    "opened": "2026-12-12T00:51:45Z",
    "leader_price": 0.49,
    "leader_at": "2026-12-12T00:15:40Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0094",
+   "venue": "polymarket",
+   "market": "0x3ff7b60021b7721a88b5ac247515e48412603e03ecf15b62492a844fdb33d659",
+   "token": "34584916767854894523515278846912163264143640671119247616782811956505794368368",
+   "side": "yes",
+   "outcome": "Wilder",
+   "title": "Zuffa Boxing Special Event: Wilder vs. Bakole (Heavyweight, Main)",
+   "event": "zuffa-wilde-bakol-2026-12-11",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-12T01:51:45Z",
+   "leader_price": 0.35,
+   "leader_at": "2026-12-12T00:59:08Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0095",
+   "venue": "polymarket",
+   "market": "0x594f707eabd26dcfbdfcbf6b8225ab09cbc697cd17e30d290c4bf4fd1ca57a90",
+   "token": "51096075245815320693050639183916349627026872557841737163899794079341778437573",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Joshua win by KO/TKO?",
+   "event": "zuffa-fury-joshu-2026-12-11",
+   "shares": 26.6667,
+   "entry_price": 0.75,
+   "cost": 20.33,
+   "opened": "2026-12-12T01:51:45Z",
+   "leader_price": 0.74,
+   "leader_at": "2026-12-12T01:47:47Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0096",
+   "venue": "polymarket",
+   "market": "0x018095257dd93457f3cca1f17b6e97fb27000000000000000000000000000000",
+   "token": "679498643851987254806405203961200358636188271624278184240644043089089921025",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Spurs vs. Celtics: O/U 207.5",
+   "event": "nba-sas-bos-2026-12-11",
+   "shares": 35.7143,
+   "entry_price": 0.56,
+   "cost": 20.79,
+   "opened": "2026-12-12T01:51:45Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-12T01:48:16Z",
    "grade": null,
    "confluences": null
   }
@@ -2144,6 +2180,29 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Zayah Baker lost"
+  },
+  {
+   "id": "C0073",
+   "venue": "polymarket",
+   "market": "0x02e333d77627055241106ce3a4128b4fb2000300000000000000000000000100",
+   "token": "1306057778766348413034333863266994117288641589923909005436672183466549313793",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
+   "event": "es2-alm-alb-2026-12-11",
+   "shares": 26.3158,
+   "entry_price": 0.76,
+   "cost": 20.32,
+   "opened": "2026-12-11T07:51:36Z",
+   "leader_price": 0.74,
+   "leader_at": "2026-12-11T07:08:15Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T01:51:44Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.32,
+   "exit_reason": "resolved No lost"
   }
  ],
  "log": [
@@ -4031,20 +4090,53 @@
    "text": "C0093 bought Spurs 38.5 @ 0.520 (leader 0.490) for $20.92 - Spread: Spurs (-2.5)",
    "ref": "C0093",
    "cost": 20.92
+  },
+  {
+   "at": "2026-12-12T01:51:44Z",
+   "kind": "closed",
+   "text": "C0073 resolved No lost: P&L $-20.32 - Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
+   "ref": "C0073",
+   "pnl": -20.32
+  },
+  {
+   "at": "2026-12-12T01:51:45Z",
+   "kind": "copied",
+   "text": "C0094 bought Wilder 20,000.0 @ 0.001 (leader 0.350) for $21.00 - Zuffa Boxing Special Event: Wilder vs. Bakole (Heavyweight, Main)",
+   "ref": "C0094",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T01:51:45Z",
+   "kind": "skip",
+   "text": "skipped Celtics @ 0.570 (leader fill only $94) - Spurs vs. Celtics"
+  },
+  {
+   "at": "2026-12-12T01:51:45Z",
+   "kind": "copied",
+   "text": "C0095 bought No 26.7 @ 0.750 (leader 0.740) for $20.33 - Will Joshua win by KO/TKO?",
+   "ref": "C0095",
+   "cost": 20.33
+  },
+  {
+   "at": "2026-12-12T01:51:45Z",
+   "kind": "copied",
+   "text": "C0096 bought Under 35.7 @ 0.560 (leader 0.510) for $20.79 - Spurs vs. Celtics: O/U 207.5",
+   "ref": "C0096",
+   "cost": 20.79
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T00:51:46Z",
+  "updated": "2026-12-12T01:51:47Z",
   "leader": "0x2c33\u20260563",
-  "cash": 385.12,
-  "equity": 425.09,
-  "total_pnl": -574.91,
-  "realized_pnl": -552.84,
-  "realized_today": -21.0,
-  "open_positions": 3,
-  "copied": 93,
-  "closed": 90,
-  "win_rate": 0.378,
-  "skipped_today": 0
+  "cash": 323.0,
+  "equity": 392.35,
+  "total_pnl": -607.65,
+  "realized_pnl": -573.16,
+  "realized_today": -41.32,
+  "open_positions": 5,
+  "copied": 96,
+  "closed": 91,
+  "win_rate": 0.374,
+  "skipped_today": 1
  }
 }
