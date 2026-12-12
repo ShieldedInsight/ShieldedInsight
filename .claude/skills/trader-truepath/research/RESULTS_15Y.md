@@ -475,3 +475,25 @@ Pre-registered:
 - **Why every version loses:** the stop sits inside normal noise and the direction is close to a coin flip, so both the
   reversal and the breakout trades lose to the stop plus costs.
 - The "after take-out: comes back first 80%" figure is inflated: the take-out bar's own range usually crosses the level.
+
+## After the sweep: level-to-level and the "magnet" test (Dec 12) · `level_to_level.py`, `magnet.py` (ES / NQ 5-min, NY, 2012-26)
+- **Which fresh level does price reach first: the nearest reversal-side level or the nearest breakout-side level?**
+  - The reversal level is reached first 46.6% (ES) / 44.4% (NQ) of the time. A random walk at the same distances gives
+    45.3% / 43.1%, so the edge is only +1.3 points. 2022-26 alone: +0.2 / 0.0.
+  - The median distance to the next level is about 3.5-4.3 ATR. Both levels lie within 2 ATR in only 29-50 sweeps.
+  - Slightly better than random: sweeps of overnight (+3.4 / +3.0 points), prior-day (+5.6 / +10.1, about 70-90 decided
+    sweeps) and opening-range (+2.4 / +1.4) levels, and the 09:30-10:30 window (+2.5 / +2.1).
+  - Worse than random: London and Asia levels, and the afternoon.
+- **Magnet test: once price is X ATR from the swept level, does it come back to the level before moving another X ATR
+  away?** A random walk says 50%; random NY price points give 48-53%.
+
+  | Distance X | ES swept level | NQ swept level |
+  |---|---|---|
+  | 0.5 ATR | 39.7% | 37.4% |
+  | 1.0 ATR | 48.9% | 47.1% |
+  | 1.5 ATR | 49.0% | 47.5% |
+
+  - At 0.5 ATR the swept level comes back first 12 points less often than random, about the same in 2012-21 and 2022-26.
+  - So the swept level repels price: once price leaves by 0.5 ATR it tends to keep going.
+  - The size and costs of a 0.5-ATR trade still have to be tested.
+- Charts: `smc_day/charts/after_sweep/`.

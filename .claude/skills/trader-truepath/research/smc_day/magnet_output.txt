@@ -1,0 +1,10 @@
+
+######## ES
+  0.5 ATR away -> back to level before another 0.5 ATR: swept level: back first 39.7% (2012-21 39.4% · 2022-26 40.1%, n 4557)  |  random NY price: back first 51.8% (2012-21 52.8% · 2022-26 49.8%, n 5293)
+  1.0 ATR away -> back to level before another 1.0 ATR: swept level: back first 48.9% (2012-21 49.9% · 2022-26 47.1%, n 5162)  |  random NY price: back first 52.7% (2012-21 53.6% · 2022-26 50.7%, n 5921)
+  1.5 ATR away -> back to level before another 1.5 ATR: swept level: back first 49.0% (2012-21 49.7% · 2022-26 47.8%, n 5160)  |  random NY price: back first 52.0% (2012-21 52.9% · 2022-26 49.8%, n 5556)
+
+######## NQ
+  0.5 ATR away -> back to level before another 0.5 ATR: swept level: back first 37.4% (2012-21 37.1% · 2022-26 38.1%, n 5407)  |  random NY price: back first 48.1% (2012-21 48.7% · 2022-26 46.7%, n 5419)
+  1.0 ATR away -> back to level before another 1.0 ATR: swept level: back first 47.1% (2012-21 47.1% · 2022-26 46.9%, n 6051)  |  random NY price: back first 49.5% (2012-21 49.5% · 2022-26 49.4%, n 5900)
+  1.5 ATR away -> back to level before another 1.5 ATR: swept level: back first 47.5% (2012-21 47.2% · 2022-26 48.3%, n 6026)  |  random NY price: back first 49.6% (2012-21 49.6% · 2022-26 49.6%, n 5514)

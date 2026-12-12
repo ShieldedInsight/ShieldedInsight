@@ -138,7 +138,9 @@ def key_levels(B):
                 continue
             if (side == 1 and C[i] < lvl) or (side == -1 and C[i] > lvl):
                 opp = sorted(lv[0] for lv in active if lv[1] == -side)
-                events.append(dict(t0=t0, tr=i, dir=-side, level=lvl, name=name, ext=ext, opp=opp))
+                same = sorted(lv[0] for lv in active if lv[1] == side)
+                events.append(dict(t0=t0, tr=i, dir=-side, level=lvl, name=name, ext=ext, opp=opp, same=same,
+                                   lv_all=[(lv[0], lv[2]) for lv in active]))
                 if p[6] + 1 < RESWEEP:
                     active.append([lvl, side, name, p[7], p[6] + 1])
                 continue
@@ -159,7 +161,7 @@ def key_levels(B):
                 continue
             cnt = lv[4] if len(lv) > 4 else 0
             if (side == 1 and C[i] < price) or (side == -1 and C[i] > price):
-                events.append(dict(t0=i, tr=i, dir=-side, level=price, name=lv[2], ext=ext, opp=None))
+                events.append(dict(t0=i, tr=i, dir=-side, level=price, name=lv[2], ext=ext, opp=None, same=None, lv_all=None))
                 if cnt + 1 < RESWEEP:
                     keep.append([price, side, lv[2], lv[3], cnt + 1])
             else:
@@ -168,6 +170,8 @@ def key_levels(B):
         for e in events[-4:]:
             if e["opp"] is None and e["tr"] == i:
                 e["opp"] = sorted(lv[0] for lv in active if lv[1] == e["dir"])
+                e["same"] = sorted(lv[0] for lv in active if lv[1] == -e["dir"])
+                e["lv_all"] = [(lv[0], lv[2]) for lv in active]
         for name, (ins, exp) in sess.items():
             if ins(mi):
                 a = acc.get(name)

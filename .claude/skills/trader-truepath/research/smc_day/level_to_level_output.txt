@@ -1,0 +1,50 @@
+
+######## ES · NY sweeps with a fresh level on both sides: 4,269
+  median distance: reversal level 4.02 ATR · breakout level 3.49 ATR
+  ALL                                n  4269 decided  3081 · reversal level first  46.6% vs random walk  45.3% → edge  +1.3 pts · neither  28%
+  2012-21                            n  2811 decided  2025 · reversal level first  47.0% vs random walk  45.1% → edge  +1.9 pts · neither  28%
+  2022-26                            n  1450 decided  1052 · reversal level first  45.9% vs random walk  45.7% → edge  +0.2 pts · neither  27%
+  time 09:30-10:30                   n  2992 decided  2363 · reversal level first  50.7% vs random walk  48.3% → edge  +2.5 pts · neither  21%
+  time 10:30-11:30                   n   987 decided   628 · reversal level first  36.3% vs random walk  37.4% → edge  -1.1 pts · neither  36%
+  time 13:30-15:00                   n   290 decided    90 · reversal level first  11.1% vs random walk  22.9% → edge -11.8 pts · neither  69%
+  reversal level <= 1 ATR            n    20 decided    20 · reversal level first  90.0% vs random walk  86.3% → edge  +3.7 pts · neither   0%
+  reversal level 1-2 ATR             n   272 decided   253 · reversal level first  68.4% vs random walk  66.4% → edge  +2.0 pts · neither   7%
+  reversal level > 2 ATR             n  3977 decided  2808 · reversal level first  44.4% vs random walk  43.1% → edge  +1.3 pts · neither  29%
+  both levels within 2 ATR           n    50 decided    50 · reversal level first  48.0% vs random walk  44.5% → edge  +3.5 pts · neither   0%
+  swept level AS                     n   351 decided   259 · reversal level first  35.5% vs random walk  37.2% → edge  -1.7 pts · neither  26%
+  swept level LO                     n   617 decided   477 · reversal level first  31.4% vs random walk  35.5% → edge  -4.0 pts · neither  23%
+  swept level ON                     n   979 decided   613 · reversal level first  52.2% vs random walk  48.8% → edge  +3.4 pts · neither  37%
+  swept level OR                     n  2094 decided  1660 · reversal level first  49.9% vs random walk  47.5% → edge  +2.4 pts · neither  21%
+  swept level PD                     n   227 decided    71 · reversal level first  66.2% vs random walk  60.6% → edge  +5.6 pts · neither  69%
+  swept level PW                     n     1 decided     1 · reversal level first   0.0% vs random walk  13.1% → edge -13.1 pts · neither   0%
+  low swept (reversal = long)        n  2137 decided  1547 · reversal level first  47.3% vs random walk  45.9% → edge  +1.4 pts · neither  28%
+  high swept (reversal = short)      n  2132 decided  1534 · reversal level first  46.0% vs random walk  44.8% → edge  +1.3 pts · neither  28%
+  chart sweep_1: 2025-01-13 10:50:00 LOH -> breakout level (random-walk 39%)
+  chart sweep_2: 2025-06-18 10:10:00 ONH -> reversal level (random-walk 32%)
+  chart sweep_3: 2025-11-04 10:05:00 ORH -> reversal level (random-walk 45%)
+  chart sweep_4: 2026-02-10 13:35:00 ORL -> breakout level (random-walk 12%)
+  chart sweep_5: 2026-03-10 10:00:00 ORL -> reversal level (random-walk 39%)
+  chart sweep_6: 2026-03-16 10:50:00 ORL -> neither (random-walk 64%)
+  chart sweep_7: 2026-07-01 09:35:00 LOL -> reversal level (random-walk 33%)
+  chart sweep_8: 2026-07-13 10:00:00 ORH -> reversal level (random-walk 66%)
+
+######## NQ · NY sweeps with a fresh level on both sides: 4,888
+  median distance: reversal level 4.31 ATR · breakout level 3.55 ATR
+  ALL                                n  4888 decided  3378 · reversal level first  44.4% vs random walk  43.1% → edge  +1.3 pts · neither  31%
+  2012-21                            n  2915 decided  2045 · reversal level first  44.0% vs random walk  42.8% → edge  +1.2 pts · neither  30%
+  2022-26                            n  1529 decided  1015 · reversal level first  44.2% vs random walk  44.2% → edge  +0.0 pts · neither  34%
+  time 09:30-10:30                   n  3485 decided  2648 · reversal level first  48.1% vs random walk  46.0% → edge  +2.1 pts · neither  24%
+  time 10:30-11:30                   n  1086 decided   623 · reversal level first  34.3% vs random walk  34.8% → edge  -0.5 pts · neither  43%
+  time 13:30-15:00                   n   317 decided   107 · reversal level first  10.3% vs random walk  19.5% → edge  -9.2 pts · neither  66%
+  reversal level <= 1 ATR            n    26 decided    26 · reversal level first  73.1% vs random walk  82.0% → edge  -8.9 pts · neither   0%
+  reversal level 1-2 ATR             n   159 decided   145 · reversal level first  70.3% vs random walk  66.7% → edge  +3.6 pts · neither   9%
+  reversal level > 2 ATR             n  4703 decided  3207 · reversal level first  43.0% vs random walk  41.7% → edge  +1.3 pts · neither  32%
+  both levels within 2 ATR           n    29 decided    28 · reversal level first  50.0% vs random walk  48.6% → edge  +1.4 pts · neither   3%
+  swept level AS                     n   419 decided   314 · reversal level first  32.2% vs random walk  34.1% → edge  -1.9 pts · neither  25%
+  swept level LO                     n   763 decided   588 · reversal level first  35.0% vs random walk  35.8% → edge  -0.8 pts · neither  23%
+  swept level ON                     n  1113 decided   692 · reversal level first  53.2% vs random walk  50.2% → edge  +3.0 pts · neither  38%
+  swept level OR                     n  2281 decided  1689 · reversal level first  45.0% vs random walk  43.6% → edge  +1.4 pts · neither  26%
+  swept level PD                     n   310 decided    93 · reversal level first  67.7% vs random walk  57.7% → edge +10.1 pts · neither  70%
+  swept level PW                     n     2 decided     2 · reversal level first  50.0% vs random walk  20.7% → edge +29.3 pts · neither   0%
+  low swept (reversal = long)        n  2443 decided  1717 · reversal level first  46.4% vs random walk  45.1% → edge  +1.3 pts · neither  30%
+  high swept (reversal = short)      n  2445 decided  1661 · reversal level first  42.3% vs random walk  41.0% → edge  +1.3 pts · neither  32%
