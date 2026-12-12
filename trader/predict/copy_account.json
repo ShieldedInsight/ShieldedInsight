@@ -19,7 +19,7 @@
  },
  "cash": 10.960199999999872,
  "next_c": 115,
- "last_seen_ts": 1797058052,
+ "last_seen_ts": 1797061640,
  "positions": [
   {
    "id": "C0098",
@@ -4689,20 +4689,75 @@
    "at": "2026-12-12T06:52:06Z",
    "kind": "skip",
    "text": "skipped No @ 0.570 (only $10.96 cash) - Will RAAL La Louviere win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.650 (only $10.96 cash) - Will Samsunspor win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.670 (only $10.96 cash) - Will Portsmouth FC win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.520 (only $10.96 cash) - SV Zulte Waregem vs. Standard Liege: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.730 (only $10.96 cash) - Will Al Ettifaq Saudi Club vs. Al Hazem SC end in a draw?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.670 (only $10.96 cash) - Will Estoril Praia win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $10.96 cash) - Will Estoril Praia vs. CD Santa Clara end in a draw?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.520 (only $10.96 cash) - Erzurumspor FK vs. Kas\u0131mpa\u015fa SK: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.610 (only $10.96 cash) - Will Erzurumspor FK win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.620 (only $10.96 cash) - Will US Sassuolo Calcio win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.540 (only $10.96 cash) - UD Las Palmas vs. Celta Fortuna: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T07:51:47Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.310 (only $10.96 cash) - UD Las Palmas vs. Celta Fortuna: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T06:52:11Z",
+  "updated": "2026-12-12T07:51:52Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.96,
-  "equity": 319.3,
-  "total_pnl": -680.7,
+  "equity": 342.11,
+  "total_pnl": -657.89,
   "realized_pnl": -635.61,
   "realized_today": -103.77,
   "open_positions": 17,
   "copied": 114,
   "closed": 97,
   "win_rate": 0.371,
-  "skipped_today": 9
+  "skipped_today": 20
  }
 }
