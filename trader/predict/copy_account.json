@@ -17,64 +17,10 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 24.682199999999895,
- "next_c": 129,
- "last_seen_ts": 1797107585,
+ "cash": 12.532899999999898,
+ "next_c": 131,
+ "last_seen_ts": 1797111248,
  "positions": [
-  {
-   "id": "C0104",
-   "venue": "polymarket",
-   "market": "0x022a79e2391257d727eaf7d39408642155000300000000000000000000000100",
-   "token": "979674484153479902633231412556656578229538481360433074661018125331601555713",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will Charlton Athletic FC vs. Swansea City AFC end in a draw?",
-   "event": "elc-cha-swa-2026-12-12",
-   "shares": 27.7778,
-   "entry_price": 0.72,
-   "cost": 20.39,
-   "opened": "2026-12-12T04:51:58Z",
-   "leader_price": 0.71,
-   "leader_at": "2026-12-12T04:32:53Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0110",
-   "venue": "polymarket",
-   "market": "0x0140e6d26394722e6df0fdc16e6d25cd77000000000000000000000000000000",
-   "token": "566984134464628942959648131112955649328842055544245412806996223354545897473",
-   "side": "no",
-   "outcome": "Under",
-   "title": "FCSB vs. Sepsi OSK: O/U 2.5",
-   "event": "rou1-fcs-sep-2026-12-12-more-markets",
-   "shares": 44.4444,
-   "entry_price": 0.45,
-   "cost": 21.0,
-   "opened": "2026-12-12T06:52:04Z",
-   "leader_price": 0.43,
-   "leader_at": "2026-12-12T06:31:14Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0111",
-   "venue": "polymarket",
-   "market": "0x01a5cea7605537fbf2e9e69db7e4a86392000000000000000000000000000000",
-   "token": "745268886475269008177386879098456398435858208288463017923656756765824909313",
-   "side": "no",
-   "outcome": "Under",
-   "title": "FCSB vs. Sepsi OSK: O/U 3.5",
-   "event": "rou1-fcs-sep-2026-12-12-more-markets",
-   "shares": 29.8507,
-   "entry_price": 0.67,
-   "cost": 20.49,
-   "opened": "2026-12-12T06:52:05Z",
-   "leader_price": 0.66,
-   "leader_at": "2026-12-12T06:31:31Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0113",
    "venue": "polymarket",
@@ -198,6 +144,42 @@
    "opened": "2026-12-12T20:51:44Z",
    "leader_price": 0.34,
    "leader_at": "2026-12-12T20:33:05Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0129",
+   "venue": "polymarket",
+   "market": "0xed2090b56ab52ef7ce589201f8901423f95e6ddee806efb72dea465f09b84389",
+   "token": "71031232669312735579332769525959067099048638862909443619728505803242976194546",
+   "side": "yes",
+   "outcome": "St. Johns Red Storm",
+   "title": "St. John's Red Storm vs. Alabama Crimson Tide",
+   "event": "cbb-stjohn-ala-2026-12-12",
+   "shares": 45.4545,
+   "entry_price": 0.44,
+   "cost": 21.0,
+   "opened": "2026-12-12T21:51:48Z",
+   "leader_price": 0.38,
+   "leader_at": "2026-12-12T20:58:37Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0130",
+   "venue": "polymarket",
+   "market": "0x02e2a917a4f786e4eddb1ce6f7aeb254d6000300000000000000000000000100",
+   "token": "1305100166390871091744564708334290311635405238371619043610237067955779141889",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Real Betis Balompi\u00e9 vs. Real Racing Club end in a draw?",
+   "event": "lal-bet-rrc-2026-12-12",
+   "shares": 117.6471,
+   "entry_price": 0.17,
+   "cost": 21.0,
+   "opened": "2026-12-12T21:51:48Z",
+   "leader_price": 0.6498530939,
+   "leader_at": "2026-12-12T21:27:02Z",
    "grade": null,
    "confluences": null
   }
@@ -2914,56 +2896,78 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Yes lost"
+  },
+  {
+   "id": "C0104",
+   "venue": "polymarket",
+   "market": "0x022a79e2391257d727eaf7d39408642155000300000000000000000000000100",
+   "token": "979674484153479902633231412556656578229538481360433074661018125331601555713",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Charlton Athletic FC vs. Swansea City AFC end in a draw?",
+   "event": "elc-cha-swa-2026-12-12",
+   "shares": 27.7778,
+   "entry_price": 0.72,
+   "cost": 20.39,
+   "opened": "2026-12-12T04:51:58Z",
+   "leader_price": 0.71,
+   "leader_at": "2026-12-12T04:32:53Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T21:51:46Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.39,
+   "exit_reason": "resolved No lost"
+  },
+  {
+   "id": "C0110",
+   "venue": "polymarket",
+   "market": "0x0140e6d26394722e6df0fdc16e6d25cd77000000000000000000000000000000",
+   "token": "566984134464628942959648131112955649328842055544245412806996223354545897473",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FCSB vs. Sepsi OSK: O/U 2.5",
+   "event": "rou1-fcs-sep-2026-12-12-more-markets",
+   "shares": 44.4444,
+   "entry_price": 0.45,
+   "cost": 21.0,
+   "opened": "2026-12-12T06:52:04Z",
+   "leader_price": 0.43,
+   "leader_at": "2026-12-12T06:31:14Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T21:51:46Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0111",
+   "venue": "polymarket",
+   "market": "0x01a5cea7605537fbf2e9e69db7e4a86392000000000000000000000000000000",
+   "token": "745268886475269008177386879098456398435858208288463017923656756765824909313",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FCSB vs. Sepsi OSK: O/U 3.5",
+   "event": "rou1-fcs-sep-2026-12-12-more-markets",
+   "shares": 29.8507,
+   "entry_price": 0.67,
+   "cost": 20.49,
+   "opened": "2026-12-12T06:52:05Z",
+   "leader_price": 0.66,
+   "leader_at": "2026-12-12T06:31:31Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T21:51:47Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 9.36,
+   "exit_reason": "resolved Under won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T23:11:28Z",
-   "kind": "closed",
-   "text": "C0008 resolved Yes lost: P&L $-21.00 - Will US Cremonese win on 2026-12-09?",
-   "ref": "C0008",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-09T23:11:28Z",
-   "kind": "closed",
-   "text": "C0009 resolved Over won: P&L $+47.97 - Liverpool FC vs. FC Porto: O/U 2.5",
-   "ref": "C0009",
-   "pnl": 47.97
-  },
-  {
-   "at": "2026-12-09T23:11:29Z",
-   "kind": "closed",
-   "text": "C0010 resolved No lost: P&L $-21.00 - Will Lille OSC win on 2026-12-09?",
-   "ref": "C0010",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-09T23:11:29Z",
-   "kind": "closed",
-   "text": "C0011 resolved No won: P&L $+21.55 - Will Liverpool FC win on 2026-12-09?",
-   "ref": "C0011",
-   "pnl": 21.55
-  },
-  {
-   "at": "2026-12-09T23:11:30Z",
-   "kind": "closed",
-   "text": "C0013 resolved Joel Schwaerzler lost: P&L $-21.00 - Next Gen ATP Finals, Group A: Martin Landaluce vs Joel Schwaerzler",
-   "ref": "C0013",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-09T23:11:30Z",
-   "kind": "closed",
-   "text": "C0014 resolved Arsenal FC lost: P&L $-21.00 - Spread: Real Madrid CF (-1.5)",
-   "ref": "C0014",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-09T23:11:30Z",
-   "kind": "skip",
-   "text": "skipped Haruto Ishikawa @ 0.430 (leader fill only $54) - M15 Hamilton: Oscar Brown vs Haruto Ishikawa"
-  },
   {
    "at": "2026-12-09T23:11:31Z",
    "kind": "copied",
@@ -5401,20 +5405,65 @@
    "text": "C0128 bought Over 46.5 @ 0.430 (leader 0.340) for $21.00 - Real Betis Balompi\u00e9 vs. Real Racing Club: O/U 3.5",
    "ref": "C0128",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T21:51:46Z",
+   "kind": "closed",
+   "text": "C0104 resolved No lost: P&L $-20.39 - Will Charlton Athletic FC vs. Swansea City AFC end in a draw?",
+   "ref": "C0104",
+   "pnl": -20.39
+  },
+  {
+   "at": "2026-12-12T21:51:46Z",
+   "kind": "closed",
+   "text": "C0110 resolved Under lost: P&L $-21.00 - FCSB vs. Sepsi OSK: O/U 2.5",
+   "ref": "C0110",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T21:51:47Z",
+   "kind": "closed",
+   "text": "C0111 resolved Under won: P&L $+9.36 - FCSB vs. Sepsi OSK: O/U 3.5",
+   "ref": "C0111",
+   "pnl": 9.36
+  },
+  {
+   "at": "2026-12-12T21:51:48Z",
+   "kind": "copied",
+   "text": "C0129 bought St. Johns Red Storm 45.5 @ 0.440 (leader 0.380) for $21.00 - St. John's Red Storm vs. Alabama Crimson Tide",
+   "ref": "C0129",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T21:51:48Z",
+   "kind": "copied",
+   "text": "C0130 bought No 117.6 @ 0.170 (leader 0.650) for $21.00 - Will Real Betis Balompi\u00e9 vs. Real Racing Club end in a draw?",
+   "ref": "C0130",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T21:51:48Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.190 (only $12.53 cash) - Como 1907 vs. Bologna FC 1909: O/U 3.5"
+  },
+  {
+   "at": "2026-12-12T21:51:48Z",
+   "kind": "skip",
+   "text": "skipped Luciano Emanuel Ambrogi @ 0.220 (only $12.53 cash) - La Paz: Lucas Da Silva vs Luciano Emanuel Ambrogi"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T20:51:47Z",
+  "updated": "2026-12-12T21:51:51Z",
   "leader": "0x2c33\u20260563",
-  "cash": 24.68,
-  "equity": 315.76,
-  "total_pnl": -684.24,
-  "realized_pnl": -768.6,
-  "realized_today": -236.76,
-  "open_positions": 10,
-  "copied": 128,
-  "closed": 118,
-  "win_rate": 0.373,
-  "skipped_today": 97
+  "cash": 12.53,
+  "equity": 340.68,
+  "total_pnl": -659.32,
+  "realized_pnl": -800.63,
+  "realized_today": -268.79,
+  "open_positions": 9,
+  "copied": 130,
+  "closed": 121,
+  "win_rate": 0.372,
+  "skipped_today": 99
  }
 }
