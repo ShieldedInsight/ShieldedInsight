@@ -1,0 +1,24 @@
+
+######## NQ -> MNQ · session ORBs · $400 risk · after costs
+  ASIA   2012-17: n  961 PF 0.41 net $-129,990 DD $-130,164 (cost 51% of R) | 2018-21: n  686 PF 0.77 net $ -32,031 DD $-33,035 (cost 12% of R) | 2022-26: n  852 PF 0.97 net $  -5,169 DD $-20,375 (cost 6% of R)
+  LONDON 2012-17: n 1024 PF 0.58 net $ -80,547 DD $-81,698 (cost 29% of R) | 2018-21: n  691 PF 1.01 net $    +762 DD $-13,133 (cost 10% of R) | 2022-26: n  839 PF 1.02 net $  +2,889 DD $-10,717 (cost 4% of R)
+  PRE    2012-17: n  745 PF 0.11 net $ -71,467 DD $-71,461 (cost 32% of R) | 2018-21: n  476 PF 0.38 net $ -20,600 DD $-20,950 (cost 10% of R) | 2022-26: n  593 PF 0.69 net $  -9,452 DD $-10,604 (cost 4% of R)
+  NY30   2012-17: n 1119 PF 0.80 net $ -38,727 DD $-41,411 (cost 14% of R) | 2018-21: n  737 PF 1.10 net $ +10,687 DD $ -6,864 (cost 5% of R) | 2022-26: n  797 PF 1.14 net $ +14,465 DD $ -6,256 (cost 2% of R)
+  NY     2012-17: n 1128 PF 0.81 net $ -35,961 DD $-39,838 (cost 13% of R) | 2018-21: n  731 PF 1.11 net $ +10,719 DD $ -5,483 (cost 4% of R) | 2022-26: n  762 PF 1.19 net $ +18,166 DD $ -4,630 (cost 2% of R)
+  corr ASIA vs NY ORB (2018-26 daily): +0.03
+  corr LONDON vs NY ORB (2018-26 daily): +0.01
+  corr PRE vs NY ORB (2018-26 daily): +0.00
+  corr NY30 vs NY ORB (2018-26 daily): +0.86
+  no new session passed 2018-21 (PF >= 1.15)
+
+######## ES -> MES · session ORBs · $400 risk · after costs
+  ASIA   2012-17: n  987 PF 0.32 net $-159,315 DD $-159,862 (cost 58% of R) | 2018-21: n  690 PF 0.54 net $ -69,029 DD $-69,802 (cost 24% of R) | 2022-26: n  793 PF 0.75 net $ -37,071 DD $-40,589 (cost 16% of R)
+  LONDON 2012-17: n 1035 PF 0.39 net $-129,027 DD $-129,723 (cost 34% of R) | 2018-21: n  698 PF 0.72 net $ -34,114 DD $-37,110 (cost 18% of R) | 2022-26: n  815 PF 0.79 net $ -32,870 DD $-34,740 (cost 12% of R)
+  PRE    2012-17: n  780 PF 0.07 net $ -89,336 DD $-89,323 (cost 37% of R) | 2018-21: n  531 PF 0.16 net $ -42,341 DD $-42,401 (cost 20% of R) | 2022-26: n  607 PF 0.43 net $ -23,222 DD $-23,121 (cost 10% of R)
+  NY30   2012-17: n 1162 PF 0.61 net $ -92,256 DD $-92,205 (cost 21% of R) | 2018-21: n  770 PF 0.93 net $  -9,505 DD $-21,476 (cost 11% of R) | 2022-26: n  852 PF 1.11 net $ +15,826 DD $ -8,484 (cost 7% of R)
+  NY     2012-17: n 1150 PF 0.61 net $ -87,868 DD $-90,566 (cost 19% of R) | 2018-21: n  766 PF 0.92 net $  -9,952 DD $-20,543 (cost 10% of R) | 2022-26: n  852 PF 1.17 net $ +22,154 DD $ -6,952 (cost 6% of R)
+  corr ASIA vs NY ORB (2018-26 daily): +0.04
+  corr LONDON vs NY ORB (2018-26 daily): -0.03
+  corr PRE vs NY ORB (2018-26 daily): +0.03
+  corr NY30 vs NY ORB (2018-26 daily): +0.85
+  no new session passed 2018-21 (PF >= 1.15)

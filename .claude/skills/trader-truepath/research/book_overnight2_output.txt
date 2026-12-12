@@ -1,0 +1,8 @@
+
+
+ON weight 0.75 risk $550 halve no : pass 58% fail 42% med 29d paid 45% E $1,975 | 2018-21 48%/52% med 22d | +costs 58%/42% med 29d
+ON weight 1.00 risk $500 halve no : pass 58% fail 41% med 30d paid 46% E $1,865 | 2018-21 47%/53% med 23d | +costs 57%/43% med 30d
+ON weight 0.50 risk $600 halve no : pass 58% fail 42% med 28d paid 43% E $2,059 | 2018-21 48%/52% med 22d | +costs 57%/43% med 28d
+ON weight 1.00 risk $550 halve yes: pass 57% fail 43% med 28d paid 43% E $1,833 | 2018-21 46%/54% med 22d | +costs 57%/43% med 29d
+ON weight 0.75 risk $600 halve yes: pass 57% fail 42% med 28d paid 43% E $1,906 | 2018-21 47%/53% med 22d | +costs 57%/42% med 28d
+ON weight 0.50 risk $650 halve yes: pass 56% fail 43% med 27d paid 41% E $1,918 | 2018-21 47%/53% med 22d | +costs 56%/44% med 27d

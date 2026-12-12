@@ -143,3 +143,15 @@ Prop fit (EOD DD, no consistency; stress = 2018-21):
 Pine: `TruePath_ML_v2.1.pine` → Prop group → "Key-level size tilt" ON (Room x1.25, Blocked x0.75, Room Needed 1.0).
 NR4 ORB: `TruePath_Prop_Pack_v1.0.pine` (unchanged, no tilt).
 MES: no key-level filter or tilt helped (base PF 0.95 in 2018-21); not recommended.
+
+## Three-leg book: Key-Level ORB + NR4 + Overnight long (added Dec 12 2026)
+Overnight leg: `TruePath_Overnight_v1.0.pine` (MNQ, buy at the 18:00 session open, stop 0.5 x 20-session average range,
+out before 09:30). Its daily P&L has 0.00 correlation with the ORB legs, so it smooths the book (Sharpe 1.55 -> 1.72 in 2022-26).
+
+| 50K (Tradeify / Lucid) | ORB legs risk | Overnight risk | Halve | Pass / fail | Median days | Reached payout | E[payout] | 2018-21 pass / fail |
+|---|---|---|---|---|---|---|---|---|
+| **FAST** | $600 each | $300 | no | **58% / 42%** | **28** | 43% | $2,059 | 48% / 52% |
+| **ROBUST** | $300 each | $150 | yes | **65% / 14%** | 77 | 60% | $2,112 | 55% / 32% |
+| 150K ROBUST | $800 each | $400 | yes | 54% / 17% | 82 | 51% | $4,025 | 45% / 38% |
+
+Caveat: the overnight leg is long-only Nasdaq overnight exposure; it lost in 2012-17 and depends on the post-2018 market.

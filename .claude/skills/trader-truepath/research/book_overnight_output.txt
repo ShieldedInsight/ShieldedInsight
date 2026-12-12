@@ -1,0 +1,18 @@
+corr(ON-A, ORB book) 2018-26: +0.00
+  ORB book + 0.00 x ON-A: Sharpe 2018-21 1.21 · 2022-26 1.55 · net 2022-26 $+35,846
+  ORB book + 0.25 x ON-A: Sharpe 2018-21 1.26 · 2022-26 1.65 · net 2022-26 $+38,527
+  ORB book + 0.50 x ON-A: Sharpe 2018-21 1.28 · 2022-26 1.72 · net 2022-26 $+41,208
+  ORB book + 0.75 x ON-A: Sharpe 2018-21 1.28 · 2022-26 1.74 · net 2022-26 $+43,889
+  ORB book + 1.00 x ON-A: Sharpe 2018-21 1.25 · 2022-26 1.74 · net 2022-26 $+46,570
+
+== Tradeify 50K
+  w 0.0 FAST   $  700 halve no  pass  54% fail  46% med  24d paid  36% E $1,846 | stress 48%/52%
+  w 0.0 ROBUST $  300 halve yes pass  58% fail  14% med  81d paid  54% E $1,734 | stress 52%/29%
+  w 0.5 FAST   $  600 halve no  pass  58% fail  42% med  28d paid  43% E $2,103 | stress 48%/52%
+  w 0.5 ROBUST $  300 halve yes pass  65% fail  14% med  77d paid  60% E $2,112 | stress 55%/32%
+
+== Tradeify 150K
+  w 0.0: FAST none
+  w 0.0 ROBUST $  800 halve no  pass  52% fail  28% med  86d paid  47% E $3,699 | stress 46%/42%
+  w 0.5: FAST none
+  w 0.5 ROBUST $  800 halve yes pass  54% fail  17% med  82d paid  51% E $4,025 | stress 45%/38%

@@ -761,3 +761,10 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
 ## Pass Engine: state-based sizing (Dec 12) · `pass_engine.py` → `pass_engine_output.txt`
 - Policy: phase 1 risk = min(R0, f1 x cushion); after the EOD floor locks at the start balance, min(R0 x m, f2 x cushion); optional "finish with one 3R winner". 270 policies x 2 series, searched on 2022-26, confirmed on fresh seeds, 2018-21 and extra costs.
 - Result: no policy beats plain fixed risk. Best 50K: 54% pass / 37-42% fail, median 28-32 days (fixed $700: 56% / 43%, 24 days). 150K: 45% / 45%, ~30 days. The pass-vs-speed limit is set by the edge's Sharpe (~1.5), not by the sizing rule.
+
+## Overlooked-edge search (Dec 12)
+- `overnight.py`: overnight long, 7 variants (Boyarchenko et al. 2023 overnight drift). Gross positive in every period on NQ (+1.7 / +5.1 / +8.3 pts per night), but costs: NQ A PF 0.90 / 1.08 / 1.17 (2012-17 / 2018-21 / 2022-26); 01:00-04:00 windows lose; ES fails. Wider stops (1.0/1.5 ATR) skip most nights at $400 risk.
+- `session_orb.py`: ORB rules in Asia / London / pre-market: uncorrelated with the NY ORB (+0.00 to +0.04) but no edge (London PF ~1.0, Asia/pre-market negative).
+- `daily_breakout.py`: daily-bar conservative booking validated against exact 5-min (NQ 1.22 vs 1.20, ES 0.98 vs 0.98). Williams k0.4 on 16 Yahoo futures: no clean market passes. Gold (pre-2022), silver, copper Yahoo daily bars are corrupt (open/close at the day's extreme on 20-53% of days) -> their PF 2-5 is fake.
+- `book_overnight.py` / `book_overnight2.py`: NQ overnight long has 0.00 correlation with the ORB book. ORB book (v2.0 tilt + NR4) + 0.5 x ON-A: Sharpe 1.21 -> 1.28 (2018-21), 1.55 -> 1.72 (2022-26). 50K: FAST $600 58% pass / 42% fail, median 28 d (2018-21: 48% / 52%; +costs 57% / 43%); ROBUST $300 halve 65% / 14%, 77 d, payout 60%, E $2,112. Plateau at ~58% across weights 0.5-1.0. Closest yet; 60% / <=30 d still not reached.
+- Pine: `prop_pack/TruePath_Overnight_v1.0.pine` (not compiled here).

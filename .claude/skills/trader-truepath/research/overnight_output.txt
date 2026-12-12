@@ -1,0 +1,20 @@
+
+######## NQ -> MNQ · overnight long · $400 risk · after costs
+  A 2012-17: n 1534 PF 0.90 net $ -13,962 DD $-19,102 t -1.6 (gross +1.67 pts) | 2018-21: n 1006 PF 1.08 net $  +6,404 DD $ -5,542 t +0.9 (gross +5.05 pts) | 2022-26: n  840 PF 1.17 net $ +10,724 DD $ -6,732 t +1.7 (gross +8.33 pts)
+  B 2012-17: n  683 PF 0.83 net $ -12,054 DD $-17,508 t -1.9 (gross +0.82 pts) | 2018-21: n  452 PF 0.96 net $  -1,842 DD $ -5,780 t -0.4 (gross +3.36 pts) | 2022-26: n  388 PF 1.27 net $  +8,544 DD $ -2,565 t +1.8 (gross +13.09 pts)
+  C 2012-17: n  673 PF 0.91 net $  -5,845 DD $-10,997 t -0.9 (gross +1.70 pts) | 2018-21: n  412 PF 1.06 net $  +2,082 DD $ -3,238 t +0.4 (gross +4.35 pts) | 2022-26: n  367 PF 1.28 net $  +8,338 DD $ -2,035 t +1.8 (gross +13.64 pts)
+  D 2012-17: n 1526 PF 0.55 net $ -36,498 DD $-36,973 t -7.9 (gross +0.54 pts) | 2018-21: n 1006 PF 0.87 net $  -5,377 DD $ -7,891 t -1.6 (gross +1.10 pts) | 2022-26: n  840 PF 0.94 net $  -1,897 DD $ -3,404 t -0.7 (gross +0.98 pts)
+  E 2012-17: n  680 PF 0.53 net $ -17,759 DD $-18,198 t -6.1 (gross +0.21 pts) | 2018-21: n  452 PF 1.00 net $     -70 DD $ -3,523 t -0.0 (gross +3.60 pts) | 2022-26: n  388 PF 1.04 net $    +521 DD $ -1,856 t +0.3 (gross +2.74 pts)
+  F 2012-17: n  670 PF 0.59 net $ -15,392 DD $-15,644 t -5.1 (gross +0.55 pts) | 2018-21: n  412 PF 0.99 net $    -257 DD $ -4,399 t -0.1 (gross +3.97 pts) | 2022-26: n  367 PF 1.09 net $  +1,155 DD $ -1,086 t +0.6 (gross +3.73 pts)
+  G 2012-17: n  681 PF 0.67 net $ -18,155 DD $-19,409 t -4.0 (gross +0.15 pts) | 2018-21: n  452 PF 1.03 net $    +871 DD $ -5,674 t +0.2 (gross +5.70 pts) | 2022-26: n  388 PF 1.39 net $  +8,273 DD $ -1,667 t +2.3 (gross +12.54 pts)
+  CHOSEN on 2012-21: A (PF 0.97, t -0.7) -> 2022-26 PF 1.17, net $+10,724, t +1.7 -> HOLDS
+
+######## ES -> MES · overnight long · $400 risk · after costs
+  A 2012-17: n 1544 PF 0.77 net $ -36,834 DD $-39,890 t -4.1 (gross +0.54 pts) | 2018-21: n 1015 PF 0.97 net $  -2,604 DD $ -8,181 t -0.3 (gross +1.44 pts) | 2022-26: n 1164 PF 0.95 net $  -5,158 DD $-14,169 t -0.7 (gross +0.75 pts)
+  B 2012-17: n  680 PF 0.81 net $ -14,077 DD $-18,103 t -2.2 (gross +0.60 pts) | 2018-21: n  449 PF 0.92 net $  -3,818 DD $ -7,939 t -0.7 (gross +1.33 pts) | 2022-26: n  535 PF 0.96 net $  -2,033 DD $ -8,293 t -0.4 (gross +1.06 pts)
+  C 2012-17: n  688 PF 0.89 net $  -7,596 DD $-10,051 t -1.2 (gross +0.90 pts) | 2018-21: n  432 PF 0.97 net $  -1,222 DD $ -6,447 t -0.2 (gross +1.86 pts) | 2022-26: n  534 PF 0.99 net $    -614 DD $ -7,571 t -0.1 (gross +1.63 pts)
+  D 2012-17: n 1539 PF 0.50 net $ -47,719 DD $-47,930 t -9.3 (gross +0.31 pts) | 2018-21: n 1015 PF 0.70 net $ -16,082 DD $-17,680 t -4.0 (gross +0.25 pts) | 2022-26: n 1163 PF 0.80 net $  -9,143 DD $-10,830 t -2.7 (gross +0.46 pts)
+  E 2012-17: n  679 PF 0.58 net $ -17,210 DD $-17,669 t -5.4 (gross +0.50 pts) | 2018-21: n  449 PF 0.76 net $  -6,143 DD $ -8,892 t -2.1 (gross +0.51 pts) | 2022-26: n  535 PF 0.88 net $  -2,510 DD $ -5,408 t -1.0 (gross +1.12 pts)
+  F 2012-17: n  686 PF 0.60 net $ -15,937 DD $-16,599 t -5.0 (gross +0.54 pts) | 2018-21: n  432 PF 0.75 net $  -6,525 DD $ -9,662 t -2.1 (gross +0.53 pts) | 2022-26: n  534 PF 0.87 net $  -3,021 DD $ -6,537 t -1.2 (gross +0.87 pts)
+  G 2012-17: n  680 PF 0.75 net $ -13,501 DD $-14,924 t -2.8 (gross +0.70 pts) | 2018-21: n  449 PF 0.90 net $  -3,976 DD $ -7,320 t -0.9 (gross +1.33 pts) | 2022-26: n  535 PF 1.01 net $    +335 DD $ -4,253 t +0.1 (gross +1.34 pts)
+  CHOSEN on 2012-21: C (PF 0.93, t -1.0) -> 2022-26 PF 0.99, net $-614, t -0.1 -> FAILS

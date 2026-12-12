@@ -1,0 +1,43 @@
+//@version=6
+// TruePath Overnight Long v1.0 (Dec 12 2026) · research: research/overnight.py, book_overnight.py
+// Rule (variant A, chosen on 2018-21): every CME session, buy MNQ at the 18:00 session open, stop 0.5 x the average
+// session range of the last 20 sessions below the entry, exit before the 09:30 cash open. Risk $ per trade, whole contracts.
+// Role: an uncorrelated second leg for the ORB book (daily correlation 0.00 since 2018). On its own it is weak
+// (PF 0.90 in 2012-17, 1.08 in 2018-21, 1.17 in 2022-26 after costs). Run it beside TruePath_ML_v2.1 + NR4 ORB.
+// Paper only until the 4-week paper run is done. Never put webhook URLs in chats or screenshots.
+strategy("TruePath_Overnight_v1.0", overlay = true, initial_capital = 50000, commission_type = strategy.commission.cash_per_contract,
+     commission_value = 1.55, slippage = 1, calc_on_every_tick = false, process_orders_on_close = false, max_bars_back = 500)
+
+const string NY = "America/New_York"
+float  i_risk  = input.float(300, "Risk per Trade ($)", minval = 50, step = 25, tooltip = "Prop Pack: 50% of the ORB legs' risk (e.g. $300 when the ORB legs use $600).")
+float  i_stopK = input.float(0.5, "Stop (x 20-session average range)", minval = 0.1, step = 0.1)
+int    i_maxCt = input.int(10, "Max Contracts", minval = 1)
+float  i_cost  = input.float(4.10, "Round-trip Cost per Contract ($, sizing only)", minval = 0, step = 0.1)
+int    i_exitM = input.int(565, "Exit at (minutes after midnight ET; 565 = 09:25 bar)", minval = 0, maxval = 1439)
+bool   i_alert = input.bool(false, "Send TradersPost alerts")
+string i_tick  = input.string("MNQ1!", "TradersPost ticker")
+
+bool  newSess = timeframe.change("D")                 // CME session starts at 18:00 ET
+int   nyMin   = hour(time, NY) * 60 + minute(time, NY)
+float avgRng  = request.security(syminfo.tickerid, "D", ta.sma(high - low, 20)[1], lookahead = barmerge.lookahead_on)
+bool  inWin   = nyMin >= 1080 or nyMin < i_exitM
+
+var float stopPx = na
+if newSess and strategy.position_size == 0 and not na(avgRng) and nyMin >= 1080
+    float stopPts = math.floor(i_stopK * avgRng / syminfo.mintick) * syminfo.mintick
+    int   qty     = math.min(int(math.floor(i_risk / (stopPts * syminfo.pointvalue + i_cost))), i_maxCt)
+    if qty >= 1
+        stopPx := close - stopPts
+        strategy.entry("ON", strategy.long, qty = qty, comment = "ON L " + str.tostring(qty))
+        if i_alert
+            alert('{"ticker":"' + i_tick + '","action":"buy","quantity":' + str.tostring(qty) + ',"stopLoss":{"type":"stop","stopPrice":' + str.tostring(stopPx, format.mintick) + '}}', alert.freq_once_per_bar_close)
+
+if strategy.position_size > 0
+    strategy.exit("ON x", "ON", stop = stopPx, comment = "ON stop")
+    if nyMin >= i_exitM and nyMin < 1080
+        strategy.close("ON", comment = "ON flat 09:30")
+        if i_alert
+            alert('{"ticker":"' + i_tick + '","action":"exit"}', alert.freq_once_per_bar_close)
+
+plot(strategy.position_size > 0 ? stopPx : na, "ON stop", color.red, style = plot.style_linebr)
+bgcolor(inWin ? color.new(color.blue, 94) : na, title = "Overnight window")

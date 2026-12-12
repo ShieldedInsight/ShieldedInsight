@@ -1,0 +1,23 @@
+STEP 1 · conservative daily booking vs exact 5-minute path (same sessions, 2012-2026)
+  NQ 2012-21: exact 5-min PF 0.89 (n 2177) | daily-bar conservative PF 0.89 (n 2177)
+  NQ 2022-26: exact 5-min PF 1.20 (n 1059) | daily-bar conservative PF 1.22 (n 1059)
+  ES 2012-21: exact 5-min PF 0.77 (n 2192) | daily-bar conservative PF 0.78 (n 2192)
+  ES 2022-26: exact 5-min PF 0.98 (n 998) | daily-bar conservative PF 0.98 (n 998)
+
+STEP 2 · Williams breakout k=0.4 on daily bars, conservative booking, $400 risk, micro costs
+  NQ  (MNQ ) 2005-11: n 1508 PF 0.68 net $  -75,931 t -5.7 | 2012-21: n 2157 PF 0.87 net $  -36,742 t -2.5 | 2022-26: n 1061 PF 1.12 net $  +14,658 t +1.4
+  ES  (MES ) 2005-11: n 1510 PF 0.75 net $  -56,526 t -4.3 | 2012-21: n 2153 PF 0.78 net $  -67,787 t -4.6 | 2022-26: n 1063 PF 0.93 net $   -9,570 t -0.9
+  YM  (MYM ) 2005-11: n 1497 PF 0.84 net $  -33,327 t -2.5 | 2012-21: n 2166 PF 0.76 net $  -73,041 t -5.0 | 2022-26: n 1071 PF 0.84 net $  -23,417 t -2.3
+  RTY (M2K ) 2005-11: n/a | 2012-21: n  992 PF 0.87 net $  -15,338 t -1.6 | 2022-26: n 1105 PF 0.83 net $  -24,231 t -2.4
+  GC  (MGC ) 2005-11: n 1014 PF 2.07 net $ +163,479 t +2.9 | 2012-21: n 1844 PF 2.64 net $ +354,552 t +5.4 | 2022-26: n 1065 PF 1.03 net $   +3,504 t +0.3
+  SI  (SIL ) 2005-11: n  772 PF 2.27 net $ +141,764 t +4.5 | 2012-21: n 1348 PF 5.46 net $ +713,824 t +5.6 | 2022-26: n  768 PF 4.78 net $ +294,666 t +6.4   <- PASSES both
+  HG  (MHG ) 2005-11: n 1392 PF 2.11 net $ +184,226 t +5.7 | 2012-21: n 1991 PF 2.58 net $ +363,926 t +10.0 | 2022-26: n  938 PF 3.10 net $ +223,719 t +6.6   <- PASSES both
+  CL  (MCL ) 2005-11: n 1541 PF 0.96 net $   -7,291 t -0.6 | 2012-21: n 2200 PF 1.04 net $  +11,220 t +0.6 | 2022-26: n 1089 PF 0.93 net $   -9,538 t -1.0
+  NG  (MNG ) 2005-11: n 1530 PF 0.82 net $  -37,920 t -3.0 | 2012-21: n 2179 PF 0.58 net $ -144,398 t -9.7 | 2022-26: n 1096 PF 0.66 net $  -54,121 t -5.4
+  ZN  (ZN  ) 2005-11: n 1530 PF 0.82 net $  -36,584 t -3.0 | 2012-21: n 2209 PF 0.69 net $  -93,819 t -6.7 | 2022-26: n 1088 PF 0.87 net $  -19,322 t -1.8
+  ZB  (ZB  ) 2005-11: n 1531 PF 0.93 net $  -14,049 t -1.1 | 2012-21: n 2228 PF 0.91 net $  -25,910 t -1.8 | 2022-26: n 1089 PF 1.20 net $  +25,551 t +1.7
+  ZF  (ZF  ) 2005-11: n 1475 PF 0.89 net $  -22,264 t -1.6 | 2012-21: n 2110 PF 0.76 net $  -74,848 t -4.3 | 2022-26: n  989 PF 1.17 net $  +22,134 t +1.4
+  6E  (M6E ) 2005-11: n 1504 PF 0.81 net $  -40,228 t -3.3 | 2012-21: n 2189 PF 0.84 net $  -46,597 t -2.9 | 2022-26: n 1078 PF 0.88 net $  -17,063 t -1.6
+  6J  (MJY ) 2005-11: n 1520 PF 0.86 net $  -26,925 t -2.2 | 2012-21: n 2103 PF 1.08 net $  +21,147 t +1.2 | 2022-26: n 1044 PF 1.06 net $   +8,900 t +0.6
+  6B  (M6B ) 2005-11: n 1560 PF 0.72 net $  -60,697 t -4.6 | 2012-21: n 2127 PF 0.90 net $  -29,837 t -1.6 | 2022-26: n 1047 PF 0.94 net $   -8,887 t -0.7
+  6A  (M6A ) 2005-11: n 1544 PF 0.82 net $  -35,995 t -2.9 | 2012-21: n 2130 PF 0.83 net $  -53,582 t -3.2 | 2022-26: n 1064 PF 1.00 net $     -407 t -0.0

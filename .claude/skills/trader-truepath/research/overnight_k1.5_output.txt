@@ -1,0 +1,4 @@
+######## NQ -> MNQ · overnight long · $400 risk · after costs
+  A 2012-17: n 1534 PF 0.88 net $  -5,338 DD $ -6,882 t -1.8 (gross +1.63 pts) | 2018-21: n  360 PF 0.98 net $    -263 DD $ -1,547 t -0.2 (gross +1.46 pts) | 2022-26: n/a
+  C 2012-17: n  673 PF 0.94 net $  -1,249 DD $ -3,324 t -0.6 (gross +1.96 pts) | 2018-21: n  147 PF 0.88 net $    -660 DD $ -1,247 t -0.6 (gross -0.52 pts) | 2022-26: n/a
+  G 2012-17: n  681 PF 0.67 net $  -5,581 DD $ -5,968 t -3.7 (gross +0.14 pts) | 2018-21: n  160 PF 0.71 net $  -1,385 DD $ -1,687 t -1.6 (gross -2.33 pts) | 2022-26: n/a
