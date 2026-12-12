@@ -19,7 +19,7 @@
  },
  "cash": 10.960199999999872,
  "next_c": 115,
- "last_seen_ts": 1797065120,
+ "last_seen_ts": 1797067641,
  "positions": [
   {
    "id": "C0099",
@@ -4806,20 +4806,55 @@
    "at": "2026-12-12T08:51:42Z",
    "kind": "skip",
    "text": "skipped No @ 0.660 (only $10.96 cash) - Will C\u00e1diz CF vs. CE Sabadell FC end in a draw?"
+  },
+  {
+   "at": "2026-12-12T09:51:49Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.700 (only $10.96 cash) - Will Falkirk FC vs. Aberdeen FC end in a draw?"
+  },
+  {
+   "at": "2026-12-12T09:51:49Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.720 (only $10.96 cash) - Will Pau FC vs. AS Saint-\u00c9tienne end in a draw?"
+  },
+  {
+   "at": "2026-12-12T09:51:49Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.510 (only $10.96 cash) - Counter-Strike: G2 vs Natus Vincere - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-12T09:51:49Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.640 (only $10.96 cash) - Counter-Strike: G2 vs Natus Vincere (BO3) - PGL Major Singapore Playof"
+  },
+  {
+   "at": "2026-12-12T09:51:49Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.390 (only $10.96 cash) - Wolverhampton Wanderers FC vs. Millwall FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T09:51:49Z",
+   "kind": "skip",
+   "text": "skipped Watford FC @ 0.600 (only $10.96 cash) - Spread: Queens Park Rangers FC (-1.5)"
+  },
+  {
+   "at": "2026-12-12T09:51:49Z",
+   "kind": "skip",
+   "text": "skipped AFC Wimbledon @ 0.550 (only $10.96 cash) - Spread: Bradford City AFC (-1.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T08:51:47Z",
+  "updated": "2026-12-12T09:51:54Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.96,
-  "equity": 298.19,
-  "total_pnl": -701.81,
+  "equity": 310.48,
+  "total_pnl": -689.52,
   "realized_pnl": -656.43,
   "realized_today": -124.59,
   "open_positions": 16,
   "copied": 114,
   "closed": 98,
   "win_rate": 0.367,
-  "skipped_today": 30
+  "skipped_today": 37
  }
 }
