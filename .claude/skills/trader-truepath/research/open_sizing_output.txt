@@ -1,0 +1,33 @@
+  idx = idx[(idx.year >= 2018) & (idx.dayofweek < 5)]
+Legs 2022-26 annual Sharpe: {'v2t': np.float64(1.54), 'nr4': np.float64(0.74), 'on': np.float64(0.74), 'mes': np.float64(0.86)}
+Legs 2018-21 annual Sharpe: {'v2t': np.float64(0.9), 'nr4': np.float64(0.98), 'on': np.float64(0.47), 'mes': np.float64(-0.45)}
+
+==================== Tradeify Select 150K, consistency 50%: $9,000 target / $4,500 EOD DD ====================
+  max pass - fail                              ORB risk $900   NR4 x0 overnight x0.5 MES-ORB x0 halve 0.5 | 2022-26 pass 64% fail 12% med 104d | 2018-21 pass 42% fail 40% med 97d | eval cost per pass $403
+  max pass, median <= 30d                      ORB risk $1500  NR4 x0 overnight x0.5 MES-ORB x0.5 halve off | 2022-26 pass 50% fail 50% med 31d | 2018-21 pass 29% fail 71% med 29d | eval cost per pass $516
+  lowest cost per pass                         ORB risk $1200  NR4 x0 overnight x0.5 MES-ORB x0 halve off | 2022-26 pass 66% fail 32% med 71d | 2018-21 pass 43% fail 56% med 64d | eval cost per pass $390
+  pass >= 60% & fail <= 40% & median <= 30d    none found in 864 configurations
+
+==================== Tradeify Select 150K, consistency 40%: $9,000 target / $4,500 EOD DD ====================
+  max pass - fail                              ORB risk $900   NR4 x0 overnight x0.5 MES-ORB x0 halve 0.5 | 2022-26 pass 64% fail 12% med 104d | 2018-21 pass 41% fail 40% med 98d | eval cost per pass $403
+  max pass, median <= 30d                      ORB risk $1500  NR4 x0 overnight x1.0 MES-ORB x0.5 halve off | 2022-26 pass 46% fail 54% med 30d | 2018-21 pass 27% fail 73% med 28d | eval cost per pass $567
+  lowest cost per pass                         ORB risk $1200  NR4 x0 overnight x0.5 MES-ORB x0 halve off | 2022-26 pass 66% fail 32% med 73d | 2018-21 pass 42% fail 56% med 66d | eval cost per pass $392
+  pass >= 60% & fail <= 40% & median <= 30d    none found in 864 configurations
+
+==================== Tradeify Select 150K, consistency 30%: $9,000 target / $4,500 EOD DD ====================
+  max pass - fail                              ORB risk $600   NR4 x0.5 overnight x1.0 MES-ORB x0 halve 0.5 | 2022-26 pass 58% fail 7% med 116d | 2018-21 pass 43% fail 32% med 111d | eval cost per pass $441
+  max pass, median <= 30d                      ORB risk $2200  NR4 x0.5 overnight x1.0 MES-ORB x1.0 halve off | 2022-26 pass 27% fail 73% med 32d | 2018-21 pass 14% fail 86% med 30d | eval cost per pass $968
+  lowest cost per pass                         ORB risk $600   NR4 x1.0 overnight x1.0 MES-ORB x0.5 halve off | 2022-26 pass 65% fail 32% med 80d | 2018-21 pass 38% fail 59% med 78d | eval cost per pass $396
+  pass >= 60% & fail <= 40% & median <= 30d    none found in 864 configurations
+
+==================== Tradeify Growth 150K (DLL $3,750, no consistency): $9,000 target / $5,000 EOD DD ====================
+  max pass - fail                              ORB risk $900   NR4 x0.5 overnight x0.5 MES-ORB x0 halve 0.5 | 2022-26 pass 69% fail 11% med 96d | 2018-21 pass 52% fail 34% med 87d | eval cost per pass $372
+  max pass, median <= 30d                      ORB risk $1500  NR4 x0.5 overnight x1.0 MES-ORB x0.5 halve 0.7 | 2022-26 pass 53% fail 47% med 29d | 2018-21 pass 33% fail 67% med 23d | eval cost per pass $483
+  lowest cost per pass                         ORB risk $1200  NR4 x0 overnight x0.5 MES-ORB x0 halve off | 2022-26 pass 70% fail 28% med 74d | 2018-21 pass 47% fail 52% med 64d | eval cost per pass $369
+  pass >= 60% & fail <= 40% & median <= 30d    none found in 864 configurations
+
+==================== Tradeify Select 300K (DLL $4,000, consistency 40%): $14,000 target / $8,000 EOD DD ====================
+  max pass - fail                              ORB risk $1440  NR4 x0.5 overnight x0.5 MES-ORB x0 halve 0.5 | 2022-26 pass 70% fail 11% med 93d | 2018-21 pass 52% fail 34% med 86d | eval cost per pass $523
+  max pass, median <= 30d                      ORB risk $1440  NR4 x1.0 overnight x1.0 MES-ORB x1.0 halve off | 2022-26 pass 45% fail 55% med 30d | 2018-21 pass 25% fail 75% med 26d | eval cost per pass $825
+  lowest cost per pass                         ORB risk $1920  NR4 x0 overnight x0.5 MES-ORB x0 halve off | 2022-26 pass 70% fail 28% med 73d | 2018-21 pass 38% fail 62% med 64d | eval cost per pass $528
+  pass >= 60% & fail <= 40% & median <= 30d    none found in 864 configurations

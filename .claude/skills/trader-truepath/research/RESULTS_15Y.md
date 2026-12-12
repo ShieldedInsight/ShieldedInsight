@@ -768,3 +768,11 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
 - `daily_breakout.py`: daily-bar conservative booking validated against exact 5-min (NQ 1.22 vs 1.20, ES 0.98 vs 0.98). Williams k0.4 on 16 Yahoo futures: no clean market passes. Gold (pre-2022), silver, copper Yahoo daily bars are corrupt (open/close at the day's extreme on 20-53% of days) -> their PF 2-5 is fake.
 - `book_overnight.py` / `book_overnight2.py`: NQ overnight long has 0.00 correlation with the ORB book. ORB book (v2.0 tilt + NR4) + 0.5 x ON-A: Sharpe 1.21 -> 1.28 (2018-21), 1.55 -> 1.72 (2022-26). 50K: FAST $600 58% pass / 42% fail, median 28 d (2018-21: 48% / 52%; +costs 57% / 43%); ROBUST $300 halve 65% / 14%, 77 d, payout 60%, E $2,112. Plateau at ~58% across weights 0.5-1.0. Closest yet; 60% / <=30 d still not reached.
 - Pine: `prop_pack/TruePath_Overnight_v1.0.pine` (not compiled here).
+
+## Open sizing search on official Tradeify rules (Dec 12) · `open_sizing.py` → `open_sizing_output.txt`
+- Rules from tradeify.co pricing (prop_pack/FIRM_RULES_OFFICIAL.md). 864 configurations per plan (ORB risk $600-$3,000, halving off/0.3/0.5/0.7, NR4 / overnight / MES-ORB weights 0-1). DLL breach = fail.
+- Leg Sharpe 2022-26 / 2018-21: v2.0 tilt 1.54 / 0.90; NR4 0.74 / 0.98; overnight 0.74 / 0.47; MES ORB 0.86 / -0.45.
+- No configuration on any plan meets pass >= 60%, fail <= 40%, median <= 30 d.
+- Best balance: Growth 150K ($9K / $5K EOD, DLL $3,750, no eval consistency): ORB $900 + NR4 x0.5 + overnight x0.5, halve 0.5 -> 69% pass / 11% fail, median 96 d (2018-21: 52% / 34%); lowest cost per pass: ORB $1,200 + overnight x0.5 -> 70% / 28%, 74 d, $369 of eval fees per pass.
+- Fastest (median <= 30 d): ~45-53% pass / 47-55% fail on every plan. Select 300K: 70% / 11% at 93 d. Select consistency 30% hurts speed badly.
+- The search mostly drops the MES ORB leg (negative 2018-21).
