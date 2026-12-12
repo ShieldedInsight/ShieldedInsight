@@ -19,26 +19,8 @@
  },
  "cash": 10.960199999999872,
  "next_c": 115,
- "last_seen_ts": 1797061640,
+ "last_seen_ts": 1797065120,
  "positions": [
-  {
-   "id": "C0098",
-   "venue": "polymarket",
-   "market": "0x017885614cd028280e0d9ffd31edb1d848000000000000000000000000000000",
-   "token": "665255051824987299260581456610078498221923188743196386526582720180854456320",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Fujieda MYFC vs. Tochigi City FC: O/U 2.5",
-   "event": "ja2-fuj-tct-2026-12-12-more-markets",
-   "shares": 36.3636,
-   "entry_price": 0.55,
-   "cost": 20.82,
-   "opened": "2026-12-12T04:51:57Z",
-   "leader_price": 0.53,
-   "leader_at": "2026-12-12T04:02:05Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0099",
    "venue": "polymarket",
@@ -2557,6 +2539,29 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Fury lost"
+  },
+  {
+   "id": "C0098",
+   "venue": "polymarket",
+   "market": "0x017885614cd028280e0d9ffd31edb1d848000000000000000000000000000000",
+   "token": "665255051824987299260581456610078498221923188743196386526582720180854456320",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Fujieda MYFC vs. Tochigi City FC: O/U 2.5",
+   "event": "ja2-fuj-tct-2026-12-12-more-markets",
+   "shares": 36.3636,
+   "entry_price": 0.55,
+   "cost": 20.82,
+   "opened": "2026-12-12T04:51:57Z",
+   "leader_price": 0.53,
+   "leader_at": "2026-12-12T04:02:05Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T08:51:39Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.82,
+   "exit_reason": "resolved Over lost"
   }
  ],
  "log": [
@@ -4744,20 +4749,77 @@
    "at": "2026-12-12T07:51:47Z",
    "kind": "skip",
    "text": "skipped Over @ 0.310 (only $10.96 cash) - UD Las Palmas vs. Celta Fortuna: O/U 3.5"
+  },
+  {
+   "at": "2026-12-12T08:51:39Z",
+   "kind": "closed",
+   "text": "C0098 resolved Over lost: P&L $-20.82 - Fujieda MYFC vs. Tochigi City FC: O/U 2.5",
+   "ref": "C0098",
+   "pnl": -20.82
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped Al Ain FC @ 0.510 (only $10.96 cash) - Spread: Al Ain FC (-2.5)"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.730 (only $10.96 cash) - Will Real Sociedad de F\u00fatbol B win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.710 (only $10.96 cash) - Will Real Oviedo vs. Real Sociedad de F\u00fatbol B end in a draw?"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.610 (only $10.96 cash) - C\u00e1diz CF vs. CE Sabadell FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped Al Shabab Saudi Club @ 0.530 (only $10.96 cash) - Spread: Al Nassr Saudi Club (-1.5)"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.770 (only $10.96 cash) - Will Panaitolikos Agrinio win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $10.96 cash) - Will PAE PS Kalamata vs. Panaitolikos Agrinio end in a draw?"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.560 (leader fill only $21) - Gamba \u014csaka vs. T\u014dky\u014d Verdy: O/U 1.5"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.660 (only $10.96 cash) - Will CE Sabadell FC win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T08:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.660 (only $10.96 cash) - Will C\u00e1diz CF vs. CE Sabadell FC end in a draw?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T07:51:52Z",
+  "updated": "2026-12-12T08:51:47Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.96,
-  "equity": 342.11,
-  "total_pnl": -657.89,
-  "realized_pnl": -635.61,
-  "realized_today": -103.77,
-  "open_positions": 17,
+  "equity": 298.19,
+  "total_pnl": -701.81,
+  "realized_pnl": -656.43,
+  "realized_today": -124.59,
+  "open_positions": 16,
   "copied": 114,
-  "closed": 97,
-  "win_rate": 0.371,
-  "skipped_today": 20
+  "closed": 98,
+  "win_rate": 0.367,
+  "skipped_today": 30
  }
 }
