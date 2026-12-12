@@ -1,0 +1,27 @@
+
+  KEY-LEVEL TILT v2.0
+    2018-21: n  313  PF 1.29  net $ +14,088  DD $ -4,941  net/DD  2.9  Sharpe 0.92
+    2022-26: n  364  PF 1.59  net $ +26,612  DD $ -2,313  net/DD 11.5  Sharpe 1.57
+
+  KEY-LEVEL TILT v2.0 + NR4
+    2018-21: n  503  PF 1.32  net $ +26,220  DD $ -4,802  net/DD  5.5  Sharpe 1.24
+    2022-26: n  559  PF 1.45  net $ +35,846  DD $ -3,555  net/DD 10.1  Sharpe 1.58
+
+  ORB v2.0 + NR4 (reference)
+    2018-21: n  503  PF 1.31  net $ +25,810  DD $ -4,979  net/DD  5.2  Sharpe 1.21
+    2022-26: n  559  PF 1.43  net $ +35,503  DD $ -3,609  net/DD  9.8  Sharpe 1.55
+
+== Tradeify 50K
+  KEY-LEVEL TILT v2.0          FAST    $ 1000 halve no  pass  57% fail  43% med   24d paid  36% E $1,772 | stress 44%/56%
+  KEY-LEVEL TILT v2.0          ROBUST  $  400 halve yes pass  58% fail   8% med   82d paid  54% E $1,602 | stress 40%/27%
+  KEY-LEVEL TILT v2.0 + NR4    FAST    $  700 halve no  pass  56% fail  44% med   24d paid  37% E $1,757 | stress 49%/51%
+  KEY-LEVEL TILT v2.0 + NR4    ROBUST  $  300 halve yes pass  61% fail  12% med   81d paid  57% E $1,826 | stress 54%/31%
+  ORB v2.0 + NR4 (reference)   FAST    $  700 halve no  pass  55% fail  45% med   24d paid  36% E $1,691 | stress 47%/53%
+  ORB v2.0 + NR4 (reference)   ROBUST  $  300 halve yes pass  61% fail  13% med   80d paid  56% E $1,775 | stress 53%/31%
+
+== Lucid 150K
+  KEY-LEVEL TILT v2.0          FAST    $ 2600 halve no  pass  51% fail  49% med   27d paid  29% E $3,586 | stress 38%/62%
+  KEY-LEVEL TILT v2.0          ROBUST  $ 1200 halve yes pass  54% fail  20% med   80d paid  47% E $3,807 | stress 36%/45%
+  KEY-LEVEL TILT v2.0 + NR4    FAST    $ 1800 halve no  pass  51% fail  49% med   28d paid  31% E $3,693 | stress 41%/59%
+  KEY-LEVEL TILT v2.0 + NR4    ROBUST  $  800 halve yes pass  51% fail  14% med   87d paid  47% E $3,407 | stress 45%/34%
+  ORB v2.0 + NR4 (reference)   ROBUST  $  800 halve yes pass  50% fail  15% med   87d paid  46% E $3,266 | stress 43%/35%

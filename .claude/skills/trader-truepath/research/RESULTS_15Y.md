@@ -750,3 +750,10 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
     consistency rule would bite.
 - **Tradeify 150K ($4.5K DD) and $5K / $6K DD:** no configuration meets every requirement. The best is about 63% pass /
   22% fail at a median of 58 d (DD $6K, $1,200 risk), or 58% / 41% at 33 d.
+
+## Key-Level ORB for prop accounts (Dec 12) · `level_orb.py`, `level_prop.py`, `level_prop2.py` (+ outputs)
+- Pre-registered L1-L4 on the base ORB (PD RTH / ON / PW levels). Chosen on 2018-21: L1 room >= 1R (PF 1.19 vs 1.09); held 2022-26 (1.41 vs 1.20) and 2012-17 (0.95 vs 0.80). L2 confluence, L3 level target, L4 worse. MES: nothing beat base.
+- On v2.0: room-only PF 1.36 / 1.75 but half the trades; blocked v2.0 trades still PF 1.21 / 1.42, so skipping cuts prop pass rates (50K robust 56% -> 51%).
+- One follow-up (fixed in advance): size tilt x1.25 room / x0.75 blocked. v2.0 PF 1.28 -> 1.29 (2018-21), 1.54 -> 1.59 (2022-26); with NR4 1.31 -> 1.32, 1.43 -> 1.45. Small but consistent.
+- Prop: v2.0 tilt + NR4, $300 each, halve: 50K 61% pass / 12% fail, payout 57%, E $1,826; stress 54% / 31%. 60%/30-day still not reachable on $3K/$2K or $9K/$4.5K.
+- Pine: v2.1 gets "Key-level size tilt" inputs (not compiled here).

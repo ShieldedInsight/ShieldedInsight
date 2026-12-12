@@ -1,0 +1,21 @@
+
+######## NQ -> MNQ · ORB with key-level context · $400 risk · after costs
+  BASE ORB (3R)                2012-17: n 1098 win  40% PF 0.80 net $ -36,885 DD $-40,088 | 2018-21: n  708 win  46% PF 1.09 net $  +9,216 DD $ -5,233 | 2022-26: n  738 win  49% PF 1.20 net $ +18,884 DD $ -4,167
+  L1 room >= 1R                2012-17: n  442 win  45% PF 0.95 net $  -3,225 DD $ -6,702 | 2018-21: n  272 win  48% PF 1.19 net $  +7,149 DD $ -3,525 | 2022-26: n  305 win  51% PF 1.41 net $ +15,047 DD $ -4,037
+  L2 confluence                2012-17: n  585 win  42% PF 0.86 net $ -14,337 DD $-20,634 | 2018-21: n  350 win  45% PF 1.00 net $     -81 DD $ -6,681 | 2022-26: n  343 win  47% PF 1.07 net $  +3,288 DD $ -5,460
+  L3 level target              2012-17: n 1098 win  40% PF 0.80 net $ -37,617 DD $-41,090 | 2018-21: n  708 win  46% PF 1.08 net $  +7,999 DD $ -5,233 | 2022-26: n  738 win  49% PF 1.19 net $ +17,411 DD $ -4,114
+  L4 room + level target       2012-17: n  442 win  45% PF 0.94 net $  -3,958 DD $ -7,595 | 2018-21: n  272 win  48% PF 1.16 net $  +5,932 DD $ -3,540 | 2022-26: n  305 win  51% PF 1.37 net $ +13,574 DD $ -4,216
+  (info) blocked: room < 1R    2012-17: n  656 win  37% PF 0.72 net $ -33,660 DD $-35,052 | 2018-21: n  436 win  45% PF 1.03 net $  +2,067 DD $ -4,464 | 2022-26: n  433 win  48% PF 1.07 net $  +3,837 DD $ -3,879
+  (info) no confluence         2012-17: n  513 win  39% PF 0.74 net $ -22,548 DD $-23,229 | 2018-21: n  358 win  47% PF 1.20 net $  +9,297 DD $ -2,988 | 2022-26: n  395 win  51% PF 1.32 net $ +15,596 DD $ -2,929
+  CHOSEN on 2018-21: L1 room >= 1R
+  2022-26 check: L1 room >= 1R PF 1.41 net/DD 3.7  vs base PF 1.20 net/DD 4.5  -> HOLDS
+
+######## ES -> MES · ORB with key-level context · $400 risk · after costs
+  BASE ORB (3R)                2012-17: n 1117 win  38% PF 0.61 net $ -84,551 DD $-87,965 | 2018-21: n  739 win  40% PF 0.95 net $  -6,671 DD $-18,625 | 2022-26: n  828 win  46% PF 1.16 net $ +20,227 DD $ -7,352
+  L1 room >= 1R                2012-17: n  444 win  41% PF 0.71 net $ -23,080 DD $-26,942 | 2018-21: n  300 win  37% PF 0.88 net $  -6,283 DD $-13,265 | 2022-26: n  333 win  46% PF 1.09 net $  +4,533 DD $ -4,808
+  L2 confluence                2012-17: n  555 win  38% PF 0.63 net $ -39,373 DD $-42,414 | 2018-21: n  327 win  41% PF 0.94 net $  -3,481 DD $-11,462 | 2022-26: n  389 win  45% PF 1.18 net $ +10,846 DD $ -5,681
+  L3 level target              2012-17: n 1117 win  38% PF 0.61 net $ -84,215 DD $-87,602 | 2018-21: n  739 win  40% PF 0.94 net $  -6,835 DD $-17,969 | 2022-26: n  828 win  46% PF 1.15 net $ +19,463 DD $ -7,989
+  L4 room + level target       2012-17: n  444 win  41% PF 0.72 net $ -22,743 DD $-26,613 | 2018-21: n  300 win  37% PF 0.87 net $  -6,447 DD $-12,839 | 2022-26: n  333 win  46% PF 1.07 net $  +3,769 DD $ -5,325
+  (info) blocked: room < 1R    2012-17: n  673 win  36% PF 0.55 net $ -61,472 DD $-62,074 | 2018-21: n  439 win  42% PF 0.99 net $    -387 DD $ -9,576 | 2022-26: n  495 win  46% PF 1.21 net $ +15,694 DD $ -5,409
+  (info) no confluence         2012-17: n  562 win  37% PF 0.59 net $ -45,178 DD $-46,070 | 2018-21: n  412 win  39% PF 0.95 net $  -3,189 DD $ -9,836 | 2022-26: n  439 win  47% PF 1.14 net $  +9,381 DD $ -4,600
+  CHOSEN on 2018-21: none (no filter beats the base PF)

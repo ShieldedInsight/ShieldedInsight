@@ -1,0 +1,60 @@
+MNQ, $400 base risk ($600 displacement days), after costs, daily P&L
+
+  ORB v2.0 (reference)
+    2012-17: n    0  PF nan  net $      +0  DD $   +nan  net/DD  nan  Sharpe nan
+    2018-21: n  313  PF 1.28  net $ +13,679  DD $ -5,135  net/DD  2.7  Sharpe 0.88
+    2022-26: n  364  PF 1.54  net $ +26,268  DD $ -2,291  net/DD 11.5  Sharpe 1.52
+
+  KEY-LEVEL ORB v2.0 (room >= 1R)
+    2012-17: n    0  PF nan  net $      +0  DD $   +nan  net/DD  nan  Sharpe nan
+    2018-21: n  145  PF 1.36  net $  +7,658  DD $ -3,740  net/DD  2.0  Sharpe 0.76
+    2022-26: n  152  PF 1.75  net $ +13,821  DD $ -1,679  net/DD  8.2  Sharpe 1.25
+
+  ORB v2.0 + NR4 (reference)
+    2012-17: n    0  PF nan  net $      +0  DD $   +nan  net/DD  nan  Sharpe nan
+    2018-21: n  503  PF 1.31  net $ +25,810  DD $ -4,979  net/DD  5.2  Sharpe 1.21
+    2022-26: n  559  PF 1.43  net $ +35,503  DD $ -3,609  net/DD  9.8  Sharpe 1.55
+
+  KEY-LEVEL ORB v2.0 + NR4
+    2012-17: n    0  PF nan  net $      +0  DD $   +nan  net/DD  nan  Sharpe nan
+    2018-21: n  367  PF 1.35  net $ +19,790  DD $ -4,864  net/DD  4.1  Sharpe 1.18
+    2022-26: n  378  PF 1.44  net $ +23,055  DD $ -3,070  net/DD  7.5  Sharpe 1.29
+
+  (info) v2.0 trades blocked by levels
+    2012-17: n    0  PF nan  net $      +0  DD $   +nan  net/DD  nan  Sharpe nan
+    2018-21: n  168  PF 1.21  net $  +6,021  DD $ -2,956  net/DD  2.0  Sharpe 0.51
+    2022-26: n  212  PF 1.42  net $ +12,448  DD $ -2,230  net/DD  5.6  Sharpe 0.93
+
+==================== Tradeify 50K: $3,000 target · $2,000 EOD DD · cap $1,250 ====================
+  strategy                           rule      risk  halve  pass  fail  med d  paid  E[payout] | 2018-21 stress pass/fail/E
+  ORB v2.0 (reference)               FAST    $ 1000     no   56%   44%     23   34% $    1,672 | 42% / 58% / $738
+  ORB v2.0 (reference)               ROBUST  $  400    yes   56%    9%     78   51% $    1,480 | 38% / 28% / $664
+  KEY-LEVEL ORB v2.0 (room >= 1R)    ROBUST  $  700    yes   51%   16%     72   42% $      922 | 42% / 37% / $561
+  ORB v2.0 + NR4 (reference)         FAST    $  700     no   55%   45%     24   36% $    1,691 | 47% / 53% / $1,192
+  ORB v2.0 + NR4 (reference)         ROBUST  $  300    yes   61%   13%     80   56% $    1,775 | 53% / 31% / $1,166
+  KEY-LEVEL ORB v2.0 + NR4           FAST    $  800     no   54%   46%     30   32% $    1,269 | 49% / 51% / $1,117
+  KEY-LEVEL ORB v2.0 + NR4           ROBUST  $  400    yes   51%   15%     76   44% $    1,179 | 52% / 30% / $1,111
+
+==================== Tradeify 150K: $9,000 target · $4,500 EOD DD · cap $3,000 ====================
+  strategy                           rule      risk  halve  pass  fail  med d  paid  E[payout] | 2018-21 stress pass/fail/E
+  ORB v2.0 (reference)               ROBUST  $ 1000     no   52%   21%     93   45% $    3,591 | 35% / 46% / $1,456
+  KEY-LEVEL ORB v2.0 (room >= 1R)    ROBUST  $ 2200     no   51%   37%     66   35% $    2,282 | 41% / 55% / $1,396
+  ORB v2.0 + NR4 (reference)         ROBUST  $  800    yes   50%   15%     87   46% $    3,266 | 43% / 35% / $2,047
+  KEY-LEVEL ORB v2.0 + NR4           ROBUST  $ 1200     no   50%   39%     73   38% $    2,873 | 47% / 50% / $2,425
+
+==================== Lucid 50K: $3,000 target · $2,000 EOD DD · cap $2,000 ====================
+  strategy                           rule      risk  halve  pass  fail  med d  paid  E[payout] | 2018-21 stress pass/fail/E
+  ORB v2.0 (reference)               FAST    $ 1000     no   56%   44%     23   34% $    2,123 | 42% / 58% / $906
+  ORB v2.0 (reference)               ROBUST  $  400    yes   56%    9%     78   51% $    1,535 | 38% / 28% / $675
+  KEY-LEVEL ORB v2.0 (room >= 1R)    ROBUST  $  700    yes   51%   16%     72   42% $    1,137 | 42% / 37% / $686
+  ORB v2.0 + NR4 (reference)         FAST    $  700     no   55%   45%     24   36% $    1,768 | 47% / 53% / $1,213
+  ORB v2.0 + NR4 (reference)         ROBUST  $  300    yes   61%   13%     80   56% $    1,792 | 53% / 31% / $1,170
+  KEY-LEVEL ORB v2.0 + NR4           FAST    $  800     no   54%   46%     30   32% $    1,490 | 49% / 51% / $1,269
+  KEY-LEVEL ORB v2.0 + NR4           ROBUST  $  400    yes   51%   15%     76   44% $    1,216 | 52% / 30% / $1,146
+
+==================== Lucid 150K: $9,000 target · $4,500 EOD DD · cap $3,000 ====================
+  strategy                           rule      risk  halve  pass  fail  med d  paid  E[payout] | 2018-21 stress pass/fail/E
+  ORB v2.0 (reference)               ROBUST  $ 1000     no   52%   21%     93   45% $    3,591 | 35% / 46% / $1,456
+  KEY-LEVEL ORB v2.0 (room >= 1R)    ROBUST  $ 2200     no   51%   37%     66   35% $    2,282 | 41% / 55% / $1,396
+  ORB v2.0 + NR4 (reference)         ROBUST  $  800    yes   50%   15%     87   46% $    3,266 | 43% / 35% / $2,047
+  KEY-LEVEL ORB v2.0 + NR4           ROBUST  $ 1200     no   50%   39%     73   38% $    2,873 | 47% / 50% / $2,425

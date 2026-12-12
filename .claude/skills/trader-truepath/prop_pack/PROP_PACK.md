@@ -114,3 +114,32 @@ The **8-edge book** is all eight rows at equal weight: book scale ÷ 8 risk on e
   fee and taxes are not included.
 - Pine vs Python: small differences are expected (OCA stop entries, target re-anchoring, early-close days). A trade count
   within about 5% and a similar profit factor confirm the port.
+
+## Key-Level ORB (added Dec 12 2026) · `research/level_orb.py`, `level_prop.py`, `level_prop2.py`
+Key levels: prior-day RTH high/low, overnight (18:00-09:30) high/low, prior-week high/low. "Room" = the nearest level ahead
+of the ORB entry is at least 1 range (1R) away.
+
+| MNQ, after costs | 2018-21 PF | 2022-26 PF | 2022-26 net / max DD |
+|---|---|---|---|
+| ORB v2.0 | 1.28 | 1.54 | +$26.3K / -$2.3K |
+| v2.0, room days only (skip the rest) | 1.36 | **1.75** | +$13.8K / -$1.7K |
+| **v2.0 with key-level tilt (x1.25 room, x0.75 blocked)** | 1.29 | 1.59 | +$26.6K / -$2.3K |
+| v2.0 + NR4 | 1.31 | 1.43 | +$35.5K / -$3.6K |
+| **v2.0 tilt + NR4** | 1.32 | 1.45 | +$35.8K / -$3.6K |
+
+Skipping blocked days raises PF but halves the trades, and the blocked trades still made money (PF 1.42), so it
+passes fewer prop evaluations. The tilt keeps every trade and is slightly better in both periods.
+
+Prop fit (EOD DD, no consistency; stress = 2018-21):
+
+| Account | Strategy | Rule | Risk | Halve | Pass / fail | Median days | Reached payout | E[payout] | Stress pass / fail |
+|---|---|---|---|---|---|---|---|---|---|
+| Tradeify / Lucid 50K | v2.0 tilt + NR4 | **ROBUST** | $300 each | yes | **61% / 12%** | 81 | 57% | $1,826 (Tradeify) | 54% / 31% |
+| Tradeify / Lucid 50K | v2.0 tilt + NR4 | FAST | $700 each | no | 56% / 44% | 24 | 37% | $1,757 | 49% / 51% |
+| Tradeify / Lucid 50K | v2.0 tilt | ROBUST | $400 | yes | 58% / 8% | 82 | 54% | $1,602 | 40% / 27% |
+| Lucid / Tradeify 150K | v2.0 tilt | ROBUST | $1,200 | yes | 54% / 20% | 80 | 47% | $3,807 | 36% / 45% |
+| Lucid / Tradeify 150K | v2.0 tilt + NR4 | ROBUST | $800 each | yes | 51% / 14% | 87 | 47% | $3,407 | 45% / 34% |
+
+Pine: `TruePath_ML_v2.1.pine` → Prop group → "Key-level size tilt" ON (Room x1.25, Blocked x0.75, Room Needed 1.0).
+NR4 ORB: `TruePath_Prop_Pack_v1.0.pine` (unchanged, no tilt).
+MES: no key-level filter or tilt helped (base PF 0.95 in 2018-21); not recommended.

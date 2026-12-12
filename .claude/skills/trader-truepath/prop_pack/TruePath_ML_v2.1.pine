@@ -173,6 +173,11 @@ float  i_buffer  = input.float(150, "Safety Buffer ($)", minval = 0, step = 25, 
 bool   i_halve   = input.bool(false, "Halve risk near the floor (prop rule)", group = G_PROP,
      tooltip = "Robust rule: ON. Risk is halved while the room to the EOD trailing floor is below Halve Threshold x drawdown.")
 float  i_halveK  = input.float(0.5, "Halve Threshold (x drawdown)", minval = 0.1, maxval = 1.0, step = 0.05, group = G_PROP)
+bool   i_klTilt  = input.bool(false, "Key-level size tilt", group = G_PROP,
+     tooltip = "Key-Level ORB (tested Dec 12 2026): x Room Multiplier when the nearest key level ahead of the entry (prior-day RTH high/low, overnight 18:00-09:30 high/low, prior-week high/low) is at least 1 range away, x Blocked Multiplier otherwise.")
+float  i_klUp    = input.float(1.25, "  · Room Multiplier", minval = 0.5, maxval = 2.0, step = 0.05, group = G_PROP)
+float  i_klDn    = input.float(0.75, "  · Blocked Multiplier", minval = 0.0, maxval = 1.0, step = 0.05, group = G_PROP)
+float  i_klRoom  = input.float(1.0, "  · Room Needed (x range)", minval = 0.25, maxval = 3.0, step = 0.25, group = G_PROP)
 float  i_riskIn  = input.float(400, "Risk per Trade ($, 0 = auto: MNQ $500 · MES $400)", minval = 0, step = 25, group = G_PROP,
      tooltip = "Whole contracts: contracts = risk ÷ (range × point value + costs). MNQ $500 ≈ 1 contract on most days. Bigger risk passed faster but failed more often (MNQ $600: 63% pass, 30% fail).")
 int    i_maxCt   = input.int(40, "Max Contracts", minval = 1, group = G_PROP, tooltip = "Tradeify 50K: 40 micros across the account. Two charts: keep each well under half.")
@@ -379,6 +384,30 @@ var int   allowDir = 0          // 1 long only, -1 short only, 2 both, 0 none
 var bool  tradedToday = false
 var float orO = na
 var float orC = na
+
+// Key levels for the size tilt: prior-day RTH (09:30-16:00) high/low, overnight (18:00-09:30) high/low, prior week high/low
+var float klRthH = na
+var float klRthL = na
+var float klPdH  = na
+var float klPdL  = na
+var float klOnH  = na
+var float klOnL  = na
+int  klMin  = hour(time, NY) * 60 + minute(time, NY)
+bool klRth  = klMin >= 570 and klMin < 960
+if newDay
+    klPdH := na(klRthH) ? klPdH : klRthH
+    klPdL := na(klRthL) ? klPdL : klRthL
+    klRthH := na
+    klRthL := na
+    klOnH := na
+    klOnL := na
+if klRth
+    klRthH := na(klRthH) ? high : math.max(klRthH, high)
+    klRthL := na(klRthL) ? low : math.min(klRthL, low)
+else if klMin >= 1080 or klMin < 570
+    klOnH := na(klOnH) ? high : math.max(klOnH, high)
+    klOnL := na(klOnL) ? low : math.min(klOnL, low)
+[klPwH, klPwL] = request.security(syminfo.tickerid, "W", [high[1], low[1]], lookahead = barmerge.lookahead_on)
 
 if newDay
     orH := na
@@ -607,6 +636,20 @@ float momMult  = i_momSz and not momAgree ? 0.5 : 1.0
 float allow  = (dynOn ? eqBase * riskPct / 100.0 : (isDisp ? i_dispRisk : i_riskUSD)) * momMult
 float dayMrg = i_mrgIn > 0 ? i_mrgIn : syminfo.root == "MNQ" ? 161.08 : syminfo.root == "MES" ? 100.10 : syminfo.root == "MGC" ? 540.54 : syminfo.root == "MCL" ? 307.18 : na
 int   mrgCap = dynOn and not na(dayMrg) ? int(math.floor(eqBase * i_mrgPct / 100.0 / dayMrg)) : i_maxCt
+// Key-level tilt: room from the entry edge to the nearest key level ahead, in ranges
+float klNear = na
+if allowDir == 1 and not na(orH)
+    for lv in array.from(klPdH, klPdL, klOnH, klOnL, klPwH, klPwL)
+        if not na(lv) and lv > orH
+            klNear := na(klNear) ? lv : math.min(klNear, lv)
+else if allowDir == -1 and not na(orL)
+    for lv in array.from(klPdH, klPdL, klOnH, klOnL, klPwH, klPwL)
+        if not na(lv) and lv < orL
+            klNear := na(klNear) ? lv : math.max(klNear, lv)
+float klRoomR = orW > 0 and not na(klNear) ? math.abs(klNear - (allowDir == 1 ? orH : orL)) / orW : na
+bool  klHasRoom = na(klRoomR) or klRoomR >= i_klRoom
+if i_klTilt and (allowDir == 1 or allowDir == -1)
+    allow := allow * (klHasRoom ? i_klUp : i_klDn)
 if propOn and i_halve and not na(roomDD) and roomDD < pDD * i_halveK
     allow := math.max(200.0, allow * 0.5)
 if propOn
