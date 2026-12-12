@@ -19,7 +19,7 @@
  },
  "cash": 4.73099999999987,
  "next_c": 117,
- "last_seen_ts": 1797079644,
+ "last_seen_ts": 1797083315,
  "positions": [
   {
    "id": "C0099",
@@ -2612,11 +2612,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-09T05:04:23Z",
-   "kind": "start",
-   "text": "Copy book started: following 0x2c33\u20260563 with $20 per copy. Only trades from now on are copied. Seeded with the leader's last 2 hours of trades."
-  },
-  {
    "at": "2026-12-09T05:04:24Z",
    "kind": "copied",
    "text": "C0001 bought Over 32.3 @ 0.620 (leader 0.650) for $20.61 - Spurs vs. Grizzlies: O/U 202.5",
@@ -5045,20 +5040,55 @@
    "at": "2026-12-12T12:51:44Z",
    "kind": "skip",
    "text": "skipped Daniel Rincon @ 0.850 (only $4.73 cash) - Copenhagen: Daniel Rincon vs Johannus Monday"
+  },
+  {
+   "at": "2026-12-12T13:52:01Z",
+   "kind": "skip",
+   "text": "skipped FURIA @ 0.910 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA (BO3) - PGL Major Singapore Playoffs"
+  },
+  {
+   "at": "2026-12-12T13:52:01Z",
+   "kind": "skip",
+   "text": "skipped Max Wiskandt @ 0.100 (only $4.73 cash) - Trnava 2: Max Wiskandt vs Lui Maxted"
+  },
+  {
+   "at": "2026-12-12T13:52:01Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.720 (only $4.73 cash) - Will AZ Picerno win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T13:52:01Z",
+   "kind": "skip",
+   "text": "skipped FURIA @ 0.580 (leader fill only $3) - Map 2 Rounds Handicap: FURIA (-3.5) vs THE ONE (+3.5)"
+  },
+  {
+   "at": "2026-12-12T13:52:01Z",
+   "kind": "skip",
+   "text": "skipped Pietra Rivoli @ 0.230 (leader fill only $55) - W15 Mogi das Cruzes: Miriana Tona vs Pietra Rivoli"
+  },
+  {
+   "at": "2026-12-12T13:52:01Z",
+   "kind": "skip",
+   "text": "skipped FURIA @ 0.800 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA - Map 2 Winner"
+  },
+  {
+   "at": "2026-12-12T13:52:01Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.190 (only $4.73 cash) - Will Hertha BSC win on 2026-12-12?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T12:51:49Z",
+  "updated": "2026-12-12T13:52:07Z",
   "leader": "0x2c33\u20260563",
   "cash": 4.73,
-  "equity": 323.43,
-  "total_pnl": -676.57,
+  "equity": 327.56,
+  "total_pnl": -672.44,
   "realized_pnl": -663.09,
   "realized_today": -131.25,
   "open_positions": 16,
   "copied": 116,
   "closed": 100,
   "win_rate": 0.37,
-  "skipped_today": 63
+  "skipped_today": 70
  }
 }
