@@ -625,3 +625,43 @@ MNQ ORB variants, after costs, walk-forward ML scores. 2018-26 figures:
 
 - 2012-17: every strategy lost on both markets.
 - On MES only the 30-min ORB 2022-26 (PF 1.10) and NR7 2022-26 (PF 1.54) were positive. Both failed in 2018-21.
+
+## Tournament rounds 2-3 (Dec 12) · `tourney2.py` → `tourney2_output.txt`, `tourney3.py` → `tourney3_output.txt`, chart `smc_day/portfolio_curves_mnq.png`
+**Round 2:** 11 more strategies at standard settings: Williams volatility breakout, Crabel stretch, initial-balance breakout,
+timely ORB, VIX > 20 ORB, afternoon breakout, power hour, 15-min EMA 9/21, Keltner, floor pivots, NR4 ORB.
+- No strategy beats ORB v2.0's PF 1.41 on MNQ 2018-26.
+- Best on MNQ 2018-26:
+
+  | Strategy | PF | Net / DD | Years positive |
+  |---|---|---|---|
+  | NR4 ORB | 1.32 | 8.1 | 9 / 9 |
+  | Williams volatility breakout | 1.21 | 6.7 | 9 / 9 |
+  | Keltner | 1.15 | | |
+
+- MES: only NR4 in 2022-26 (PF 1.50). Its 2018-21 PF was 1.03.
+
+**Round 3:** settings sweeps chosen on 2018-21 and checked on 2022-26; sizing variants; portfolio.
+
+| MNQ strategy | Settings profitable (2018-21 / 2022-26) | Chosen setting | PF 2018-21 / 2022-26 | Net 2018-26 | Max DD | Net / DD | Years positive |
+|---|---|---|---|---|---|---|---|
+| Williams volatility breakout | 60% / 80% | k 0.4, stop at the open | 1.21 / 1.20 | +$58.1K | -$7.0K | 8.3 | 9 / 9 |
+| NR-n + 30-min ORB | 100% / 100% | NR4, 2R | 1.34 / 1.27 | +$21.4K | -$2.5K | 8.4 | 8 / 9 |
+| Keltner breakout | 100% / 100% | 2.5 ATR, exit at the close | 1.23 / 1.25 | +$31.4K | -$4.3K | 7.3 | 8 / 9 |
+
+- Every one of these lost in 2012-17.
+- **MES:** Williams has 0% of settings profitable in 2018-21. NR4 and Keltner are about break-even in 2018-21. Nothing robust.
+- **Sizing:**
+  - Fixed-$ risk leaves PF and net / DD essentially unchanged: P&L and drawdown scale together.
+  - Fixed contracts lower net / DD (Williams 4.7 vs 8.3).
+  - 1% of equity compounding: Williams +17.4% / yr with a -19.5% max DD.
+- **MNQ portfolio** (daily P&L correlation 0.17-0.55; NR4 vs v2.0 is 0.17):
+
+  | Portfolio, 2018-26 | Net | Max DD | Net / DD | Sharpe | Years positive |
+  |---|---|---|---|---|---|
+  | ORB v2.0 + NR4 | +$61.3K | -$5.0K | 12.3 | 1.39 | 9 / 9 |
+  | All four | +$151.3K | -$12.7K | 11.9 | 1.37 | 9 / 9 |
+  | ORB v2.0 alone | +$39.9K | -$5.1K | 7.8 | 1.22 | 8 / 9 |
+
+- **Prop Monte Carlo** (2022-26 days, no consistency rule):
+  - 50K: v2.0 alone at $400 is best (70% pass / 28% fail). The portfolios fail more often: more variance per day.
+  - 150K: v2.0 + NR4 at $600 passes 63% / fails 26% in a median 128 days, vs v2.0 alone at $900 at 64% / 30%.

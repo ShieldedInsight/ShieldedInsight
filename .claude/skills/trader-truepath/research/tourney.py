@@ -70,7 +70,8 @@ def book(sp, d, side, e, stop, x):
     q = int(RISK // (risk * sp["pv"] + sp["base"]))
     if q < 1:
         return None
-    return dict(day=d, pnl=q * (side * (x - e) * sp["pv"] - sp["base"]), pnls=q * (side * (x - e) * sp["pv"] - sp["stress"]))
+    return dict(day=d, pnl=q * (side * (x - e) * sp["pv"] - sp["base"]), pnls=q * (side * (x - e) * sp["pv"] - sp["stress"]),
+                pts=side * (x - e), riskpts=risk, side=side)
 
 
 def orb_break(B, D, sp, a_min, b_min, last_entry, R, side_rule=None):

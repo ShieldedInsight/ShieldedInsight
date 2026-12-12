@@ -1,0 +1,112 @@
+
+################################ NQ -> MNQ
+
+  == Williams volatility breakout · 10 settings · profitable in 2018-21: 60% · in 2022-26: 80%
+     chosen on 2018-21: k 0.4 · stop open
+       2012-17        n 1232 (205/yr) win  39% PF 0.83 (stress 0.77) net $  -41,557 DD $ -47,625 net/DD  -0.9 Sharpe -1.07 yrs+ 0/6
+       2018-21        n  824 (206/yr) win  43% PF 1.21 (stress 1.18) net $  +29,640 DD $  -5,978 net/DD   5.0 Sharpe 1.01 yrs+ 4/4
+       2022-26 check  n  943 (189/yr) win  46% PF 1.20 (stress 1.19) net $  +28,483 DD $  -7,015 net/DD   4.1 Sharpe 1.00 yrs+ 5/5
+       2018-26        n 1767 (196/yr) win  45% PF 1.21 (stress 1.19) net $  +58,123 DD $  -7,015 net/DD   8.3 Sharpe 1.00 yrs+ 9/9
+     sizing, 2018-26:
+       $400 risk    PF 1.21 · net $  +58,123 · max DD $  -7,015 · net/DD   8.3 · avg contracts 3.1
+       $600 risk    PF 1.20 · net $  +88,865 · max DD $ -11,341 · net/DD   7.8 · avg contracts 4.9
+       $900 risk    PF 1.20 · net $ +136,229 · max DD $ -16,512 · net/DD   8.3 · avg contracts 7.6
+       $1,350 risk  PF 1.20 · net $ +209,652 · max DD $ -27,035 · net/DD   7.8 · avg contracts 11.6
+       1 micro      PF 1.18 · net $  +22,183 · max DD $  -4,690 · net/DD   4.7 · avg contracts 1.0
+       2 micros     PF 1.18 · net $  +44,367 · max DD $  -9,380 · net/DD   4.7 · avg contracts 2.0
+       5 micros     PF 1.18 · net $ +110,917 · max DD $ -23,450 · net/DD   4.7 · avg contracts 5.0
+       1% equity  $50,000 -> $207,996 (2018-26) · +17.4%/yr · max DD -19.5% · trades at the 150-micro cap: 0
+
+  == NR-n + 30-min ORB · 12 settings · profitable in 2018-21: 100% · in 2022-26: 100%
+     chosen on 2018-21: NR4 · 2.0R
+       2012-17        n  384 ( 64/yr) win  39% PF 0.71 (stress 0.66) net $  -20,399 DD $ -21,749 net/DD  -0.9 Sharpe -1.21 yrs+ 0/6
+       2018-21        n  258 ( 64/yr) win  49% PF 1.34 (stress 1.30) net $  +12,131 DD $  -2,534 net/DD   4.8 Sharpe 0.99 yrs+ 4/4
+       2022-26 check  n  269 ( 54/yr) win  49% PF 1.27 (stress 1.26) net $   +9,235 DD $  -2,356 net/DD   3.9 Sharpe 0.75 yrs+ 4/5
+       2018-26        n  527 ( 59/yr) win  49% PF 1.30 (stress 1.28) net $  +21,366 DD $  -2,534 net/DD   8.4 Sharpe 0.87 yrs+ 8/9
+     sizing, 2018-26:
+       $400 risk    PF 1.30 · net $  +21,366 · max DD $  -2,534 · net/DD   8.4 · avg contracts 2.7
+       $600 risk    PF 1.31 · net $  +33,758 · max DD $  -3,994 · net/DD   8.5 · avg contracts 4.2
+       $900 risk    PF 1.28 · net $  +49,218 · max DD $  -6,517 · net/DD   7.6 · avg contracts 6.5
+       $1,350 risk  PF 1.29 · net $  +79,332 · max DD $ -10,295 · net/DD   7.7 · avg contracts 10.1
+       1 micro      PF 1.29 · net $  +10,283 · max DD $  -2,183 · net/DD   4.7 · avg contracts 1.0
+       2 micros     PF 1.29 · net $  +20,566 · max DD $  -4,365 · net/DD   4.7 · avg contracts 2.0
+       5 micros     PF 1.29 · net $  +51,414 · max DD $ -10,913 · net/DD   4.7 · avg contracts 5.0
+       1% equity  $50,000 -> $83,856 (2018-26) · +6.0%/yr · max DD -6.8% · trades at the 150-micro cap: 0
+
+  == Keltner breakout · 6 settings · profitable in 2018-21: 100% · in 2022-26: 100%
+     chosen on 2018-21: 2.5 ATR · exit close
+       2012-17        n  834 (139/yr) win  46% PF 0.89 (stress 0.83) net $  -14,294 DD $ -20,629 net/DD  -0.7 Sharpe -0.56 yrs+ 3/6
+       2018-21        n  526 (132/yr) win  50% PF 1.23 (stress 1.20) net $  +15,372 DD $  -4,324 net/DD   3.6 Sharpe 0.94 yrs+ 3/4
+       2022-26 check  n  574 (115/yr) win  52% PF 1.25 (stress 1.24) net $  +15,988 DD $  -3,879 net/DD   4.1 Sharpe 0.95 yrs+ 5/5
+       2018-26        n 1100 (122/yr) win  51% PF 1.24 (stress 1.22) net $  +31,360 DD $  -4,324 net/DD   7.3 Sharpe 0.94 yrs+ 8/9
+     sizing, 2018-26:
+       $400 risk    PF 1.24 · net $  +31,360 · max DD $  -4,324 · net/DD   7.3 · avg contracts 2.4
+       $600 risk    PF 1.21 · net $  +44,094 · max DD $  -7,073 · net/DD   6.2 · avg contracts 3.8
+       $900 risk    PF 1.21 · net $  +71,182 · max DD $ -10,802 · net/DD   6.6 · avg contracts 5.9
+       $1,350 risk  PF 1.23 · net $ +119,235 · max DD $ -17,577 · net/DD   6.8 · avg contracts 9.1
+       1 micro      PF 1.29 · net $  +20,986 · max DD $  -3,255 · net/DD   6.4 · avg contracts 1.0
+       2 micros     PF 1.29 · net $  +41,972 · max DD $  -6,510 · net/DD   6.4 · avg contracts 2.0
+       5 micros     PF 1.29 · net $ +104,930 · max DD $ -16,275 · net/DD   6.4 · avg contracts 5.0
+       1% equity  $50,000 -> $101,882 (2018-26) · +8.3%/yr · max DD -11.4% · trades at the 150-micro cap: 0
+
+################################ ES -> MES
+
+  == Williams volatility breakout · 10 settings · profitable in 2018-21: 0% · in 2022-26: 40%
+     no setting profitable in 2018-21
+
+  == NR-n + 30-min ORB · 12 settings · profitable in 2018-21: 33% · in 2022-26: 100%
+     chosen on 2018-21: NR4 · 3.0R
+       2012-17        n  404 ( 67/yr) win  35% PF 0.57 (stress 0.47) net $  -36,434 DD $ -38,709 net/DD  -0.9 Sharpe -1.97 yrs+ 0/6
+       2018-21        n  276 ( 69/yr) win  41% PF 1.03 (stress 0.94) net $   +1,304 DD $  -8,319 net/DD   0.2 Sharpe 0.09 yrs+ 2/4
+       2022-26 check  n  305 ( 61/yr) win  47% PF 1.50 (stress 1.42) net $  +22,403 DD $  -2,678 net/DD   8.4 Sharpe 1.29 yrs+ 5/5
+       2018-26        n  581 ( 65/yr) win  44% PF 1.24 (stress 1.16) net $  +23,707 DD $  -9,401 net/DD   2.5 Sharpe 0.74 yrs+ 7/9
+     sizing, 2018-26:
+       $400 risk    PF 1.24 · net $  +23,707 · max DD $  -9,401 · net/DD   2.5 · avg contracts 5.2
+       $600 risk    PF 1.25 · net $  +37,784 · max DD $ -13,885 · net/DD   2.7 · avg contracts 8.1
+       $900 risk    PF 1.25 · net $  +57,656 · max DD $ -22,255 · net/DD   2.6 · avg contracts 12.4
+       $1,350 risk  PF 1.25 · net $  +88,233 · max DD $ -33,272 · net/DD   2.7 · avg contracts 18.8
+       1 micro      PF 1.19 · net $   +4,728 · max DD $  -2,944 · net/DD   1.6 · avg contracts 1.0
+       2 micros     PF 1.19 · net $   +9,455 · max DD $  -5,888 · net/DD   1.6 · avg contracts 2.0
+       5 micros     PF 1.19 · net $  +23,638 · max DD $ -14,719 · net/DD   1.6 · avg contracts 5.0
+       1% equity  $50,000 -> $91,515 (2018-26) · +7.0%/yr · max DD -22.0% · trades at the 150-micro cap: 0
+
+  == Keltner breakout · 6 settings · profitable in 2018-21: 33% · in 2022-26: 83%
+     chosen on 2018-21: 2.5 ATR · exit 2R
+       2012-17        n  655 (109/yr) win  42% PF 0.71 (stress 0.59) net $  -30,297 DD $ -32,246 net/DD  -0.9 Sharpe -1.54 yrs+ 0/6
+       2018-21        n  509 (127/yr) win  47% PF 1.04 (stress 0.95) net $   +2,705 DD $ -14,961 net/DD   0.2 Sharpe 0.18 yrs+ 2/4
+       2022-26 check  n  583 (117/yr) win  49% PF 1.14 (stress 1.08) net $  +10,157 DD $  -4,736 net/DD   2.1 Sharpe 0.59 yrs+ 4/5
+       2018-26        n 1092 (121/yr) win  48% PF 1.09 (stress 1.01) net $  +12,862 DD $ -14,961 net/DD   0.9 Sharpe 0.40 yrs+ 6/9
+     sizing, 2018-26:
+       $400 risk    PF 1.09 · net $  +12,862 · max DD $ -14,961 · net/DD   0.9 · avg contracts 4.0
+       $600 risk    PF 1.08 · net $  +19,148 · max DD $ -23,564 · net/DD   0.8 · avg contracts 6.2
+       $900 risk    PF 1.09 · net $  +30,414 · max DD $ -36,022 · net/DD   0.8 · avg contracts 9.5
+       $1,350 risk  PF 1.08 · net $  +45,340 · max DD $ -54,712 · net/DD   0.8 · avg contracts 14.6
+       1 micro      PF 1.14 · net $   +6,279 · max DD $  -2,706 · net/DD   2.3 · avg contracts 1.0
+       2 micros     PF 1.14 · net $  +12,558 · max DD $  -5,412 · net/DD   2.3 · avg contracts 2.0
+       5 micros     PF 1.14 · net $  +31,395 · max DD $ -13,531 · net/DD   2.3 · avg contracts 5.0
+       1% equity  $50,000 -> $65,114 (2018-26) · +3.0%/yr · max DD -33.1% · trades at the 150-micro cap: 0
+
+################################ MNQ portfolio, 2018-26 (each component at $400 risk; v2.0 $600 on displacement days)
+  daily P&L correlation:
+                                 ORB v2.0  Williams volatility breakout  NR-n + 30-min ORB  Keltner breakout
+   ORB v2.0                          1.00                          0.41               0.17              0.43
+   Williams volatility breakout      0.41                          1.00               0.29              0.55
+   NR-n + 30-min ORB                 0.17                          0.29               1.00              0.23
+   Keltner breakout                  0.43                          0.55               0.23              1.00
+  ORB v2.0 alone                               net $  +39,947 · max DD $  -5,135 · net/DD   7.8 · day-PF 1.41 · Sharpe 1.22 · 2018-21 $+13,679 · 2022-26 $+26,268 · yrs+ 8/9
+  Williams volatility breakout alone           net $  +58,390 · max DD $  -7,015 · net/DD   8.3 · day-PF 1.21 · Sharpe 1.01 · 2018-21 $+29,907 · 2022-26 $+28,483 · yrs+ 9/9
+  NR-n + 30-min ORB alone                      net $  +21,366 · max DD $  -2,534 · net/DD   8.4 · day-PF 1.30 · Sharpe 0.87 · 2018-21 $+12,131 · 2022-26 $+9,235 · yrs+ 8/9
+  Keltner breakout alone                       net $  +31,639 · max DD $  -4,324 · net/DD   7.3 · day-PF 1.24 · Sharpe 0.96 · 2018-21 $+15,652 · 2022-26 $+15,988 · yrs+ 8/9
+  PORTFOLIO: v2.0 + all three                  net $ +151,343 · max DD $ -12,689 · net/DD  11.9 · day-PF 1.29 · Sharpe 1.37 · 2018-21 $+71,369 · 2022-26 $+79,974 · yrs+ 9/9
+  PORTFOLIO: v2.0 + NR-n + 30-min ORB          net $  +61,313 · max DD $  -4,979 · net/DD  12.3 · day-PF 1.37 · Sharpe 1.39 · 2018-21 $+25,810 · 2022-26 $+35,503 · yrs+ 9/9
+
+  prop Monte Carlo (resampling 2022-26 days; risk scaled from $400; no consistency rule):
+    ORB v2.0 alone                        $400: 50K ($3K target, $2K DD) pass  70% · fail  28% · open   2% · median 85 days  |  150K ($9K, $4.5K) pass  19% · fail   3% · open  78% · median 200 days
+    ORB v2.0 alone                        $600: 50K ($3K target, $2K DD) pass  62% · fail  38% · open   0% · median 47 days  |  150K ($9K, $4.5K) pass  50% · fail  14% · open  36% · median 164 days
+    ORB v2.0 alone                        $900: 50K ($3K target, $2K DD) pass  54% · fail  46% · open   0% · median 25 days  |  150K ($9K, $4.5K) pass  64% · fail  30% · open   7% · median 116 days
+    v2.0 + NR-n + 30-min ORB              $400: 50K ($3K target, $2K DD) pass  63% · fail  37% · open   0% · median 53 days  |  150K ($9K, $4.5K) pass  42% · fail  10% · open  48% · median 178 days
+    v2.0 + NR-n + 30-min ORB              $600: 50K ($3K target, $2K DD) pass  54% · fail  46% · open   0% · median 27 days  |  150K ($9K, $4.5K) pass  63% · fail  26% · open  12% · median 128 days
+    v2.0 + NR-n + 30-min ORB              $900: 50K ($3K target, $2K DD) pass  50% · fail  50% · open   0% · median 14 days  |  150K ($9K, $4.5K) pass  60% · fail  40% · open   1% · median 77 days
+    v2.0 + all three                      $400: 50K ($3K target, $2K DD) pass  46% · fail  54% · open   0% · median 12 days  |  150K ($9K, $4.5K) pass  55% · fail  45% · open   1% · median 68 days
+    v2.0 + all three                      $600: 50K ($3K target, $2K DD) pass  44% · fail  56% · open   0% · median 7 days  |  150K ($9K, $4.5K) pass  46% · fail  54% · open   0% · median 35 days
+    v2.0 + all three                      $900: 50K ($3K target, $2K DD) pass  42% · fail  58% · open   0% · median 4 days  |  150K ($9K, $4.5K) pass  42% · fail  58% · open   0% · median 18 days

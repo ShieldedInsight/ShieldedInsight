@@ -52,3 +52,6 @@ for a in ax:
     a.grid(axis="y", color="#eceef1"); a.tick_params(labelsize=8)
     for sp in ("top", "right"): a.spines[sp].set_visible(False)
 fig.tight_layout(); fig.savefig(png)
+
+# export daily P&L per variant (for portfolio tests)
+pd.DataFrame({k.split()[0]: v for k, v in S.items()}).rename_axis("day").to_csv("orb_variants_daily.csv")
