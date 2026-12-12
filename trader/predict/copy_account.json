@@ -19,7 +19,7 @@
  },
  "cash": 302.0022999999999,
  "next_c": 98,
- "last_seen_ts": 1797043606,
+ "last_seen_ts": 1797046631,
  "positions": [
   {
    "id": "C0092",
@@ -4166,20 +4166,36 @@
    "kind": "skip",
    "text": "skipped Under: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $9,122, fill $5,004; -payoff: ask 0.880: risk 7.33R; -news: X news unavailable (URLError); +ctx record: 528/710 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 20 min ago) - Spurs vs. Celtics: O/U 195.5",
    "grade": "B"
+  },
+  {
+   "at": "2026-12-12T03:51:47Z",
+   "kind": "skip",
+   "text": "skipped Under: leader paid 0.520, ask now above 0.620; grade B (+conviction: leader holds $39,823, fill $20,700; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 514/691 won in 'nba' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 64 min ago) - Spurs vs. Celtics: O/U 183.5",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-12T03:51:47Z",
+   "kind": "skip",
+   "text": "skipped Celtics @ 0.700 (leader fill only $67) - Spurs vs. Celtics"
+  },
+  {
+   "at": "2026-12-12T03:51:47Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.999 (leader price 0.999 outside 0.03-0.97) - Spread: Celtics (-15.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T02:51:43Z",
+  "updated": "2026-12-12T03:51:49Z",
   "leader": "0x2c33\u20260563",
   "cash": 302.0,
-  "equity": 394.48,
-  "total_pnl": -605.52,
+  "equity": 364.32,
+  "total_pnl": -635.68,
   "realized_pnl": -573.16,
   "realized_today": -41.32,
   "open_positions": 6,
   "copied": 97,
   "closed": 91,
   "win_rate": 0.374,
-  "skipped_today": 4
+  "skipped_today": 7
  }
 }
