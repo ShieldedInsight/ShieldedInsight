@@ -439,3 +439,21 @@ The entry definitions were fixed before running. 5-min, 2022-24 | 2025-26, per c
 4. **Costs (ES).**
    - Median cost is 10% of risk; London and Asia trades about 18-20%.
    - Trades where cost is over 10% of risk: -0.15 R, against +0.06 R for the rest.
+
+## SMC revisions, test 1 of 5 (Dec 12): failed-sweep breakout in New York · `smc_day/rev1_failed_sweep.py` → `rev1_output.txt`
+Pre-registered:
+- **Trigger:** a reclaimed sweep whose extreme is then closed through within 12 bars.
+- **Trade:** enter with the break, stop beyond the reclaim candle, 2R, 1 NY trade a day.
+- **Judged on:** ES / NQ 5-min 2012-21 (never used by SMC tests) and 2022-26.
+
+**Result: FAIL.**
+
+| | ES 2012-21 | ES 2022-26 | NQ 2012-21 | NQ 2022-26 |
+|---|---|---|---|---|
+| Revision 1, PF | 0.68 (1,345 trades) | 1.00 | 0.88 | 1.01 |
+| Revision 1, years profitable | 0 of 10 | | 2 of 10 | |
+| Current reversal setups, NY, PF | 0.83 | 1.17 | 0.89 | 0.76 |
+
+- The small continuation drift seen in the 2022-26 diagnosis does not survive the stop and costs.
+- **Key finding:** the current reversal setups also lose on the clean 2012-21 data. The 2022-26 ES gains do not generalize.
+- Revision 1 is not carried forward.

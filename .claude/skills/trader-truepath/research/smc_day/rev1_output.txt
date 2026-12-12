@@ -1,0 +1,28 @@
+
+######## ES -> MES · 5-min · 2011-12-04 – 2026-07-31 · 12,578 reclaimed sweeps
+  REVISION 1: failed-sweep breakout
+      2012-16: n  664 win  31% avg -0.31R PF 0.56 (stress 0.46)
+      2017-21: n  681 win  33% avg -0.20R PF 0.75 (stress 0.67)
+      2012-21 (clean): n 1345 win  32% avg -0.25R PF 0.68 (stress 0.59)
+      2022-26: n  712 win  41% avg +0.04R PF 1.00 (stress 0.94)
+  current reversals (NY)
+      2012-16: n  367 win  37% avg -0.17R PF 0.77 (stress 0.65)
+      2017-21: n  383 win  35% avg -0.17R PF 0.86 (stress 0.78)
+      2012-21 (clean): n  750 win  36% avg -0.17R PF 0.83 (stress 0.73)
+      2022-26: n  412 win  42% avg +0.04R PF 1.17 (stress 1.10)
+  revision 1 by year ($ per contract): 2011 +56 · 2012 -1,112 · 2013 -1,034 · 2014 -673 · 2015 -711 · 2016 -1,271 · 2017 -801 · 2018 -1,106 · 2019 -870 · 2020 -1,390 · 2021 -45 · 2022 +2,395 · 2023 -522 · 2024 +918 · 2025 -1,801 · 2026 -1,037
+  VERDICT revision 1 on ES: FAIL (PF 0.68 2012-21, 1.00 2022-26; stress 0.59 / 0.94)
+
+######## NQ -> MNQ · 5-min · 2010-06-06 – 2026-11-24 · 14,689 reclaimed sweeps
+  REVISION 1: failed-sweep breakout
+      2012-16: n  726 win  36% avg -0.19R PF 0.70 (stress 0.65)
+      2017-21: n  758 win  37% avg -0.06R PF 0.95 (stress 0.93)
+      2012-21 (clean): n 1484 win  37% avg -0.13R PF 0.88 (stress 0.85)
+      2022-26: n  779 win  39% avg +0.04R PF 1.01 (stress 1.00)
+  current reversals (NY)
+      2012-16: n  431 win  32% avg -0.27R PF 0.57 (stress 0.52)
+      2017-21: n  425 win  39% avg -0.01R PF 1.01 (stress 0.99)
+      2012-21 (clean): n  856 win  36% avg -0.14R PF 0.89 (stress 0.85)
+      2022-26: n  436 win  32% avg -0.18R PF 0.76 (stress 0.76)
+  revision 1 by year ($ per contract): 2010 -376 · 2011 -551 · 2012 -430 · 2013 -596 · 2014 -676 · 2015 -1,058 · 2016 -271 · 2017 -523 · 2018 -1,831 · 2019 +234 · 2020 -1,369 · 2021 +2,145 · 2022 +2,232 · 2023 -599 · 2024 +4,267 · 2025 -2,289 · 2026 -2,955
+  VERDICT revision 1 on NQ: FAIL (PF 0.88 2012-21, 1.01 2022-26; stress 0.85 / 1.00)
