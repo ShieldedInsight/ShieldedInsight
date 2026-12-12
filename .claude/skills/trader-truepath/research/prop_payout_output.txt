@@ -1,0 +1,30 @@
+
+==================== Tradeify 50K: $3,000 target · $2,000 EOD DD · payout cap $1,250 ====================
+  strategy                             rule      risk  halve  pass  fail  med d  paid  E[payout]  payouts blown/yr | 2018-21 stress: pass/fail/E[payout]
+  ORB v2.0 (ML filter, MNQ)            FAST    $ 1000     no   56%   44%     23   34% $    1,672      2.8      72% | 42% / 58% / $738
+  ORB v2.0 (ML filter, MNQ)            ROBUST  $  400    yes   56%    9%     78   51% $    1,480      3.7      39% | 38% / 28% / $664
+  COMBO ORB v2.0 + NR4 ORB (MNQ)       FAST    $  700     no   55%   45%     24   36% $    1,691      3.0      85% | 47% / 53% / $1,192
+  COMBO ORB v2.0 + NR4 ORB (MNQ)       ROBUST  $  300    yes   61%   13%     80   56% $    1,775      4.4      62% | 53% / 31% / $1,166
+  COMBO 8-edge book (equal weight)     FAST    $ 1500     no   53%   47%     29   39% $    1,419      2.9      96% | 50% / 50% / $1,455
+  COMBO 8-edge book (equal weight)     ROBUST  $  800    yes   54%   13%     72   49% $    1,369      4.4      61% | 58% / 24% / $1,484
+
+==================== Tradeify 150K: $9,000 target · $4,500 EOD DD · payout cap $3,000 ====================
+  strategy                             rule      risk  halve  pass  fail  med d  paid  E[payout]  payouts blown/yr | 2018-21 stress: pass/fail/E[payout]
+  ORB v2.0 (ML filter, MNQ)            ROBUST  $ 1000     no   52%   21%     93   45% $    3,591      3.7      72% | 35% / 46% / $1,456
+  COMBO ORB v2.0 + NR4 ORB (MNQ)       ROBUST  $  800    yes   50%   15%     87   46% $    3,266      4.7      69% | 43% / 35% / $2,047
+  COMBO 8-edge book (equal weight)     ROBUST  $ 2600    yes   51%   34%     68   45% $    2,957      4.2      92% | 51% / 44% / $2,766
+
+==================== Lucid 50K: $3,000 target · $2,000 EOD DD · payout cap $2,000 ====================
+  strategy                             rule      risk  halve  pass  fail  med d  paid  E[payout]  payouts blown/yr | 2018-21 stress: pass/fail/E[payout]
+  ORB v2.0 (ML filter, MNQ)            FAST    $ 1000     no   56%   44%     23   34% $    2,123      2.4      81% | 42% / 58% / $906
+  ORB v2.0 (ML filter, MNQ)            ROBUST  $  400    yes   56%    9%     78   51% $    1,535      3.6      41% | 38% / 28% / $675
+  COMBO ORB v2.0 + NR4 ORB (MNQ)       FAST    $  700     no   55%   45%     24   36% $    1,768      2.3      94% | 47% / 53% / $1,213
+  COMBO ORB v2.0 + NR4 ORB (MNQ)       ROBUST  $  300    yes   61%   13%     80   56% $    1,792      4.3      63% | 53% / 31% / $1,170
+  COMBO 8-edge book (equal weight)     FAST    $ 1500     no   53%   47%     29   39% $    1,298      2.3      99% | 50% / 50% / $1,319
+  COMBO 8-edge book (equal weight)     ROBUST  $  800    yes   54%   13%     72   49% $    1,364      4.3      62% | 58% / 24% / $1,475
+
+==================== Lucid 150K: $9,000 target · $4,500 EOD DD · payout cap $3,000 ====================
+  strategy                             rule      risk  halve  pass  fail  med d  paid  E[payout]  payouts blown/yr | 2018-21 stress: pass/fail/E[payout]
+  ORB v2.0 (ML filter, MNQ)            ROBUST  $ 1000     no   52%   21%     93   45% $    3,591      3.7      72% | 35% / 46% / $1,456
+  COMBO ORB v2.0 + NR4 ORB (MNQ)       ROBUST  $  800    yes   50%   15%     87   46% $    3,266      4.7      69% | 43% / 35% / $2,047
+  COMBO 8-edge book (equal weight)     ROBUST  $ 2600    yes   51%   34%     68   45% $    2,957      4.2      92% | 51% / 44% / $2,766

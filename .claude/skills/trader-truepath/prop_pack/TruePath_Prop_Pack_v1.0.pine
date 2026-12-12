@@ -1,0 +1,246 @@
+// TruePath Prop Pack v1.0 (Dec 12 2026) · six day-trading strategies, one at a time, for independent TradingView testing.
+// They are the components of the combos in PROP_PACK.md (ORB v2.0 + NR4 ORB; the 8-edge book). Python twins:
+// research/tourney.py, tourney2.py, tourney3.py, prop_fit.py. Chart: MNQ1! (or MES1!) 5-minute, exchange time zone any.
+// Properties: commission $1.55 per contract, slippage 1 tick, bar magnifier ON, "Recalculate on order fills" OFF.
+// Known differences from the Python twins: two-sided stop entries use an OCA group (Python skips a day when both edges are
+//   hit inside one 5-min bar); targets are re-anchored to the actual fill price on the bar after the fill; early-close days
+//   are not skipped (everything is flattened on the session's last bar instead).
+//@version=6
+strategy("TruePath_Prop_Pack_v1.0", shorttitle = "TP Prop Pack", overlay = true,
+     initial_capital = 50000, currency = currency.USD, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 1.55, slippage = 1,
+     pyramiding = 0, calc_on_order_fills = false, calc_on_every_tick = false, process_orders_on_close = false,
+     use_bar_magnifier = true, margin_long = 0, margin_short = 0, max_labels_count = 500)
+
+// ─────────── Inputs ───────────
+G1 = "Strategy"
+G2 = "Sizing & prop account"
+G3 = "Alerts"
+string i_strat = input.string("NR4 + 30-min ORB", "Strategy", group = G1,
+     options = ["NR4 + 30-min ORB", "Williams volatility breakout", "Keltner breakout (15-min)", "Opening drive",
+                "Wide first 15-min bar", "Inside day + NR4 ORB"])
+float  i_risk  = input.float(400, "Risk per trade ($)", minval = 50, step = 50, group = G2)
+int    i_maxCt = input.int(50, "Max contracts (micros)", minval = 1, group = G2, tooltip = "50K accounts: 50 micros (5 minis). 150K: 150 (15 minis).")
+float  i_dd    = input.float(2000, "Account EOD trailing drawdown ($)", minval = 0, step = 250, group = G2,
+     tooltip = "50K: 2,000 · 150K: 4,500. The floor trails the end-of-day balance peak and locks at the starting balance.")
+bool   i_halve = input.bool(false, "Halve risk near the floor (robust rule)", group = G2)
+float  i_halveK = input.float(0.5, "Halve threshold (x drawdown)", minval = 0.1, maxval = 1.0, step = 0.05, group = G2)
+int    i_flatH = input.int(15, "Flat at (H : M, New York)", inline = "f", group = G2)
+int    i_flatM = input.int(55, "", inline = "f", group = G2)
+string i_tick  = input.string("MNQ", "TradersPost ticker", group = G3)
+
+// ─────────── Time & daily (RTH) statistics ───────────
+string NY = "America/New_York"
+int  mi    = hour(time, NY) * 60 + minute(time, NY)
+int  miEnd = hour(time_close, NY) * 60 + minute(time_close, NY)
+bool inRTH = mi >= 570 and mi < 960
+bool rthStart = inRTH and not inRTH[1]
+float cost = 2 * (1.55 + syminfo.mintick * syminfo.pointvalue)
+
+var float dO = na
+var float dH = na
+var float dL = na
+var float dC = na
+var float pH = na
+var float pL = na
+var float pC = na
+var float ppH = na
+var float ppL = na
+var array<float> rngs = array.new<float>()
+var bool traded = false
+var float orH = na
+var float orL = na
+var int   orN = 0
+var float fH = na
+var float fL = na
+
+if rthStart
+    if not na(dH)
+        ppH := pH
+        ppL := pL
+        pH := dH
+        pL := dL
+        pC := dC
+        rngs.push(dH - dL)
+        if rngs.size() > 30
+            rngs.shift()
+    dO := open
+    dH := high
+    dL := low
+    dC := close
+    traded := false
+    orH := na
+    orL := na
+    orN := 0
+    fH := na
+    fL := na
+else if inRTH
+    dH := math.max(dH, high)
+    dL := math.min(dL, low)
+    dC := close
+
+// 09:30-10:00 range (6 bars) and first 15 minutes (3 bars)
+if mi >= 570 and mi < 600
+    orH := na(orH) ? high : math.max(orH, high)
+    orL := na(orL) ? low : math.min(orL, low)
+    orN += 1
+if mi >= 570 and mi < 585
+    fH := na(fH) ? high : math.max(fH, high)
+    fL := na(fL) ? low : math.min(fL, low)
+
+f_adr() =>
+    float s = na
+    int n = rngs.size()
+    if n >= 14
+        float acc = 0.0
+        for k = n - 14 to n - 1
+            acc += rngs.get(k)
+        s := acc / 14.0
+    s
+
+f_nr(int n) =>
+    bool ok = false
+    int sz = rngs.size()
+    if sz >= n
+        float mn = rngs.get(sz - 1)
+        for k = sz - n to sz - 1
+            mn := math.min(mn, rngs.get(k))
+        ok := rngs.get(sz - 1) <= mn
+    ok
+
+float adr = f_adr()
+
+// 15-minute EMA(20) / ATR(14), built from 5-minute bars (block ends at :15, :30, :45, :00) - same as the Python twin
+bool blockEnd = (mi + 5) % 15 == 0
+var float ema20 = na
+var float atr15 = na
+var float pc15 = na
+float h3 = ta.highest(high, 3)
+float l3 = ta.lowest(low, 3)
+if blockEnd
+    float tr = na(pc15) ? na : math.max(h3 - l3, math.max(math.abs(h3 - pc15), math.abs(l3 - pc15)))
+    ema20 := na(ema20) ? close : ema20 + 2.0 / 21.0 * (close - ema20)
+    if not na(tr)
+        atr15 := na(atr15) ? tr : atr15 + (tr - atr15) / 14.0
+    pc15 := close
+
+// ─────────── Prop floor (EOD trailing, locks at the start) and sizing ───────────
+var float peakEOD = strategy.initial_capital
+float floorBal = math.min(peakEOD - i_dd, strategy.initial_capital)
+if timeframe.change("D")
+    peakEOD := math.max(peakEOD, strategy.equity)
+float cushion = strategy.equity - floorBal
+float riskNow = i_halve and i_dd > 0 and cushion < i_halveK * i_dd ? math.max(200.0, i_risk * 0.5) : i_risk
+
+f_qty(float riskPts) =>
+    riskPts > 0 ? math.min(i_maxCt, int(math.floor(riskNow / (riskPts * syminfo.pointvalue + cost)))) : 0
+
+f_msg(string action, int q) =>
+    '{"ticker":"' + i_tick + '","action":"' + action + '","quantity":' + str.tostring(q) + '}'
+
+// ─────────── Trade state ───────────
+var float tStop = na
+var float tR = na          // target multiple of risk (na = hold to the close)
+bool flat = strategy.position_size == 0
+bool flatNow = (miEnd >= i_flatH * 60 + i_flatM and mi < 1080 and mi >= 570) or session.islastbar_regular
+bool canTrade = flat and not traded and not flatNow
+
+// Two-sided (or one-sided) stop entries placed at a bar close, working from the next bar
+f_stops(float up, float dn, float stopL, float stopS, float R) =>
+    if not na(up)
+        int qL = f_qty(up - stopL)
+        if qL >= 1
+            strategy.entry("L", strategy.long, qty = qL, stop = up, oca_name = "pp", oca_type = strategy.oca.cancel, alert_message = f_msg("buy", qL))
+            strategy.exit("XL", "L", stop = stopL, limit = na(R) ? na : up + R * (up - stopL))
+    if not na(dn)
+        int qS = f_qty(stopS - dn)
+        if qS >= 1
+            strategy.entry("S", strategy.short, qty = qS, stop = dn, oca_name = "pp", oca_type = strategy.oca.cancel, alert_message = f_msg("sell", qS))
+            strategy.exit("XS", "S", stop = stopS, limit = na(R) ? na : dn - R * (stopS - dn))
+
+f_market(int dir, float stp, float R) =>
+    int q = f_qty(math.abs(close - stp))
+    if q >= 1
+        if dir == 1
+            strategy.entry("L", strategy.long, qty = q, alert_message = f_msg("buy", q))
+            strategy.exit("XL", "L", stop = stp, limit = na(R) ? na : close + R * (close - stp))
+        else
+            strategy.entry("S", strategy.short, qty = q, alert_message = f_msg("sell", q))
+            strategy.exit("XS", "S", stop = stp, limit = na(R) ? na : close - R * (stp - close))
+
+bool orbReady = mi == 595 and orN == 6 and not na(orH) and orH > orL
+
+if canTrade and barstate.isconfirmed
+    if i_strat == "NR4 + 30-min ORB" and orbReady and f_nr(4)
+        f_stops(orH, orL, orL, orH, 2.0)
+        tR := 2.0
+    if i_strat == "Inside day + NR4 ORB" and orbReady and f_nr(4) and not na(ppH) and pH < ppH and pL > ppL
+        f_stops(orH, orL, orL, orH, 2.0)
+        tR := 2.0
+    if i_strat == "Williams volatility breakout" and mi == 570 and not na(pH)
+        float r = pH - pL
+        f_stops(dO + 0.4 * r, dO - 0.4 * r, dO, dO, na)
+        tR := na
+    if i_strat == "Opening drive" and mi == 595 and orN == 6 and not na(adr)
+        float mv = close - dO
+        if math.abs(mv) >= 0.4 * adr
+            float mid = (orH + orL) / 2
+            if (mv > 0 and close > mid) or (mv < 0 and close < mid)
+                f_market(mv > 0 ? 1 : -1, mid, na)
+                tR := na
+    if i_strat == "Wide first 15-min bar" and mi == 580 and not na(adr) and fH - fL >= 0.3 * adr
+        float pos = (close - fL) / (fH - fL)
+        if pos >= 0.75
+            f_market(1, fL, 1.5)
+            tR := 1.5
+        else if pos <= 0.25
+            f_market(-1, fH, 1.5)
+            tR := 1.5
+    if i_strat == "Keltner breakout (15-min)" and blockEnd and mi >= 600 and mi < 900 and not na(atr15)
+        if close > ema20 + 2.5 * atr15
+            f_market(1, ema20, na)
+            tR := na
+        else if close < ema20 - 2.5 * atr15
+            f_market(-1, ema20, na)
+            tR := na
+
+// cancel unfilled stop entries at the end of the entry window (last entry bar 14:55; Williams / ORBs)
+if flat and mi >= 895 and not traded
+    strategy.cancel("L")
+    strategy.cancel("S")
+
+// one trade a day; re-anchor the target to the real fill
+if strategy.position_size != 0 and strategy.position_size[1] == 0
+    traded := true
+if strategy.position_size > 0
+    // exit order already carries the stop; refresh the target from the fill price
+    float stpL = i_strat == "Wide first 15-min bar" ? fL : i_strat == "Opening drive" ? (orH + orL) / 2 : i_strat == "Williams volatility breakout" ? dO : i_strat == "Keltner breakout (15-min)" ? na : orL
+    if not na(tR) and not na(stpL)
+        strategy.exit("XL", "L", stop = stpL, limit = strategy.position_avg_price + tR * (strategy.position_avg_price - stpL))
+if strategy.position_size < 0
+    float stpS = i_strat == "Wide first 15-min bar" ? fH : i_strat == "Opening drive" ? (orH + orL) / 2 : i_strat == "Williams volatility breakout" ? dO : i_strat == "Keltner breakout (15-min)" ? na : orH
+    if not na(tR) and not na(stpS)
+        strategy.exit("XS", "S", stop = stpS, limit = strategy.position_avg_price - tR * (stpS - strategy.position_avg_price))
+
+if flatNow and strategy.position_size != 0
+    strategy.close_all(comment = "Flat", immediately = true, alert_message = f_msg("exit", 0))
+if flatNow
+    strategy.cancel("L")
+    strategy.cancel("S")
+
+// ─────────── Visuals ───────────
+plot(mi >= 600 and mi < 960 and i_strat != "Keltner breakout (15-min)" and i_strat != "Williams volatility breakout" ? orH : na, "Range high", color.new(color.teal, 30), 1, plot.style_linebr)
+plot(mi >= 600 and mi < 960 and i_strat != "Keltner breakout (15-min)" and i_strat != "Williams volatility breakout" ? orL : na, "Range low", color.new(color.red, 30), 1, plot.style_linebr)
+plot(i_strat == "Keltner breakout (15-min)" ? ema20 : na, "15-min EMA 20", color.new(color.orange, 20), 1)
+var table tb = table.new(position.top_right, 2, 5, border_width = 1)
+if barstate.islast
+    table.cell(tb, 0, 0, "TP Prop Pack v1.0", bgcolor = color.new(color.purple, 20), text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, i_strat, bgcolor = color.new(color.purple, 20), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 1, "Risk now", text_size = size.tiny)
+    table.cell(tb, 1, 1, "$" + str.tostring(riskNow, "#,###") + (riskNow < i_risk ? " (halved)" : ""), text_size = size.tiny)
+    table.cell(tb, 0, 2, "EOD floor / cushion", text_size = size.tiny)
+    table.cell(tb, 1, 2, "$" + str.tostring(floorBal, "#,###") + " / $" + str.tostring(cushion, "#,###"), text_size = size.tiny)
+    table.cell(tb, 0, 3, "ADR(14) / NR4 today", text_size = size.tiny)
+    table.cell(tb, 1, 3, str.tostring(adr, "#.##") + " / " + (f_nr(4) ? "yes" : "no"), text_size = size.tiny)
+    table.cell(tb, 0, 4, "Traded today", text_size = size.tiny)
+    table.cell(tb, 1, 4, traded ? "yes" : "no", text_size = size.tiny)
