@@ -665,3 +665,37 @@ timely ORB, VIX > 20 ORB, afternoon breakout, power hour, 15-min EMA 9/21, Keltn
 - **Prop Monte Carlo** (2022-26 days, no consistency rule):
   - 50K: v2.0 alone at $400 is best (70% pass / 28% fail). The portfolios fail more often: more variance per day.
   - 150K: v2.0 + NR4 at $600 passes 63% / fails 26% in a median 128 days, vs v2.0 alone at $900 at 64% / 30%.
+
+## Prop-firm fitment search (Dec 12) · `prop_fit.py`, `prop_fit2.py`, `prop_fit3.py` (+ outputs, `prop_fit_closest_output.txt`)
+**Requirements (pre-registered):**
+- **Base** (2022-26, 5-day block bootstrap): median days to pass (or to payout) ≤ 30, pass ≥ 60%, fail ≤ 40%, EV per
+  evaluation > 0.
+- **Stress** (2018-21 market, and +1 tick per side): pass ≥ 50%, median ≤ 40 days.
+- **Accounts:** Tradeify 50K and 150K, no consistency rule.
+
+**Five new strategies** (PF ≥ 1.1 in both periods required):
+
+| Strategy | MNQ PF 2018-21 / 2022-26 | Status |
+|---|---|---|
+| Opening drive | 1.38 / 1.30 | qualifies |
+| Inside day + NR4 ORB | 2.19 / 1.15 (50 trades each) | qualifies |
+| Wide first 15-min bar | 1.16 / 1.12 | qualifies |
+| London ORB | 0.81 / 0.94 | out |
+| Compressed-overnight ORB | 1.05 / 1.16 | out |
+
+- MES: only inside day + NR4 qualifies (1.32 / 1.10).
+
+**Prop fit: no configuration met every requirement.** Tested: fixed risk $300-2,000; cushion-fraction sizing; fixed risk
+halved near the floor.
+- **Closest fast configurations (50K):**
+
+  | Configuration | Pass | Fail | Median to pass | EV per evaluation | 2018-21 stress |
+  |---|---|---|---|---|---|
+  | v2.0 + NR4, $700, halve below $1,200 cushion | 56% | 43% | 28 d | +$315 | 45% / 55% |
+  | v2.0, $900, halve below $1,000 cushion | 55% | 45% | 29 d | +$388 | 41% / 59% |
+
+- **Most robust (50K):** v2.0 + NR4 at $400, halved below a $1,000 cushion.
+  - Base: 63% pass / 22% fail, median 58 d, payout 54%.
+  - 2018-21: 52% / 40%. +1 tick: 60% / 24%.
+- **Why it cannot be met:** modelled as a random walk with drift, 60% odds of +$3K before -$2K within about 30 days needs an
+  annual Sharpe of about 2.1 after costs. The best here is about 1.5 (v2.0, 2022-26).

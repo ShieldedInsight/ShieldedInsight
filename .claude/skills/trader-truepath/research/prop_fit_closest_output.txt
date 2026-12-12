@@ -1,0 +1,16 @@
+50K v2.0 + NR4 ORB $700 (halve below $1200 cushion)
+   2022-26 base : pass  56% fail  43% · median   28 d to pass · payout  39% (median   54 d) · EV/eval $+315
+   2018-21      : pass  45% fail  55% · median   22 d to pass · payout  27% (median   45 d) · EV/eval $+186
+   +1 tick      : pass  54% fail  45% · median   28 d to pass · payout  38% (median   56 d) · EV/eval $+294
+50K ORB v2.0 $900 (halve below $1000 cushion)
+   2022-26 base : pass  55% fail  45% · median   29 d to pass · payout  35% (median   62 d) · EV/eval $+388
+   2018-21      : pass  41% fail  59% · median   25 d to pass · payout  20% (median   58 d) · EV/eval $+169
+   +1 tick      : pass  54% fail  45% · median   28 d to pass · payout  35% (median   62 d) · EV/eval $+376
+50K ORB v2.0 $400 (halve below $1000 cushion)
+   2022-26 base : pass  56% fail  10% · median   79 d to pass · payout  50% (median  129 d) · EV/eval $+236
+   2018-21      : pass  40% fail  28% · median   77 d to pass · payout  31% (median  126 d) · EV/eval $+121
+   +1 tick      : pass  55% fail  10% · median   79 d to pass · payout  49% (median  127 d) · EV/eval $+232
+50K v2.0 + NR4 ORB $400 (halve below $1000 cushion)
+   2022-26 base : pass  63% fail  22% · median   58 d to pass · payout  54% (median   94 d) · EV/eval $+274
+   2018-21      : pass  52% fail  40% · median   50 d to pass · payout  40% (median   82 d) · EV/eval $+188
+   +1 tick      : pass  60% fail  24% · median   60 d to pass · payout  52% (median   98 d) · EV/eval $+258

@@ -1,0 +1,21 @@
+
+---- Tradeify 50K: $3,000 target · $2,000 trailing · cushion sizing ----
+  ORB v2.0                     best of grid: c 2.0 cap $1000: 45%/0%/26d | c 2.0 cap $1500: 43%/0%/25d | c 2.0 no cap: 43%/0%/25d
+  v2.0 + NR4 ORB               best of grid: c 2.0 cap $600: 47%/0%/28d | c 2.5 cap $600: 45%/0%/28d | c 3.0 cap $600: 44%/0%/30d
+  v2.0 + N2 Opening drive      best of grid: c 2.5 cap $600: 40%/0%/21d | c 3.0 cap $600: 38%/0%/21d | c 4.0 cap $600: 37%/0%/29d
+  NR4 + 30-min ORB (2R)        best of grid: c 2.0 cap $800: 36%/0%/52d | c 2.0 cap $1000: 36%/0%/42d | c 2.0 cap $600: 35%/0%/73d
+  N2 Opening drive             best of grid: c 2.0 cap $800: 33%/0%/30d | c 2.0 cap $1000: 32%/0%/26d | c 2.0 cap $1500: 31%/0%/27d
+  Williams breakout (k 0.4)    best of grid: c 2.0 cap $600: 34%/0%/17d | c 2.5 cap $600: 33%/0%/18d | c 2.0 cap $800: 33%/0%/11d
+  Keltner breakout (2.5 ATR)   best of grid: c 2.0 cap $1000: 36%/0%/26d | c 2.0 no cap: 34%/0%/26d | c 2.0 cap $1500: 34%/0%/26d
+
+---- Tradeify 150K: $9,000 target · $4,500 trailing · cushion sizing ----
+  ORB v2.0                     best of grid: c 2.0 cap $1500: 50%/0%/58d | c 2.5 cap $1500: 49%/0%/62d | c 2.0 cap $1000: 47%/0%/90d
+  v2.0 + NR4 ORB               best of grid: c 2.5 no cap: 39%/0%/30d | c 2.0 no cap: 34%/2%/20d | c 2.5 cap $1000: 51%/0%/65d
+  v2.0 + N2 Opening drive      best of grid: c 2.5 cap $1500: 38%/0%/29d | c 2.5 no cap: 33%/0%/21d | c 2.0 cap $1500: 38%/16%/26d
+  NR4 + 30-min ORB (2R)        best of grid: c 2.0 no cap: 28%/0%/53d | c 2.0 cap $1500: 28%/0%/86d | c 2.5 no cap: 26%/0%/71d
+  N2 Opening drive             best of grid: c 2.0 cap $1500: 30%/0%/47d | c 2.5 cap $1500: 30%/0%/51d | c 3.0 cap $1500: 28%/0%/54d
+  Williams breakout (k 0.4)    best of grid: c 2.5 cap $1500: 32%/0%/26d | c 2.0 cap $1500: 32%/0%/23d | c 3.0 no cap: 31%/0%/29d
+  Keltner breakout (2.5 ATR)   best of grid: c 2.0 cap $1500: 35%/0%/61d | c 2.5 cap $1500: 34%/0%/65d | c 3.0 cap $1500: 31%/0%/70d
+
+RESULT · configurations meeting every requirement:
+  none
