@@ -19,7 +19,7 @@
  },
  "cash": 10.960199999999872,
  "next_c": 115,
- "last_seen_ts": 1797072606,
+ "last_seen_ts": 1797076078,
  "positions": [
   {
    "id": "C0099",
@@ -180,24 +180,6 @@
    "opened": "2026-12-12T05:52:06Z",
    "leader_price": 0.4,
    "leader_at": "2026-12-12T04:55:40Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0108",
-   "venue": "polymarket",
-   "market": "0x010d72331ca69dbb0448e78f81c3eba983000000000000000000000000000000",
-   "token": "476070037483485602656771156605314730431025381900852534216060035695730753537",
-   "side": "no",
-   "outcome": "Jersey",
-   "title": "ICC Cricket World Cup Qualifiers Playoff: Nepal vs Jersey",
-   "event": "crint-npl-jer-2026-12-11",
-   "shares": 105.2632,
-   "entry_price": 0.19,
-   "cost": 21.0,
-   "opened": "2026-12-12T05:52:07Z",
-   "leader_price": 0.14,
-   "leader_at": "2026-12-12T04:58:25Z",
    "grade": null,
    "confluences": null
   },
@@ -2562,6 +2544,29 @@
    "exit_fee": 0.0,
    "pnl": -20.82,
    "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0108",
+   "venue": "polymarket",
+   "market": "0x010d72331ca69dbb0448e78f81c3eba983000000000000000000000000000000",
+   "token": "476070037483485602656771156605314730431025381900852534216060035695730753537",
+   "side": "no",
+   "outcome": "Jersey",
+   "title": "ICC Cricket World Cup Qualifiers Playoff: Nepal vs Jersey",
+   "event": "crint-npl-jer-2026-12-11",
+   "shares": 105.2632,
+   "entry_price": 0.19,
+   "cost": 21.0,
+   "opened": "2026-12-12T05:52:07Z",
+   "leader_price": 0.14,
+   "leader_at": "2026-12-12T04:58:25Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T11:52:04Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Jersey lost"
   }
  ],
  "log": [
@@ -4886,20 +4891,62 @@
    "at": "2026-12-12T10:51:53Z",
    "kind": "skip",
    "text": "skipped No @ 0.710 (only $10.96 cash) - Will SK Artis Brno vs. FC Ban\u00edk Ostrava end in a draw?"
+  },
+  {
+   "at": "2026-12-12T11:52:04Z",
+   "kind": "closed",
+   "text": "C0108 resolved Jersey lost: P&L $-21.00 - ICC Cricket World Cup Qualifiers Playoff: Nepal vs Jersey",
+   "ref": "C0108",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T11:52:05Z",
+   "kind": "skip",
+   "text": "skipped Karim Bennani @ 0.050 (only $10.96 cash) - Monastir 3: Karim Bennani vs Roberto Carballes Baena"
+  },
+  {
+   "at": "2026-12-12T11:52:05Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.130 (only $10.96 cash) - Will Erzurumspor FK win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T11:52:05Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.640 (leader fill only $88) - Will Standard Liege win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T11:52:05Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $10.96 cash) - Will SV Zulte Waregem vs. Standard Liege end in a draw?"
+  },
+  {
+   "at": "2026-12-12T11:52:05Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.730 (only $10.96 cash) - Will LKP Motor Lublin vs. Widzew Lodz end in a draw?"
+  },
+  {
+   "at": "2026-12-12T11:52:05Z",
+   "kind": "skip",
+   "text": "skipped Ivan Ivanov @ 0.490 (leader fill only $3) - Trnava 2: Ivan Ivanov vs Milos Karol"
+  },
+  {
+   "at": "2026-12-12T11:52:05Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.490 (only $10.96 cash) - Notts County FC vs. Plymouth Argyle FC: O/U 2.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T10:51:58Z",
+  "updated": "2026-12-12T11:52:10Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.96,
-  "equity": 318.92,
-  "total_pnl": -681.08,
-  "realized_pnl": -656.43,
-  "realized_today": -124.59,
-  "open_positions": 16,
+  "equity": 321.09,
+  "total_pnl": -678.91,
+  "realized_pnl": -677.43,
+  "realized_today": -145.59,
+  "open_positions": 15,
   "copied": 114,
-  "closed": 98,
-  "win_rate": 0.367,
-  "skipped_today": 46
+  "closed": 99,
+  "win_rate": 0.364,
+  "skipped_today": 53
  }
 }
