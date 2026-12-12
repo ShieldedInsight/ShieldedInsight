@@ -19,7 +19,7 @@
  },
  "cash": 10.778599999999877,
  "next_c": 120,
- "last_seen_ts": 1797093919,
+ "last_seen_ts": 1797094231,
  "positions": [
   {
    "id": "C0099",
@@ -270,42 +270,6 @@
    "opened": "2026-12-12T14:52:01Z",
    "leader_price": 0.39,
    "leader_at": "2026-12-12T14:06:17Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0118",
-   "venue": "polymarket",
-   "market": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000000",
-   "token": "945389144793689118985455475203683307348099906160344425177123380343661920256",
-   "side": "yes",
-   "outcome": "Yes",
-   "title": "Will Liverpool FC win on 2026-12-12?",
-   "event": "epl-liv-lee-2026-12-12",
-   "shares": 47.619,
-   "entry_price": 0.42,
-   "cost": 21.0,
-   "opened": "2026-12-12T15:52:03Z",
-   "leader_price": 0.44,
-   "leader_at": "2026-12-12T15:09:19Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0119",
-   "venue": "polymarket",
-   "market": "0x0111f0b10808756d84b79c8feb7c3e9822000000000000000000000000000000",
-   "token": "484010440564266784621052656775446505110872388384048356003776633820296511488",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
-   "event": "bun-dor-aug-2026-12-12-more-markets",
-   "shares": 50.0,
-   "entry_price": 0.4,
-   "cost": 21.0,
-   "opened": "2026-12-12T15:52:08Z",
-   "leader_price": 0.32,
-   "leader_at": "2026-12-12T15:18:04Z",
    "grade": null,
    "confluences": null
   }
@@ -2677,26 +2641,55 @@
    "exit_fee": 0.0,
    "pnl": -20.89,
    "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0118",
+   "venue": "polymarket",
+   "market": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000000",
+   "token": "945389144793689118985455475203683307348099906160344425177123380343661920256",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Liverpool FC win on 2026-12-12?",
+   "event": "epl-liv-lee-2026-12-12",
+   "shares": 47.619,
+   "entry_price": 0.42,
+   "cost": 21.0,
+   "opened": "2026-12-12T15:52:03Z",
+   "leader_price": 0.44,
+   "leader_at": "2026-12-12T15:09:19Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T17:51:57Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Yes lost"
+  },
+  {
+   "id": "C0119",
+   "venue": "polymarket",
+   "market": "0x0111f0b10808756d84b79c8feb7c3e9822000000000000000000000000000000",
+   "token": "484010440564266784621052656775446505110872388384048356003776633820296511488",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
+   "event": "bun-dor-aug-2026-12-12-more-markets",
+   "shares": 50.0,
+   "entry_price": 0.4,
+   "cost": 21.0,
+   "opened": "2026-12-12T15:52:08Z",
+   "leader_price": 0.32,
+   "leader_at": "2026-12-12T15:18:04Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T17:51:57Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Over lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T15:13:39Z",
-   "kind": "skip",
-   "text": "skipped Pierluigi Basile @ 0.520 (leader fill only $6) - Next Gen ATP Finals, Group B: Moise Kouame vs Pierluigi Basile"
-  },
-  {
-   "at": "2026-12-09T15:13:39Z",
-   "kind": "skip",
-   "text": "skipped Ivan Ivanov @ 0.690 (leader fill only $3) - Trnava 2: Ivan Ivanov vs Peter Makk"
-  },
-  {
-   "at": "2026-12-09T17:02:05Z",
-   "kind": "closed",
-   "text": "C0007 resolved Moise Kouame won: P&L $+10.69 - Next Gen ATP Finals, Group B: Moise Kouame vs Pierluigi Basile",
-   "ref": "C0007",
-   "pnl": 10.69
-  },
   {
    "at": "2026-12-09T17:02:05Z",
    "kind": "skip",
@@ -5139,20 +5132,39 @@
    "at": "2026-12-12T16:51:50Z",
    "kind": "skip",
    "text": "skipped Luis Carlos Alvarez @ 0.810 (leader fill only $5) - La Paz: Mateus Cardoso Alves vs Luis Carlos Alvarez"
+  },
+  {
+   "at": "2026-12-12T17:51:57Z",
+   "kind": "closed",
+   "text": "C0118 resolved Yes lost: P&L $-21.00 - Will Liverpool FC win on 2026-12-12?",
+   "ref": "C0118",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T17:51:57Z",
+   "kind": "closed",
+   "text": "C0119 resolved Over lost: P&L $-21.00 - BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
+   "ref": "C0119",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T17:51:57Z",
+   "kind": "skip",
+   "text": "skipped Team Liquid @ 0.568 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 2 Winner"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T16:51:55Z",
+  "updated": "2026-12-12T17:52:01Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.78,
-  "equity": 247.47,
-  "total_pnl": -752.53,
-  "realized_pnl": -656.4,
-  "realized_today": -124.56,
-  "open_positions": 16,
+  "equity": 277.84,
+  "total_pnl": -722.16,
+  "realized_pnl": -698.4,
+  "realized_today": -166.56,
+  "open_positions": 14,
   "copied": 119,
-  "closed": 103,
-  "win_rate": 0.379,
-  "skipped_today": 87
+  "closed": 105,
+  "win_rate": 0.371,
+  "skipped_today": 88
  }
 }
