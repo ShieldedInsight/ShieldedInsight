@@ -9,7 +9,7 @@ strategy("TruePath_Overnight_v1.0", overlay = true, initial_capital = 50000, com
      commission_value = 1.55, slippage = 1, calc_on_every_tick = false, process_orders_on_close = false, max_bars_back = 500)
 
 const string NY = "America/New_York"
-float  i_risk  = input.float(300, "Risk per Trade ($)", minval = 50, step = 25, tooltip = "Prop Pack: 50% of the ORB legs' risk (e.g. $300 when the ORB legs use $600).")
+float  i_risk  = input.float(650, "Max Risk per Trade ($)", minval = 50, step = 25, tooltip = "1 MNQ needs about $380-$730 of risk at 2026 volatility (median ~$514). $650 trades 1 MNQ on most nights; the night is skipped when 1 contract would risk more.")
 float  i_stopK = input.float(0.5, "Stop (x 20-session average range)", minval = 0.1, step = 0.1)
 int    i_maxCt = input.int(10, "Max Contracts", minval = 1)
 float  i_cost  = input.float(4.10, "Round-trip Cost per Contract ($, sizing only)", minval = 0, step = 0.1)

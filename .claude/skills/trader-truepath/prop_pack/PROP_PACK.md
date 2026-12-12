@@ -154,4 +154,7 @@ out before 09:30). Its daily P&L has 0.00 correlation with the ORB legs, so it s
 | **ROBUST** | $300 each | $150 | yes | **65% / 14%** | 77 | 60% | $2,112 | 55% / 32% |
 | 150K ROBUST | $800 each | $400 | yes | 54% / 17% | 82 | 51% | $4,025 | 45% / 38% |
 
+Live sizing note: at 2026 volatility 1 MNQ on the overnight leg risks ~$514 (10-90%: $381-$730), so a $300 cap skips most
+nights. Tradeable versions: FAST = ORB legs $600 each + overnight capped at $650 (1 MNQ most nights, weight ~0.85, inside the
+tested 0.5-1.0 plateau: ~58% pass / 42% fail, 28-30 d). ROBUST = the two ORB legs only ($300 each, halve ON): 61% / 12%.
 Caveat: the overnight leg is long-only Nasdaq overnight exposure; it lost in 2012-17 and depends on the post-2018 market.
