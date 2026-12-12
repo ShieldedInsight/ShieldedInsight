@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 406.0443999999999,
- "next_c": 93,
- "last_seen_ts": 1797032746,
+ "cash": 385.1212999999999,
+ "next_c": 94,
+ "last_seen_ts": 1797035459,
  "positions": [
   {
    "id": "C0073",
@@ -40,24 +40,6 @@
    "confluences": null
   },
   {
-   "id": "C0091",
-   "venue": "polymarket",
-   "market": "0x017cfe6f5663d12546e2aa7e409c699ad4000000000000000000000000000000",
-   "token": "673157929839870307496416224502917130857259225018460189523900474793681485824",
-   "side": "yes",
-   "outcome": "Zayah Baker",
-   "title": "W15 Hamilton: Zayah Baker vs Junhan Zhang",
-   "event": "itf-baker5-zhang3-2026-12-10",
-   "shares": 46.5116,
-   "entry_price": 0.43,
-   "cost": 21.0,
-   "opened": "2026-12-11T21:51:36Z",
-   "leader_price": 0.47,
-   "leader_at": "2026-12-11T21:47:54Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0092",
    "venue": "polymarket",
    "market": "0x018ae231aed3f7043d461c9971412bc5d4000000000000000000000000000000",
@@ -72,6 +54,24 @@
    "opened": "2026-12-11T23:51:39Z",
    "leader_price": 0.55,
    "leader_at": "2026-12-11T23:45:46Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0093",
+   "venue": "polymarket",
+   "market": "0x01a41fe498ff4005f888062e6b25b79668000000000000000000000000000000",
+   "token": "742295884323984166912499958365654638500956843613753142247716417729820884992",
+   "side": "yes",
+   "outcome": "Spurs",
+   "title": "Spread: Spurs (-2.5)",
+   "event": "nba-sas-bos-2026-12-11",
+   "shares": 38.4615,
+   "entry_price": 0.52,
+   "cost": 20.92,
+   "opened": "2026-12-12T00:51:45Z",
+   "leader_price": 0.49,
+   "leader_at": "2026-12-12T00:15:40Z",
    "grade": null,
    "confluences": null
   }
@@ -2121,6 +2121,29 @@
    "exit_fee": 0.0,
    "pnl": -20.96,
    "exit_reason": "resolved Yes lost"
+  },
+  {
+   "id": "C0091",
+   "venue": "polymarket",
+   "market": "0x017cfe6f5663d12546e2aa7e409c699ad4000000000000000000000000000000",
+   "token": "673157929839870307496416224502917130857259225018460189523900474793681485824",
+   "side": "yes",
+   "outcome": "Zayah Baker",
+   "title": "W15 Hamilton: Zayah Baker vs Junhan Zhang",
+   "event": "itf-baker5-zhang3-2026-12-10",
+   "shares": 46.5116,
+   "entry_price": 0.43,
+   "cost": 21.0,
+   "opened": "2026-12-11T21:51:36Z",
+   "leader_price": 0.47,
+   "leader_at": "2026-12-11T21:47:54Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T00:51:45Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Zayah Baker lost"
   }
  ],
  "log": [
@@ -3994,20 +4017,34 @@
    "text": "C0092 bought Spurs 35.7 @ 0.560 (leader 0.550) for $20.79 - Spurs vs. Celtics",
    "ref": "C0092",
    "cost": 20.79
+  },
+  {
+   "at": "2026-12-12T00:51:45Z",
+   "kind": "closed",
+   "text": "C0091 resolved Zayah Baker lost: P&L $-21.00 - W15 Hamilton: Zayah Baker vs Junhan Zhang",
+   "ref": "C0091",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T00:51:45Z",
+   "kind": "copied",
+   "text": "C0093 bought Spurs 38.5 @ 0.520 (leader 0.490) for $20.92 - Spread: Spurs (-2.5)",
+   "ref": "C0093",
+   "cost": 20.92
   }
  ],
  "last_summary": {
-  "updated": "2026-12-11T23:51:40Z",
+  "updated": "2026-12-12T00:51:46Z",
   "leader": "0x2c33\u20260563",
-  "cash": 406.04,
-  "equity": 425.69,
-  "total_pnl": -574.31,
-  "realized_pnl": -531.84,
-  "realized_today": -331.18,
+  "cash": 385.12,
+  "equity": 425.09,
+  "total_pnl": -574.91,
+  "realized_pnl": -552.84,
+  "realized_today": -21.0,
   "open_positions": 3,
-  "copied": 92,
-  "closed": 89,
-  "win_rate": 0.382,
-  "skipped_today": 51
+  "copied": 93,
+  "closed": 90,
+  "win_rate": 0.378,
+  "skipped_today": 0
  }
 }
