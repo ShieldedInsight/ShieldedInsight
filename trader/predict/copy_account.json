@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 10.778599999999877,
- "next_c": 120,
- "last_seen_ts": 1797094231,
+ "cash": 108.46379999999988,
+ "next_c": 123,
+ "last_seen_ts": 1797101257,
  "positions": [
   {
    "id": "C0099",
@@ -58,24 +58,6 @@
    "confluences": null
   },
   {
-   "id": "C0103",
-   "venue": "polymarket",
-   "market": "0x022a79e2391257d727eaf7d39408642155000300000000000000000000000000",
-   "token": "979674484153479902633231412556656578229538481360433074661018125331601555457",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will Charlton Athletic FC win on 2026-12-12?",
-   "event": "elc-cha-swa-2026-12-12",
-   "shares": 28.5714,
-   "entry_price": 0.7,
-   "cost": 20.43,
-   "opened": "2026-12-12T04:51:58Z",
-   "leader_price": 0.69,
-   "leader_at": "2026-12-12T04:32:37Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0104",
    "venue": "polymarket",
    "market": "0x022a79e2391257d727eaf7d39408642155000300000000000000000000000100",
@@ -90,60 +72,6 @@
    "opened": "2026-12-12T04:51:58Z",
    "leader_price": 0.71,
    "leader_at": "2026-12-12T04:32:53Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0105",
-   "venue": "polymarket",
-   "market": "0x01ddecfb175259e9ae292df3c9d387d35d000000000000000000000000000000",
-   "token": "844421631439805389198611183196176844850275298196242112594305353912040816641",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Villarreal CF vs. Rayo Vallecano de Madrid: O/U 3.5",
-   "event": "lal-vil-ray-2026-12-12-more-markets",
-   "shares": 35.7143,
-   "entry_price": 0.56,
-   "cost": 20.79,
-   "opened": "2026-12-12T04:51:59Z",
-   "leader_price": 0.55,
-   "leader_at": "2026-12-12T04:48:44Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0107",
-   "venue": "polymarket",
-   "market": "0x01d058b50b828a22b57df5c094bbc8e80b000000000000000000000000000000",
-   "token": "820429272698170734594553782043385911403450339254332276131317529799475331072",
-   "side": "yes",
-   "outcome": "West Ham United FC",
-   "title": "Spread: West Ham United FC (-1.5)",
-   "event": "elc-whu-bri-2026-12-12-more-markets",
-   "shares": 47.619,
-   "entry_price": 0.42,
-   "cost": 21.0,
-   "opened": "2026-12-12T05:52:06Z",
-   "leader_price": 0.4,
-   "leader_at": "2026-12-12T04:55:40Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0109",
-   "venue": "polymarket",
-   "market": "0x01ed6c9272cfeb3a99690f82eae9af5208000000000000000000000000000000",
-   "token": "871804939784544368697823743799242637767809021042249196459157932765805019137",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Cardiff City FC vs. Southampton FC: O/U 3.5",
-   "event": "elc-car-sot-2026-12-12-more-markets",
-   "shares": 38.4615,
-   "entry_price": 0.52,
-   "cost": 20.92,
-   "opened": "2026-12-12T05:52:07Z",
-   "leader_price": 0.51,
-   "leader_at": "2026-12-12T05:41:37Z",
    "grade": null,
    "confluences": null
   },
@@ -180,24 +108,6 @@
    "opened": "2026-12-12T06:52:05Z",
    "leader_price": 0.66,
    "leader_at": "2026-12-12T06:31:31Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0112",
-   "venue": "polymarket",
-   "market": "0x01f166a9797ff85c7f4730bf5d5c21d820000000000000000000000000000000",
-   "token": "878831538348647560606895895756200318866325866934099251869486604046328397825",
-   "side": "no",
-   "outcome": "Under",
-   "title": "FC Corvinul 1921 Hunedoara vs. FC Boto\u015fani: O/U 2.5",
-   "event": "rou1-cor-fcb-2026-12-12-more-markets",
-   "shares": 40.8163,
-   "entry_price": 0.49,
-   "cost": 21.0,
-   "opened": "2026-12-12T06:52:05Z",
-   "leader_price": 0.48,
-   "leader_at": "2026-12-12T06:37:47Z",
    "grade": null,
    "confluences": null
   },
@@ -256,20 +166,56 @@
    "confluences": null
   },
   {
-   "id": "C0117",
+   "id": "C0120",
    "venue": "polymarket",
-   "market": "0x02ccee71cf6a66fa11f1607862e08171df000300000000000000000000000000",
-   "token": "1266708182329248445741603245073028558626130481676673340469281703896459247617",
+   "market": "0x01df1fcb1e9fe8f4767a4b9640a64c8569000000000000000000000000000000",
+   "token": "846539174259921933282078498978551107573772775312894825790485063007534579713",
    "side": "no",
-   "outcome": "No",
-   "title": "Will Doncaster Rovers FC win on 2026-12-12?",
-   "event": "el1-don-bro-2026-12-12",
-   "shares": 48.7805,
-   "entry_price": 0.41,
+   "outcome": "Rei Sakamoto",
+   "title": "Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
+   "event": "atp-landalu-sakamot-2026-12-12",
+   "shares": 76.9231,
+   "entry_price": 0.26,
    "cost": 21.0,
-   "opened": "2026-12-12T14:52:01Z",
-   "leader_price": 0.39,
-   "leader_at": "2026-12-12T14:06:17Z",
+   "opened": "2026-12-12T18:51:37Z",
+   "leader_price": 0.15,
+   "leader_at": "2026-12-12T18:21:31Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $10,723, fill $6,308; +payoff: ask 0.260: risk 0.35R; -news: X news unavailable (URLError); +ctx record: 189/256 won in 'atp' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 30 min ago"
+  },
+  {
+   "id": "C0121",
+   "venue": "polymarket",
+   "market": "0x013e01a4144964a4fe792dd91c9ca84e90000000000000000000000000000000",
+   "token": "561868691913564441107237141468306119910519167435320190094413894866138300416",
+   "side": "yes",
+   "outcome": "Barbara Gatica",
+   "title": "W50 Punta Cana: Barbara Gatica vs Arantxa Rus",
+   "event": "itf-gatica1-rus1-2026-12-12",
+   "shares": 133.3333,
+   "entry_price": 0.15,
+   "cost": 21.0,
+   "opened": "2026-12-12T18:51:37Z",
+   "leader_price": 0.21,
+   "leader_at": "2026-12-12T18:35:08Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0122",
+   "venue": "polymarket",
+   "market": "0x0159f94d9ff4eedc3a008262a42d08c1d8000000000000000000000000000000",
+   "token": "611282864950200801624879404484416594744042483226634865493621347288543657985",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Manchester City FC vs. Chelsea FC: O/U 2.5",
+   "event": "epl-mac-che-2026-12-12-more-markets",
+   "shares": 78.8462,
+   "entry_price": 0.2537,
+   "cost": 21.0,
+   "opened": "2026-12-12T18:51:38Z",
+   "leader_price": 0.43,
+   "leader_at": "2026-12-12T18:39:40Z",
    "grade": null,
    "confluences": null
   }
@@ -2687,86 +2633,147 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0103",
+   "venue": "polymarket",
+   "market": "0x022a79e2391257d727eaf7d39408642155000300000000000000000000000000",
+   "token": "979674484153479902633231412556656578229538481360433074661018125331601555457",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Charlton Athletic FC win on 2026-12-12?",
+   "event": "elc-cha-swa-2026-12-12",
+   "shares": 28.5714,
+   "entry_price": 0.7,
+   "cost": 20.43,
+   "opened": "2026-12-12T04:51:58Z",
+   "leader_price": 0.69,
+   "leader_at": "2026-12-12T04:32:37Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T18:51:30Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 8.14,
+   "exit_reason": "resolved No won"
+  },
+  {
+   "id": "C0105",
+   "venue": "polymarket",
+   "market": "0x01ddecfb175259e9ae292df3c9d387d35d000000000000000000000000000000",
+   "token": "844421631439805389198611183196176844850275298196242112594305353912040816641",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Villarreal CF vs. Rayo Vallecano de Madrid: O/U 3.5",
+   "event": "lal-vil-ray-2026-12-12-more-markets",
+   "shares": 35.7143,
+   "entry_price": 0.56,
+   "cost": 20.79,
+   "opened": "2026-12-12T04:51:59Z",
+   "leader_price": 0.55,
+   "leader_at": "2026-12-12T04:48:44Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T18:51:31Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 14.92,
+   "exit_reason": "resolved Under won"
+  },
+  {
+   "id": "C0107",
+   "venue": "polymarket",
+   "market": "0x01d058b50b828a22b57df5c094bbc8e80b000000000000000000000000000000",
+   "token": "820429272698170734594553782043385911403450339254332276131317529799475331072",
+   "side": "yes",
+   "outcome": "West Ham United FC",
+   "title": "Spread: West Ham United FC (-1.5)",
+   "event": "elc-whu-bri-2026-12-12-more-markets",
+   "shares": 47.619,
+   "entry_price": 0.42,
+   "cost": 21.0,
+   "opened": "2026-12-12T05:52:06Z",
+   "leader_price": 0.4,
+   "leader_at": "2026-12-12T04:55:40Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T18:51:31Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 26.62,
+   "exit_reason": "resolved West Ham United FC won"
+  },
+  {
+   "id": "C0109",
+   "venue": "polymarket",
+   "market": "0x01ed6c9272cfeb3a99690f82eae9af5208000000000000000000000000000000",
+   "token": "871804939784544368697823743799242637767809021042249196459157932765805019137",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Cardiff City FC vs. Southampton FC: O/U 3.5",
+   "event": "elc-car-sot-2026-12-12-more-markets",
+   "shares": 38.4615,
+   "entry_price": 0.52,
+   "cost": 20.92,
+   "opened": "2026-12-12T05:52:07Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-12T05:41:37Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T18:51:31Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.92,
+   "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0112",
+   "venue": "polymarket",
+   "market": "0x01f166a9797ff85c7f4730bf5d5c21d820000000000000000000000000000000",
+   "token": "878831538348647560606895895756200318866325866934099251869486604046328397825",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FC Corvinul 1921 Hunedoara vs. FC Boto\u015fani: O/U 2.5",
+   "event": "rou1-cor-fcb-2026-12-12-more-markets",
+   "shares": 40.8163,
+   "entry_price": 0.49,
+   "cost": 21.0,
+   "opened": "2026-12-12T06:52:05Z",
+   "leader_price": 0.48,
+   "leader_at": "2026-12-12T06:37:47Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T18:51:32Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0117",
+   "venue": "polymarket",
+   "market": "0x02ccee71cf6a66fa11f1607862e08171df000300000000000000000000000000",
+   "token": "1266708182329248445741603245073028558626130481676673340469281703896459247617",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Doncaster Rovers FC win on 2026-12-12?",
+   "event": "el1-don-bro-2026-12-12",
+   "shares": 48.7805,
+   "entry_price": 0.41,
+   "cost": 21.0,
+   "opened": "2026-12-12T14:52:01Z",
+   "leader_price": 0.39,
+   "leader_at": "2026-12-12T14:06:17Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T18:51:33Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 27.78,
+   "exit_reason": "resolved No won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T17:02:05Z",
-   "kind": "skip",
-   "text": "skipped Alicia Reichel @ 0.430 (leader fill only $63) - W15 Mogi das Cruzes: Sol Ailin Larraya Guidi vs Alicia Reichel"
-  },
-  {
-   "at": "2026-12-09T20:56:28Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.050 (leader fill only $48) - Will \u0160K Slovan Bratislava win on 2026-12-09?"
-  },
-  {
-   "at": "2026-12-09T20:56:28Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Real Betis Balompi\u00e9 vs. Como 1907: O/U 2.5"
-  },
-  {
-   "at": "2026-12-09T20:56:28Z",
-   "kind": "skip",
-   "text": "skipped Lucas Da Silva @ 0.830 (leader fill only $12) - La Paz: Lucas Da Silva vs Matteo Covato"
-  },
-  {
-   "at": "2026-12-09T20:56:33Z",
-   "kind": "skip",
-   "text": "skipped Natus Vincere: leader paid 0.565, ask now above 0.665; grade C (-conviction: leader holds $306, fill $173; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 31/39 won in 'dota2' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 161 min ago) - Dota 2: Natus Vincere vs Team Spirit - Game 1 Winner",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-09T20:56:33Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Real Betis Balompi\u00e9 vs. Como 1907: O/U 1.5"
-  },
-  {
-   "at": "2026-12-09T20:56:34Z",
-   "kind": "skip",
-   "text": "skipped Darwin Blanch: leader paid 0.500, ask now above 0.600; grade B (+conviction: leader holds $62,223, fill $25,000; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 206/288 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 132 min ago) - Next Gen ATP Finals, Group A: Federico Cina vs Darwin Blanch",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-09T20:56:34Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.370 (leader fill only $78) - Rayo Vallecano de Madrid vs. Athletic Club: Draw at halftime?"
-  },
-  {
-   "at": "2026-12-09T20:56:34Z",
-   "kind": "copied",
-   "text": "C0008 bought Yes 20,000.0 @ 0.001 (leader 0.080) for $21.00 - Will US Cremonese win on 2026-12-09?",
-   "ref": "C0008",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-09T20:56:34Z",
-   "kind": "skip",
-   "text": "skipped: market closed - \u0160K Slovan Bratislava vs. FK Shakhtar Donetsk: O/U 3.5"
-  },
-  {
-   "at": "2026-12-09T20:56:35Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Will Real Betis Balompi\u00e9 vs. Como 1907 end in a draw?"
-  },
-  {
-   "at": "2026-12-09T20:56:36Z",
-   "kind": "skip",
-   "text": "skipped No: leader paid 0.750, ask now above 0.850; grade B (+conviction: leader holds $455,283, fill $63,951; -payoff: ask 0.880: risk 7.33R; -news: X news unavailable (URLError); +ctx record: 34/45 won in 'ucl' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; -ctx fresh: leader filled 91 min ago) - Will Arsenal FC vs. Real Madrid CF end in a draw?",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-09T20:56:36Z",
-   "kind": "skip",
-   "text": "skipped Alan Magadan @ 0.460 (leader fill only $4) - La Paz: Alan Magadan vs Juan Sebastian Gomez"
-  },
-  {
-   "at": "2026-12-09T20:56:36Z",
-   "kind": "copied",
-   "text": "C0009 bought Over 69.0 @ 0.290 (leader 0.600) for $21.00 - Liverpool FC vs. FC Porto: O/U 2.5",
-   "ref": "C0009",
-   "cost": 21.0
-  },
   {
    "at": "2026-12-09T20:56:36Z",
    "kind": "copied",
@@ -5151,20 +5158,109 @@
    "at": "2026-12-12T17:51:57Z",
    "kind": "skip",
    "text": "skipped Team Liquid @ 0.568 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 2 Winner"
+  },
+  {
+   "at": "2026-12-12T18:51:30Z",
+   "kind": "closed",
+   "text": "C0103 resolved No won: P&L $+8.14 - Will Charlton Athletic FC win on 2026-12-12?",
+   "ref": "C0103",
+   "pnl": 8.14
+  },
+  {
+   "at": "2026-12-12T18:51:31Z",
+   "kind": "closed",
+   "text": "C0105 resolved Under won: P&L $+14.92 - Villarreal CF vs. Rayo Vallecano de Madrid: O/U 3.5",
+   "ref": "C0105",
+   "pnl": 14.92
+  },
+  {
+   "at": "2026-12-12T18:51:31Z",
+   "kind": "closed",
+   "text": "C0107 resolved West Ham United FC won: P&L $+26.62 - Spread: West Ham United FC (-1.5)",
+   "ref": "C0107",
+   "pnl": 26.62
+  },
+  {
+   "at": "2026-12-12T18:51:31Z",
+   "kind": "closed",
+   "text": "C0109 resolved Under lost: P&L $-20.92 - Cardiff City FC vs. Southampton FC: O/U 3.5",
+   "ref": "C0109",
+   "pnl": -20.92
+  },
+  {
+   "at": "2026-12-12T18:51:32Z",
+   "kind": "closed",
+   "text": "C0112 resolved Under lost: P&L $-21.00 - FC Corvinul 1921 Hunedoara vs. FC Boto\u015fani: O/U 2.5",
+   "ref": "C0112",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T18:51:33Z",
+   "kind": "closed",
+   "text": "C0117 resolved No won: P&L $+27.78 - Will Doncaster Rovers FC win on 2026-12-12?",
+   "ref": "C0117",
+   "pnl": 27.78
+  },
+  {
+   "at": "2026-12-12T18:51:36Z",
+   "kind": "skip",
+   "text": "skipped FC Barcelona: leader paid 0.590, ask now above 0.690; grade C (-conviction: leader holds $1,298, fill $846; -payoff: ask 0.910: risk 10.11R; -news: X news unavailable (URLError); +ctx record: 39/51 won in 'lal' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 57 min ago) - Spread: FC Barcelona (-2.5)",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-12T18:51:36Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.020 (leader fill only $1) - Will FC Barcelona win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T18:51:37Z",
+   "kind": "copied",
+   "text": "C0120 bought Rei Sakamoto 76.9 @ 0.260 (leader 0.150, A+ override past the 10c limit) for $21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
+   "ref": "C0120",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T18:51:37Z",
+   "kind": "copied",
+   "text": "C0121 bought Barbara Gatica 133.3 @ 0.150 (leader 0.210) for $21.00 - W50 Punta Cana: Barbara Gatica vs Arantxa Rus",
+   "ref": "C0121",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T18:51:38Z",
+   "kind": "copied",
+   "text": "C0122 bought Under 78.8 @ 0.254 (leader 0.430) for $21.00 - Manchester City FC vs. Chelsea FC: O/U 2.5",
+   "ref": "C0122",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T18:51:38Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.560 (leader fill only $8) - SK Rapid vs. SV Ried: O/U 3.5"
+  },
+  {
+   "at": "2026-12-12T18:51:38Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.510 (leader fill only $61) - Borussia M\u00f6nchengladbach vs. Eintracht Frankfurt: O/U 3.5"
+  },
+  {
+   "at": "2026-12-12T18:51:38Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.130 (leader fill only $1) - Will US Sassuolo Calcio win on 2026-12-12?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T17:52:01Z",
+  "updated": "2026-12-12T18:51:41Z",
   "leader": "0x2c33\u20260563",
-  "cash": 10.78,
-  "equity": 277.84,
-  "total_pnl": -722.16,
-  "realized_pnl": -698.4,
-  "realized_today": -166.56,
-  "open_positions": 14,
-  "copied": 119,
-  "closed": 105,
-  "win_rate": 0.371,
-  "skipped_today": 88
+  "cash": 108.46,
+  "equity": 247.77,
+  "total_pnl": -752.23,
+  "realized_pnl": -662.86,
+  "realized_today": -131.02,
+  "open_positions": 11,
+  "copied": 122,
+  "closed": 111,
+  "win_rate": 0.387,
+  "skipped_today": 93
  }
 }
