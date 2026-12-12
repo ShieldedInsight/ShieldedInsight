@@ -606,3 +606,22 @@ MNQ ORB variants, after costs, walk-forward ML scores. 2018-26 figures:
 
 - 2022-26 PF: A 1.26, B 1.35, C 1.54 (drawdown $2.3K), D 1.72.
 - 2012-17: A 0.80, B 0.91, C 1.01, D 0.97. Pre-2018 has no edge for any variant.
+
+## Day-trading strategy tournament vs the ORB (Dec 12) · `tourney.py` → `tourney_output.txt`
+- **Setup:** eight textbook / published strategies, each run once with standard settings. ES / NQ 5-min, 2012-2026, executed
+  as MES / MNQ, $400 risk, flat 15:55, one trade a day.
+- **Bar to beat (ORB v2.0, MNQ 2018-26):** PF 1.41, net / DD 7.8. **None beat it.**
+
+| Strategy | MNQ 2018-26 PF | MNQ net / DD | Other |
+|---|---|---|---|
+| NR7 + 30-min ORB | 1.37 | 4.1 | 35 trades / yr, 8 / 9 years positive; MES 2018-21 PF 0.96 |
+| 30-min ORB both sides, 3R | 1.10 | 2.1 | 2018-21 PF 1.01 |
+| 5-min ORB (Zarattini 2024) | 1.08 | 3.2 | Max DD $15.4K; MES PF 0.85 |
+| 15-min ORB 2R | 1.09 | 3.3 | |
+| Noise-area momentum | 1.10 | 0.9 | Max DD $78K |
+| Gap & go | 1.04 | | |
+| Gap fade | 0.93 | | |
+| RSI(2) mean reversion | 0.80 | | Every year negative |
+
+- 2012-17: every strategy lost on both markets.
+- On MES only the 30-min ORB 2022-26 (PF 1.10) and NR7 2022-26 (PF 1.54) were positive. Both failed in 2018-21.
