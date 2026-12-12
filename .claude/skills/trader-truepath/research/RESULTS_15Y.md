@@ -462,3 +462,16 @@ Pre-registered:
   - ES: PF 0.54-0.69 in 2012-21 and 0.94-1.05 in 2022-26.
   - NQ: PF 0.81-0.90 in 2012-21 and 0.86-1.02 in 2022-26.
   - The results are flat across n, so the trigger timing is not the problem: the breakout has no edge.
+
+## Anatomy of New York sweeps (Dec 12) · `smc_day/ny_sweep_anatomy.py` → `ny_sweep_anatomy_output.txt` (ES 5,250 / NQ 6,185 sweeps, 2012-26)
+- **The sweep carries almost no information.**
+  - The reclaim close sits a median 0.86 ATR from the sweep extreme, less than one normal 5-min bar range.
+  - The extreme is taken out within 2 h in 76-78% of sweeps, against 75% for a random NY bar at the same distance.
+  - The "70% of sweeps fail" figure was normal noise, not continuation.
+- **Which way price moves first:**
+  - A +1 ATR reversal comes before the extreme is taken out in 45-46% of sweeps (random: 43-44%).
+  - Both a 1-ATR reversal and a 1-ATR breakout happen within 2 h in about 50% (random: 47-48%).
+  - The median 2-hour move is the same both ways: about 2.1-2.3 ATR.
+- **Why every version loses:** the stop sits inside normal noise and the direction is close to a coin flip, so both the
+  reversal and the breakout trades lose to the stop plus costs.
+- The "after take-out: comes back first 80%" figure is inflated: the take-out bar's own range usually crosses the level.

@@ -1,0 +1,22 @@
+
+######## ES · 5,250 reclaimed NY sweeps 2012-2026 · next 24 bars (2 h) · ATR = 14-bar ATR at the reclaim
+  reclaim close sits 0.86 ATR (median) from the sweep extreme -> the 'invalidation' is very close
+  extreme taken out within 2 h:   76% (random bar, same distance:   75%)
+    of those, median overshoot past the extreme: 1.91 ATR · overshoot < 0.25 ATR:    5%
+    after taking it out: runs 1 ATR beyond FIRST    5% · comes back through the level FIRST   80%
+  race from the reclaim close: +1 ATR reversal before the extreme is taken:   46% (random:   44%)
+  BOTH a 1-ATR reversal move and a 1-ATR breakout move inside 2 h:   50% (random:   48%)
+  max move in 2 h: reversal side 2.13 ATR vs breakout side 2.15 ATR (medians)
+    2012-21: taken   75% · reversal first   47% · both sides 1 ATR   50% · after take-out: run on    6% / come back   79%
+    2022-26: taken   78% · reversal first   44% · both sides 1 ATR   50% · after take-out: run on    4% / come back   83%
+
+######## NQ · 6,185 reclaimed NY sweeps 2012-2026 · next 24 bars (2 h) · ATR = 14-bar ATR at the reclaim
+  reclaim close sits 0.85 ATR (median) from the sweep extreme -> the 'invalidation' is very close
+  extreme taken out within 2 h:   78% (random bar, same distance:   75%)
+    of those, median overshoot past the extreme: 1.99 ATR · overshoot < 0.25 ATR:    6%
+    after taking it out: runs 1 ATR beyond FIRST    4% · comes back through the level FIRST   80%
+  race from the reclaim close: +1 ATR reversal before the extreme is taken:   45% (random:   43%)
+  BOTH a 1-ATR reversal move and a 1-ATR breakout move inside 2 h:   52% (random:   47%)
+  max move in 2 h: reversal side 2.17 ATR vs breakout side 2.27 ATR (medians)
+    2012-21: taken   77% · reversal first   46% · both sides 1 ATR   52% · after take-out: run on    4% / come back   78%
+    2022-26: taken   79% · reversal first   43% · both sides 1 ATR   51% · after take-out: run on    2% / come back   84%
