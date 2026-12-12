@@ -699,3 +699,39 @@ halved near the floor.
   - 2018-21: 52% / 40%. +1 tick: 60% / 24%.
 - **Why it cannot be met:** modelled as a random walk with drift, 60% odds of +$3K before -$2K within about 30 days needs an
   annual Sharpe of about 2.1 after costs. The best here is about 1.5 (v2.0, 2022-26).
+
+## Sharpe > 2 search (Dec 12) · `sharpe_search.py` → `sharpe_search_output.txt`, `voltarget_output.txt`
+- **Components** (daily Sharpe 2018-21 / 2022-26):
+
+  | Component | Sharpe |
+  |---|---|
+  | ORB v2.0 | 0.88 / 1.52 |
+  | Williams | 1.03 / 1.01 |
+  | NR4 ORB | 1.00 / 0.76 |
+  | Keltner | 0.97 / 0.96 |
+  | Opening drive | 0.76 / 0.65 |
+  | Wide first bar | 0.67 / 0.52 |
+  | Inside day + NR4 | 1.09 / 0.19 |
+  | MES inside day + NR4 | 0.47 / 0.15 |
+
+  - Correlations are 0.0-0.6, mostly 0.2-0.4.
+- **Books** (weights fitted on 2018-21):
+
+  | Book | Sharpe 2018-21 / 2022-26 | Net / DD | Years positive |
+  |---|---|---|---|
+  | Equal weight | 1.41 / 1.41 | 13.6 | 9 / 9 |
+  | Inverse vol | 1.51 / 1.35 | | |
+  | Max-Sharpe | 1.55 / 1.41 | | |
+
+- **Volatility targeting (past 20-120 days):** best 1.71 / 1.48 (max-Sharpe book, L = 60); v2.0 L = 60 gives 0.98 / 1.60.
+- **No book reaches Sharpe 2.**
+- **Equal-weight book on Tradeify 50K:**
+
+  | Scale | 2022-26 pass / fail | Median to pass | 2018-21 pass / fail |
+  |---|---|---|---|
+  | 0.3 | 60% / 38% | 55 d | 57% / 43% |
+  | 0.5 | 51% / 49% | 26 d | 49% / 51% |
+
+  - It is about as robust across periods as anything tested, but it does not pass faster.
+- **Conclusion:** with ES / NQ 5-min OHLCV strategies after costs, the realistic ceiling is Sharpe about 1.4-1.7. The
+  "≥ 60% pass in ≤ 30 days" target on a $3K / $2K account is out of reach.

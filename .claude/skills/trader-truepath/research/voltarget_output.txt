@@ -1,0 +1,46 @@
+Volatility targeting (size_t = target vol / realized vol of the last L days, capped 0.25x-3x, past data only)
+  MNQ ORB v2.0                 L=20 : Sharpe 2018-21 1.10 · 2022-26 1.43   (unscaled 0.88 / 1.52)
+  MNQ ORB v2.0                 L=60 : Sharpe 2018-21 0.98 · 2022-26 1.60   (unscaled 0.88 / 1.52)
+  MNQ ORB v2.0                 L=120: Sharpe 2018-21 0.93 · 2022-26 1.49   (unscaled 0.88 / 1.52)
+  book equal weight            L=20 : Sharpe 2018-21 1.54 · 2022-26 1.43   (unscaled 1.41 / 1.41)
+  book equal weight            L=60 : Sharpe 2018-21 1.54 · 2022-26 1.48   (unscaled 1.41 / 1.41)
+  book equal weight            L=120: Sharpe 2018-21 1.45 · 2022-26 1.41   (unscaled 1.41 / 1.41)
+  book max-Sharpe (2018-21)    L=20 : Sharpe 2018-21 1.63 · 2022-26 1.42   (unscaled 1.55 / 1.41)
+  book max-Sharpe (2018-21)    L=60 : Sharpe 2018-21 1.71 · 2022-26 1.48   (unscaled 1.55 / 1.41)
+  book max-Sharpe (2018-21)    L=120: Sharpe 2018-21 1.60 · 2022-26 1.43   (unscaled 1.55 / 1.41)
+
+Equal-weight 8-strategy book through the prop requirements (scale x: each component risks $400 x scale / 8):
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<string>", line 2, in mc
+NameError: name 'random' is not defined. Did you forget to import 'random'?
+
+Equal-weight 8-strategy book through the prop requirements (scale x applies to the whole book):
+  50K x0.15: 2022-26 pass  36% fail  16% · median  108 d to pass · payout  33% (median  148 d) · EV/eval $+57
+           2018-21 pass  51% fail  27% · median   94 d to pass · payout  46% (median  129 d) · EV/eval $+136
+  50K x0.2: 2022-26 pass  55% fail  26% · median   89 d to pass · payout  48% (median  120 d) · EV/eval $+145
+           2018-21 pass  60% fail  36% · median   69 d to pass · payout  50% (median   98 d) · EV/eval $+202
+  50K x0.25: 2022-26 pass  60% fail  34% · median   69 d to pass · payout  52% (median   97 d) · EV/eval $+194
+           2018-21 pass  59% fail  40% · median   52 d to pass · payout  47% (median   76 d) · EV/eval $+226
+  50K x0.3: 2022-26 pass  60% fail  38% · median   55 d to pass · payout  49% (median   78 d) · EV/eval $+213
+           2018-21 pass  57% fail  43% · median   40 d to pass · payout  43% (median   61 d) · EV/eval $+233
+  50K x0.4: 2022-26 pass  56% fail  44% · median   36 d to pass · payout  42% (median   55 d) · EV/eval $+234
+           2018-21 pass  53% fail  47% · median   26 d to pass · payout  35% (median   44 d) · EV/eval $+233
+  50K x0.5: 2022-26 pass  51% fail  49% · median   26 d to pass · payout  36% (median   42 d) · EV/eval $+247
+           2018-21 pass  49% fail  51% · median   19 d to pass · payout  29% (median   35 d) · EV/eval $+229
+  50K x0.6: 2022-26 pass  48% fail  52% · median   20 d to pass · payout  31% (median   35 d) · EV/eval $+241
+           2018-21 pass  47% fail  53% · median   14 d to pass · payout  26% (median   29 d) · EV/eval $+229
+  150K x0.15: 2022-26 pass   0% fail   0% · median  inf d to pass · payout   0% (median  inf d) · EV/eval $-80
+           2018-21 pass   0% fail   2% · median  144 d to pass · payout   0% (median  196 d) · EV/eval $-80
+  150K x0.2: 2022-26 pass   0% fail   2% · median  141 d to pass · payout   0% (median  184 d) · EV/eval $-79
+           2018-21 pass   2% fail   5% · median  136 d to pass · payout   2% (median  173 d) · EV/eval $-68
+  150K x0.25: 2022-26 pass   3% fail   4% · median  133 d to pass · payout   3% (median  168 d) · EV/eval $-63
+           2018-21 pass   9% fail  10% · median  126 d to pass · payout   8% (median  158 d) · EV/eval $-26
+  150K x0.3: 2022-26 pass   9% fail   7% · median  127 d to pass · payout   8% (median  160 d) · EV/eval $-25
+           2018-21 pass  18% fail  15% · median  117 d to pass · payout  17% (median  149 d) · EV/eval $+43
+  150K x0.4: 2022-26 pass  24% fail  14% · median  112 d to pass · payout  23% (median  142 d) · EV/eval $+90
+           2018-21 pass  38% fail  25% · median  104 d to pass · payout  34% (median  132 d) · EV/eval $+225
+  150K x0.5: 2022-26 pass  38% fail  22% · median  100 d to pass · payout  35% (median  127 d) · EV/eval $+225
+           2018-21 pass  49% fail  32% · median   88 d to pass · payout  43% (median  113 d) · EV/eval $+350
+  150K x0.6: 2022-26 pass  47% fail  29% · median   89 d to pass · payout  42% (median  113 d) · EV/eval $+330
+           2018-21 pass  52% fail  39% · median   73 d to pass · payout  44% (median   96 d) · EV/eval $+415
