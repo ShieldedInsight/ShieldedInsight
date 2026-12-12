@@ -757,3 +757,7 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
 - One follow-up (fixed in advance): size tilt x1.25 room / x0.75 blocked. v2.0 PF 1.28 -> 1.29 (2018-21), 1.54 -> 1.59 (2022-26); with NR4 1.31 -> 1.32, 1.43 -> 1.45. Small but consistent.
 - Prop: v2.0 tilt + NR4, $300 each, halve: 50K 61% pass / 12% fail, payout 57%, E $1,826; stress 54% / 31%. 60%/30-day still not reachable on $3K/$2K or $9K/$4.5K.
 - Pine: v2.1 gets "Key-level size tilt" inputs (not compiled here).
+
+## Pass Engine: state-based sizing (Dec 12) · `pass_engine.py` → `pass_engine_output.txt`
+- Policy: phase 1 risk = min(R0, f1 x cushion); after the EOD floor locks at the start balance, min(R0 x m, f2 x cushion); optional "finish with one 3R winner". 270 policies x 2 series, searched on 2022-26, confirmed on fresh seeds, 2018-21 and extra costs.
+- Result: no policy beats plain fixed risk. Best 50K: 54% pass / 37-42% fail, median 28-32 days (fixed $700: 56% / 43%, 24 days). 150K: 45% / 45%, ~30 days. The pass-vs-speed limit is set by the edge's Sharpe (~1.5), not by the sizing rule.
