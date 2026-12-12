@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 4.73099999999987,
- "next_c": 117,
- "last_seen_ts": 1797083315,
+ "cash": 19.445299999999875,
+ "next_c": 118,
+ "last_seen_ts": 1797085955,
  "positions": [
   {
    "id": "C0099",
@@ -54,24 +54,6 @@
    "opened": "2026-12-12T04:51:57Z",
    "leader_price": 0.48,
    "leader_at": "2026-12-12T04:19:31Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0102",
-   "venue": "polymarket",
-   "market": "0x01e104d5635e7b81ae1fe46e822e96502e000000000000000000000000000000",
-   "token": "849886798077214827550291909042260968510240425137821669212493325925905072128",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Holstein Kiel vs. Hannover 96: O/U 2.5",
-   "event": "bl2-ksv-h96-2026-12-12-more-markets",
-   "shares": 35.7143,
-   "entry_price": 0.56,
-   "cost": 20.79,
-   "opened": "2026-12-12T04:51:58Z",
-   "leader_price": 0.54,
-   "leader_at": "2026-12-12T04:27:04Z",
    "grade": null,
    "confluences": null
   },
@@ -306,6 +288,24 @@
    "opened": "2026-12-12T12:51:44Z",
    "leader_price": 0.55,
    "leader_at": "2026-12-12T11:56:09Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0117",
+   "venue": "polymarket",
+   "market": "0x02ccee71cf6a66fa11f1607862e08171df000300000000000000000000000000",
+   "token": "1266708182329248445741603245073028558626130481676673340469281703896459247617",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Doncaster Rovers FC win on 2026-12-12?",
+   "event": "el1-don-bro-2026-12-12",
+   "shares": 48.7805,
+   "entry_price": 0.41,
+   "cost": 21.0,
+   "opened": "2026-12-12T14:52:01Z",
+   "leader_price": 0.39,
+   "leader_at": "2026-12-12T14:06:17Z",
    "grade": null,
    "confluences": null
   }
@@ -2608,41 +2608,32 @@
    "exit_fee": 0.0,
    "pnl": 14.34,
    "exit_reason": "resolved Under won"
+  },
+  {
+   "id": "C0102",
+   "venue": "polymarket",
+   "market": "0x01e104d5635e7b81ae1fe46e822e96502e000000000000000000000000000000",
+   "token": "849886798077214827550291909042260968510240425137821669212493325925905072128",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Holstein Kiel vs. Hannover 96: O/U 2.5",
+   "event": "bl2-ksv-h96-2026-12-12-more-markets",
+   "shares": 35.7143,
+   "entry_price": 0.56,
+   "cost": 20.79,
+   "opened": "2026-12-12T04:51:58Z",
+   "leader_price": 0.54,
+   "leader_at": "2026-12-12T04:27:04Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T14:51:54Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 14.92,
+   "exit_reason": "resolved Over won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T05:04:24Z",
-   "kind": "copied",
-   "text": "C0001 bought Over 32.3 @ 0.620 (leader 0.650) for $20.61 - Spurs vs. Grizzlies: O/U 202.5",
-   "ref": "C0001",
-   "cost": 20.61
-  },
-  {
-   "at": "2026-12-09T05:04:24Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.460 (leader fill only $1) - Spurs vs. Grizzlies: O/U 210.5"
-  },
-  {
-   "at": "2026-12-09T05:04:24Z",
-   "kind": "skip",
-   "text": "skipped Under: leader paid 0.500, ask now above 0.520 - Spurs vs. Grizzlies: O/U 212.5"
-  },
-  {
-   "at": "2026-12-09T05:04:24Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.500 (leader fill only $20) - Spurs vs. Grizzlies: O/U 208.5"
-  },
-  {
-   "at": "2026-12-09T05:35:28Z",
-   "kind": "skip",
-   "text": "skipped Spurs @ 0.999 (leader price 0.999 outside 0.03-0.97) - Spread: Spurs (-13.5)"
-  },
-  {
-   "at": "2026-12-09T05:35:28Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.999 (leader fill only $53) - Spurs vs. Grizzlies: O/U 200.5"
-  },
   {
    "at": "2026-12-09T05:35:28Z",
    "kind": "skip",
@@ -5075,20 +5066,55 @@
    "at": "2026-12-12T13:52:01Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.190 (only $4.73 cash) - Will Hertha BSC win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T14:51:54Z",
+   "kind": "closed",
+   "text": "C0102 resolved Over won: P&L $+14.92 - Holstein Kiel vs. Hannover 96: O/U 2.5",
+   "ref": "C0102",
+   "pnl": 14.92
+  },
+  {
+   "at": "2026-12-12T14:52:01Z",
+   "kind": "skip",
+   "text": "skipped FURIA: leader paid 0.620, ask now above 0.720; grade B (+conviction: leader holds $25,508, fill $11,407; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 181/260 won in 'cs2' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 54 min ago) - Counter-Strike: THE ONE vs FURIA - Map 2 Winner",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-12T14:52:01Z",
+   "kind": "skip",
+   "text": "skipped THE ONE @ 0.133 (leader fill only $76) - Counter-Strike: THE ONE vs FURIA (BO3) - PGL Major Singapore Playoffs"
+  },
+  {
+   "at": "2026-12-12T14:52:01Z",
+   "kind": "copied",
+   "text": "C0117 bought No 48.8 @ 0.410 (leader 0.390) for $21.00 - Will Doncaster Rovers FC win on 2026-12-12?",
+   "ref": "C0117",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T14:52:01Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.640 (only $19.45 cash) - Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-12T14:52:01Z",
+   "kind": "skip",
+   "text": "skipped Federico Agustin Gomez @ 0.290 (only $19.45 cash) - Rio de Janeiro: Gonzalo Villanueva vs Federico Agustin Gomez"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T13:52:07Z",
+  "updated": "2026-12-12T14:52:06Z",
   "leader": "0x2c33\u20260563",
-  "cash": 4.73,
-  "equity": 327.56,
-  "total_pnl": -672.44,
-  "realized_pnl": -663.09,
-  "realized_today": -131.25,
+  "cash": 19.45,
+  "equity": 328.26,
+  "total_pnl": -671.74,
+  "realized_pnl": -648.17,
+  "realized_today": -116.33,
   "open_positions": 16,
-  "copied": 116,
-  "closed": 100,
-  "win_rate": 0.37,
-  "skipped_today": 70
+  "copied": 117,
+  "closed": 101,
+  "win_rate": 0.376,
+  "skipped_today": 74
  }
 }
