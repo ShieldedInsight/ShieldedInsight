@@ -1,0 +1,157 @@
+// TruePath MSB + Equilibrium Zones v1.0 (Dec 2026)
+// Market Structure Break logic from "Market Structure Break & OB Probability Toolkit [LuxAlgo]" (© LuxAlgo), licensed
+// CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). This derivative carries the same license: keep this
+// attribution, share only under CC BY-NC-SA 4.0, do not sell. Order blocks, sessions and the dashboard were removed.
+//
+// What it shows
+//  · MSB: a close through the last pivot (Pivot Lookback) with a momentum z-score beyond the threshold (unchanged logic).
+//  · Equilibrium (EQ) zones: on every new SIGNIFICANT pivot (Major Pivot Lookback, default 21), the 50% level between that
+//    pivot and the previous opposite significant pivot is drawn as a box projected into the future.
+//      grey   = the EQ of the current leg has not been touched yet
+//      yellow = price has touched it -> "READY 2 Look for MSB"
+//@version=6
+indicator("TruePath MSB + Equilibrium Zones", "TP MSB + EQ", overlay = true, max_boxes_count = 500, max_lines_count = 500, max_labels_count = 500)
+
+//---------------------------------------------------------------------------------------------------------------------}
+// Inputs
+//---------------------------------------------------------------------------------------------------------------------{
+MS_GROUP = "Market Structure Break"
+EQ_GROUP = "Equilibrium Zones (50% of the significant leg)"
+
+pivotLenInput    = input.int(7, "Pivot Lookback", minval = 1, group = MS_GROUP)
+msbZScoreInput   = input.float(0.5, "MSB Momentum Z-Score", minval = 0.1, step = 0.1, group = MS_GROUP)
+bullColorInput   = input.color(#089981, "Bullish MSB", inline = "msbc", group = MS_GROUP)
+bearColorInput   = input.color(#f23645, "Bearish MSB", inline = "msbc", group = MS_GROUP)
+
+showEqInput      = input.bool(true, "Show Equilibrium Zones", group = EQ_GROUP)
+majorLenInput    = input.int(21, "Major Pivot Lookback", minval = 2, group = EQ_GROUP,
+     tooltip = "Larger lookback used to find significant swing highs / lows. The EQ is the 50% level between a new significant pivot and the previous opposite one.")
+projInput        = input.int(10, "Zone Projection (bars)", minval = 1, group = EQ_GROUP,
+     tooltip = "How many bars the current EQ zone extends past the current bar.")
+heightInput      = input.float(10, "Zone Height (% of leg)", minval = 0.5, maxval = 100, step = 0.5, group = EQ_GROUP,
+     tooltip = "Total box height as a % of the leg between the two significant pivots, centred on the 50% level.")
+maxZonesInput    = input.int(5, "Zones Kept on Chart", minval = 1, maxval = 100, group = EQ_GROUP)
+showPivotsInput  = input.bool(true, "Mark Significant Pivots", group = EQ_GROUP)
+waitColorInput   = input.color(color.new(color.gray, 75), "Not Touched", inline = "eqc", group = EQ_GROUP)
+readyColorInput  = input.color(color.new(color.yellow, 70), "Touched (READY)", inline = "eqc", group = EQ_GROUP)
+
+//---------------------------------------------------------------------------------------------------------------------}
+// Market Structure Break (LuxAlgo logic, unchanged)
+//---------------------------------------------------------------------------------------------------------------------{
+float priceChange = ta.change(close)
+float avgChange   = ta.sma(priceChange, 50)
+float stdChange   = ta.stdev(priceChange, 50)
+float momentumZ   = (priceChange - avgChange) / stdChange
+
+float ph = ta.pivothigh(high, pivotLenInput, pivotLenInput)
+float pl = ta.pivotlow(low, pivotLenInput, pivotLenInput)
+
+var float lastPh = na
+var float lastPl = na
+var int lastPhIdx = na
+var int lastPlIdx = na
+
+if not na(ph)
+    lastPh := ph
+    lastPhIdx := bar_index - pivotLenInput
+if not na(pl)
+    lastPl := pl
+    lastPlIdx := bar_index - pivotLenInput
+
+bool isMSBBull = close > lastPh and close[1] <= lastPh and momentumZ > msbZScoreInput
+bool isMSBBear = close < lastPl and close[1] >= lastPl and momentumZ < -msbZScoreInput
+
+if isMSBBull
+    int mid = math.round(math.avg(lastPhIdx, bar_index))
+    line.new(lastPhIdx, lastPh, bar_index, lastPh, color = bullColorInput, width = 1)
+    label.new(mid, lastPh, "MSB", color = color.new(bullColorInput, 100), textcolor = bullColorInput, style = label.style_label_down, size = size.small)
+    lastPh := na
+
+if isMSBBear
+    int mid = math.round(math.avg(lastPlIdx, bar_index))
+    line.new(lastPlIdx, lastPl, bar_index, lastPl, color = bearColorInput, width = 1)
+    label.new(mid, lastPl, "MSB", color = color.new(bearColorInput, 100), textcolor = bearColorInput, style = label.style_label_up, size = size.small)
+    lastPl := na
+
+//---------------------------------------------------------------------------------------------------------------------}
+// Equilibrium zones (50% of the leg between significant pivots)
+//---------------------------------------------------------------------------------------------------------------------{
+type EQZone
+    box   b
+    label lb
+    float top
+    float bot
+    float eq
+    bool  touched = false
+    int   legDir                 // +1 leg up (new pivot is a high), -1 leg down (new pivot is a low)
+
+var zones = array.new<EQZone>()
+var EQZone cur = na
+
+float mph = ta.pivothigh(high, majorLenInput, majorLenInput)
+float mpl = ta.pivotlow(low, majorLenInput, majorLenInput)
+var float lastMajH = na
+var float lastMajL = na
+int pivBar = bar_index - majorLenInput
+
+f_newZone(float pNew, float pOld, int dir) =>
+    float eq   = math.avg(pNew, pOld)
+    float half = math.abs(pNew - pOld) * heightInput / 100.0 / 2.0
+    float top  = eq + half
+    float bot  = eq - half
+    box   b    = box.new(pivBar, top, bar_index + projInput, bot, border_color = color.new(color.gray, 40), bgcolor = waitColorInput,
+                         border_style = line.style_dashed, border_width = 1)
+    label lb   = label.new(bar_index + projInput, eq, "EQ 50%", style = label.style_label_left, color = color.new(color.gray, 100),
+                         textcolor = color.gray, size = size.tiny)
+    EQZone.new(b, lb, top, bot, eq, false, dir)
+
+if showEqInput
+    if not na(mph)
+        if showPivotsInput
+            label.new(pivBar, mph, "SH", style = label.style_label_down, color = color.new(color.gray, 100), textcolor = color.gray, size = size.tiny)
+        if not na(lastMajL)
+            if not na(cur)
+                cur.b.set_right(bar_index)
+                cur.lb.set_x(bar_index)
+            cur := f_newZone(mph, lastMajL, 1)
+            zones.push(cur)
+        lastMajH := mph
+    if not na(mpl)
+        if showPivotsInput
+            label.new(pivBar, mpl, "SL", style = label.style_label_up, color = color.new(color.gray, 100), textcolor = color.gray, size = size.tiny)
+        if not na(lastMajH)
+            if not na(cur)
+                cur.b.set_right(bar_index)
+                cur.lb.set_x(bar_index)
+            cur := f_newZone(mpl, lastMajH, -1)
+            zones.push(cur)
+        lastMajL := mpl
+    while zones.size() > maxZonesInput
+        EQZone old = zones.shift()
+        old.b.delete()
+        old.lb.delete()
+
+// current zone: project forward, detect the first touch
+bool eqTouchNow = false
+if showEqInput and not na(cur)
+    cur.b.set_right(bar_index + projInput)
+    cur.lb.set_x(bar_index + projInput)
+    if not cur.touched and high >= cur.bot and low <= cur.top
+        cur.touched := true
+        eqTouchNow := true
+        cur.b.set_bgcolor(readyColorInput)
+        cur.b.set_border_color(color.new(color.yellow, 20))
+        cur.lb.set_text("READY 2 Look for MSB")
+        cur.lb.set_textcolor(color.yellow)
+
+bool ready = not na(cur) and cur.touched
+
+//---------------------------------------------------------------------------------------------------------------------}
+// Alerts
+//---------------------------------------------------------------------------------------------------------------------{
+alertcondition(isMSBBull, "Bullish MSB", "Bullish market structure break")
+alertcondition(isMSBBear, "Bearish MSB", "Bearish market structure break")
+alertcondition(eqTouchNow, "EQ touched (READY)", "Equilibrium 50% zone touched - READY 2 look for MSB")
+alertcondition(ready and isMSBBull, "Bullish MSB after EQ touch", "READY + bullish MSB")
+alertcondition(ready and isMSBBear, "Bearish MSB after EQ touch", "READY + bearish MSB")
+//---------------------------------------------------------------------------------------------------------------------}
