@@ -19,7 +19,7 @@
  },
  "cash": 10.778599999999877,
  "next_c": 120,
- "last_seen_ts": 1797089914,
+ "last_seen_ts": 1797093919,
  "positions": [
   {
    "id": "C0099",
@@ -2681,42 +2681,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-09T13:51:43Z",
-   "kind": "skip",
-   "text": "skipped Jacopo Berrettini @ 0.460 (leader fill only $97) - Monastir 3: Jacopo Berrettini vs Pavel Lagutin"
-  },
-  {
-   "at": "2026-12-09T13:51:43Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.990 (leader price 0.990 outside 0.03-0.97) - Will Bhayangkara Presisi Lampung FC win on 2026-12-09?"
-  },
-  {
-   "at": "2026-12-09T13:51:43Z",
-   "kind": "copied",
-   "text": "C0006 bought Daniel de Jonge 26.3 @ 0.760 (leader 0.740) for $20.32 - Copenhagen: Daniel de Jonge vs Carl Overbeck",
-   "ref": "C0006",
-   "cost": 20.32
-  },
-  {
-   "at": "2026-12-09T15:13:35Z",
-   "kind": "closed",
-   "text": "C0006 resolved Daniel de Jonge won: P&L $+6.00 - Copenhagen: Daniel de Jonge vs Carl Overbeck",
-   "ref": "C0006",
-   "pnl": 6.0
-  },
-  {
-   "at": "2026-12-09T15:13:39Z",
-   "kind": "copied",
-   "text": "C0007 bought Moise Kouame 31.2 @ 0.640 (leader 0.170, A+ override past the 10c limit) for $20.56 - Next Gen ATP Finals, Group B: Moise Kouame vs Pierluigi Basile",
-   "ref": "C0007",
-   "cost": 20.56
-  },
-  {
-   "at": "2026-12-09T15:13:39Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Copenhagen: Daniel de Jonge vs Carl Overbeck"
-  },
-  {
    "at": "2026-12-09T15:13:39Z",
    "kind": "skip",
    "text": "skipped Pierluigi Basile @ 0.520 (leader fill only $6) - Next Gen ATP Finals, Group B: Moise Kouame vs Pierluigi Basile"
@@ -5145,20 +5109,50 @@
    "at": "2026-12-12T15:52:08Z",
    "kind": "skip",
    "text": "skipped Over @ 0.120 (leader fill only $15) - Fulham FC vs. Brentford FC: O/U 5.5"
+  },
+  {
+   "at": "2026-12-12T16:51:50Z",
+   "kind": "skip",
+   "text": "skipped Bangladesh @ 0.270 (only $10.78 cash) - Bangladesh Tour of South Africa T20s: South Africa vs Bangladesh"
+  },
+  {
+   "at": "2026-12-12T16:51:50Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.460 (only $10.78 cash) - 1. FC K\u00f6ln vs. RB Leipzig: O/U 5.5"
+  },
+  {
+   "at": "2026-12-12T16:51:50Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.860 (only $10.78 cash) - Will FC Barcelona win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T16:51:50Z",
+   "kind": "skip",
+   "text": "skipped Team Yandex @ 0.580 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 2 Winner"
+  },
+  {
+   "at": "2026-12-12T16:51:50Z",
+   "kind": "skip",
+   "text": "skipped Indiana Hoosiers @ 0.570 (only $10.78 cash) - Spread: Indiana Hoosiers (-11.5)"
+  },
+  {
+   "at": "2026-12-12T16:51:50Z",
+   "kind": "skip",
+   "text": "skipped Luis Carlos Alvarez @ 0.810 (leader fill only $5) - La Paz: Mateus Cardoso Alves vs Luis Carlos Alvarez"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T15:52:14Z",
+  "updated": "2026-12-12T16:51:55Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.78,
-  "equity": 304.82,
-  "total_pnl": -695.18,
+  "equity": 247.47,
+  "total_pnl": -752.53,
   "realized_pnl": -656.4,
   "realized_today": -124.56,
   "open_positions": 16,
   "copied": 119,
   "closed": 103,
   "win_rate": 0.379,
-  "skipped_today": 81
+  "skipped_today": 87
  }
 }
