@@ -497,3 +497,29 @@ Pre-registered:
   - So the swept level repels price: once price leaves by 0.5 ATR it tends to keep going.
   - The size and costs of a 0.5-ATR trade still have to be tested.
 - Charts: `smc_day/charts/after_sweep/`.
+
+## Level-interaction benchmark (Dec 12) · `smc_day/level_benchmark.py` → `level_benchmark_output.txt`
+Every first touch of a fresh key level (PD, ON, AS, LO, OR, PW), 5-min, all sessions, 2012-2026: ES 27,053 touches, NQ
+27,689. Control: about 26K touches of random minor swing highs / lows.
+- **What price does within 12 bars:**
+
+  | Interaction | ES key levels | ES control | NQ key levels | NQ control |
+  |---|---|---|---|---|
+  | Sweep & reverse | 41.7% | 40.7% | 48.5% | 49.1% |
+  | Touch & reject | 23.6% | 31.3% | 8.8% | 14.3% |
+  | Clean breakout | 17.3% | 13.6% | 22.3% | 18.7% |
+  | Break-retest-go | 9.4% | 8.5% | 10.6% | 10.3% |
+  | Failed breakout | 4.8% | 3.6% | 5.8% | 5.1% |
+  | Chop | 3.3% | 2.3% | 4.0% | 2.6% |
+
+  - Key levels behave almost the same as random swing points. They get slightly more clean breakouts (+3-4 points) and
+    fewer touch-and-rejects.
+- **What happens next** (from each real-time trigger: +1 ATR the implied way before -1 ATR; random = 50%):
+  - Every trigger is 47-51% on both markets and in both periods. The controls are the same.
+  - The only consistent tilt: a first close beyond a prior-day level continues 53% (ES, 1,652) / 55% (NQ, 2,053). Prior
+    week: 55% / 52%. Overnight: 53% / 52%.
+- **Costs:** a 1-ATR move on 5-min bars is small, so micro costs are 0.2-1.0 R per trade. No 5-min, ATR-sized level trade
+  covers its costs.
+- **Conclusion:** the key levels carry no reliable short-term reversal or continuation edge at the 5-min ATR scale. The one
+  lead is continuation after a close beyond the prior-day / prior-week / overnight level, which needs a larger timeframe to
+  cover costs.
