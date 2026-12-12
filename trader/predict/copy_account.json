@@ -17,46 +17,10 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 108.46379999999988,
- "next_c": 123,
- "last_seen_ts": 1797101257,
+ "cash": 45.682199999999895,
+ "next_c": 128,
+ "last_seen_ts": 1797104360,
  "positions": [
-  {
-   "id": "C0099",
-   "venue": "polymarket",
-   "market": "0x0117b347f8ad79b25710c751f470d3eb8d000000000000000000000000000000",
-   "token": "494187684014270071435745807366820736149137820819548064562787120157955194880",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Al Nassr Saudi Club vs. Al Shabab Saudi Club: O/U 3.5",
-   "event": "spl-nsr-sha-2026-12-12-more-markets",
-   "shares": 41.7708,
-   "entry_price": 0.4788,
-   "cost": 21.0,
-   "opened": "2026-12-12T04:51:57Z",
-   "leader_price": 0.46,
-   "leader_at": "2026-12-12T04:08:26Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0100",
-   "venue": "polymarket",
-   "market": "0x0196abef32391511e878c2d676f040bf80000000000000000000000000000000",
-   "token": "718526555641675554700916577045008277512241062935642134776531323409685020672",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Ey\u00fcpspor vs. Galatasaray SK: O/U 3.5",
-   "event": "tur-eyu-gal-2026-12-12-more-markets",
-   "shares": 40.8163,
-   "entry_price": 0.49,
-   "cost": 21.0,
-   "opened": "2026-12-12T04:51:57Z",
-   "leader_price": 0.48,
-   "leader_at": "2026-12-12T04:19:31Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0104",
    "venue": "polymarket",
@@ -130,24 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0115",
-   "venue": "polymarket",
-   "market": "0x015fb374ae5f263356089295e62c56c1ac000000000000000000000000000000",
-   "token": "621401878050582669528638856888862489417958460504022931133850280747920785409",
-   "side": "no",
-   "outcome": "Under",
-   "title": "LKP Motor Lublin vs. Widzew Lodz: O/U 3.5",
-   "event": "pol-mot-wlo-2026-12-12-more-markets",
-   "shares": 31.25,
-   "entry_price": 0.64,
-   "cost": 20.56,
-   "opened": "2026-12-12T12:51:43Z",
-   "leader_price": 0.63,
-   "leader_at": "2026-12-12T11:53:17Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0116",
    "venue": "polymarket",
    "market": "0x015a7dee637cd019b3bd3af433ca5e15c1000000000000000000000000000000",
@@ -216,6 +162,96 @@
    "opened": "2026-12-12T18:51:38Z",
    "leader_price": 0.43,
    "leader_at": "2026-12-12T18:39:40Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0123",
+   "venue": "polymarket",
+   "market": "0x34d01c0aed6f40ff09b01d44ab67c16abf39a5959f0b8b1cdc8818ce1bcd17cb",
+   "token": "110159967021524916074689146593707086901744691355311339958342935320068726697926",
+   "side": "no",
+   "outcome": "Grizzlies",
+   "title": "Bucks vs. Grizzlies",
+   "event": "nba-mil-mem-2026-12-12",
+   "shares": 26.3158,
+   "entry_price": 0.76,
+   "cost": 20.32,
+   "opened": "2026-12-12T19:51:56Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-12T18:49:25Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0124",
+   "venue": "polymarket",
+   "market": "0x8282de3001b32dbcf51fb235cccde88739283bd00717e444bcd4cb7684151a86",
+   "token": "27027144283867298718003375931942147088123423127841040124922666718590960320561",
+   "side": "no",
+   "outcome": "Under",
+   "title": "St. Bonaventure Bonnies vs. Temple Owls: O/U 141.5",
+   "event": "cbb-stbon-templ-2026-12-12",
+   "shares": 86.9565,
+   "entry_price": 0.23,
+   "cost": 21.0,
+   "opened": "2026-12-12T19:51:56Z",
+   "leader_price": 0.5,
+   "leader_at": "2026-12-12T18:51:53Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0125",
+   "venue": "polymarket",
+   "market": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000200",
+   "token": "1146263377325902295871553109808101753010463746461561174278788672177894851072",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Chelsea FC win on 2026-12-12?",
+   "event": "epl-mac-che-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-12T19:51:57Z",
+   "leader_price": 0.48,
+   "leader_at": "2026-12-12T19:12:43Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0126",
+   "venue": "polymarket",
+   "market": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000000",
+   "token": "1146263377325902295871553109808101753010463746461561174278788672177894850560",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Manchester City FC win on 2026-12-12?",
+   "event": "epl-mac-che-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-12T19:51:57Z",
+   "leader_price": 0.05,
+   "leader_at": "2026-12-12T19:14:49Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0127",
+   "venue": "polymarket",
+   "market": "0x0210dcfeba0729440bed5e35a951d44b4a000300000000000000000000000200",
+   "token": "934420501816766501237860586779011752679932641078195985580124825015044538881",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will ES Troyes AC win on 2026-12-12?",
+   "event": "fl1-sbr-tro-2026-12-12",
+   "shares": 25.641,
+   "entry_price": 0.78,
+   "cost": 20.28,
+   "opened": "2026-12-12T19:52:03Z",
+   "leader_price": 0.77,
+   "leader_at": "2026-12-12T19:39:20Z",
    "grade": null,
    "confluences": null
   }
@@ -2771,81 +2807,78 @@
    "exit_fee": 0.0,
    "pnl": 27.78,
    "exit_reason": "resolved No won"
+  },
+  {
+   "id": "C0099",
+   "venue": "polymarket",
+   "market": "0x0117b347f8ad79b25710c751f470d3eb8d000000000000000000000000000000",
+   "token": "494187684014270071435745807366820736149137820819548064562787120157955194880",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Al Nassr Saudi Club vs. Al Shabab Saudi Club: O/U 3.5",
+   "event": "spl-nsr-sha-2026-12-12-more-markets",
+   "shares": 41.7708,
+   "entry_price": 0.4788,
+   "cost": 21.0,
+   "opened": "2026-12-12T04:51:57Z",
+   "leader_price": 0.46,
+   "leader_at": "2026-12-12T04:08:26Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T19:51:53Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0100",
+   "venue": "polymarket",
+   "market": "0x0196abef32391511e878c2d676f040bf80000000000000000000000000000000",
+   "token": "718526555641675554700916577045008277512241062935642134776531323409685020672",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Ey\u00fcpspor vs. Galatasaray SK: O/U 3.5",
+   "event": "tur-eyu-gal-2026-12-12-more-markets",
+   "shares": 40.8163,
+   "entry_price": 0.49,
+   "cost": 21.0,
+   "opened": "2026-12-12T04:51:57Z",
+   "leader_price": 0.48,
+   "leader_at": "2026-12-12T04:19:31Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T19:51:53Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 19.82,
+   "exit_reason": "resolved Over won"
+  },
+  {
+   "id": "C0115",
+   "venue": "polymarket",
+   "market": "0x015fb374ae5f263356089295e62c56c1ac000000000000000000000000000000",
+   "token": "621401878050582669528638856888862489417958460504022931133850280747920785409",
+   "side": "no",
+   "outcome": "Under",
+   "title": "LKP Motor Lublin vs. Widzew Lodz: O/U 3.5",
+   "event": "pol-mot-wlo-2026-12-12-more-markets",
+   "shares": 31.25,
+   "entry_price": 0.64,
+   "cost": 20.56,
+   "opened": "2026-12-12T12:51:43Z",
+   "leader_price": 0.63,
+   "leader_at": "2026-12-12T11:53:17Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T19:51:55Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.56,
+   "exit_reason": "resolved Under lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T20:56:36Z",
-   "kind": "copied",
-   "text": "C0010 bought No 40.8 @ 0.490 (leader 0.730) for $21.00 - Will Lille OSC win on 2026-12-09?",
-   "ref": "C0010",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-09T20:56:36Z",
-   "kind": "skip",
-   "text": "skipped Federico Cina @ 0.180 (leader fill only $32) - Next Gen ATP Finals, Group A: Federico Cina vs Darwin Blanch"
-  },
-  {
-   "at": "2026-12-09T20:56:37Z",
-   "kind": "skip",
-   "text": "skipped Juan Sebastian Gomez: leader paid 0.350, ask now above 0.450; grade B (+conviction: leader holds $65,858, fill $12,239; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 206/288 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 65 min ago) - La Paz: Alan Magadan vs Juan Sebastian Gomez",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-09T20:56:37Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.470 (leader fill only $89) - Will Real Madrid CF win on 2026-12-09?"
-  },
-  {
-   "at": "2026-12-09T20:56:37Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.880 (leader fill only $62) - Will Arsenal FC win on 2026-12-09?"
-  },
-  {
-   "at": "2026-12-09T20:56:37Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.770 (leader fill only $4) - Will Liverpool FC vs. FC Porto end in a draw?"
-  },
-  {
-   "at": "2026-12-09T20:56:37Z",
-   "kind": "copied",
-   "text": "C0011 bought No 42.6 @ 0.470 (leader 0.410) for $21.00 - Will Liverpool FC win on 2026-12-09?",
-   "ref": "C0011",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-09T20:56:38Z",
-   "kind": "copied",
-   "text": "C0012 bought No 46.5 @ 0.430 (leader 0.430) for $21.00 - Will CD Tenerife win on 2026-11-07?",
-   "ref": "C0012",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-09T20:56:38Z",
-   "kind": "skip",
-   "text": "skipped Yes: leader paid 0.550, ask now above 0.650; grade B (+conviction: leader holds $121,878, fill $83,142; -payoff: ask 0.810: risk 4.26R; -news: X news unavailable (URLError); +ctx record: 34/45 won in 'ucl' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 12 min ago) - Will Real Madrid CF win on 2026-12-09?",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-09T20:56:38Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.730 (leader fill only $41) - Will BV Borussia 09 Dortmund vs. FC Internazionale Milano end in a dra"
-  },
-  {
-   "at": "2026-12-09T20:56:39Z",
-   "kind": "copied",
-   "text": "C0013 bought Joel Schwaerzler 111.1 @ 0.180 (leader 0.330) for $21.00 - Next Gen ATP Finals, Group A: Martin Landaluce vs Joel Schwaerzler",
-   "ref": "C0013",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-09T21:51:40Z",
-   "kind": "copied",
-   "text": "C0014 bought Arsenal FC 134.2 @ 0.149 (leader 0.450) for $21.00 - Spread: Real Madrid CF (-1.5)",
-   "ref": "C0014",
-   "cost": 21.0
-  },
   {
    "at": "2026-12-09T21:51:40Z",
    "kind": "copied",
@@ -5247,20 +5280,98 @@
    "at": "2026-12-12T18:51:38Z",
    "kind": "skip",
    "text": "skipped No @ 0.130 (leader fill only $1) - Will US Sassuolo Calcio win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T19:51:53Z",
+   "kind": "closed",
+   "text": "C0099 resolved Over lost: P&L $-21.00 - Al Nassr Saudi Club vs. Al Shabab Saudi Club: O/U 3.5",
+   "ref": "C0099",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-12T19:51:53Z",
+   "kind": "closed",
+   "text": "C0100 resolved Over won: P&L $+19.82 - Ey\u00fcpspor vs. Galatasaray SK: O/U 3.5",
+   "ref": "C0100",
+   "pnl": 19.82
+  },
+  {
+   "at": "2026-12-12T19:51:55Z",
+   "kind": "closed",
+   "text": "C0115 resolved Under lost: P&L $-20.56 - LKP Motor Lublin vs. Widzew Lodz: O/U 3.5",
+   "ref": "C0115",
+   "pnl": -20.56
+  },
+  {
+   "at": "2026-12-12T19:51:56Z",
+   "kind": "copied",
+   "text": "C0123 bought Grizzlies 26.3 @ 0.760 (leader 0.750) for $20.32 - Bucks vs. Grizzlies",
+   "ref": "C0123",
+   "cost": 20.32
+  },
+  {
+   "at": "2026-12-12T19:51:56Z",
+   "kind": "copied",
+   "text": "C0124 bought Under 87.0 @ 0.230 (leader 0.500) for $21.00 - St. Bonaventure Bonnies vs. Temple Owls: O/U 141.5",
+   "ref": "C0124",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T19:51:56Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.190 (leader fill only $7) - Will Manchester City FC win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T19:51:56Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.510 (leader fill only $49) - Will Manchester City FC vs. Chelsea FC end in a draw?"
+  },
+  {
+   "at": "2026-12-12T19:51:57Z",
+   "kind": "copied",
+   "text": "C0125 bought Yes 20,000.0 @ 0.001 (leader 0.480) for $21.00 - Will Chelsea FC win on 2026-12-12?",
+   "ref": "C0125",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T19:51:57Z",
+   "kind": "copied",
+   "text": "C0126 bought Yes 20,000.0 @ 0.001 (leader 0.050) for $21.00 - Will Manchester City FC win on 2026-12-12?",
+   "ref": "C0126",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T19:52:02Z",
+   "kind": "skip",
+   "text": "skipped Yes: leader paid 0.250, ask now above 0.350; grade C (-conviction: leader holds $2,720, fill $297; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 47/70 won in 'epl' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 37 min ago) - Will Manchester City FC vs. Chelsea FC end in a draw?",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-12T19:52:03Z",
+   "kind": "skip",
+   "text": "skipped Martin Landaluce: leader paid 0.880, ask now above 0.970; grade B (+conviction: leader holds $79,609, fill $70,091; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 189/256 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 18 min ago) - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-12T19:52:03Z",
+   "kind": "copied",
+   "text": "C0127 bought No 25.6 @ 0.780 (leader 0.770) for $20.28 - Will ES Troyes AC win on 2026-12-12?",
+   "ref": "C0127",
+   "cost": 20.28
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T18:51:41Z",
+  "updated": "2026-12-12T19:52:08Z",
   "leader": "0x2c33\u20260563",
-  "cash": 108.46,
-  "equity": 247.77,
-  "total_pnl": -752.23,
-  "realized_pnl": -662.86,
-  "realized_today": -131.02,
-  "open_positions": 11,
-  "copied": 122,
-  "closed": 111,
-  "win_rate": 0.387,
-  "skipped_today": 93
+  "cash": 45.68,
+  "equity": 294.28,
+  "total_pnl": -705.72,
+  "realized_pnl": -684.6,
+  "realized_today": -152.76,
+  "open_positions": 13,
+  "copied": 127,
+  "closed": 114,
+  "win_rate": 0.386,
+  "skipped_today": 97
  }
 }
