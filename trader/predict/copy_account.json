@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 323.0022999999999,
- "next_c": 97,
- "last_seen_ts": 1797040276,
+ "cash": 302.0022999999999,
+ "next_c": 98,
+ "last_seen_ts": 1797043606,
  "positions": [
   {
    "id": "C0092",
@@ -108,6 +108,24 @@
    "opened": "2026-12-12T01:51:45Z",
    "leader_price": 0.51,
    "leader_at": "2026-12-12T01:48:16Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0097",
+   "venue": "polymarket",
+   "market": "0xe50234c88a00deb2255171fcc327c914e556e27cf842caf362b3bf97a0761a48",
+   "token": "40456586716316190956406758013737637360464016320015894674232444153730932206252",
+   "side": "yes",
+   "outcome": "Fury",
+   "title": "Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
+   "event": "zuffa-fury-joshu-2026-12-11",
+   "shares": 2222.2222,
+   "entry_price": 0.009,
+   "cost": 21.0,
+   "opened": "2026-12-12T02:51:40Z",
+   "leader_price": 0.62,
+   "leader_at": "2026-12-12T01:53:47Z",
    "grade": null,
    "confluences": null
   }
@@ -4123,20 +4141,45 @@
    "text": "C0096 bought Under 35.7 @ 0.560 (leader 0.510) for $20.79 - Spurs vs. Celtics: O/U 207.5",
    "ref": "C0096",
    "cost": 20.79
+  },
+  {
+   "at": "2026-12-12T02:51:39Z",
+   "kind": "skip",
+   "text": "skipped Celtics: leader paid 0.590, ask now above 0.690; grade C (-conviction: leader holds $1,675, fill $588; -payoff: ask 0.790: risk 3.76R; -news: X news unavailable (URLError); +ctx record: 528/710 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 59 min ago) - Spurs vs. Celtics",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-12T02:51:40Z",
+   "kind": "copied",
+   "text": "C0097 bought Fury 2,222.2 @ 0.009 (leader 0.620) for $21.00 - Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
+   "ref": "C0097",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Joshua: leader paid 0.436, ask now above 0.536; grade B (+conviction: leader holds $206,467, fill $15,360; -payoff: ask 0.992: risk 124.00R; -news: X news unavailable (URLError); -ctx record: no recent record here; +ctx liquidity: spread 0.001, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-12T02:51:41Z",
+   "kind": "skip",
+   "text": "skipped Under: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $9,122, fill $5,004; -payoff: ask 0.880: risk 7.33R; -news: X news unavailable (URLError); +ctx record: 528/710 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 20 min ago) - Spurs vs. Celtics: O/U 195.5",
+   "grade": "B"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T01:51:47Z",
+  "updated": "2026-12-12T02:51:43Z",
   "leader": "0x2c33\u20260563",
-  "cash": 323.0,
-  "equity": 392.35,
-  "total_pnl": -607.65,
+  "cash": 302.0,
+  "equity": 394.48,
+  "total_pnl": -605.52,
   "realized_pnl": -573.16,
   "realized_today": -41.32,
-  "open_positions": 5,
-  "copied": 96,
+  "open_positions": 6,
+  "copied": 97,
   "closed": 91,
   "win_rate": 0.374,
-  "skipped_today": 1
+  "skipped_today": 4
  }
 }
