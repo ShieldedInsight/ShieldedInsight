@@ -19,7 +19,7 @@
  },
  "cash": 12.532899999999898,
  "next_c": 131,
- "last_seen_ts": 1797111248,
+ "last_seen_ts": 1797114163,
  "positions": [
   {
    "id": "C0113",
@@ -108,24 +108,6 @@
    "opened": "2026-12-12T19:51:56Z",
    "leader_price": 0.5,
    "leader_at": "2026-12-12T18:51:53Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0127",
-   "venue": "polymarket",
-   "market": "0x0210dcfeba0729440bed5e35a951d44b4a000300000000000000000000000200",
-   "token": "934420501816766501237860586779011752679932641078195985580124825015044538881",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will ES Troyes AC win on 2026-12-12?",
-   "event": "fl1-sbr-tro-2026-12-12",
-   "shares": 25.641,
-   "entry_price": 0.78,
-   "cost": 20.28,
-   "opened": "2026-12-12T19:52:03Z",
-   "leader_price": 0.77,
-   "leader_at": "2026-12-12T19:39:20Z",
    "grade": null,
    "confluences": null
   },
@@ -2965,28 +2947,32 @@
    "exit_fee": 0.0,
    "pnl": 9.36,
    "exit_reason": "resolved Under won"
+  },
+  {
+   "id": "C0127",
+   "venue": "polymarket",
+   "market": "0x0210dcfeba0729440bed5e35a951d44b4a000300000000000000000000000200",
+   "token": "934420501816766501237860586779011752679932641078195985580124825015044538881",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will ES Troyes AC win on 2026-12-12?",
+   "event": "fl1-sbr-tro-2026-12-12",
+   "shares": 25.641,
+   "entry_price": 0.78,
+   "cost": 20.28,
+   "opened": "2026-12-12T19:52:03Z",
+   "leader_price": 0.77,
+   "leader_at": "2026-12-12T19:39:20Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T22:51:51Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.28,
+   "exit_reason": "resolved No lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T23:11:31Z",
-   "kind": "copied",
-   "text": "C0016 bought Valentina Garcia Rojas 88.0 @ 0.227 (leader 0.430) for $21.00 - W15 Lima: Ava Rodriguez vs Valentina Garcia Rojas",
-   "ref": "C0016",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-09T23:51:36Z",
-   "kind": "skip",
-   "text": "skipped Reece Falck @ 0.300 (leader fill only $34) - M15 Hamilton: Jack Loutit vs Reece Falck"
-  },
-  {
-   "at": "2026-12-10T00:56:30Z",
-   "kind": "closed",
-   "text": "C0002 resolved No won: P&L $+7.76 - Will FC Andorra vs. RCD Mallorca end in a draw?",
-   "ref": "C0002",
-   "pnl": 7.76
-  },
   {
    "at": "2026-12-10T00:56:30Z",
    "kind": "closed",
@@ -5450,20 +5436,37 @@
    "at": "2026-12-12T21:51:48Z",
    "kind": "skip",
    "text": "skipped Luciano Emanuel Ambrogi @ 0.220 (only $12.53 cash) - La Paz: Lucas Da Silva vs Luciano Emanuel Ambrogi"
+  },
+  {
+   "at": "2026-12-12T22:51:51Z",
+   "kind": "closed",
+   "text": "C0127 resolved No lost: P&L $-20.28 - Will ES Troyes AC win on 2026-12-12?",
+   "ref": "C0127",
+   "pnl": -20.28
+  },
+  {
+   "at": "2026-12-12T22:51:52Z",
+   "kind": "skip",
+   "text": "skipped Navy @ 0.730 (only $12.53 cash) - Navy vs. Army"
+  },
+  {
+   "at": "2026-12-12T22:51:52Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.199 (only $12.53 cash) - Gil Vicente FC vs. Sporting CP: O/U 4.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T21:51:51Z",
+  "updated": "2026-12-12T22:51:54Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.53,
-  "equity": 340.68,
-  "total_pnl": -659.32,
-  "realized_pnl": -800.63,
-  "realized_today": -268.79,
-  "open_positions": 9,
+  "equity": 326.37,
+  "total_pnl": -673.63,
+  "realized_pnl": -820.91,
+  "realized_today": -289.07,
+  "open_positions": 8,
   "copied": 130,
-  "closed": 121,
-  "win_rate": 0.372,
-  "skipped_today": 99
+  "closed": 122,
+  "win_rate": 0.369,
+  "skipped_today": 101
  }
 }
