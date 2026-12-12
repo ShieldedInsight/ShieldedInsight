@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 10.960199999999872,
- "next_c": 115,
- "last_seen_ts": 1797076078,
+ "cash": 4.73099999999987,
+ "next_c": 117,
+ "last_seen_ts": 1797079644,
  "positions": [
   {
    "id": "C0099",
@@ -54,24 +54,6 @@
    "opened": "2026-12-12T04:51:57Z",
    "leader_price": 0.48,
    "leader_at": "2026-12-12T04:19:31Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0101",
-   "venue": "polymarket",
-   "market": "0xb28b9096dcdcadcecf2e186bec39783558c20b0f33ffa6c606f7c9152af26229",
-   "token": "66901154880202016817796356488995456265007053608833902527911096517963766982029",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Melbourne Victory FC vs. Newcastle United Jets FC: O/U 3.5",
-   "event": "aus-vic-new-2026-12-12-more-markets",
-   "shares": 35.0877,
-   "entry_price": 0.57,
-   "cost": 20.75,
-   "opened": "2026-12-12T04:51:57Z",
-   "leader_price": 0.55,
-   "leader_at": "2026-12-12T04:23:14Z",
    "grade": null,
    "confluences": null
   },
@@ -288,6 +270,42 @@
    "opened": "2026-12-12T06:52:06Z",
    "leader_price": 0.51,
    "leader_at": "2026-12-12T06:46:11Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0115",
+   "venue": "polymarket",
+   "market": "0x015fb374ae5f263356089295e62c56c1ac000000000000000000000000000000",
+   "token": "621401878050582669528638856888862489417958460504022931133850280747920785409",
+   "side": "no",
+   "outcome": "Under",
+   "title": "LKP Motor Lublin vs. Widzew Lodz: O/U 3.5",
+   "event": "pol-mot-wlo-2026-12-12-more-markets",
+   "shares": 31.25,
+   "entry_price": 0.64,
+   "cost": 20.56,
+   "opened": "2026-12-12T12:51:43Z",
+   "leader_price": 0.63,
+   "leader_at": "2026-12-12T11:53:17Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0116",
+   "venue": "polymarket",
+   "market": "0x015a7dee637cd019b3bd3af433ca5e15c1000000000000000000000000000000",
+   "token": "612198229651238501273581425429211830946532035446978014721842069051996635136",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "New England Revolution vs. Charlotte FC: O/U 2.5",
+   "event": "mls-ner-clt-2026-12-12-more-markets",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-12T12:51:44Z",
+   "leader_price": 0.55,
+   "leader_at": "2026-12-12T11:56:09Z",
    "grade": null,
    "confluences": null
   }
@@ -2567,6 +2585,29 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Jersey lost"
+  },
+  {
+   "id": "C0101",
+   "venue": "polymarket",
+   "market": "0xb28b9096dcdcadcecf2e186bec39783558c20b0f33ffa6c606f7c9152af26229",
+   "token": "66901154880202016817796356488995456265007053608833902527911096517963766982029",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Melbourne Victory FC vs. Newcastle United Jets FC: O/U 3.5",
+   "event": "aus-vic-new-2026-12-12-more-markets",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-12T04:51:57Z",
+   "leader_price": 0.55,
+   "leader_at": "2026-12-12T04:23:14Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T12:51:41Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 14.34,
+   "exit_reason": "resolved Under won"
   }
  ],
  "log": [
@@ -4933,20 +4974,91 @@
    "at": "2026-12-12T11:52:05Z",
    "kind": "skip",
    "text": "skipped Over @ 0.490 (only $10.96 cash) - Notts County FC vs. Plymouth Argyle FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T12:51:41Z",
+   "kind": "closed",
+   "text": "C0101 resolved Under won: P&L $+14.34 - Melbourne Victory FC vs. Newcastle United Jets FC: O/U 3.5",
+   "ref": "C0101",
+   "pnl": 14.34
+  },
+  {
+   "at": "2026-12-12T12:51:43Z",
+   "kind": "copied",
+   "text": "C0115 bought Under 31.2 @ 0.640 (leader 0.630) for $20.56 - LKP Motor Lublin vs. Widzew Lodz: O/U 3.5",
+   "ref": "C0115",
+   "cost": 20.56
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "copied",
+   "text": "C0116 bought Over 35.1 @ 0.570 (leader 0.550) for $20.75 - New England Revolution vs. Charlotte FC: O/U 2.5",
+   "ref": "C0116",
+   "cost": 20.75
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.640 (only $4.73 cash) - APO Levadiakos FC vs. Asteras Tripolis: O/U 1.5"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.580 (only $4.73 cash) - Vancouver Whitecaps FC vs. St. Louis City SC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped FURIA @ 0.810 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA (BO3) - PGL Major Singapore Playoffs"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped Gabriele Pennaforti @ 0.460 (only $4.73 cash) - M15 Antalya: Gabriele Pennaforti vs Alessandro Spadola"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped FURIA @ 0.740 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.520 (only $4.73 cash) - Will Newcastle United FC win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped THE ONE @ 0.200 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.430 (only $4.73 cash) - Baniyas Club vs. Shabab Al Ahli Dubai: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped Leyton Orient FC @ 0.580 (only $4.73 cash) - Spread: Huddersfield Town AFC (-1.5)"
+  },
+  {
+   "at": "2026-12-12T12:51:44Z",
+   "kind": "skip",
+   "text": "skipped Daniel Rincon @ 0.850 (only $4.73 cash) - Copenhagen: Daniel Rincon vs Johannus Monday"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T11:52:10Z",
+  "updated": "2026-12-12T12:51:49Z",
   "leader": "0x2c33\u20260563",
-  "cash": 10.96,
-  "equity": 321.09,
-  "total_pnl": -678.91,
-  "realized_pnl": -677.43,
-  "realized_today": -145.59,
-  "open_positions": 15,
-  "copied": 114,
-  "closed": 99,
-  "win_rate": 0.364,
-  "skipped_today": 53
+  "cash": 4.73,
+  "equity": 323.43,
+  "total_pnl": -676.57,
+  "realized_pnl": -663.09,
+  "realized_today": -131.25,
+  "open_positions": 16,
+  "copied": 116,
+  "closed": 100,
+  "win_rate": 0.37,
+  "skipped_today": 63
  }
 }
