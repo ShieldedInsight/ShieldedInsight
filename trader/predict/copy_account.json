@@ -19,7 +19,7 @@
  },
  "cash": 10.960199999999872,
  "next_c": 115,
- "last_seen_ts": 1797067641,
+ "last_seen_ts": 1797072606,
  "positions": [
   {
    "id": "C0099",
@@ -4841,20 +4841,65 @@
    "at": "2026-12-12T09:51:49Z",
    "kind": "skip",
    "text": "skipped AFC Wimbledon @ 0.550 (only $10.96 cash) - Spread: Bradford City AFC (-1.5)"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.800 (only $10.96 cash) - Counter-Strike: G2 vs Natus Vincere - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.560 (only $10.96 cash) - Kilmarnock FC vs. Dundee FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped Bromley FC @ 0.620 (only $10.96 cash) - Spread: Doncaster Rovers FC (-1.5)"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped Perth Scorchers @ 0.650 (leader fill only $5) - Big Bash League: Melbourne Renegades vs Perth Scorchers"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.490 (only $10.96 cash) - FC Hradec Kr\u00e1lov\u00e9 vs. FC Zbrojovka Brno: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.550 (only $10.96 cash) - Counter-Strike: G2 vs Natus Vincere - Map 2 Winner"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $10.96 cash) - Will SV Zulte Waregem vs. Standard Liege end in a draw?"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.190 (only $10.96 cash) - Will Erzurumspor FK win on 2026-12-12?"
+  },
+  {
+   "at": "2026-12-12T10:51:53Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.710 (only $10.96 cash) - Will SK Artis Brno vs. FC Ban\u00edk Ostrava end in a draw?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T09:51:54Z",
+  "updated": "2026-12-12T10:51:58Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.96,
-  "equity": 310.48,
-  "total_pnl": -689.52,
+  "equity": 318.92,
+  "total_pnl": -681.08,
   "realized_pnl": -656.43,
   "realized_today": -124.59,
   "open_positions": 16,
   "copied": 114,
   "closed": 98,
   "win_rate": 0.367,
-  "skipped_today": 37
+  "skipped_today": 46
  }
 }
