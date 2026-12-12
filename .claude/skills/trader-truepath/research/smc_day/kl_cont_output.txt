@@ -1,0 +1,18 @@
+
+######## ES -> MES · $400 risk per trade · 2012-2026
+  KLC v1 (side filter, TP 1.5 ATR)   2012-21: n  840 win  41% avg -0.18R PF 0.67 (stress 0.55) net $  -59,719 maxDD $-59,719  |  2022-26: n  421 win  39% avg -0.14R PF 0.76 (stress 0.70) net $  -21,985 maxDD $-24,705
+  VERDICT KLC v1 ES: FAIL
+  -- information only --
+  no side filter                     2012-21: n 1303 win  41% avg -0.20R PF 0.64 (stress 0.52) net $ -100,618 maxDD $-101,759  |  2022-26: n  660 win  41% avg -0.12R PF 0.79 (stress 0.73) net $  -29,227 maxDD $-33,353
+  side filter, TP 1.0 ATR            2012-21: n  840 win  51% avg -0.18R PF 0.62 (stress 0.47) net $  -58,215 maxDD $-58,592  |  2022-26: n  421 win  50% avg -0.08R PF 0.82 (stress 0.75) net $  -13,350 maxDD $-15,639
+  side filter, TP 2.0 ATR            2012-21: n  840 win  38% avg -0.16R PF 0.72 (stress 0.61) net $  -52,431 maxDD $-52,981  |  2022-26: n  421 win  36% avg -0.12R PF 0.81 (stress 0.75) net $  -18,197 maxDD $-20,362
+  KLC v1 by year: 2012 -10,214 · 2013 -7,887 · 2014 -7,927 · 2015 -1,650 · 2016 -5,856 · 2017 -11,215 · 2018 -3,145 · 2019 -8,185 · 2020 -1,318 · 2021 -2,322 · 2022 -3,039 · 2023 -5,757 · 2024 -8,794 · 2025 -4,464 · 2026 +70
+
+######## NQ -> MNQ · $400 risk per trade · 2012-2026
+  KLC v1 (side filter, TP 1.5 ATR)   2012-21: n  823 win  40% avg -0.17R PF 0.71 (stress 0.66) net $  -51,853 maxDD $-55,111  |  2022-26: n  397 win  40% avg -0.07R PF 0.87 (stress 0.86) net $   -9,924 maxDD $-17,512
+  VERDICT KLC v1 NQ: FAIL
+  -- information only --
+  no side filter                     2012-21: n 1297 win  40% avg -0.17R PF 0.70 (stress 0.65) net $  -85,796 maxDD $-87,797  |  2022-26: n  632 win  42% avg -0.05R PF 0.92 (stress 0.90) net $   -9,636 maxDD $-20,617
+  side filter, TP 1.0 ATR            2012-21: n  823 win  49% avg -0.17R PF 0.66 (stress 0.59) net $  -52,961 maxDD $-54,241  |  2022-26: n  397 win  49% avg -0.06R PF 0.88 (stress 0.87) net $   -7,647 maxDD $-13,452
+  side filter, TP 2.0 ATR            2012-21: n  823 win  35% avg -0.18R PF 0.71 (stress 0.66) net $  -56,535 maxDD $-60,155  |  2022-26: n  397 win  37% avg -0.04R PF 0.93 (stress 0.91) net $   -5,853 maxDD $-13,851
+  KLC v1 by year: 2012 -4,225 · 2013 -10,848 · 2014 -9,514 · 2015 -6,805 · 2016 -3,162 · 2017 -6,838 · 2018 -6,978 · 2019 +748 · 2020 -4,312 · 2021 +83 · 2022 -1,728 · 2023 -5,221 · 2024 -681 · 2025 -1,685 · 2026 -610

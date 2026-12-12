@@ -1,0 +1,36 @@
+
+######## TruePath ORB on ES -> MES · $400 risk · flat 15:55
+  TP 1.5 x 1h ATR (pre-registered)   target ≈ 0.8R (median)
+      2012-17: n 1117 win  50% avg -0.20R PF 0.54 (str 0.43) net $ -84,998 DD $-85,072 Sh -3.85
+      2018-21: n  739 win  51% avg -0.07R PF 0.81 (str 0.72) net $ -20,763 DD $-22,738 Sh -1.35
+      2022-26: n  828 win  57% avg -0.01R PF 0.97 (str 0.91) net $  -3,676 DD $-7,921 Sh -0.21
+  TP 1.0 x 1h ATR (info)             target ≈ 0.5R (median)
+      2012-17: n 1117 win  59% avg -0.20R PF 0.45 (str 0.32) net $ -86,159 DD $-86,193 Sh -4.56
+      2018-21: n  739 win  62% avg -0.07R PF 0.78 (str 0.67) net $ -19,944 DD $-21,236 Sh -1.53
+      2022-26: n  828 win  66% avg -0.02R PF 0.94 (str 0.86) net $  -5,603 DD $-9,428 Sh -0.38
+  TP 2.0 x 1h ATR (info)             target ≈ 1.1R (median)
+      2012-17: n 1117 win  44% avg -0.20R PF 0.58 (str 0.47) net $ -84,734 DD $-85,220 Sh -3.49
+      2018-21: n  739 win  46% avg -0.07R PF 0.84 (str 0.76) net $ -18,736 DD $-22,944 Sh -1.10
+      2022-26: n  828 win  52% avg +0.01R PF 1.03 (str 0.97) net $  +3,497 DD $-7,284 Sh 0.18
+  TP 3R (current bot)                target ≈ 3.0R (median)
+      2012-17: n 1117 win  38% avg -0.20R PF 0.61 (str 0.52) net $ -84,551 DD $-88,359 Sh -2.91
+      2018-21: n  739 win  40% avg -0.02R PF 0.95 (str 0.87) net $  -6,671 DD $-18,625 Sh -0.31
+      2022-26: n  828 win  46% avg +0.07R PF 1.16 (str 1.10) net $ +20,227 DD $-7,352 Sh 0.80
+
+######## TruePath ORB on NQ -> MNQ · $400 risk · flat 15:55
+  TP 1.5 x 1h ATR (pre-registered)   target ≈ 0.7R (median)
+      2012-17: n 1098 win  55% avg -0.12R PF 0.67 (str 0.61) net $ -50,241 DD $-51,246 Sh -2.43
+      2018-21: n  708 win  56% avg -0.02R PF 0.94 (str 0.91) net $  -4,986 DD $-8,202 Sh -0.37
+      2022-26: n  738 win  62% avg +0.06R PF 1.17 (str 1.16) net $ +12,801 DD $-4,763 Sh 0.89
+  TP 1.0 x 1h ATR (info)             target ≈ 0.5R (median)
+      2012-17: n 1098 win  65% avg -0.12R PF 0.59 (str 0.51) net $ -51,177 DD $-52,051 Sh -2.92
+      2018-21: n  708 win  64% avg -0.04R PF 0.84 (str 0.81) net $ -11,458 DD $-13,303 Sh -1.00
+      2022-26: n  738 win  68% avg +0.02R PF 1.08 (str 1.06) net $  +5,101 DD $-5,140 Sh 0.43
+  TP 2.0 x 1h ATR (info)             target ≈ 0.9R (median)
+      2012-17: n 1098 win  49% avg -0.11R PF 0.73 (str 0.67) net $ -45,374 DD $-46,471 Sh -1.97
+      2018-21: n  708 win  51% avg -0.01R PF 0.96 (str 0.94) net $  -3,617 DD $-7,622 Sh -0.24
+      2022-26: n  738 win  56% avg +0.08R PF 1.21 (str 1.20) net $ +17,242 DD $-5,206 Sh 1.06
+  TP 3R (current bot)                target ≈ 3.0R (median)
+      2012-17: n 1098 win  40% avg -0.09R PF 0.80 (str 0.75) net $ -36,885 DD $-40,479 Sh -1.24
+      2018-21: n  708 win  46% avg +0.04R PF 1.09 (str 1.07) net $  +9,216 DD $-5,233 Sh 0.48
+      2022-26: n  738 win  49% avg +0.09R PF 1.20 (str 1.19) net $ +18,884 DD $-4,167 Sh 0.91

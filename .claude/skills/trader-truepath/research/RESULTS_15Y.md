@@ -569,3 +569,27 @@ ES / NQ 5-min, about 3,650 days 2012-26. Moves are measured in max(ATR, zone hei
   That is about what a random walk gives from the zone's position (PDH first 51.1-51.8% vs 50.5-50.8% random walk).
 - **Conclusion:** the prior-day 50% behaves like any level inside yesterday's range. It is fine as chart context but gives no
   edge on its own.
+
+## Key Level Continuation and ORB with ATR take profit (Dec 12) · `smc_day/kl_cont.py`, `smc_day/orb_atr.py`, chart `smc_day/equity_curves_klc_orb.png`
+- **KLC v1** (pre-registered):
+  - **Rules:** side = 09:00-10:00 candle; first 5-min close beyond an unbroken prior-day RTH or overnight high / low between
+    10:00 and 14:00; stop 1 × 1-hour ATR; target 1.5 × 1-hour ATR; $400 risk.
+  - **Result: FAIL.**
+
+    | | 2012-21 PF | 2022-26 PF |
+    |---|---|---|
+    | MES | 0.67 | 0.76 |
+    | MNQ | 0.71 | 0.87 |
+
+    - Variants (no side filter, 1.0 or 2.0 ATR targets) also fail.
+- **ORB with ATR take profit:**
+
+  | Target | MNQ 2012-17 | MNQ 2018-21 | MNQ 2022-26 |
+  |---|---|---|---|
+  | 1.5 × 1-hour ATR (about 0.7 R) | 0.67 | 0.94 | 1.17 |
+  | 2.0 × 1-hour ATR | 0.73 | 0.96 | 1.21 |
+  | 3R (current bot) | 0.80 | 1.09 | 1.20 |
+
+  - ATR targets cap the winners, so 3R stays best. MES fails before 2022 with every target.
+- **Conclusion:** no key-level / price-action design built on these statistics gives a positive equity curve with low drawdown
+  across 2012-2026. MNQ ORB at 3R is the only positive one: 2018-26 net about +$28K at $400 risk, max drawdown about $5.2K.
