@@ -457,3 +457,8 @@ Pre-registered:
 - The small continuation drift seen in the 2022-26 diagnosis does not survive the stop and costs.
 - **Key finding:** the current reversal setups also lose on the clean 2012-21 data. The 2022-26 ES gains do not generalize.
 - Revision 1 is not carried forward.
+- **Test 1 re-run with trigger windows n = 1..25 bars** (`smc_day/rev1_nbars.py` → `rev1_nbars_output.txt`): 0 of 25 windows
+  pass on either market.
+  - ES: PF 0.54-0.69 in 2012-21 and 0.94-1.05 in 2022-26.
+  - NQ: PF 0.81-0.90 in 2012-21 and 0.86-1.02 in 2022-26.
+  - The results are flat across n, so the trigger timing is not the problem: the breakout has no edge.
