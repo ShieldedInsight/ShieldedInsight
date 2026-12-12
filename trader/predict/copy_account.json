@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 19.445299999999875,
- "next_c": 118,
- "last_seen_ts": 1797085955,
+ "cash": 10.778599999999877,
+ "next_c": 120,
+ "last_seen_ts": 1797089914,
  "positions": [
   {
    "id": "C0099",
@@ -108,24 +108,6 @@
    "opened": "2026-12-12T04:51:59Z",
    "leader_price": 0.55,
    "leader_at": "2026-12-12T04:48:44Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0106",
-   "venue": "polymarket",
-   "market": "0x0145b2217ab090a61f754e7a43c917f7b0000000000000000000000000000000",
-   "token": "575454709501677869374573033952878143703417679640785842937735587201785266176",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Preston North End FC vs. Middlesbrough FC: O/U 2.5",
-   "event": "elc-pne-mid-2026-12-12-more-markets",
-   "shares": 33.3333,
-   "entry_price": 0.6,
-   "cost": 20.67,
-   "opened": "2026-12-12T05:52:06Z",
-   "leader_price": 0.59,
-   "leader_at": "2026-12-12T04:52:19Z",
    "grade": null,
    "confluences": null
   },
@@ -238,24 +220,6 @@
    "confluences": null
   },
   {
-   "id": "C0114",
-   "venue": "polymarket",
-   "market": "0x017152432d7fd73a788914545057c9e805000000000000000000000000000000",
-   "token": "652534321211731096426631736670680286816015757581800044255943173113500401665",
-   "side": "no",
-   "outcome": "Under",
-   "title": "FK Cs\u00edkszereda Miercurea Ciuc vs. FCV Farul Constan\u0163a: O/U 2.5",
-   "event": "rou1-fcm-ffc-2026-12-12-more-markets",
-   "shares": 37.7358,
-   "entry_price": 0.53,
-   "cost": 20.89,
-   "opened": "2026-12-12T06:52:06Z",
-   "leader_price": 0.51,
-   "leader_at": "2026-12-12T06:46:11Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0115",
    "venue": "polymarket",
    "market": "0x015fb374ae5f263356089295e62c56c1ac000000000000000000000000000000",
@@ -306,6 +270,42 @@
    "opened": "2026-12-12T14:52:01Z",
    "leader_price": 0.39,
    "leader_at": "2026-12-12T14:06:17Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0118",
+   "venue": "polymarket",
+   "market": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000000",
+   "token": "945389144793689118985455475203683307348099906160344425177123380343661920256",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will Liverpool FC win on 2026-12-12?",
+   "event": "epl-liv-lee-2026-12-12",
+   "shares": 47.619,
+   "entry_price": 0.42,
+   "cost": 21.0,
+   "opened": "2026-12-12T15:52:03Z",
+   "leader_price": 0.44,
+   "leader_at": "2026-12-12T15:09:19Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0119",
+   "venue": "polymarket",
+   "market": "0x0111f0b10808756d84b79c8feb7c3e9822000000000000000000000000000000",
+   "token": "484010440564266784621052656775446505110872388384048356003776633820296511488",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
+   "event": "bun-dor-aug-2026-12-12-more-markets",
+   "shares": 50.0,
+   "entry_price": 0.4,
+   "cost": 21.0,
+   "opened": "2026-12-12T15:52:08Z",
+   "leader_price": 0.32,
+   "leader_at": "2026-12-12T15:18:04Z",
    "grade": null,
    "confluences": null
   }
@@ -2631,75 +2631,55 @@
    "exit_fee": 0.0,
    "pnl": 14.92,
    "exit_reason": "resolved Over won"
+  },
+  {
+   "id": "C0106",
+   "venue": "polymarket",
+   "market": "0x0145b2217ab090a61f754e7a43c917f7b0000000000000000000000000000000",
+   "token": "575454709501677869374573033952878143703417679640785842937735587201785266176",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Preston North End FC vs. Middlesbrough FC: O/U 2.5",
+   "event": "elc-pne-mid-2026-12-12-more-markets",
+   "shares": 33.3333,
+   "entry_price": 0.6,
+   "cost": 20.67,
+   "opened": "2026-12-12T05:52:06Z",
+   "leader_price": 0.59,
+   "leader_at": "2026-12-12T04:52:19Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T15:51:59Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 12.66,
+   "exit_reason": "resolved Over won"
+  },
+  {
+   "id": "C0114",
+   "venue": "polymarket",
+   "market": "0x017152432d7fd73a788914545057c9e805000000000000000000000000000000",
+   "token": "652534321211731096426631736670680286816015757581800044255943173113500401665",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FK Cs\u00edkszereda Miercurea Ciuc vs. FCV Farul Constan\u0163a: O/U 2.5",
+   "event": "rou1-fcm-ffc-2026-12-12-more-markets",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-12T06:52:06Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-12T06:46:11Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-12T15:52:01Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.89,
+   "exit_reason": "resolved Under lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-09T05:35:28Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.570 (leader fill only $48) - Will Arsenal FC win on 2026-12-09?"
-  },
-  {
-   "at": "2026-12-09T05:45:15Z",
-   "kind": "rules",
-   "text": "rule chase: 0.02 -> 0.1"
-  },
-  {
-   "at": "2026-12-09T05:45:15Z",
-   "kind": "rules",
-   "text": "rule aplus_override: None -> True"
-  },
-  {
-   "at": "2026-12-09T09:51:58Z",
-   "kind": "rules",
-   "text": "rule aplus_rule: None -> 2 of 3: conviction, payoff <= 2R, X news"
-  },
-  {
-   "at": "2026-12-09T09:51:59Z",
-   "kind": "copied",
-   "text": "C0002 bought No 28.2 @ 0.710 (leader 0.680) for $20.41 - Will FC Andorra vs. RCD Mallorca end in a draw?",
-   "ref": "C0002",
-   "cost": 20.41
-  },
-  {
-   "at": "2026-12-09T09:51:59Z",
-   "kind": "copied",
-   "text": "C0003 bought No 31.7 @ 0.630 (leader 0.630) for $20.59 - Will RCD Mallorca win on 2026-11-08?",
-   "ref": "C0003",
-   "cost": 20.59
-  },
-  {
-   "at": "2026-12-09T09:51:59Z",
-   "kind": "copied",
-   "text": "C0004 bought Under 30.3 @ 0.660 (leader 0.650) for $20.52 - CD Castell\u00f3n vs. SD Eibar: O/U 3.5",
-   "ref": "C0004",
-   "cost": 20.52
-  },
-  {
-   "at": "2026-12-09T09:52:00Z",
-   "kind": "copied",
-   "text": "C0005 bought Over 28.6 @ 0.700 (leader 0.690) for $20.43 - Lincoln City FC vs. Stoke City FC: O/U 1.5",
-   "ref": "C0005",
-   "cost": 20.43
-  },
-  {
-   "at": "2026-12-09T09:52:04Z",
-   "kind": "skip",
-   "text": "skipped Pablo Aunion Duran: leader paid 0.380, ask now above 0.480; grade B (-conviction: leader holds $261, fill $187; +payoff: ask 0.540: risk 1.17R; -news: X news unavailable (URLError); +ctx record: 17/24 won in 'itf' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 9 min ago) - M15 Sharm ElSheikh: Pablo Aunion Duran vs Benoit Torcq",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-09T09:52:17Z",
-   "kind": "closed",
-   "text": "C0001 resolved Over lost: P&L $-20.61 - Spurs vs. Grizzlies: O/U 202.5",
-   "ref": "C0001",
-   "pnl": -20.61
-  },
-  {
-   "at": "2026-12-09T11:51:34Z",
-   "kind": "skip",
-   "text": "skipped Dominik Recek @ 0.260 (leader fill only $93) - Trnava 2: Nikolai Barsukov vs Dominik Recek"
-  },
   {
    "at": "2026-12-09T13:51:43Z",
    "kind": "skip",
@@ -5101,20 +5081,84 @@
    "at": "2026-12-12T14:52:01Z",
    "kind": "skip",
    "text": "skipped Federico Agustin Gomez @ 0.290 (only $19.45 cash) - Rio de Janeiro: Gonzalo Villanueva vs Federico Agustin Gomez"
+  },
+  {
+   "at": "2026-12-12T15:51:59Z",
+   "kind": "closed",
+   "text": "C0106 resolved Over won: P&L $+12.66 - Preston North End FC vs. Middlesbrough FC: O/U 2.5",
+   "ref": "C0106",
+   "pnl": 12.66
+  },
+  {
+   "at": "2026-12-12T15:52:01Z",
+   "kind": "closed",
+   "text": "C0114 resolved Under lost: P&L $-20.89 - FK Cs\u00edkszereda Miercurea Ciuc vs. FCV Farul Constan\u0163a: O/U 2.5",
+   "ref": "C0114",
+   "pnl": -20.89
+  },
+  {
+   "at": "2026-12-12T15:52:02Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.460 (leader fill only $0) - Sheffield United FC vs. Burnley FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T15:52:03Z",
+   "kind": "copied",
+   "text": "C0118 bought Yes 47.6 @ 0.420 (leader 0.440) for $21.00 - Will Liverpool FC win on 2026-12-12?",
+   "ref": "C0118",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T15:52:08Z",
+   "kind": "skip",
+   "text": "skipped No: leader paid 0.340, ask now above 0.440; grade B (-conviction: leader holds $699, fill $534; +payoff: ask 0.450: risk 0.82R; -news: X news unavailable (URLError); -ctx record: 10/11 won in 'elc' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Will Wolverhampton Wanderers FC win on 2026-12-12?",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-12T15:52:08Z",
+   "kind": "copied",
+   "text": "C0119 bought Over 50.0 @ 0.400 (leader 0.320) for $21.00 - BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
+   "ref": "C0119",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-12T15:52:08Z",
+   "kind": "skip",
+   "text": "skipped Buvaysar Gadamauri @ 0.070 (leader fill only $6) - Copenhagen: Arthur Cazaux vs Buvaysar Gadamauri"
+  },
+  {
+   "at": "2026-12-12T15:52:08Z",
+   "kind": "skip",
+   "text": "skipped Team Liquid @ 0.400 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 1 Winner"
+  },
+  {
+   "at": "2026-12-12T15:52:08Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.590 (leader fill only $63) - 1. FC K\u00f6ln vs. RB Leipzig: O/U 6.5"
+  },
+  {
+   "at": "2026-12-12T15:52:08Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.340 (leader fill only $0) - Paris Saint-Germain FC vs. Paris FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-12T15:52:08Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.120 (leader fill only $15) - Fulham FC vs. Brentford FC: O/U 5.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T14:52:06Z",
+  "updated": "2026-12-12T15:52:14Z",
   "leader": "0x2c33\u20260563",
-  "cash": 19.45,
-  "equity": 328.26,
-  "total_pnl": -671.74,
-  "realized_pnl": -648.17,
-  "realized_today": -116.33,
+  "cash": 10.78,
+  "equity": 304.82,
+  "total_pnl": -695.18,
+  "realized_pnl": -656.4,
+  "realized_today": -124.56,
   "open_positions": 16,
-  "copied": 117,
-  "closed": 101,
-  "win_rate": 0.376,
-  "skipped_today": 74
+  "copied": 119,
+  "closed": 103,
+  "win_rate": 0.379,
+  "skipped_today": 81
  }
 }
