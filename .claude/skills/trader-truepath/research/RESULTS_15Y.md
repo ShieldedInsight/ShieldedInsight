@@ -523,3 +523,26 @@ Every first touch of a fresh key level (PD, ON, AS, LO, OR, PW), 5-min, all sess
 - **Conclusion:** the key levels carry no reliable short-term reversal or continuation edge at the 5-min ATR scale. The one
   lead is continuation after a close beyond the prior-day / prior-week / overnight level, which needs a larger timeframe to
   cover costs.
+
+## New SMC engine: LuxAlgo "Market Structure Break & OB Probability Toolkit" (Dec 12) · `smc_day/msb_engine.py` → `msb_engine_output.txt`, `msb_engine_gross_output.txt`
+The indicator was ported bar for bar:
+- 7-bar pivots;
+- MSB = a close through the last pivot with momentum z > 0.5;
+- order block = the last opposite-colour candle within 10 bars;
+- quality score = |z| × 20 + volume percentile × 0.5; HPZ = score > 80.
+
+Strategies (5-min, sessions and limits as SMC v2, 2R):
+- **S1:** market entry on the MSB, stop beyond the OB.
+- **S2:** limit at the OB's near edge for 24 bars.
+
+| | ES 2012-21 | ES 2022-26 | NQ 2012-21 | NQ 2022-26 |
+|---|---|---|---|---|
+| S1 MSB momentum, PF | 0.66 | 0.78 | 0.81 | 0.85 |
+| S1 before costs, PF | 1.00 | 0.96 | 1.05 | 0.91 |
+| S2 OB retest, PF | 0.35 | 0.58 | 0.50 | 0.69 |
+| S2 before costs, PF | 0.80 | 0.88 | 0.87 | 0.82 |
+
+- **Verdict: FAIL.** Every year is negative.
+- HPZ order blocks are only slightly less bad than normal ones (e.g. ES S1 PF 0.69 vs 0.62).
+- New York is the least bad session.
+- S1 has no edge even before costs. S2 loses even before costs: order blocks get traded through more often than they hold.

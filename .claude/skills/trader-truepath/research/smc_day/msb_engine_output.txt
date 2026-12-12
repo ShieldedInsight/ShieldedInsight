@@ -1,0 +1,40 @@
+
+######## ES -> MES · 5-min · 2011-12-04 – 2026-07-31 · 33,971 MSBs (12,860 HPZ, score > 80)
+  S1 MSB momentum (market)
+    2012-21 (clean) n 5630 win  32% avg -0.32R PF 0.66 (stress PF 0.55)   |   2022-26 n 2583 win  34% avg -0.19R PF 0.78 (stress PF 0.72)
+      HPZ (score > 80)  2012-21 n 2377 win  33% avg -0.28R PF 0.69   |   2022-26 n 1015 win  35% avg -0.13R PF 0.86
+      normal OB         2012-21 n 3253 win  32% avg -0.36R PF 0.62   |   2022-26 n 1568 win  33% avg -0.22R PF 0.71
+      Asia              2012-21 n 2184 win  32% avg -0.36R PF 0.64   |   2022-26 n  991 win  32% avg -0.25R PF 0.68
+      London            2012-21 n 1981 win  31% avg -0.36R PF 0.57   |   2022-26 n  913 win  32% avg -0.21R PF 0.72
+      New York          2012-21 n 1465 win  34% avg -0.22R PF 0.76   |   2022-26 n  679 win  39% avg -0.05R PF 0.91
+      by year ($/contract): 2012 -3,891 · 2013 -2,982 · 2014 -3,434 · 2015 -1,859 · 2016 -3,247 · 2017 -3,291 · 2018 -3,066 · 2019 -3,258 · 2020 -4,956 · 2021 -1,688 · 2022 -6,185 · 2023 -3,681 · 2024 -2,973 · 2025 -2,018 · 2026 -2,799
+    VERDICT S1 ES: FAIL
+  S2 OB retest (limit)
+    2012-21 (clean) n 4044 win  25% avg -0.55R PF 0.35 (stress PF 0.24)   |   2022-26 n 1847 win  30% avg -0.36R PF 0.58 (stress PF 0.49)
+      HPZ (score > 80)  2012-21 n 1521 win  26% avg -0.53R PF 0.37   |   2022-26 n  655 win  29% avg -0.35R PF 0.58
+      normal OB         2012-21 n 2523 win  25% avg -0.56R PF 0.32   |   2022-26 n 1192 win  31% avg -0.37R PF 0.58
+      Asia              2012-21 n 1415 win  23% avg -0.60R PF 0.27   |   2022-26 n  657 win  28% avg -0.44R PF 0.49
+      London            2012-21 n 1493 win  26% avg -0.57R PF 0.30   |   2022-26 n  664 win  32% avg -0.35R PF 0.54
+      New York          2012-21 n 1136 win  28% avg -0.46R PF 0.44   |   2022-26 n  526 win  30% avg -0.28R PF 0.66
+      by year ($/contract): 2012 -2,710 · 2013 -2,492 · 2014 -2,871 · 2015 -2,925 · 2016 -2,893 · 2017 -2,748 · 2018 -2,957 · 2019 -2,809 · 2020 -2,616 · 2021 -2,953 · 2022 -3,599 · 2023 -2,472 · 2024 -2,553 · 2025 -2,770 · 2026 -1,916
+    VERDICT S2 ES: FAIL
+
+######## NQ -> MNQ · 5-min · 2010-06-06 – 2026-11-24 · 38,573 MSBs (14,796 HPZ, score > 80)
+  S1 MSB momentum (market)
+    2012-21 (clean) n 5659 win  34% avg -0.25R PF 0.81 (stress PF 0.77)   |   2022-26 n 2779 win  35% avg -0.08R PF 0.85 (stress PF 0.83)
+      HPZ (score > 80)  2012-21 n 2493 win  34% avg -0.20R PF 0.83   |   2022-26 n 1181 win  35% avg -0.06R PF 0.90
+      normal OB         2012-21 n 3166 win  34% avg -0.28R PF 0.80   |   2022-26 n 1598 win  34% avg -0.10R PF 0.79
+      Asia              2012-21 n 2166 win  35% avg -0.26R PF 0.88   |   2022-26 n 1072 win  33% avg -0.13R PF 0.78
+      London            2012-21 n 2022 win  30% avg -0.34R PF 0.67   |   2022-26 n  962 win  34% avg -0.09R PF 0.83
+      New York          2012-21 n 1471 win  38% avg -0.10R PF 0.89   |   2022-26 n  745 win  39% avg -0.02R PF 0.91
+      by year ($/contract): 2012 -2,372 · 2013 -2,408 · 2014 -1,992 · 2015 -2,467 · 2016 -1,929 · 2017 -1,721 · 2018 -2,067 · 2019 +101 · 2020 -3,224 · 2021 -739 · 2022 -7,015 · 2023 -5,436 · 2024 -1,201 · 2025 -1,578 · 2026 -9,040
+    VERDICT S1 NQ: FAIL
+  S2 OB retest (limit)
+    2012-21 (clean) n 4006 win  24% avg -0.50R PF 0.50 (stress PF 0.44)   |   2022-26 n 1999 win  31% avg -0.24R PF 0.69 (stress PF 0.67)
+      HPZ (score > 80)  2012-21 n 1582 win  25% avg -0.47R PF 0.52   |   2022-26 n  754 win  31% avg -0.21R PF 0.75
+      normal OB         2012-21 n 2424 win  23% avg -0.52R PF 0.48   |   2022-26 n 1245 win  30% avg -0.26R PF 0.65
+      Asia              2012-21 n 1366 win  20% avg -0.58R PF 0.35   |   2022-26 n  703 win  28% avg -0.33R PF 0.58
+      London            2012-21 n 1504 win  23% avg -0.54R PF 0.44   |   2022-26 n  708 win  34% avg -0.16R PF 0.79
+      New York          2012-21 n 1136 win  29% avg -0.36R PF 0.63   |   2022-26 n  588 win  29% avg -0.23R PF 0.70
+      by year ($/contract): 2012 -1,617 · 2013 -2,060 · 2014 -2,116 · 2015 -1,800 · 2016 -2,110 · 2017 -1,658 · 2018 -1,952 · 2019 -1,820 · 2020 -2,490 · 2021 -2,497 · 2022 -2,919 · 2023 -2,128 · 2024 -2,004 · 2025 -3,246 · 2026 -6,596
+    VERDICT S2 NQ: FAIL

@@ -1,0 +1,8 @@
+ES S1 2012-21: NO costs PF 1.00 avg -0.03R  |  with costs PF 0.66 avg -0.32R  (n 5630)
+ES S1 2022-26: NO costs PF 0.96 avg -0.02R  |  with costs PF 0.78 avg -0.19R  (n 2583)
+ES S2 2012-21: NO costs PF 0.80 avg -0.19R  |  with costs PF 0.35 avg -0.55R  (n 4044)
+ES S2 2022-26: NO costs PF 0.88 avg -0.10R  |  with costs PF 0.58 avg -0.36R  (n 1847)
+NQ S1 2012-21: NO costs PF 1.05 avg +0.01R  |  with costs PF 0.81 avg -0.25R  (n 5659)
+NQ S1 2022-26: NO costs PF 0.91 avg -0.00R  |  with costs PF 0.85 avg -0.08R  (n 2779)
+NQ S2 2012-21: NO costs PF 0.87 avg -0.16R  |  with costs PF 0.50 avg -0.50R  (n 4006)
+NQ S2 2022-26: NO costs PF 0.82 avg -0.09R  |  with costs PF 0.69 avg -0.24R  (n 1999)
