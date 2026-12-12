@@ -735,3 +735,18 @@ halved near the floor.
   - It is about as robust across periods as anything tested, but it does not pass faster.
 - **Conclusion:** with ES / NQ 5-min OHLCV strategies after costs, the realistic ceiling is Sharpe about 1.4-1.7. The
   "≥ 60% pass in ≤ 30 days" target on a $3K / $2K account is out of reach.
+
+## 150K account across drawdown sizes (Dec 12) · `prop_150k.py` → `prop_150k_output.txt`
+$9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; halve below half the drawdown.
+- **The only configuration meeting every requirement:** DD $7,500 (target / DD = 1.2), v2.0 + NR4 ORB at $2,200 risk.
+
+  | | Pass | Fail | Median to pass | Payout | EV per evaluation |
+  |---|---|---|---|---|---|
+  | Base (2022-26) | 62% | 37% | 27 d | 48% (median 50 d) | +$1,171 at an $80 fee |
+  | Stress: 2018-21 market | 53% | 46% | 22 d | | |
+  | Stress: +1 tick | 61% | 38% | 27 d | | |
+
+  - Worst day -$5.2K (2022-26: -$4.4K); 72 days below -$3K since 2018; best day +$10K. A daily loss limit or a
+    consistency rule would bite.
+- **Tradeify 150K ($4.5K DD) and $5K / $6K DD:** no configuration meets every requirement. The best is about 63% pass /
+  22% fail at a median of 58 d (DD $6K, $1,200 risk), or 58% / 41% at 33 d.
