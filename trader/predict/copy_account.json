@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 5.799399999999935,
- "next_c": 167,
- "last_seen_ts": 1797190367,
+ "cash": 5.718899999999934,
+ "next_c": 168,
+ "last_seen_ts": 1797194993,
  "positions": [
   {
    "id": "C0132",
@@ -130,24 +130,6 @@
    "confluences": null
   },
   {
-   "id": "C0160",
-   "venue": "polymarket",
-   "market": "0x02ba37f170731c458daa31e18aba142f45000300000000000000000000000200",
-   "token": "1233645356453862880121901027150623511543303014740941637766707499969382711809",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will Getafe CF win on 2026-12-13?",
-   "event": "lal-rso-get-2026-12-13",
-   "shares": 20.9195,
-   "entry_price": 0.956,
-   "cost": 20.05,
-   "opened": "2026-12-13T18:51:40Z",
-   "leader_price": 0.89,
-   "leader_at": "2026-12-13T17:55:58Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0161",
    "venue": "polymarket",
    "market": "0x01c0212e85e7ad08f8f42347c4ccab71d2000000000000000000000000000000",
@@ -252,6 +234,24 @@
    "opened": "2026-12-13T19:51:44Z",
    "leader_price": 0.9,
    "leader_at": "2026-12-13T19:32:47Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0167",
+   "venue": "polymarket",
+   "market": "0x02bf8dcd9748d29ff35a4666b8ec08a59e000300000000000000000000000200",
+   "token": "1243072175495282004071620855463635018301228995026125121117741816273132585472",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will CA Osasuna win on 2026-12-13?",
+   "event": "lal-rea-osa-2026-12-13",
+   "shares": 1881.48,
+   "entry_price": 0.0106,
+   "cost": 21.0,
+   "opened": "2026-12-13T20:51:42Z",
+   "leader_price": 0.0390029454,
+   "leader_at": "2026-12-13T20:06:40Z",
    "grade": null,
    "confluences": null
   }
@@ -3773,50 +3773,32 @@
    "exit_fee": 0.0,
    "pnl": 19.82,
    "exit_reason": "resolved Over won"
+  },
+  {
+   "id": "C0160",
+   "venue": "polymarket",
+   "market": "0x02ba37f170731c458daa31e18aba142f45000300000000000000000000000200",
+   "token": "1233645356453862880121901027150623511543303014740941637766707499969382711809",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Getafe CF win on 2026-12-13?",
+   "event": "lal-rso-get-2026-12-13",
+   "shares": 20.9195,
+   "entry_price": 0.956,
+   "cost": 20.05,
+   "opened": "2026-12-13T18:51:40Z",
+   "leader_price": 0.89,
+   "leader_at": "2026-12-13T17:55:58Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T20:51:41Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 0.87,
+   "exit_reason": "resolved No won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T06:51:39Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Spread: Warriors (-8.5)"
-  },
-  {
-   "at": "2026-12-11T06:51:40Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Spread: Timberwolves (-10.5)"
-  },
-  {
-   "at": "2026-12-11T06:51:40Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Spread: Timberwolves (-9.5)"
-  },
-  {
-   "at": "2026-12-11T06:51:40Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Jazz vs. Lakers"
-  },
-  {
-   "at": "2026-12-11T06:51:40Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Spread: Timberwolves (-8.5)"
-  },
-  {
-   "at": "2026-12-11T06:51:41Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Spread: Timberwolves (-12.5)"
-  },
-  {
-   "at": "2026-12-11T06:51:45Z",
-   "kind": "skip",
-   "text": "skipped Yuki Naito: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $31,189, fill $14,978; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 21/28 won in 'itf' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 103 min ago) - W35 Singapore: Yuki Naito vs Yu Jun Lin",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-11T06:51:46Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Timberwolves vs. Kings"
-  },
   {
    "at": "2026-12-11T06:51:46Z",
    "kind": "skip",
@@ -6165,20 +6147,64 @@
    "text": "C0166 bought Panthers 23.0 @ 0.870 (leader 0.900) for $20.15 - Saints vs. Panthers",
    "ref": "C0166",
    "cost": 20.15
+  },
+  {
+   "at": "2026-12-13T20:51:41Z",
+   "kind": "closed",
+   "text": "C0160 resolved No won: P&L $+0.87 - Will Getafe CF win on 2026-12-13?",
+   "ref": "C0160",
+   "pnl": 0.87
+  },
+  {
+   "at": "2026-12-13T20:51:42Z",
+   "kind": "skip",
+   "text": "skipped Bengals @ 0.520 (leader fill only $3) - Chiefs vs. Bengals"
+  },
+  {
+   "at": "2026-12-13T20:51:42Z",
+   "kind": "copied",
+   "text": "C0167 bought Yes 1,881.5 @ 0.011 (leader 0.039) for $21.00 - Will CA Osasuna win on 2026-12-13?",
+   "ref": "C0167",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T20:51:42Z",
+   "kind": "skip",
+   "text": "skipped Chiefs @ 0.690 (only $5.72 cash) - Spread: Bengals (-3.5)"
+  },
+  {
+   "at": "2026-12-13T20:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.050 (only $5.72 cash) - Will Real Madrid CF win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T20:51:42Z",
+   "kind": "skip",
+   "text": "skipped Real Madrid CF @ 0.580 (only $5.72 cash) - Spread: Real Madrid CF (-2.5)"
+  },
+  {
+   "at": "2026-12-13T20:51:42Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.770 (only $5.72 cash) - Will Crystal Palace FC win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T20:51:42Z",
+   "kind": "skip",
+   "text": "skipped Raptors @ 0.470 (leader fill only $0) - Raptors vs. Thunder"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T19:51:50Z",
+  "updated": "2026-12-13T20:51:47Z",
   "leader": "0x2c33\u20260563",
-  "cash": 5.8,
-  "equity": 221.23,
-  "total_pnl": -778.77,
-  "realized_pnl": -724.6,
-  "realized_today": -49.34,
+  "cash": 5.72,
+  "equity": 195.73,
+  "total_pnl": -804.27,
+  "realized_pnl": -723.73,
+  "realized_today": -48.47,
   "open_positions": 13,
-  "copied": 166,
-  "closed": 153,
-  "win_rate": 0.405,
-  "skipped_today": 89
+  "copied": 167,
+  "closed": 154,
+  "win_rate": 0.409,
+  "skipped_today": 95
  }
 }
