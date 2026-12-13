@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 46.81579999999994,
- "next_c": 151,
- "last_seen_ts": 1797139687,
+ "cash": 5.448499999999939,
+ "next_c": 153,
+ "last_seen_ts": 1797144071,
  "positions": [
   {
    "id": "C0132",
@@ -198,6 +198,42 @@
    "opened": "2026-12-13T05:51:55Z",
    "leader_price": 0.58,
    "leader_at": "2026-12-13T05:19:32Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0151",
+   "venue": "polymarket",
+   "market": "0x014efaead054046f853cc33081562e2769000000000000000000000000000000",
+   "token": "591858686789717510818472228523159886362725773040496163653764553724726870017",
+   "side": "no",
+   "outcome": "THE ONE",
+   "title": "Counter-Strike: G2 vs THE ONE - Map 1 Winner",
+   "event": "cs2-g2-one6-2026-12-13",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-13T06:52:05Z",
+   "leader_price": 0.45,
+   "leader_at": "2026-12-13T06:27:55Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $19,778, fill $998; +payoff: ask 0.570: risk 1.33R; -news: X news unavailable (URLError); +ctx record: 183/262 won in 'cs2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 24 min ago"
+  },
+  {
+   "id": "C0152",
+   "venue": "polymarket",
+   "market": "0x014f655ac891174552dd73d905ab4ae027000000000000000000000000000000",
+   "token": "592593290599129909551730938252038352016437863633254439168124983317391998976",
+   "side": "yes",
+   "outcome": "G2",
+   "title": "Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
+   "event": "cs2-g2-one6-2026-12-13",
+   "shares": 32.2581,
+   "entry_price": 0.62,
+   "cost": 20.61,
+   "opened": "2026-12-13T06:52:05Z",
+   "leader_price": 0.69,
+   "leader_at": "2026-12-13T06:38:32Z",
    "grade": null,
    "confluences": null
   }
@@ -3424,32 +3460,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-10T20:51:32Z",
-   "kind": "copied",
-   "text": "C0041 bought Bayer 04 Leverkusen 31.7 @ 0.630 (leader 0.470, A+ override past the 10c limit) for $20.59 - Spread: Bayer 04 Leverkusen (-1.5)",
-   "ref": "C0041",
-   "cost": 20.59
-  },
-  {
-   "at": "2026-12-10T20:51:33Z",
-   "kind": "copied",
-   "text": "C0042 bought Hanna Chang 20,000.0 @ 0.001 (leader 0.120) for $21.00 - W35 Weston, FL: Hanna Chang vs Victoria Hu",
-   "ref": "C0042",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T20:51:33Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.790 (leader fill only $8) - Will Sunderland AFC win on 2026-12-10?"
-  },
-  {
-   "at": "2026-12-10T20:51:33Z",
-   "kind": "copied",
-   "text": "C0043 bought FK Kauno \u017dalgiris 66.7 @ 0.300 (leader 0.390) for $21.00 - Spread: KF Egnatia Rrogozhin\u00eb (-1.5)",
-   "ref": "C0043",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-10T20:51:33Z",
    "kind": "skip",
    "text": "skipped No @ 0.130 (leader fill only $50) - Will AFC Bournemouth win on 2026-12-10?"
@@ -5895,20 +5905,44 @@
    "at": "2026-12-13T05:51:55Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.070 (leader fill only $1) - Will FC Imabari win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T06:52:05Z",
+   "kind": "copied",
+   "text": "C0151 bought THE ONE 35.1 @ 0.570 (leader 0.450, A+ override past the 10c limit) for $20.75 - Counter-Strike: G2 vs THE ONE - Map 1 Winner",
+   "ref": "C0151",
+   "cost": 20.75
+  },
+  {
+   "at": "2026-12-13T06:52:05Z",
+   "kind": "copied",
+   "text": "C0152 bought G2 32.3 @ 0.620 (leader 0.690) for $20.61 - Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
+   "ref": "C0152",
+   "cost": 20.61
+  },
+  {
+   "at": "2026-12-13T06:52:05Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.370 (only $5.45 cash) - SK Brann vs. Aalesunds FK: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T06:52:05Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.560 (only $5.45 cash) - SK Brann vs. Aalesunds FK: O/U 4.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T05:51:59Z",
+  "updated": "2026-12-13T06:52:09Z",
   "leader": "0x2c33\u20260563",
-  "cash": 46.82,
-  "equity": 222.94,
-  "total_pnl": -777.06,
+  "cash": 5.45,
+  "equity": 221.66,
+  "total_pnl": -778.34,
   "realized_pnl": -744.7,
   "realized_today": -69.44,
-  "open_positions": 10,
-  "copied": 150,
+  "open_positions": 12,
+  "copied": 152,
   "closed": 140,
   "win_rate": 0.386,
-  "skipped_today": 21
+  "skipped_today": 23
  }
 }
