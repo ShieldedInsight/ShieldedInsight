@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 19.536199999999937,
- "next_c": 154,
- "last_seen_ts": 1797154930,
+ "cash": 10.591599999999936,
+ "next_c": 156,
+ "last_seen_ts": 1797158563,
  "positions": [
   {
    "id": "C0132",
@@ -202,24 +202,6 @@
    "confluences": null
   },
   {
-   "id": "C0152",
-   "venue": "polymarket",
-   "market": "0x014f655ac891174552dd73d905ab4ae027000000000000000000000000000000",
-   "token": "592593290599129909551730938252038352016437863633254439168124983317391998976",
-   "side": "yes",
-   "outcome": "G2",
-   "title": "Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
-   "event": "cs2-g2-one6-2026-12-13",
-   "shares": 32.2581,
-   "entry_price": 0.62,
-   "cost": 20.61,
-   "opened": "2026-12-13T06:52:05Z",
-   "leader_price": 0.69,
-   "leader_at": "2026-12-13T06:38:32Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0153",
    "venue": "polymarket",
    "market": "0x01c3e58ada5824148c37e93ae0139449e2000000000000000000000000000000",
@@ -234,6 +216,42 @@
    "opened": "2026-12-13T08:51:43Z",
    "leader_price": 0.45,
    "leader_at": "2026-12-13T08:04:32Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0154",
+   "venue": "polymarket",
+   "market": "0xfd33bb051d9c316b6f1d23a53c9765ca93c91bdd1599f04760fc68d38549ab13",
+   "token": "90366116446213411229207532988919855718802084346359841621213224798618743485522",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Natus Vincere Win the PGL Major Singapore 2026?",
+   "event": "pgl-major-singapore-2026-winner-1793811600000",
+   "shares": 31.7965,
+   "entry_price": 0.629,
+   "cost": 20.59,
+   "opened": "2026-12-13T10:51:51Z",
+   "leader_price": 0.6031082149,
+   "leader_at": "2026-12-13T09:51:16Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0155",
+   "venue": "polymarket",
+   "market": "0x01f099de1fd99e9fe1d8bb3cd8beeef1c0000000000000000000000000000000",
+   "token": "877418099783502254942687247313678200940840879796201217572596756662101999617",
+   "side": "no",
+   "outcome": "US Catanzaro 1929",
+   "title": "Spread: Modena FC 2018 (-1.5)",
+   "event": "itsb-mod-cat-2026-12-13-more-markets",
+   "shares": 32.2581,
+   "entry_price": 0.62,
+   "cost": 20.61,
+   "opened": "2026-12-13T10:51:51Z",
+   "leader_price": 0.61,
+   "leader_at": "2026-12-13T09:52:59Z",
    "grade": null,
    "confluences": null
   }
@@ -3479,51 +3497,32 @@
    "exit_fee": 0.0,
    "pnl": 14.34,
    "exit_reason": "resolved THE ONE won"
+  },
+  {
+   "id": "C0152",
+   "venue": "polymarket",
+   "market": "0x014f655ac891174552dd73d905ab4ae027000000000000000000000000000000",
+   "token": "592593290599129909551730938252038352016437863633254439168124983317391998976",
+   "side": "yes",
+   "outcome": "G2",
+   "title": "Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
+   "event": "cs2-g2-one6-2026-12-13",
+   "shares": 32.2581,
+   "entry_price": 0.62,
+   "cost": 20.61,
+   "opened": "2026-12-13T06:52:05Z",
+   "leader_price": 0.69,
+   "leader_at": "2026-12-13T06:38:32Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T10:51:50Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 11.65,
+   "exit_reason": "resolved G2 won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-10T22:51:34Z",
-   "kind": "closed",
-   "text": "C0029 resolved Under won: P&L $+14.92 - Leicester City FC vs. Sheffield Wednesday FC: O/U 3.5",
-   "ref": "C0029",
-   "pnl": 14.92
-  },
-  {
-   "at": "2026-12-10T22:51:34Z",
-   "kind": "closed",
-   "text": "C0030 resolved Over lost: P&L $-20.47 - Leicester City FC vs. Sheffield Wednesday FC: O/U 2.5",
-   "ref": "C0030",
-   "pnl": -20.47
-  },
-  {
-   "at": "2026-12-10T22:51:37Z",
-   "kind": "copied",
-   "text": "C0050 bought No 20,000.0 @ 0.001 (leader 0.154) for $21.00 - Will FC Viktoria Plze\u0148 win on 2026-12-10?",
-   "ref": "C0050",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T22:51:37Z",
-   "kind": "copied",
-   "text": "C0051 bought Clippers 38.5 @ 0.520 (leader 0.510) for $20.92 - Spread: Rockets (-9.5)",
-   "ref": "C0051",
-   "cost": 20.92
-  },
-  {
-   "at": "2026-12-10T23:51:41Z",
-   "kind": "closed",
-   "text": "C0045 resolved Martin Landaluce won: P&L $+12.15 - Next Gen ATP Finals, Group A: Martin Landaluce vs Darwin Blanch",
-   "ref": "C0045",
-   "pnl": 12.15
-  },
-  {
-   "at": "2026-12-10T23:51:41Z",
-   "kind": "closed",
-   "text": "C0046 resolved Natus Vincere lost: P&L $-21.00 - Dota 2: Natus Vincere vs Team Liquid (BO3) - DreamLeague Playoffs",
-   "ref": "C0046",
-   "pnl": -21.0
-  },
   {
    "at": "2026-12-10T23:51:42Z",
    "kind": "closed",
@@ -5929,20 +5928,56 @@
    "at": "2026-12-13T09:51:52Z",
    "kind": "skip",
    "text": "skipped Hunter Heck @ 0.340 (only $19.54 cash) - Guanzate: Martin Borisiouk vs Hunter Heck"
+  },
+  {
+   "at": "2026-12-13T10:51:50Z",
+   "kind": "closed",
+   "text": "C0152 resolved G2 won: P&L $+11.65 - Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
+   "ref": "C0152",
+   "pnl": 11.65
+  },
+  {
+   "at": "2026-12-13T10:51:51Z",
+   "kind": "copied",
+   "text": "C0154 bought No 31.8 @ 0.629 (leader 0.603) for $20.59 - Will Natus Vincere Win the PGL Major Singapore 2026?",
+   "ref": "C0154",
+   "cost": 20.59
+  },
+  {
+   "at": "2026-12-13T10:51:51Z",
+   "kind": "copied",
+   "text": "C0155 bought US Catanzaro 1929 32.3 @ 0.620 (leader 0.610) for $20.61 - Spread: Modena FC 2018 (-1.5)",
+   "ref": "C0155",
+   "cost": 20.61
+  },
+  {
+   "at": "2026-12-13T10:51:51Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.560 (only $10.59 cash) - Heart of Midlothian FC vs. Motherwell FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T10:51:51Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.800 (leader fill only $20) - Will Gen\u00e7lerbirli\u011fi SK win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T10:51:51Z",
+   "kind": "skip",
+   "text": "skipped Sri Lanka @ 0.070 (leader fill only $46) - Sri Lanka Tour of India ODIs: India vs Sri Lanka"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T09:51:57Z",
+  "updated": "2026-12-13T10:51:56Z",
   "leader": "0x2c33\u20260563",
-  "cash": 19.54,
-  "equity": 248.48,
-  "total_pnl": -751.52,
-  "realized_pnl": -730.36,
-  "realized_today": -55.1,
-  "open_positions": 12,
-  "copied": 153,
-  "closed": 141,
-  "win_rate": 0.39,
-  "skipped_today": 37
+  "cash": 10.59,
+  "equity": 246.07,
+  "total_pnl": -753.93,
+  "realized_pnl": -718.71,
+  "realized_today": -43.45,
+  "open_positions": 13,
+  "copied": 155,
+  "closed": 142,
+  "win_rate": 0.394,
+  "skipped_today": 40
  }
 }
