@@ -19,7 +19,7 @@
  },
  "cash": 5.448499999999939,
  "next_c": 153,
- "last_seen_ts": 1797144071,
+ "last_seen_ts": 1797147907,
  "positions": [
   {
    "id": "C0132",
@@ -3460,31 +3460,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-10T20:51:33Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.130 (leader fill only $50) - Will AFC Bournemouth win on 2026-12-10?"
-  },
-  {
-   "at": "2026-12-10T20:51:34Z",
-   "kind": "skip",
-   "text": "skipped Joel Schwaerzler: leader paid 0.920, ask now above 0.970; grade B (+conviction: leader holds $77,618, fill $71,444; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 204/281 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 31 min ago) - Next Gen ATP Finals, Group A: Federico Cina vs Joel Schwaerzler",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-10T20:51:34Z",
-   "kind": "copied",
-   "text": "C0044 bought No 45.5 @ 0.440 (leader 0.140, A+ override past the 10c limit) for $21.00 - Will Real Sociedad de F\u00fatbol win on 2026-12-10?",
-   "ref": "C0044",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T20:51:34Z",
-   "kind": "copied",
-   "text": "C0045 bought Martin Landaluce 32.8 @ 0.610 (leader 0.650) for $20.64 - Next Gen ATP Finals, Group A: Martin Landaluce vs Darwin Blanch",
-   "ref": "C0045",
-   "cost": 20.64
-  },
-  {
    "at": "2026-12-10T20:51:35Z",
    "kind": "copied",
    "text": "C0046 bought Natus Vincere 47.9 @ 0.418 (leader 0.460) for $21.00 - Dota 2: Natus Vincere vs Team Liquid (BO3) - DreamLeague Playoffs",
@@ -5929,20 +5904,40 @@
    "at": "2026-12-13T06:52:05Z",
    "kind": "skip",
    "text": "skipped Under @ 0.560 (only $5.45 cash) - SK Brann vs. Aalesunds FK: O/U 4.5"
+  },
+  {
+   "at": "2026-12-13T07:51:58Z",
+   "kind": "skip",
+   "text": "skipped G2 @ 0.400 (only $5.45 cash) - Counter-Strike: G2 vs THE ONE - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-13T07:51:58Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.530 (only $5.45 cash) - FC Sion vs. FC Basel 1893: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T07:51:58Z",
+   "kind": "skip",
+   "text": "skipped Kunanan Pantaratorn @ 0.640 (only $5.45 cash) - Nonthaburi 4: Kunanan Pantaratorn vs Denis Klok"
+  },
+  {
+   "at": "2026-12-13T07:51:58Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.640 (only $5.45 cash) - FK Bod\u00f8/Glimt vs. Sarpsborg 08 FF: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T06:52:09Z",
+  "updated": "2026-12-13T07:52:02Z",
   "leader": "0x2c33\u20260563",
   "cash": 5.45,
-  "equity": 221.66,
-  "total_pnl": -778.34,
+  "equity": 231.99,
+  "total_pnl": -768.01,
   "realized_pnl": -744.7,
   "realized_today": -69.44,
   "open_positions": 12,
   "copied": 152,
   "closed": 140,
   "win_rate": 0.386,
-  "skipped_today": 23
+  "skipped_today": 27
  }
 }
