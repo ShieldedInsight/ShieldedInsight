@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 262.6733999999999,
- "next_c": 131,
- "last_seen_ts": 1797114163,
+ "cash": 206.13069999999993,
+ "next_c": 135,
+ "last_seen_ts": 1797122599,
  "positions": [
   {
    "id": "C0116",
@@ -40,38 +40,74 @@
    "confluences": null
   },
   {
-   "id": "C0123",
+   "id": "C0131",
    "venue": "polymarket",
-   "market": "0x34d01c0aed6f40ff09b01d44ab67c16abf39a5959f0b8b1cdc8818ce1bcd17cb",
-   "token": "110159967021524916074689146593707086901744691355311339958342935320068726697926",
-   "side": "no",
-   "outcome": "Grizzlies",
-   "title": "Bucks vs. Grizzlies",
-   "event": "nba-mil-mem-2026-12-12",
-   "shares": 26.3158,
-   "entry_price": 0.76,
-   "cost": 20.32,
-   "opened": "2026-12-12T19:51:56Z",
-   "leader_price": 0.75,
-   "leader_at": "2026-12-12T18:49:25Z",
+   "market": "0x45d257f3359d9b7a1c812ad3a9539e0aafefbfd36d38b73dab38f499f968b7c5",
+   "token": "5765809976495781449703062593478110319697891680669378125053943957055019244904",
+   "side": "yes",
+   "outcome": "Brandon Moreno",
+   "title": "UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
+   "event": "ufc-bra2-cha15-2026-12-12",
+   "shares": 28.169,
+   "entry_price": 0.71,
+   "cost": 20.41,
+   "opened": "2026-12-13T00:51:35Z",
+   "leader_price": 0.7,
+   "leader_at": "2026-12-13T00:33:32Z",
    "grade": null,
    "confluences": null
   },
   {
-   "id": "C0129",
+   "id": "C0132",
    "venue": "polymarket",
-   "market": "0xed2090b56ab52ef7ce589201f8901423f95e6ddee806efb72dea465f09b84389",
-   "token": "71031232669312735579332769525959067099048638862909443619728505803242976194546",
-   "side": "yes",
-   "outcome": "St. Johns Red Storm",
-   "title": "St. John's Red Storm vs. Alabama Crimson Tide",
-   "event": "cbb-stjohn-ala-2026-12-12",
-   "shares": 45.4545,
-   "entry_price": 0.44,
+   "market": "0x0135c5ee3a43fa07bd9cad1c82ce9487de000000000000000000000000000000",
+   "token": "547321809650222181971131746100239255819138571340338005670234024174218641409",
+   "side": "no",
+   "outcome": "Chase Hooper",
+   "title": "UFC 335: Chris Padilla vs. Chase Hooper (Lightweight, Early Prelims)",
+   "event": "ufc-chr52-cha9-2026-12-12",
+   "shares": 47.619,
+   "entry_price": 0.42,
    "cost": 21.0,
-   "opened": "2026-12-12T21:51:48Z",
-   "leader_price": 0.38,
-   "leader_at": "2026-12-12T20:58:37Z",
+   "opened": "2026-12-13T00:51:36Z",
+   "leader_price": 0.4,
+   "leader_at": "2026-12-13T00:37:53Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0133",
+   "venue": "polymarket",
+   "market": "0x0164477f86f023e60347fae070c3376b5c000000000000000000000000000000",
+   "token": "629491017175588723163153383337221649678278604311152728403451922360012111872",
+   "side": "yes",
+   "outcome": "Chris Gutierrez",
+   "title": "UFC 335: Chris Gutierrez vs. Cody Haddon (Bantamweight, Early Prelims)",
+   "event": "ufc-chr1-cod11-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T00:51:36Z",
+   "leader_price": 0.28,
+   "leader_at": "2026-12-13T00:39:22Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0134",
+   "venue": "polymarket",
+   "market": "0x01cfd79266420539b45f03300a7cc0bad7000000000000000000000000000000",
+   "token": "819538013378178292101115934226799780298902326955995145712575682622848499713",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Chris Padilla win by KO or TKO?",
+   "event": "ufc-chr52-cha9-2026-12-12",
+   "shares": 29.0006,
+   "entry_price": 0.6896,
+   "cost": 20.45,
+   "opened": "2026-12-13T00:51:36Z",
+   "leader_price": 0.67,
+   "leader_at": "2026-12-13T00:43:19Z",
    "grade": null,
    "confluences": null
   }
@@ -2995,57 +3031,55 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved No lost"
+  },
+  {
+   "id": "C0123",
+   "venue": "polymarket",
+   "market": "0x34d01c0aed6f40ff09b01d44ab67c16abf39a5959f0b8b1cdc8818ce1bcd17cb",
+   "token": "110159967021524916074689146593707086901744691355311339958342935320068726697926",
+   "side": "no",
+   "outcome": "Grizzlies",
+   "title": "Bucks vs. Grizzlies",
+   "event": "nba-mil-mem-2026-12-12",
+   "shares": 26.3158,
+   "entry_price": 0.76,
+   "cost": 20.32,
+   "opened": "2026-12-12T19:51:56Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-12T18:49:25Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T00:51:35Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 6.0,
+   "exit_reason": "resolved Grizzlies won"
+  },
+  {
+   "id": "C0129",
+   "venue": "polymarket",
+   "market": "0xed2090b56ab52ef7ce589201f8901423f95e6ddee806efb72dea465f09b84389",
+   "token": "71031232669312735579332769525959067099048638862909443619728505803242976194546",
+   "side": "yes",
+   "outcome": "St. Johns Red Storm",
+   "title": "St. John's Red Storm vs. Alabama Crimson Tide",
+   "event": "cbb-stjohn-ala-2026-12-12",
+   "shares": 45.4545,
+   "entry_price": 0.44,
+   "cost": 21.0,
+   "opened": "2026-12-12T21:51:48Z",
+   "leader_price": 0.38,
+   "leader_at": "2026-12-12T20:58:37Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T00:51:35Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved St. Johns Red Storm lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-10T02:51:35Z",
-   "kind": "skip",
-   "text": "skipped Jacksonville Dolphins @ 0.017 (leader fill only $0) - Jacksonville Dolphins vs. South Florida Bulls"
-  },
-  {
-   "at": "2026-12-10T04:51:37Z",
-   "kind": "copied",
-   "text": "C0017 bought Saint Marys Gaels 20.9 @ 0.955 (leader 0.888) for $20.05 - New Mexico State Aggies vs. Saint Mary's Gaels",
-   "ref": "C0017",
-   "cost": 20.05
-  },
-  {
-   "at": "2026-12-10T05:51:35Z",
-   "kind": "skip",
-   "text": "skipped Yaroslav Demin @ 0.450 (leader fill only $2) - Nonthaburi 3: Yaroslav Demin vs Max Purcell"
-  },
-  {
-   "at": "2026-12-10T06:51:35Z",
-   "kind": "skip",
-   "text": "skipped Marat Sharipov @ 0.130 (leader fill only $0) - Nonthaburi 3: Filip Peliwo vs Marat Sharipov"
-  },
-  {
-   "at": "2026-12-10T07:51:46Z",
-   "kind": "closed",
-   "text": "C0017 resolved Saint Marys Gaels won: P&L $+0.89 - New Mexico State Aggies vs. Saint Mary's Gaels",
-   "ref": "C0017",
-   "pnl": 0.89
-  },
-  {
-   "at": "2026-12-10T07:51:46Z",
-   "kind": "copied",
-   "text": "C0018 bought No 27.0 @ 0.740 (leader 0.720) for $20.35 - Will Al Faisaly Saudi Club vs. Al Khaleej Saudi Club end in a draw?",
-   "ref": "C0018",
-   "cost": 20.35
-  },
-  {
-   "at": "2026-12-10T07:51:47Z",
-   "kind": "copied",
-   "text": "C0019 bought Over 35.1 @ 0.570 (leader 0.570) for $20.75 - Brighton & Hove Albion FC vs. AS Monaco FC: O/U 2.5",
-   "ref": "C0019",
-   "cost": 20.75
-  },
-  {
-   "at": "2026-12-10T10:51:27Z",
-   "kind": "skip",
-   "text": "skipped NIP @ 0.420 (leader fill only $66) - Counter-Strike: G2 vs NIP (BO3) - PGL Major Singapore Playoffs"
-  },
   {
    "at": "2026-12-10T10:51:27Z",
    "kind": "skip",
@@ -5482,20 +5516,72 @@
    "text": "C0130 resolved No lost: P&L $-21.00 - Will Real Betis Balompi\u00e9 vs. Real Racing Club end in a draw?",
    "ref": "C0130",
    "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T00:51:35Z",
+   "kind": "closed",
+   "text": "C0123 resolved Grizzlies won: P&L $+6.00 - Bucks vs. Grizzlies",
+   "ref": "C0123",
+   "pnl": 6.0
+  },
+  {
+   "at": "2026-12-13T00:51:35Z",
+   "kind": "closed",
+   "text": "C0129 resolved St. Johns Red Storm lost: P&L $-21.00 - St. John's Red Storm vs. Alabama Crimson Tide",
+   "ref": "C0129",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T00:51:35Z",
+   "kind": "skip",
+   "text": "skipped Hornets @ 0.450 (leader fill only $2) - Hornets vs. Wizards"
+  },
+  {
+   "at": "2026-12-13T00:51:35Z",
+   "kind": "copied",
+   "text": "C0131 bought Brandon Moreno 28.2 @ 0.710 (leader 0.700) for $20.41 - UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
+   "ref": "C0131",
+   "cost": 20.41
+  },
+  {
+   "at": "2026-12-13T00:51:35Z",
+   "kind": "skip",
+   "text": "skipped Chris Ewert @ 0.120 (leader fill only $6) - UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)"
+  },
+  {
+   "at": "2026-12-13T00:51:36Z",
+   "kind": "copied",
+   "text": "C0132 bought Chase Hooper 47.6 @ 0.420 (leader 0.400) for $21.00 - UFC 335: Chris Padilla vs. Chase Hooper (Lightweight, Early Prelims)",
+   "ref": "C0132",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T00:51:36Z",
+   "kind": "copied",
+   "text": "C0133 bought Chris Gutierrez 20,000.0 @ 0.001 (leader 0.280) for $21.00 - UFC 335: Chris Gutierrez vs. Cody Haddon (Bantamweight, Early Prelims)",
+   "ref": "C0133",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T00:51:36Z",
+   "kind": "copied",
+   "text": "C0134 bought No 29.0 @ 0.690 (leader 0.670) for $20.45 - Will Chris Padilla win by KO or TKO?",
+   "ref": "C0134",
+   "cost": 20.45
   }
  ],
  "last_summary": {
-  "updated": "2026-12-12T23:51:49Z",
+  "updated": "2026-12-13T00:51:38Z",
   "leader": "0x2c33\u20260563",
-  "cash": 262.67,
-  "equity": 306.05,
-  "total_pnl": -693.95,
-  "realized_pnl": -675.26,
-  "realized_today": -143.42,
-  "open_positions": 3,
-  "copied": 130,
-  "closed": 127,
-  "win_rate": 0.378,
-  "skipped_today": 101
+  "cash": 206.13,
+  "equity": 292.71,
+  "total_pnl": -707.29,
+  "realized_pnl": -690.26,
+  "realized_today": -15.0,
+  "open_positions": 5,
+  "copied": 134,
+  "closed": 129,
+  "win_rate": 0.38,
+  "skipped_today": 2
  }
 }
