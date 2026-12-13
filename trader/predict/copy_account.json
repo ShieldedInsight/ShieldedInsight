@@ -17,28 +17,10 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 143.16989999999993,
- "next_c": 138,
- "last_seen_ts": 1797126043,
+ "cash": 101.16989999999993,
+ "next_c": 140,
+ "last_seen_ts": 1797128501,
  "positions": [
-  {
-   "id": "C0116",
-   "venue": "polymarket",
-   "market": "0x015a7dee637cd019b3bd3af433ca5e15c1000000000000000000000000000000",
-   "token": "612198229651238501273581425429211830946532035446978014721842069051996635136",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "New England Revolution vs. Charlotte FC: O/U 2.5",
-   "event": "mls-ner-clt-2026-12-12-more-markets",
-   "shares": 35.0877,
-   "entry_price": 0.57,
-   "cost": 20.75,
-   "opened": "2026-12-12T12:51:44Z",
-   "leader_price": 0.55,
-   "leader_at": "2026-12-12T11:56:09Z",
-   "grade": null,
-   "confluences": null
-  },
   {
    "id": "C0131",
    "venue": "polymarket",
@@ -144,6 +126,42 @@
    "opened": "2026-12-13T01:51:58Z",
    "leader_price": 0.51,
    "leader_at": "2026-12-13T01:25:37Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0138",
+   "venue": "polymarket",
+   "market": "0x016be047b8cc672d6eeb792552fbfec6a3000000000000000000000000000000",
+   "token": "642913409313996164868334434611203971127939886517315361286354571638960291840",
+   "side": "yes",
+   "outcome": "Chris Ewert",
+   "title": "UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)",
+   "event": "ufc-chr54-dam11-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T02:51:46Z",
+   "leader_price": 0.13,
+   "leader_at": "2026-12-13T02:01:22Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0139",
+   "venue": "polymarket",
+   "market": "0x8e6155ee7d0475625f0e47a2da3e71c15bb582ba3f512924a42383e2e74f35be",
+   "token": "112127758993267718188744652087065555232034872205387163635443740071636342979935",
+   "side": "no",
+   "outcome": "Missouri Tigers",
+   "title": "Nebraska Cornhuskers vs. Missouri Tigers",
+   "event": "cbb-nebr-missr-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T02:51:46Z",
+   "leader_price": 0.8095418756,
+   "leader_at": "2026-12-13T02:08:19Z",
    "grade": null,
    "confluences": null
   }
@@ -3136,63 +3154,32 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Chris Gutierrez lost"
+  },
+  {
+   "id": "C0116",
+   "venue": "polymarket",
+   "market": "0x015a7dee637cd019b3bd3af433ca5e15c1000000000000000000000000000000",
+   "token": "612198229651238501273581425429211830946532035446978014721842069051996635136",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "New England Revolution vs. Charlotte FC: O/U 2.5",
+   "event": "mls-ner-clt-2026-12-12-more-markets",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-12T12:51:44Z",
+   "leader_price": 0.55,
+   "leader_at": "2026-12-12T11:56:09Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T02:51:44Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.75,
+   "exit_reason": "resolved Over lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-10T10:51:33Z",
-   "kind": "copied",
-   "text": "C0023 bought Martin Borisiouk 69.0 @ 0.290 (leader 0.210) for $21.00 - Trnava 2: Lui Maxted vs Martin Borisiouk",
-   "ref": "C0023",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T10:51:33Z",
-   "kind": "copied",
-   "text": "C0024 bought G2 25.0 @ 0.800 (leader 0.930) for $20.25 - Counter-Strike: G2 vs NIP (BO3) - PGL Major Singapore Playoffs",
-   "ref": "C0024",
-   "cost": 20.25
-  },
-  {
-   "at": "2026-12-10T11:51:42Z",
-   "kind": "skip",
-   "text": "skipped Lui Maxted: leader paid 0.450, ask now above 0.550; grade B (+conviction: leader holds $41,511, fill $1,603; -payoff: ask 0.780: risk 3.55R; -news: X news unavailable (URLError); +ctx record: 201/279 won in 'atp' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 47 min ago) - Trnava 2: Lui Maxted vs Martin Borisiouk",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-10T11:51:42Z",
-   "kind": "copied",
-   "text": "C0025 bought Juan Martin 20,000.0 @ 0.001 (leader 0.170) for $21.00 - Monastir 3: Juan Martin vs Roberto Carballes Baena",
-   "ref": "C0025",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T11:51:43Z",
-   "kind": "copied",
-   "text": "C0026 bought Aziz Ouakaa 80.0 @ 0.250 (leader 0.530) for $21.00 - Monastir 3: Duje Ajdukovic vs Aziz Ouakaa",
-   "ref": "C0026",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T12:51:31Z",
-   "kind": "closed",
-   "text": "C0022 resolved Isaro/Sornlaksup won: P&L $+31.18 - Nonthaburi 3 (Doubles): Isaro/Sornlaksup vs Delaney/Purcell",
-   "ref": "C0022",
-   "pnl": 31.18
-  },
-  {
-   "at": "2026-12-10T12:51:31Z",
-   "kind": "closed",
-   "text": "C0025 resolved Juan Martin lost: P&L $-21.00 - Monastir 3: Juan Martin vs Roberto Carballes Baena",
-   "ref": "C0025",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-10T12:51:36Z",
-   "kind": "skip",
-   "text": "skipped Remy Dugardin: leader paid 0.520, ask now above 0.620; grade B (+conviction: leader holds $5,968, fill $4,281; -payoff: ask 0.740: risk 2.85R; -news: X news unavailable (URLError); +ctx record: 18/25 won in 'itf' markets; -ctx liquidity: spread 0.030, $20 fillable within 1c; +ctx fresh: leader filled 56 min ago) - M15 Monastir: Remy Dugardin vs Amaury Raynel",
-   "grade": "B"
-  },
   {
    "at": "2026-12-10T12:51:36Z",
    "kind": "skip",
@@ -5629,20 +5616,66 @@
    "kind": "skip",
    "text": "skipped Yes: leader paid 0.440, ask now above 0.540; grade B (-conviction: leader holds $232, fill $220; +payoff: ask 0.490: risk 0.96R; -news: X news unavailable (URLError); +ctx record: 32/48 won in 'ufc' markets; -ctx liquidity: spread 0.050, $0 fillable within 1c; +ctx fresh: leader filled 11 min ago) - Fight to Go the Distance?",
    "grade": "B"
+  },
+  {
+   "at": "2026-12-13T02:51:44Z",
+   "kind": "closed",
+   "text": "C0116 resolved Over lost: P&L $-20.75 - New England Revolution vs. Charlotte FC: O/U 2.5",
+   "ref": "C0116",
+   "pnl": -20.75
+  },
+  {
+   "at": "2026-12-13T02:51:45Z",
+   "kind": "skip",
+   "text": "skipped: market closed - UFC 335: Kyler Phillips vs. Ethyn Ewing (Bantamweight, Main Card)"
+  },
+  {
+   "at": "2026-12-13T02:51:45Z",
+   "kind": "skip",
+   "text": "skipped Knicks @ 0.480 (leader fill only $2) - Knicks vs. Heat"
+  },
+  {
+   "at": "2026-12-13T02:51:46Z",
+   "kind": "copied",
+   "text": "C0138 bought Chris Ewert 20,000.0 @ 0.001 (leader 0.130) for $21.00 - UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)",
+   "ref": "C0138",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T02:51:46Z",
+   "kind": "skip",
+   "text": "skipped: market not found - Hornets vs. Wizards"
+  },
+  {
+   "at": "2026-12-13T02:51:46Z",
+   "kind": "skip",
+   "text": "skipped Hornets @ 0.130 (leader fill only $88) - Hornets vs. Wizards"
+  },
+  {
+   "at": "2026-12-13T02:51:46Z",
+   "kind": "copied",
+   "text": "C0139 bought Missouri Tigers 20,000.0 @ 0.001 (leader 0.810) for $21.00 - Nebraska Cornhuskers vs. Missouri Tigers",
+   "ref": "C0139",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T02:51:46Z",
+   "kind": "skip",
+   "text": "skipped Magic @ 0.710 (leader fill only $39) - Magic vs. 76ers"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T01:52:05Z",
+  "updated": "2026-12-13T02:51:49Z",
   "leader": "0x2c33\u20260563",
-  "cash": 143.17,
-  "equity": 254.4,
-  "total_pnl": -745.6,
-  "realized_pnl": -711.26,
-  "realized_today": -36.0,
-  "open_positions": 7,
-  "copied": 137,
-  "closed": 130,
-  "win_rate": 0.377,
-  "skipped_today": 4
+  "cash": 101.17,
+  "equity": 245.46,
+  "total_pnl": -754.54,
+  "realized_pnl": -732.01,
+  "realized_today": -56.75,
+  "open_positions": 8,
+  "copied": 139,
+  "closed": 131,
+  "win_rate": 0.374,
+  "skipped_today": 9
  }
 }
