@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 206.13069999999993,
- "next_c": 135,
- "last_seen_ts": 1797122599,
+ "cash": 143.16989999999993,
+ "next_c": 138,
+ "last_seen_ts": 1797126043,
  "positions": [
   {
    "id": "C0116",
@@ -76,24 +76,6 @@
    "confluences": null
   },
   {
-   "id": "C0133",
-   "venue": "polymarket",
-   "market": "0x0164477f86f023e60347fae070c3376b5c000000000000000000000000000000",
-   "token": "629491017175588723163153383337221649678278604311152728403451922360012111872",
-   "side": "yes",
-   "outcome": "Chris Gutierrez",
-   "title": "UFC 335: Chris Gutierrez vs. Cody Haddon (Bantamweight, Early Prelims)",
-   "event": "ufc-chr1-cod11-2026-12-12",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-13T00:51:36Z",
-   "leader_price": 0.28,
-   "leader_at": "2026-12-13T00:39:22Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0134",
    "venue": "polymarket",
    "market": "0x01cfd79266420539b45f03300a7cc0bad7000000000000000000000000000000",
@@ -108,6 +90,60 @@
    "opened": "2026-12-13T00:51:36Z",
    "leader_price": 0.67,
    "leader_at": "2026-12-13T00:43:19Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0135",
+   "venue": "polymarket",
+   "market": "0x9f5a5084468676425e0a5d9c19a046b960691a6574e6a4b769168c307423b361",
+   "token": "66106460090707222927997611703188746193008918723657935559652963016262355947817",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Warriors vs. Cavaliers: O/U 233.5",
+   "event": "nba-gsw-cle-2026-12-12",
+   "shares": 41.6667,
+   "entry_price": 0.48,
+   "cost": 21.0,
+   "opened": "2026-12-13T01:51:58Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-13T01:16:55Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0136",
+   "venue": "polymarket",
+   "market": "0xd64a839f8d1ce4e5948275722125bfebca61eaeb815133842a859faf93d21751",
+   "token": "26397908767315509365976954799119741359900400135728490320970951629032469771666",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Warriors vs. Cavaliers: O/U 234.5",
+   "event": "nba-gsw-cle-2026-12-12",
+   "shares": 40.0,
+   "entry_price": 0.5,
+   "cost": 21.0,
+   "opened": "2026-12-13T01:51:58Z",
+   "leader_price": 0.57,
+   "leader_at": "2026-12-13T01:21:52Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0137",
+   "venue": "polymarket",
+   "market": "0x0135c5ee3a43fa07bd9cad1c82ce9487de000000000000000000000000000000",
+   "token": "547321809650222181971131746100239255819138571340338005670234024174218641408",
+   "side": "yes",
+   "outcome": "Chris Padilla",
+   "title": "UFC 335: Chris Padilla vs. Chase Hooper (Lightweight, Early Prelims)",
+   "event": "ufc-chr52-cha9-2026-12-12",
+   "shares": 39.2157,
+   "entry_price": 0.51,
+   "cost": 20.96,
+   "opened": "2026-12-13T01:51:58Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-13T01:25:37Z",
    "grade": null,
    "confluences": null
   }
@@ -3077,46 +3113,32 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved St. Johns Red Storm lost"
+  },
+  {
+   "id": "C0133",
+   "venue": "polymarket",
+   "market": "0x0164477f86f023e60347fae070c3376b5c000000000000000000000000000000",
+   "token": "629491017175588723163153383337221649678278604311152728403451922360012111872",
+   "side": "yes",
+   "outcome": "Chris Gutierrez",
+   "title": "UFC 335: Chris Gutierrez vs. Cody Haddon (Bantamweight, Early Prelims)",
+   "event": "ufc-chr1-cod11-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T00:51:36Z",
+   "leader_price": 0.28,
+   "leader_at": "2026-12-13T00:39:22Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T01:51:57Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Chris Gutierrez lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-10T10:51:27Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Nonthaburi 3: Naoya Honda vs Jie Cui"
-  },
-  {
-   "at": "2026-12-10T10:51:27Z",
-   "kind": "copied",
-   "text": "C0020 bought NIP 20,000.0 @ 0.001 (leader 0.390) for $21.00 - Counter-Strike: G2 vs NIP - Map 1 Winner",
-   "ref": "C0020",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T10:51:27Z",
-   "kind": "skip",
-   "text": "skipped Chihiro Muramatsu @ 0.010 (leader price 0.010 outside 0.03-0.97) - W15 Hamilton: Ashley Lahey vs Chihiro Muramatsu"
-  },
-  {
-   "at": "2026-12-10T10:51:32Z",
-   "kind": "skip",
-   "text": "skipped G2: leader paid 0.530, ask now above 0.630; grade B (+conviction: leader holds $5,059, fill $1,242; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 184/268 won in 'cs2' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 68 min ago) - Counter-Strike: G2 vs NIP - Map 1 Winner",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-10T10:51:32Z",
-   "kind": "copied",
-   "text": "C0021 bought NIP 42.6 @ 0.470 (leader 0.400) for $21.00 - Counter-Strike: G2 vs NIP - Map 2 Winner",
-   "ref": "C0021",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T10:51:33Z",
-   "kind": "copied",
-   "text": "C0022 bought Isaro/Sornlaksup 52.2 @ 0.383 (leader 0.070, A+ override past the 10c limit) for $21.00 - Nonthaburi 3 (Doubles): Isaro/Sornlaksup vs Delaney/Purcell",
-   "ref": "C0022",
-   "cost": 21.0
-  },
   {
    "at": "2026-12-10T10:51:33Z",
    "kind": "copied",
@@ -5568,20 +5590,59 @@
    "text": "C0134 bought No 29.0 @ 0.690 (leader 0.670) for $20.45 - Will Chris Padilla win by KO or TKO?",
    "ref": "C0134",
    "cost": 20.45
+  },
+  {
+   "at": "2026-12-13T01:51:57Z",
+   "kind": "closed",
+   "text": "C0133 resolved Chris Gutierrez lost: P&L $-21.00 - UFC 335: Chris Gutierrez vs. Cody Haddon (Bantamweight, Early Prelims)",
+   "ref": "C0133",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T01:51:58Z",
+   "kind": "copied",
+   "text": "C0135 bought Under 41.7 @ 0.480 (leader 0.510) for $21.00 - Warriors vs. Cavaliers: O/U 233.5",
+   "ref": "C0135",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T01:51:58Z",
+   "kind": "copied",
+   "text": "C0136 bought Under 40.0 @ 0.500 (leader 0.570) for $21.00 - Warriors vs. Cavaliers: O/U 234.5",
+   "ref": "C0136",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T01:51:58Z",
+   "kind": "copied",
+   "text": "C0137 bought Chris Padilla 39.2 @ 0.510 (leader 0.510) for $20.96 - UFC 335: Chris Padilla vs. Chase Hooper (Lightweight, Early Prelims)",
+   "ref": "C0137",
+   "cost": 20.96
+  },
+  {
+   "at": "2026-12-13T01:51:58Z",
+   "kind": "skip",
+   "text": "skipped Magic @ 0.770 (leader fill only $12) - Magic vs. 76ers"
+  },
+  {
+   "at": "2026-12-13T01:52:03Z",
+   "kind": "skip",
+   "text": "skipped Yes: leader paid 0.440, ask now above 0.540; grade B (-conviction: leader holds $232, fill $220; +payoff: ask 0.490: risk 0.96R; -news: X news unavailable (URLError); +ctx record: 32/48 won in 'ufc' markets; -ctx liquidity: spread 0.050, $0 fillable within 1c; +ctx fresh: leader filled 11 min ago) - Fight to Go the Distance?",
+   "grade": "B"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T00:51:38Z",
+  "updated": "2026-12-13T01:52:05Z",
   "leader": "0x2c33\u20260563",
-  "cash": 206.13,
-  "equity": 292.71,
-  "total_pnl": -707.29,
-  "realized_pnl": -690.26,
-  "realized_today": -15.0,
-  "open_positions": 5,
-  "copied": 134,
-  "closed": 129,
-  "win_rate": 0.38,
-  "skipped_today": 2
+  "cash": 143.17,
+  "equity": 254.4,
+  "total_pnl": -745.6,
+  "realized_pnl": -711.26,
+  "realized_today": -36.0,
+  "open_positions": 7,
+  "copied": 137,
+  "closed": 130,
+  "win_rate": 0.377,
+  "skipped_today": 4
  }
 }
