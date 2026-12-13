@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 66.26269999999994,
- "next_c": 160,
- "last_seen_ts": 1797182350,
+ "cash": 48.132499999999936,
+ "next_c": 163,
+ "last_seen_ts": 1797185689,
  "positions": [
   {
    "id": "C0132",
@@ -94,42 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0145",
-   "venue": "polymarket",
-   "market": "0x01e2e90f9bae81437885f5c43d7fe94002000000000000000000000000000000",
-   "token": "853228812916375830879802954977484688246644966539607141110684292811468046337",
-   "side": "no",
-   "outcome": "FK Austria Wien",
-   "title": "Spread: LASK Linz (-1.5)",
-   "event": "aut-ask-fak-2026-12-13-more-markets",
-   "shares": 37.7358,
-   "entry_price": 0.53,
-   "cost": 20.89,
-   "opened": "2026-12-13T04:51:55Z",
-   "leader_price": 0.52,
-   "leader_at": "2026-12-13T04:11:32Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0147",
-   "venue": "polymarket",
-   "market": "0x01da7c514c94917959346268fed51fd52f000000000000000000000000000000",
-   "token": "838343517072487844498197721392041749334190569008061318098727294456855265280",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Dubai United FC vs. Al Jazira (UAE): O/U 3.5",
-   "event": "uae1-dub-jaz-2026-12-13-more-markets",
-   "shares": 47.619,
-   "entry_price": 0.42,
-   "cost": 21.0,
-   "opened": "2026-12-13T04:51:55Z",
-   "leader_price": 0.41,
-   "leader_at": "2026-12-13T04:15:31Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0149",
    "venue": "polymarket",
    "market": "0x01afad7d22d8c8670af53e85d8039bba3f000000000000000000000000000000",
@@ -144,24 +108,6 @@
    "opened": "2026-12-13T04:51:56Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-13T04:26:23Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0153",
-   "venue": "polymarket",
-   "market": "0x01c3e58ada5824148c37e93ae0139449e2000000000000000000000000000000",
-   "token": "798432269595445101293987887090000421728954981996691432183806787960833048576",
-   "side": "yes",
-   "outcome": "Rosenborg BK",
-   "title": "Spread: Rosenborg BK (-2.5)",
-   "event": "nor-rbk-kfu-2026-12-13-more-markets",
-   "shares": 43.4783,
-   "entry_price": 0.46,
-   "cost": 21.0,
-   "opened": "2026-12-13T08:51:43Z",
-   "leader_price": 0.45,
-   "leader_at": "2026-12-13T08:04:32Z",
    "grade": null,
    "confluences": null
   },
@@ -202,38 +148,56 @@
    "confluences": null
   },
   {
-   "id": "C0158",
+   "id": "C0160",
    "venue": "polymarket",
-   "market": "0x0139d073b566c756ec725f65179a1f4933000000000000000000000000000000",
-   "token": "554461814013438939270691146880610262375343105351831093846680236649697247233",
+   "market": "0x02ba37f170731c458daa31e18aba142f45000300000000000000000000000200",
+   "token": "1233645356453862880121901027150623511543303014740941637766707499969382711809",
    "side": "no",
-   "outcome": "Darwin Blanch",
-   "title": "Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
-   "event": "atp-landalu-blanc-2026-12-13",
-   "shares": 900.6807,
-   "entry_price": 0.0222,
-   "cost": 21.0,
-   "opened": "2026-12-13T16:51:49Z",
-   "leader_price": 0.09,
-   "leader_at": "2026-12-13T16:20:59Z",
+   "outcome": "No",
+   "title": "Will Getafe CF win on 2026-12-13?",
+   "event": "lal-rso-get-2026-12-13",
+   "shares": 20.9195,
+   "entry_price": 0.956,
+   "cost": 20.05,
+   "opened": "2026-12-13T18:51:40Z",
+   "leader_price": 0.89,
+   "leader_at": "2026-12-13T17:55:58Z",
    "grade": null,
    "confluences": null
   },
   {
-   "id": "C0159",
+   "id": "C0161",
    "venue": "polymarket",
-   "market": "0x02146d2d66013b954afed9b4fccee3b4ef000300000000000000000000000200",
-   "token": "940716152753861529373753157488757699024096481000403798591661317202424889856",
+   "market": "0x01c0212e85e7ad08f8f42347c4ccab71d2000000000000000000000000000000",
+   "token": "791776496909547693893935413226503670656852116000188787646535714418903220224",
    "side": "yes",
-   "outcome": "Yes",
-   "title": "Will FC Bayern M\u00fcnchen win on 2026-12-13?",
-   "event": "bun-hof-bay-2026-12-13",
-   "shares": 57.1429,
-   "entry_price": 0.35,
+   "outcome": "Over",
+   "title": "FC Porto vs. CF Estrela da Amadora: O/U 3.5",
+   "event": "por-por-ama-2026-12-13-more-markets",
+   "shares": 50.0,
+   "entry_price": 0.4,
    "cost": 21.0,
-   "opened": "2026-12-13T17:51:49Z",
-   "leader_price": 0.44,
-   "leader_at": "2026-12-13T17:07:14Z",
+   "opened": "2026-12-13T18:51:42Z",
+   "leader_price": 0.39,
+   "leader_at": "2026-12-13T18:14:31Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0162",
+   "venue": "polymarket",
+   "market": "0x0162efd86c8beffc8c2b90b8c801f98257000000000000000000000000000000",
+   "token": "627119213088205528986145899608945488957932414538587893124983641613994557440",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "FC Porto vs. CF Estrela da Amadora: O/U 2.5",
+   "event": "por-por-ama-2026-12-13-more-markets",
+   "shares": 31.25,
+   "entry_price": 0.64,
+   "cost": 20.56,
+   "opened": "2026-12-13T18:51:42Z",
+   "leader_price": 0.62,
+   "leader_at": "2026-12-13T18:14:49Z",
    "grade": null,
    "confluences": null
   }
@@ -3617,86 +3581,124 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Johannus Monday lost"
+  },
+  {
+   "id": "C0145",
+   "venue": "polymarket",
+   "market": "0x01e2e90f9bae81437885f5c43d7fe94002000000000000000000000000000000",
+   "token": "853228812916375830879802954977484688246644966539607141110684292811468046337",
+   "side": "no",
+   "outcome": "FK Austria Wien",
+   "title": "Spread: LASK Linz (-1.5)",
+   "event": "aut-ask-fak-2026-12-13-more-markets",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-13T04:51:55Z",
+   "leader_price": 0.52,
+   "leader_at": "2026-12-13T04:11:32Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T18:51:34Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.89,
+   "exit_reason": "resolved FK Austria Wien lost"
+  },
+  {
+   "id": "C0147",
+   "venue": "polymarket",
+   "market": "0x01da7c514c94917959346268fed51fd52f000000000000000000000000000000",
+   "token": "838343517072487844498197721392041749334190569008061318098727294456855265280",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Dubai United FC vs. Al Jazira (UAE): O/U 3.5",
+   "event": "uae1-dub-jaz-2026-12-13-more-markets",
+   "shares": 47.619,
+   "entry_price": 0.42,
+   "cost": 21.0,
+   "opened": "2026-12-13T04:51:55Z",
+   "leader_price": 0.41,
+   "leader_at": "2026-12-13T04:15:31Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T18:51:34Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0153",
+   "venue": "polymarket",
+   "market": "0x01c3e58ada5824148c37e93ae0139449e2000000000000000000000000000000",
+   "token": "798432269595445101293987887090000421728954981996691432183806787960833048576",
+   "side": "yes",
+   "outcome": "Rosenborg BK",
+   "title": "Spread: Rosenborg BK (-2.5)",
+   "event": "nor-rbk-kfu-2026-12-13-more-markets",
+   "shares": 43.4783,
+   "entry_price": 0.46,
+   "cost": 21.0,
+   "opened": "2026-12-13T08:51:43Z",
+   "leader_price": 0.45,
+   "leader_at": "2026-12-13T08:04:32Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T18:51:35Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 22.48,
+   "exit_reason": "resolved Rosenborg BK won"
+  },
+  {
+   "id": "C0158",
+   "venue": "polymarket",
+   "market": "0x0139d073b566c756ec725f65179a1f4933000000000000000000000000000000",
+   "token": "554461814013438939270691146880610262375343105351831093846680236649697247233",
+   "side": "no",
+   "outcome": "Darwin Blanch",
+   "title": "Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
+   "event": "atp-landalu-blanc-2026-12-13",
+   "shares": 900.6807,
+   "entry_price": 0.0222,
+   "cost": 21.0,
+   "opened": "2026-12-13T16:51:49Z",
+   "leader_price": 0.09,
+   "leader_at": "2026-12-13T16:20:59Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T18:51:35Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Darwin Blanch lost"
+  },
+  {
+   "id": "C0159",
+   "venue": "polymarket",
+   "market": "0x02146d2d66013b954afed9b4fccee3b4ef000300000000000000000000000200",
+   "token": "940716152753861529373753157488757699024096481000403798591661317202424889856",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will FC Bayern M\u00fcnchen win on 2026-12-13?",
+   "event": "bun-hof-bay-2026-12-13",
+   "shares": 57.1429,
+   "entry_price": 0.35,
+   "cost": 21.0,
+   "opened": "2026-12-13T17:51:49Z",
+   "leader_price": 0.44,
+   "leader_at": "2026-12-13T17:07:14Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T18:51:35Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Yes lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T04:51:40Z",
-   "kind": "closed",
-   "text": "C0061 resolved Under won: P&L $+26.80 - Trail Blazers vs. Mavericks: O/U 234.5",
-   "ref": "C0061",
-   "pnl": 26.8
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "closed",
-   "text": "C0065 resolved Patriots lost: P&L $-21.00 - Vikings vs. Patriots",
-   "ref": "C0065",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Vikings vs. Patriots"
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "skip",
-   "text": "skipped Vikings @ 0.840 (leader fill only $59) - Vikings vs. Patriots"
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "skip",
-   "text": "skipped Patriots @ 0.800 (leader fill only $32) - Spread: Vikings (-4.5)"
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.090 (leader fill only $3) - Will CF Cruz Azul win on 2026-12-10?"
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "copied",
-   "text": "C0067 bought Clippers 42.6 @ 0.470 (leader 0.520) for $21.00 - Spread: Rockets (-15.5)",
-   "ref": "C0067",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "skip",
-   "text": "skipped Kings @ 0.010 (leader fill only $3) - Spread: Kings (-14.5)"
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "skip",
-   "text": "skipped Warriors @ 0.510 (leader fill only $41) - Spread: Warriors (-8.5)"
-  },
-  {
-   "at": "2026-12-11T04:51:41Z",
-   "kind": "skip",
-   "text": "skipped Jazz @ 0.400 (leader fill only $20) - Jazz vs. Lakers"
-  },
-  {
-   "at": "2026-12-11T04:51:42Z",
-   "kind": "copied",
-   "text": "C0068 bought Over 33.3 @ 0.600 (leader 0.580) for $20.67 - KRC Genk vs. Oud-Heverlee Leuven: O/U 2.5",
-   "ref": "C0068",
-   "cost": 20.67
-  },
-  {
-   "at": "2026-12-11T04:51:42Z",
-   "kind": "copied",
-   "text": "C0069 bought Over 35.1 @ 0.570 (leader 0.530) for $20.75 - Rockets vs. Clippers: O/U 232.5",
-   "ref": "C0069",
-   "cost": 20.75
-  },
-  {
-   "at": "2026-12-11T06:51:37Z",
-   "kind": "closed",
-   "text": "C0051 resolved Clippers lost: P&L $-20.92 - Spread: Rockets (-9.5)",
-   "ref": "C0051",
-   "pnl": -20.92
-  },
   {
    "at": "2026-12-11T06:51:37Z",
    "kind": "closed",
@@ -6004,20 +6006,103 @@
    "at": "2026-12-13T17:51:49Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.010 (leader fill only $2) - Will Trabzonspor win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T18:51:34Z",
+   "kind": "closed",
+   "text": "C0145 resolved FK Austria Wien lost: P&L $-20.89 - Spread: LASK Linz (-1.5)",
+   "ref": "C0145",
+   "pnl": -20.89
+  },
+  {
+   "at": "2026-12-13T18:51:34Z",
+   "kind": "closed",
+   "text": "C0147 resolved Over lost: P&L $-21.00 - Dubai United FC vs. Al Jazira (UAE): O/U 3.5",
+   "ref": "C0147",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T18:51:35Z",
+   "kind": "closed",
+   "text": "C0153 resolved Rosenborg BK won: P&L $+22.48 - Spread: Rosenborg BK (-2.5)",
+   "ref": "C0153",
+   "pnl": 22.48
+  },
+  {
+   "at": "2026-12-13T18:51:35Z",
+   "kind": "closed",
+   "text": "C0158 resolved Darwin Blanch lost: P&L $-21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
+   "ref": "C0158",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T18:51:35Z",
+   "kind": "closed",
+   "text": "C0159 resolved Yes lost: P&L $-21.00 - Will FC Bayern M\u00fcnchen win on 2026-12-13?",
+   "ref": "C0159",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T18:51:40Z",
+   "kind": "skip",
+   "text": "skipped Yes: leader paid 0.662, ask now above 0.762; grade C (-conviction: leader holds $187, fill $160; -payoff: ask 0.780: risk 3.55R; -news: X news unavailable (URLError); +ctx record: 42/55 won in 'lal' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 56 min ago) - Will Real Sociedad de F\u00fatbol win on 2026-12-13?",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-13T18:51:40Z",
+   "kind": "copied",
+   "text": "C0160 bought No 20.9 @ 0.956 (leader 0.890) for $20.05 - Will Getafe CF win on 2026-12-13?",
+   "ref": "C0160",
+   "cost": 20.05
+  },
+  {
+   "at": "2026-12-13T18:51:40Z",
+   "kind": "skip",
+   "text": "skipped Benjamin Pietri @ 0.460 (leader fill only $5) - Guanzate: Andrea Colombo vs Benjamin Pietri"
+  },
+  {
+   "at": "2026-12-13T18:51:41Z",
+   "kind": "skip",
+   "text": "skipped No: leader paid 0.720, ask now above 0.820; grade C (-conviction: leader holds $3,931, fill $3,431; -payoff: ask 0.830: risk 4.88R; -news: X news unavailable (URLError); +ctx record: 42/55 won in 'lal' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 46 min ago) - Will Real Sociedad de F\u00fatbol vs. Getafe CF end in a draw?",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-13T18:51:41Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.400 (leader fill only $40) - TSG 1899 Hoffenheim vs. FC Bayern M\u00fcnchen: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T18:51:41Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Coventry City FC vs. Aston Villa FC: O/U 4.5"
+  },
+  {
+   "at": "2026-12-13T18:51:42Z",
+   "kind": "copied",
+   "text": "C0161 bought Over 50.0 @ 0.400 (leader 0.390) for $21.00 - FC Porto vs. CF Estrela da Amadora: O/U 3.5",
+   "ref": "C0161",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T18:51:42Z",
+   "kind": "copied",
+   "text": "C0162 bought Over 31.2 @ 0.640 (leader 0.620) for $20.56 - FC Porto vs. CF Estrela da Amadora: O/U 2.5",
+   "ref": "C0162",
+   "cost": 20.56
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T17:51:53Z",
+  "updated": "2026-12-13T18:51:46Z",
   "leader": "0x2c33\u20260563",
-  "cash": 66.26,
-  "equity": 251.05,
-  "total_pnl": -748.95,
-  "realized_pnl": -683.01,
-  "realized_today": -7.75,
-  "open_positions": 12,
-  "copied": 159,
-  "closed": 147,
-  "win_rate": 0.408,
-  "skipped_today": 81
+  "cash": 48.13,
+  "equity": 230.09,
+  "total_pnl": -769.91,
+  "realized_pnl": -744.42,
+  "realized_today": -69.16,
+  "open_positions": 10,
+  "copied": 162,
+  "closed": 152,
+  "win_rate": 0.401,
+  "skipped_today": 86
  }
 }
