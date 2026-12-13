@@ -1,0 +1,193 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/ MPL-2.0
+// Strategy version of the user-supplied "AMD POC Trade Setup" indicator (Dec 13 2026). Signal logic unchanged.
+// Added: orders (Entry A = limit at the POC as the indicator draws it; Entry B = market at the signal close), stop = the
+// swept range edge, target = the other range edge (the indicator's boxes), $ risk sizing, flat 16:55 ET, alerts.
+// TESTED, FAILED (research/amd_poc.py, amd_poc_output.txt): on NQ/ES 1-, 3- and 5-minute bars (2012-2026) every version
+// lost after costs (MNQ 1m entry A: PF 0.66 in 2022-24, 0.93 in 2025-26; MES PF 0.15-0.91). Before costs MNQ 1m entry A
+// made +0.18R per trade, but the ranges are so small that costs exceed 10% of risk on almost every trade.
+// Research / paper only. Never put webhook URLs in chats or screenshots.
+//@version=6
+strategy("AMD POC Strategy v1.0", shorttitle="AMD POC Strat", overlay=true, max_boxes_count=500, max_lines_count=500,
+     initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract,
+     commission_value=1.55, slippage=1, pyramiding=0, calc_on_order_fills=false, process_orders_on_close=false, use_bar_magnifier=true,
+     margin_long=0, margin_short=0)
+
+string TIMEZONE = "America/New_York"
+
+// --- Indicator inputs (defaults unchanged) ---
+accLen = input.int(40, "Accumulation Length (Bars)", minval=5, group="AMD Logic")
+accWidth = input.float(0.1, "Accumulation Range Max %", minval=0.1, step=0.1, group="AMD Logic")
+normalizeAccWidth = input.bool(true, "Normalize Range Threshold", group="AMD Logic")
+referenceTf = input.timeframe("1", "Normalization Reference Timeframe", group="AMD Logic")
+chartSeconds = nz(timeframe.in_seconds(), 60)
+referenceSeconds = nz(timeframe.in_seconds(referenceTf), 60)
+timeframeScale = math.sqrt(chartSeconds / referenceSeconds)
+effectiveAccWidth = normalizeAccWidth ? accWidth * timeframeScale : accWidth
+manLook = input.int(20, "Max Search Window", minval=1, group="AMD Logic")
+minPocBreakAtr = input.float(0.15, "Minimum POC Break (ATR)", minval=0.0, step=0.05, group="POC Break Confirmation")
+minBreakBodyAtr = input.float(0.20, "Minimum Break Candle Body (ATR)", minval=0.0, step=0.05, group="POC Break Confirmation")
+breakCloseStrength = input.float(0.65, "Break Candle Close Strength", minval=0.5, maxval=1.0, step=0.05, group="POC Break Confirmation")
+profileRows = input.int(24, "Volume Profile Rows", minval=5, maxval=50, group="Accumulation Volume Profile")
+useSydney = input.bool(false, "Sydney Session (17:00-02:00 EST)", group="Sessions")
+useTokyo = input.bool(false, "Tokyo Session (19:00-04:00 EST)", group="Sessions")
+useLondon = input.bool(false, "London Session (03:00-12:00 EST)", group="Sessions")
+useNY = input.bool(true, "New York Session (08:00-17:00 EST)", group="Sessions")
+
+// --- Strategy inputs ---
+entryMode = input.string("A · Limit at POC", "Entry", options=["A · Limit at POC", "B · Market at signal close"], group="Strategy")
+riskUSD = input.float(400, "Risk per trade ($)", minval=50, step=50, group="Strategy")
+maxCt = input.int(20, "Max contracts", minval=1, group="Strategy")
+commSide = input.float(1.55, "Commission per side ($, sizing only)", minval=0, step=0.05, group="Strategy")
+maxCostPct = input.float(0, "Skip if costs > % of risk (0 = off)", minval=0, step=5, group="Strategy")
+flatH = input.int(16, "Flat at (H : M, NY)", inline="fl", group="Strategy")
+flatM = input.int(55, "", inline="fl", group="Strategy")
+liveAlerts = input.bool(false, "Send TradersPost alerts", group="Strategy")
+tpTick = input.string("", "TradersPost ticker (blank = chart root)", group="Strategy")
+
+inSession(sess) =>
+    not na(time(timeframe.period, sess, TIMEZONE))
+isInAnySession = (useSydney and inSession("1700-0200")) or (useTokyo and inSession("1900-0400")) or (useLondon and inSession("0300-1200")) or (useNY and inSession("0800-1700"))
+
+var float accHigh = na
+var float accLow = na
+var int accStartBar = na
+var int accEndBar = na
+var bool manipulationHigh = false
+var bool manipulationLow = false
+var float manipulationExtremum = na
+var bool profileReady = false
+var float profilePoc = na
+var array<float> profileVolumes = array.new_float(0)
+var float entryLevel = na
+var float tpLevel = na
+var float slLevel = na
+var bool isTradeActive = false
+var bool isBullishTrade = false
+
+highs = ta.highest(high, accLen)
+lows = ta.lowest(low, accLen)
+rangePct = lows != 0.0 ? (highs - lows) / lows * 100.0 : na
+isAccumulating = rangePct <= effectiveAccWidth and isInAnySession
+if isAccumulating and not isTradeActive
+    accHigh := highs
+    accLow := lows
+    accStartBar := bar_index - accLen + 1
+    accEndBar := bar_index
+    manipulationHigh := false
+    manipulationLow := false
+    manipulationExtremum := na
+    profileReady := false
+    profilePoc := na
+
+atr = ta.atr(14)
+int nyMin = hour(time, TIMEZONE) * 60 + minute(time, TIMEZONE)
+int nyMinClose = hour(time_close, TIMEZONE) * 60 + minute(time_close, TIMEZONE)
+bool flatBar = (nyMinClose >= flatH * 60 + flatM and nyMin < 18 * 60) or session.islastbar
+float costRT = 2 * (commSide + syminfo.mintick * syminfo.pointvalue)
+string tk = tpTick == "" ? syminfo.root : tpTick
+
+if isTradeActive
+    if isBullishTrade
+        if low <= slLevel or high >= tpLevel
+            isTradeActive := false
+    else
+        if high >= slLevel or low <= tpLevel
+            isTradeActive := false
+// an unfilled limit is cancelled when the indicator's trade ends (stop or target touched first) or at the flatten time
+if strategy.position_size == 0 and (not isTradeActive or flatBar)
+    strategy.cancel("AMD L")
+    strategy.cancel("AMD S")
+if strategy.position_size != 0 and flatBar
+    strategy.close_all(comment="Flat", immediately=true)
+    if liveAlerts and barstate.isrealtime
+        alert('{"ticker":"' + tk + '","action":"exit"}', alert.freq_once_per_bar_close)
+
+f_order(bool bull) =>
+    float e = entryMode == "A · Limit at POC" ? entryLevel : close
+    float riskPts = math.abs(e - slLevel)
+    bool okCost = maxCostPct <= 0 or costRT <= maxCostPct / 100.0 * riskPts * syminfo.pointvalue
+    int q = riskPts > 0 ? math.min(maxCt, int(math.floor(riskUSD / (riskPts * syminfo.pointvalue + costRT)))) : 0
+    bool okDir = bull ? tpLevel > e : tpLevel < e
+    if q >= 1 and okCost and okDir and not flatBar and strategy.position_size == 0
+        string id = bull ? "AMD L" : "AMD S"
+        if entryMode == "A · Limit at POC"
+            strategy.entry(id, bull ? strategy.long : strategy.short, qty=q, limit=e)
+        else
+            strategy.entry(id, bull ? strategy.long : strategy.short, qty=q)
+        strategy.exit(id + " x", id, stop=slLevel, limit=tpLevel)
+        if liveAlerts and barstate.isrealtime
+            alert('{"ticker":"' + tk + '","action":"' + (bull ? "buy" : "sell") + '","quantity":' + str.tostring(q) +
+                 (entryMode == "A · Limit at POC" ? ',"orderType":"limit","limitPrice":' + str.tostring(e, format.mintick) : '') +
+                 ',"stopLoss":{"type":"stop","stopPrice":' + str.tostring(slLevel, format.mintick) + '},"takeProfit":{"limitPrice":' + str.tostring(tpLevel, format.mintick) + '}}', alert.freq_once_per_bar_close)
+
+if not isAccumulating and not na(accHigh) and not na(accLow) and bar_index <= accEndBar + manLook and isInAnySession
+    bool startsBearishManipulation = not manipulationHigh and not manipulationLow and high > accHigh
+    bool startsBullishManipulation = not manipulationHigh and not manipulationLow and low < accLow
+    if startsBearishManipulation
+        manipulationHigh := true
+        manipulationExtremum := high
+    else if startsBullishManipulation
+        manipulationLow := true
+        manipulationExtremum := low
+    if (startsBearishManipulation or startsBullishManipulation) and not profileReady
+        array.clear(profileVolumes)
+        float profileStep = (accHigh - accLow) / profileRows
+        int accumulationBars = math.max(1, accEndBar - accStartBar + 1)
+        if profileStep > 0.0
+            for row = 0 to profileRows - 1
+                float rowLow = accLow + profileStep * row
+                float rowHigh = rowLow + profileStep
+                float rowVolume = 0.0
+                for offset = 1 to accumulationBars
+                    float barLow = low[offset]
+                    float barHigh = high[offset]
+                    float barRange = barHigh - barLow
+                    float overlap = math.max(0.0, math.min(rowHigh, barHigh) - math.max(rowLow, barLow))
+                    rowVolume += nz(barRange > 0.0 ? volume[offset] * overlap / barRange : 0.0)
+                array.push(profileVolumes, rowVolume)
+            int pocRow = 0
+            float pocVolume = array.get(profileVolumes, 0)
+            for row = 1 to profileRows - 1
+                if array.get(profileVolumes, row) > pocVolume
+                    pocVolume := array.get(profileVolumes, row)
+                    pocRow := row
+            profilePoc := accLow + profileStep * (pocRow + 0.5)
+            profileReady := true
+            line.new(accStartBar, profilePoc, bar_index, profilePoc, color=#f23645, width=2)
+            box.new(accStartBar, accHigh, accEndBar, accLow, bgcolor=color.new(color.gray, 80), border_color=na)
+    if manipulationHigh
+        manipulationExtremum := math.max(manipulationExtremum, high)
+    if manipulationLow
+        manipulationExtremum := math.min(manipulationExtremum, low)
+    breakBody = math.abs(close - open)
+    breakRange = high - low
+    bearCloseStrengthValue = breakRange > 0.0 ? (high - close) / breakRange : 0.0
+    bullCloseStrengthValue = breakRange > 0.0 ? (close - low) / breakRange : 0.0
+    bearPocBreak = manipulationHigh and profileReady and close < profilePoc - atr * minPocBreakAtr and close < open and breakBody >= atr * minBreakBodyAtr and bearCloseStrengthValue >= breakCloseStrength
+    if bearPocBreak and not isTradeActive
+        entryLevel := profilePoc
+        slLevel := accHigh
+        tpLevel := accLow
+        isTradeActive := true
+        isBullishTrade := false
+        box.new(bar_index, math.max(entryLevel, tpLevel), bar_index + 10, math.min(entryLevel, tpLevel), bgcolor=color.new(#089981, 75), border_color=na)
+        box.new(bar_index, math.max(entryLevel, slLevel), bar_index + 10, math.min(entryLevel, slLevel), bgcolor=color.new(#f23645, 75), border_color=na)
+        f_order(false)
+        accHigh := na
+        accLow := na
+        profileReady := false
+        manipulationHigh := false
+    bullPocBreak = manipulationLow and profileReady and close > profilePoc + atr * minPocBreakAtr and close > open and breakBody >= atr * minBreakBodyAtr and bullCloseStrengthValue >= breakCloseStrength
+    if bullPocBreak and not isTradeActive
+        entryLevel := profilePoc
+        slLevel := accLow
+        tpLevel := accHigh
+        isTradeActive := true
+        isBullishTrade := true
+        box.new(bar_index, math.max(entryLevel, tpLevel), bar_index + 10, math.min(entryLevel, tpLevel), bgcolor=color.new(#089981, 75), border_color=na)
+        box.new(bar_index, math.max(entryLevel, slLevel), bar_index + 10, math.min(entryLevel, slLevel), bgcolor=color.new(#f23645, 75), border_color=na)
+        f_order(true)
+        accHigh := na
+        accLow := na
+        profileReady := false
+        manipulationLow := false

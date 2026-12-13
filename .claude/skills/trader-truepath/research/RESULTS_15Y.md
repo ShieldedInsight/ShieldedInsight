@@ -776,3 +776,9 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
 - Best balance: Growth 150K ($9K / $5K EOD, DLL $3,750, no eval consistency): ORB $900 + NR4 x0.5 + overnight x0.5, halve 0.5 -> 69% pass / 11% fail, median 96 d (2018-21: 52% / 34%); lowest cost per pass: ORB $1,200 + overnight x0.5 -> 70% / 28%, 74 d, $369 of eval fees per pass.
 - Fastest (median <= 30 d): ~45-53% pass / 47-55% fail on every plan. Select 300K: 70% / 11% at 93 d. Select consistency 30% hurts speed badly.
 - The search mostly drops the MES ORB leg (negative 2018-21).
+
+## AMD POC Trade Setup (user indicator) as a strategy (Dec 13) · `amd_poc.py` → `amd_poc_output.txt`, `amd_poc_gross_output.txt`, `amd_poc_costfloor_output.txt`
+- Bar-for-bar port, indicator defaults. Entry A (limit at POC) and B (market at signal close); stop/target = indicator levels.
+- After costs every version fails on MNQ and MES, 1/3/5-minute: MNQ 1m A PF 0.66 (2022-24) / 0.93 (2025-26); MNQ 5m A 0.32 / 0.48 / 0.98; MES 0.15-0.91.
+- Before costs (since 2018): MNQ 1m A +0.18R/trade, PF 1.36 (154 trades); MES 5m B PF 1.21; others ~1.0 or below. The 0.1% x sqrt(tf) accumulation range makes stops tiny, so costs dominate; a 10%-of-risk cost floor leaves almost no trades.
+- Pine: prop_pack/AMD_POC_Strategy_v1.0.pine (research only).

@@ -1,0 +1,12 @@
+MNQ 1m A cost<=10% of risk: 2022-2024: n<10 | 2025-2026: n<10
+MNQ 1m B cost<=10% of risk: 2022-2024: n<10 | 2025-2026: n 12 PF 1.19 (stress 0.66) net $+25
+MNQ 3m A cost<=10% of risk: 2022-2024: n<10 | 2025-2026: n 10 PF 0.47 (stress 0.45) net $-1,016
+MNQ 3m B cost<=10% of risk: 2022-2024: n 19 PF 1.13 (stress 1.01) net $+106 | 2025-2026: n 47 PF 0.66 (stress 0.59) net $-1,539
+MNQ 5m A cost<=10% of risk: 2012-2017: n<10 | 2018-2021: n<10 | 2022-2026: n 20 PF 0.85 (stress 0.82) net $-449
+MNQ 5m B cost<=10% of risk: 2012-2017: n<10 | 2018-2021: n 11 PF 0.92 (stress 0.88) net $-35 | 2022-2026: n 68 PF 0.58 (stress 0.53) net $-3,271
+MES 1m A cost<=10% of risk: 2022-2024: n<10 | 2025-2026: n<10
+MES 1m B cost<=10% of risk: 2022-2024: n<10 | 2025-2026: n<10
+MES 3m A cost<=10% of risk: 2022-2024: n<10 | 2025-2026: n<10
+MES 3m B cost<=10% of risk: 2022-2024: n<10 | 2025-2026: n<10
+MES 5m A cost<=10% of risk: 2012-2017: n<10 | 2018-2021: n<10 | 2022-2026: n<10
+MES 5m B cost<=10% of risk: 2012-2017: n<10 | 2018-2021: n<10 | 2022-2026: n<10
