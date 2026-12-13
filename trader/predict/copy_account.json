@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 5.718899999999934,
- "next_c": 168,
- "last_seen_ts": 1797194993,
+ "cash": 18.965499999999935,
+ "next_c": 170,
+ "last_seen_ts": 1797198362,
  "positions": [
   {
    "id": "C0132",
@@ -76,24 +76,6 @@
    "confluences": null
   },
   {
-   "id": "C0144",
-   "venue": "polymarket",
-   "market": "0x01653dc78e3b51348c39c452029c50aa99000000000000000000000000000000",
-   "token": "631190788661171294014396364222806143650296562710841993634924998297808535552",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "Modena FC 2018 vs. US Catanzaro 1929: O/U 2.5",
-   "event": "itsb-mod-cat-2026-12-13-more-markets",
-   "shares": 35.7143,
-   "entry_price": 0.56,
-   "cost": 20.79,
-   "opened": "2026-12-13T04:51:54Z",
-   "leader_price": 0.52,
-   "leader_at": "2026-12-13T04:10:38Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0149",
    "venue": "polymarket",
    "market": "0x01afad7d22d8c8670af53e85d8039bba3f000000000000000000000000000000",
@@ -108,24 +90,6 @@
    "opened": "2026-12-13T04:51:56Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-13T04:26:23Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0155",
-   "venue": "polymarket",
-   "market": "0x01f099de1fd99e9fe1d8bb3cd8beeef1c0000000000000000000000000000000",
-   "token": "877418099783502254942687247313678200940840879796201217572596756662101999617",
-   "side": "no",
-   "outcome": "US Catanzaro 1929",
-   "title": "Spread: Modena FC 2018 (-1.5)",
-   "event": "itsb-mod-cat-2026-12-13-more-markets",
-   "shares": 32.2581,
-   "entry_price": 0.62,
-   "cost": 20.61,
-   "opened": "2026-12-13T10:51:51Z",
-   "leader_price": 0.61,
-   "leader_at": "2026-12-13T09:52:59Z",
    "grade": null,
    "confluences": null
   },
@@ -184,60 +148,6 @@
    "confluences": null
   },
   {
-   "id": "C0164",
-   "venue": "polymarket",
-   "market": "0x010eee417bae9d674bf0bc417f69f50940000000000000000000000000000000",
-   "token": "478693088542477549112972800458695518182481016072612211380308871752311635969",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Crystal Palace FC vs. Manchester United FC: O/U 2.5",
-   "event": "epl-cry-mun-2026-12-13-more-markets",
-   "shares": 44.4444,
-   "entry_price": 0.45,
-   "cost": 21.0,
-   "opened": "2026-12-13T19:51:44Z",
-   "leader_price": 0.39,
-   "leader_at": "2026-12-13T18:56:35Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0165",
-   "venue": "polymarket",
-   "market": "0xdf4e10dce352647d728d2090efeddb8a6c3321b4c15b32ce05dfac12cc8ee71d",
-   "token": "113107331289413419524118372265195610789223391872876378304825057617989753887035",
-   "side": "yes",
-   "outcome": "Ravens",
-   "title": "Spread: Ravens (-2.5)",
-   "event": "nfl-tb-bal-2026-12-13",
-   "shares": 43.4783,
-   "entry_price": 0.46,
-   "cost": 21.0,
-   "opened": "2026-12-13T19:51:44Z",
-   "leader_price": 0.63,
-   "leader_at": "2026-12-13T19:17:37Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0166",
-   "venue": "polymarket",
-   "market": "0x96248bd1588b6be9a3f6a97ad9a946a4d566b2fc11b5184e92244353d12a9e5d",
-   "token": "45531525127479648431657381948798499466825556364594521453706432244647356124381",
-   "side": "no",
-   "outcome": "Panthers",
-   "title": "Saints vs. Panthers",
-   "event": "nfl-no-car-2026-12-13",
-   "shares": 22.9885,
-   "entry_price": 0.87,
-   "cost": 20.15,
-   "opened": "2026-12-13T19:51:44Z",
-   "leader_price": 0.9,
-   "leader_at": "2026-12-13T19:32:47Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0167",
    "venue": "polymarket",
    "market": "0x02bf8dcd9748d29ff35a4666b8ec08a59e000300000000000000000000000200",
@@ -252,6 +162,42 @@
    "opened": "2026-12-13T20:51:42Z",
    "leader_price": 0.0390029454,
    "leader_at": "2026-12-13T20:06:40Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0168",
+   "venue": "polymarket",
+   "market": "0x7fdac51f6fe44fd5970de14a00b3af0a333ebb875cfc6d7d76cc9e36cd074769",
+   "token": "104747197761328020524060028456291505216950019740588750378826316432310896439411",
+   "side": "yes",
+   "outcome": "Rams",
+   "title": "Rams vs. 49ers",
+   "event": "nfl-la-sf-2026-12-13",
+   "shares": 83.3333,
+   "entry_price": 0.24,
+   "cost": 21.0,
+   "opened": "2026-12-13T21:51:42Z",
+   "leader_price": 0.31,
+   "leader_at": "2026-12-13T21:27:50Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0169",
+   "venue": "polymarket",
+   "market": "0x014a1a935ae6398bdffdf626d4bad07ace000000000000000000000000000000",
+   "token": "583242949466858690259060198207745616189107729227908372604822707043794157569",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Real Madrid CF vs. CA Osasuna: Real Madrid CF O/U 4.5",
+   "event": "lal-rea-osa-2026-12-13-more-markets",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T21:51:42Z",
+   "leader_price": 0.66,
+   "leader_at": "2026-12-13T21:45:53Z",
    "grade": null,
    "confluences": null
   }
@@ -3796,73 +3742,124 @@
    "exit_fee": 0.0,
    "pnl": 0.87,
    "exit_reason": "resolved No won"
+  },
+  {
+   "id": "C0144",
+   "venue": "polymarket",
+   "market": "0x01653dc78e3b51348c39c452029c50aa99000000000000000000000000000000",
+   "token": "631190788661171294014396364222806143650296562710841993634924998297808535552",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "Modena FC 2018 vs. US Catanzaro 1929: O/U 2.5",
+   "event": "itsb-mod-cat-2026-12-13-more-markets",
+   "shares": 35.7143,
+   "entry_price": 0.56,
+   "cost": 20.79,
+   "opened": "2026-12-13T04:51:54Z",
+   "leader_price": 0.52,
+   "leader_at": "2026-12-13T04:10:38Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T21:51:39Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.79,
+   "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0155",
+   "venue": "polymarket",
+   "market": "0x01f099de1fd99e9fe1d8bb3cd8beeef1c0000000000000000000000000000000",
+   "token": "877418099783502254942687247313678200940840879796201217572596756662101999617",
+   "side": "no",
+   "outcome": "US Catanzaro 1929",
+   "title": "Spread: Modena FC 2018 (-1.5)",
+   "event": "itsb-mod-cat-2026-12-13-more-markets",
+   "shares": 32.2581,
+   "entry_price": 0.62,
+   "cost": 20.61,
+   "opened": "2026-12-13T10:51:51Z",
+   "leader_price": 0.61,
+   "leader_at": "2026-12-13T09:52:59Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T21:51:40Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 11.65,
+   "exit_reason": "resolved US Catanzaro 1929 won"
+  },
+  {
+   "id": "C0164",
+   "venue": "polymarket",
+   "market": "0x010eee417bae9d674bf0bc417f69f50940000000000000000000000000000000",
+   "token": "478693088542477549112972800458695518182481016072612211380308871752311635969",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Crystal Palace FC vs. Manchester United FC: O/U 2.5",
+   "event": "epl-cry-mun-2026-12-13-more-markets",
+   "shares": 44.4444,
+   "entry_price": 0.45,
+   "cost": 21.0,
+   "opened": "2026-12-13T19:51:44Z",
+   "leader_price": 0.39,
+   "leader_at": "2026-12-13T18:56:35Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T21:51:41Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0165",
+   "venue": "polymarket",
+   "market": "0xdf4e10dce352647d728d2090efeddb8a6c3321b4c15b32ce05dfac12cc8ee71d",
+   "token": "113107331289413419524118372265195610789223391872876378304825057617989753887035",
+   "side": "yes",
+   "outcome": "Ravens",
+   "title": "Spread: Ravens (-2.5)",
+   "event": "nfl-tb-bal-2026-12-13",
+   "shares": 43.4783,
+   "entry_price": 0.46,
+   "cost": 21.0,
+   "opened": "2026-12-13T19:51:44Z",
+   "leader_price": 0.63,
+   "leader_at": "2026-12-13T19:17:37Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T21:51:41Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Ravens lost"
+  },
+  {
+   "id": "C0166",
+   "venue": "polymarket",
+   "market": "0x96248bd1588b6be9a3f6a97ad9a946a4d566b2fc11b5184e92244353d12a9e5d",
+   "token": "45531525127479648431657381948798499466825556364594521453706432244647356124381",
+   "side": "no",
+   "outcome": "Panthers",
+   "title": "Saints vs. Panthers",
+   "event": "nfl-no-car-2026-12-13",
+   "shares": 22.9885,
+   "entry_price": 0.87,
+   "cost": 20.15,
+   "opened": "2026-12-13T19:51:44Z",
+   "leader_price": 0.9,
+   "leader_at": "2026-12-13T19:32:47Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T21:51:41Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 2.84,
+   "exit_reason": "resolved Panthers won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T06:51:46Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Nuggets vs. Warriors: O/U 255.5"
-  },
-  {
-   "at": "2026-12-11T06:51:46Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Rockets vs. Clippers: O/U 224.5"
-  },
-  {
-   "at": "2026-12-11T06:51:46Z",
-   "kind": "skip",
-   "text": "skipped Timberwolves @ 0.999 (leader fill only $47) - Spread: Kings (-8.5)"
-  },
-  {
-   "at": "2026-12-11T06:51:46Z",
-   "kind": "copied",
-   "text": "C0070 bought Over 37.0 @ 0.540 (leader 0.530) for $20.85 - Perth Glory FC vs. Melbourne City FC: O/U 2.5",
-   "ref": "C0070",
-   "cost": 20.85
-  },
-  {
-   "at": "2026-12-11T06:51:47Z",
-   "kind": "copied",
-   "text": "C0071 bought Max Purcell 32.3 @ 0.620 (leader 0.520) for $20.61 - Nonthaburi 3: Max Purcell vs Filip Peliwo",
-   "ref": "C0071",
-   "cost": 20.61
-  },
-  {
-   "at": "2026-12-11T07:51:35Z",
-   "kind": "copied",
-   "text": "C0072 bought No 26.0 @ 0.770 (leader 0.750) for $20.30 - Will Albacete Balompi\u00e9 win on 2026-12-11?",
-   "ref": "C0072",
-   "cost": 20.3
-  },
-  {
-   "at": "2026-12-11T07:51:36Z",
-   "kind": "copied",
-   "text": "C0073 bought No 26.3 @ 0.760 (leader 0.740) for $20.32 - Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
-   "ref": "C0073",
-   "cost": 20.32
-  },
-  {
-   "at": "2026-12-11T07:51:36Z",
-   "kind": "copied",
-   "text": "C0074 bought Al Qadisiyah Saudi Club 34.5 @ 0.580 (leader 0.580) for $20.72 - Spread: Al Qadisiyah Saudi Club (-1.5)",
-   "ref": "C0074",
-   "cost": 20.72
-  },
-  {
-   "at": "2026-12-11T08:51:28Z",
-   "kind": "closed",
-   "text": "C0071 resolved Max Purcell won: P&L $+11.65 - Nonthaburi 3: Max Purcell vs Filip Peliwo",
-   "ref": "C0071",
-   "pnl": 11.65
-  },
-  {
-   "at": "2026-12-11T09:51:45Z",
-   "kind": "copied",
-   "text": "C0075 bought THE ONE 105.3 @ 0.190 (leader 0.120) for $21.00 - Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playof",
-   "ref": "C0075",
-   "cost": 21.0
-  },
   {
    "at": "2026-12-11T09:51:45Z",
    "kind": "copied",
@@ -6191,20 +6188,84 @@
    "at": "2026-12-13T20:51:42Z",
    "kind": "skip",
    "text": "skipped Raptors @ 0.470 (leader fill only $0) - Raptors vs. Thunder"
+  },
+  {
+   "at": "2026-12-13T21:51:39Z",
+   "kind": "closed",
+   "text": "C0144 resolved Over lost: P&L $-20.79 - Modena FC 2018 vs. US Catanzaro 1929: O/U 2.5",
+   "ref": "C0144",
+   "pnl": -20.79
+  },
+  {
+   "at": "2026-12-13T21:51:40Z",
+   "kind": "closed",
+   "text": "C0155 resolved US Catanzaro 1929 won: P&L $+11.65 - Spread: Modena FC 2018 (-1.5)",
+   "ref": "C0155",
+   "pnl": 11.65
+  },
+  {
+   "at": "2026-12-13T21:51:41Z",
+   "kind": "closed",
+   "text": "C0164 resolved Under lost: P&L $-21.00 - Crystal Palace FC vs. Manchester United FC: O/U 2.5",
+   "ref": "C0164",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T21:51:41Z",
+   "kind": "closed",
+   "text": "C0165 resolved Ravens lost: P&L $-21.00 - Spread: Ravens (-2.5)",
+   "ref": "C0165",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T21:51:41Z",
+   "kind": "closed",
+   "text": "C0166 resolved Panthers won: P&L $+2.84 - Saints vs. Panthers",
+   "ref": "C0166",
+   "pnl": 2.84
+  },
+  {
+   "at": "2026-12-13T21:51:41Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Spread: Bengals (-3.5)"
+  },
+  {
+   "at": "2026-12-13T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Texans vs. Commanders"
+  },
+  {
+   "at": "2026-12-13T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Broncos vs. Jets"
+  },
+  {
+   "at": "2026-12-13T21:51:42Z",
+   "kind": "copied",
+   "text": "C0168 bought Rams 83.3 @ 0.240 (leader 0.310) for $21.00 - Rams vs. 49ers",
+   "ref": "C0168",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T21:51:42Z",
+   "kind": "copied",
+   "text": "C0169 bought Under 20,000.0 @ 0.001 (leader 0.660) for $21.00 - Real Madrid CF vs. CA Osasuna: Real Madrid CF O/U 4.5",
+   "ref": "C0169",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T20:51:47Z",
+  "updated": "2026-12-13T21:51:46Z",
   "leader": "0x2c33\u20260563",
-  "cash": 5.72,
-  "equity": 195.73,
-  "total_pnl": -804.27,
-  "realized_pnl": -723.73,
-  "realized_today": -48.47,
-  "open_positions": 13,
-  "copied": 167,
-  "closed": 154,
+  "cash": 18.97,
+  "equity": 165.85,
+  "total_pnl": -834.15,
+  "realized_pnl": -772.03,
+  "realized_today": -96.77,
+  "open_positions": 10,
+  "copied": 169,
+  "closed": 159,
   "win_rate": 0.409,
-  "skipped_today": 95
+  "skipped_today": 98
  }
 }
