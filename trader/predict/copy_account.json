@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 18.965499999999935,
- "next_c": 170,
- "last_seen_ts": 1797202183,
+ "cash": 58.89969999999994,
+ "next_c": 172,
+ "last_seen_ts": 1797205585,
  "positions": [
   {
    "id": "C0132",
@@ -94,42 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0161",
-   "venue": "polymarket",
-   "market": "0x01c0212e85e7ad08f8f42347c4ccab71d2000000000000000000000000000000",
-   "token": "791776496909547693893935413226503670656852116000188787646535714418903220224",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "FC Porto vs. CF Estrela da Amadora: O/U 3.5",
-   "event": "por-por-ama-2026-12-13-more-markets",
-   "shares": 50.0,
-   "entry_price": 0.4,
-   "cost": 21.0,
-   "opened": "2026-12-13T18:51:42Z",
-   "leader_price": 0.39,
-   "leader_at": "2026-12-13T18:14:31Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0162",
-   "venue": "polymarket",
-   "market": "0x0162efd86c8beffc8c2b90b8c801f98257000000000000000000000000000000",
-   "token": "627119213088205528986145899608945488957932414538587893124983641613994557440",
-   "side": "yes",
-   "outcome": "Over",
-   "title": "FC Porto vs. CF Estrela da Amadora: O/U 2.5",
-   "event": "por-por-ama-2026-12-13-more-markets",
-   "shares": 31.25,
-   "entry_price": 0.64,
-   "cost": 20.56,
-   "opened": "2026-12-13T18:51:42Z",
-   "leader_price": 0.62,
-   "leader_at": "2026-12-13T18:14:49Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0168",
    "venue": "polymarket",
    "market": "0x7fdac51f6fe44fd5970de14a00b3af0a333ebb875cfc6d7d76cc9e36cd074769",
@@ -144,6 +108,42 @@
    "opened": "2026-12-13T21:51:42Z",
    "leader_price": 0.31,
    "leader_at": "2026-12-13T21:27:50Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0170",
+   "venue": "polymarket",
+   "market": "0x39e228d73da5b24e48ca2d3530ec946924e84343519f984beae53cbdffc20752",
+   "token": "33314508610931151485183494705143993201849093026264108992264929180677505028016",
+   "side": "no",
+   "outcome": "Bulls",
+   "title": "Rockets vs. Bulls",
+   "event": "nba-hou-chi-2026-12-13",
+   "shares": 80.0,
+   "entry_price": 0.25,
+   "cost": 21.0,
+   "opened": "2026-12-13T23:51:36Z",
+   "leader_price": 0.22,
+   "leader_at": "2026-12-13T23:11:02Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0171",
+   "venue": "polymarket",
+   "market": "0x39e228d73da5b24e48ca2d3530ec946924e84343519f984beae53cbdffc20752",
+   "token": "112036182057531299344898332125539304175860059920845824220187955986602727390540",
+   "side": "yes",
+   "outcome": "Rockets",
+   "title": "Rockets vs. Bulls",
+   "event": "nba-hou-chi-2026-12-13",
+   "shares": 26.3158,
+   "entry_price": 0.76,
+   "cost": 20.32,
+   "opened": "2026-12-13T23:51:36Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-13T23:13:52Z",
    "grade": null,
    "confluences": null
   }
@@ -3872,44 +3872,55 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0161",
+   "venue": "polymarket",
+   "market": "0x01c0212e85e7ad08f8f42347c4ccab71d2000000000000000000000000000000",
+   "token": "791776496909547693893935413226503670656852116000188787646535714418903220224",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "FC Porto vs. CF Estrela da Amadora: O/U 3.5",
+   "event": "por-por-ama-2026-12-13-more-markets",
+   "shares": 50.0,
+   "entry_price": 0.4,
+   "cost": 21.0,
+   "opened": "2026-12-13T18:51:42Z",
+   "leader_price": 0.39,
+   "leader_at": "2026-12-13T18:14:31Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T23:51:35Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 29.0,
+   "exit_reason": "resolved Over won"
+  },
+  {
+   "id": "C0162",
+   "venue": "polymarket",
+   "market": "0x0162efd86c8beffc8c2b90b8c801f98257000000000000000000000000000000",
+   "token": "627119213088205528986145899608945488957932414538587893124983641613994557440",
+   "side": "yes",
+   "outcome": "Over",
+   "title": "FC Porto vs. CF Estrela da Amadora: O/U 2.5",
+   "event": "por-por-ama-2026-12-13-more-markets",
+   "shares": 31.25,
+   "entry_price": 0.64,
+   "cost": 20.56,
+   "opened": "2026-12-13T18:51:42Z",
+   "leader_price": 0.62,
+   "leader_at": "2026-12-13T18:14:49Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T23:51:35Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 10.69,
+   "exit_reason": "resolved Over won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T13:51:33Z",
-   "kind": "closed",
-   "text": "C0078 resolved Aziz Ouakaa lost: P&L $-21.00 - Monastir 3: Aziz Ouakaa vs Roberto Carballes Baena",
-   "ref": "C0078",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-11T13:51:34Z",
-   "kind": "copied",
-   "text": "C0081 bought FURIA 20,000.0 @ 0.001 (leader 0.530) for $21.00 - Counter-Strike: FURIA vs Spirit - Map 1 Winner",
-   "ref": "C0081",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T13:51:34Z",
-   "kind": "copied",
-   "text": "C0082 bought Johannus Monday 43.5 @ 0.460 (leader 0.570) for $21.00 - Copenhagen: Kenta Miyoshi vs Johannus Monday",
-   "ref": "C0082",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T14:51:26Z",
-   "kind": "closed",
-   "text": "C0070 resolved Over lost: P&L $-20.85 - Perth Glory FC vs. Melbourne City FC: O/U 2.5",
-   "ref": "C0070",
-   "pnl": -20.85
-  },
-  {
-   "at": "2026-12-11T14:51:27Z",
-   "kind": "closed",
-   "text": "C0075 resolved THE ONE won: P&L $+84.26 - Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playof",
-   "ref": "C0075",
-   "pnl": 84.26
-  },
   {
    "at": "2026-12-11T14:51:27Z",
    "kind": "closed",
@@ -6261,20 +6272,54 @@
    "at": "2026-12-13T22:51:39Z",
    "kind": "skip",
    "text": "skipped Thunder @ 0.650 (only $18.97 cash) - Raptors vs. Thunder"
+  },
+  {
+   "at": "2026-12-13T23:51:35Z",
+   "kind": "closed",
+   "text": "C0161 resolved Over won: P&L $+29.00 - FC Porto vs. CF Estrela da Amadora: O/U 3.5",
+   "ref": "C0161",
+   "pnl": 29.0
+  },
+  {
+   "at": "2026-12-13T23:51:35Z",
+   "kind": "closed",
+   "text": "C0162 resolved Over won: P&L $+10.69 - FC Porto vs. CF Estrela da Amadora: O/U 2.5",
+   "ref": "C0162",
+   "pnl": 10.69
+  },
+  {
+   "at": "2026-12-13T23:51:36Z",
+   "kind": "copied",
+   "text": "C0170 bought Bulls 80.0 @ 0.250 (leader 0.220) for $21.00 - Rockets vs. Bulls",
+   "ref": "C0170",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T23:51:36Z",
+   "kind": "copied",
+   "text": "C0171 bought Rockets 26.3 @ 0.760 (leader 0.750) for $20.32 - Rockets vs. Bulls",
+   "ref": "C0171",
+   "cost": 20.32
+  },
+  {
+   "at": "2026-12-13T23:51:41Z",
+   "kind": "skip",
+   "text": "skipped Seahawks: leader paid 0.700, ask now above 0.800; grade B (+conviction: leader holds $198,316, fill $37,299; -payoff: ask 0.930: risk 13.29R; -news: X news unavailable (URLError); +ctx record: 124/174 won in 'nfl' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 36 min ago) - Spread: Seahawks (-9.5)",
+   "grade": "B"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T22:51:42Z",
+  "updated": "2026-12-13T23:51:43Z",
   "leader": "0x2c33\u20260563",
-  "cash": 18.97,
-  "equity": 166.8,
-  "total_pnl": -833.2,
-  "realized_pnl": -835.03,
-  "realized_today": -159.77,
+  "cash": 58.9,
+  "equity": 156.5,
+  "total_pnl": -843.5,
+  "realized_pnl": -795.34,
+  "realized_today": -120.08,
   "open_positions": 7,
-  "copied": 169,
-  "closed": 162,
-  "win_rate": 0.401,
-  "skipped_today": 105
+  "copied": 171,
+  "closed": 164,
+  "win_rate": 0.409,
+  "skipped_today": 106
  }
 }
