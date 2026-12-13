@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 101.16989999999993,
- "next_c": 140,
- "last_seen_ts": 1797128501,
+ "cash": 99.57989999999992,
+ "next_c": 144,
+ "last_seen_ts": 1797133463,
  "positions": [
   {
    "id": "C0131",
@@ -76,42 +76,6 @@
    "confluences": null
   },
   {
-   "id": "C0135",
-   "venue": "polymarket",
-   "market": "0x9f5a5084468676425e0a5d9c19a046b960691a6574e6a4b769168c307423b361",
-   "token": "66106460090707222927997611703188746193008918723657935559652963016262355947817",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Warriors vs. Cavaliers: O/U 233.5",
-   "event": "nba-gsw-cle-2026-12-12",
-   "shares": 41.6667,
-   "entry_price": 0.48,
-   "cost": 21.0,
-   "opened": "2026-12-13T01:51:58Z",
-   "leader_price": 0.51,
-   "leader_at": "2026-12-13T01:16:55Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0136",
-   "venue": "polymarket",
-   "market": "0xd64a839f8d1ce4e5948275722125bfebca61eaeb815133842a859faf93d21751",
-   "token": "26397908767315509365976954799119741359900400135728490320970951629032469771666",
-   "side": "no",
-   "outcome": "Under",
-   "title": "Warriors vs. Cavaliers: O/U 234.5",
-   "event": "nba-gsw-cle-2026-12-12",
-   "shares": 40.0,
-   "entry_price": 0.5,
-   "cost": 21.0,
-   "opened": "2026-12-13T01:51:58Z",
-   "leader_price": 0.57,
-   "leader_at": "2026-12-13T01:21:52Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0137",
    "venue": "polymarket",
    "market": "0x0135c5ee3a43fa07bd9cad1c82ce9487de000000000000000000000000000000",
@@ -130,24 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0138",
-   "venue": "polymarket",
-   "market": "0x016be047b8cc672d6eeb792552fbfec6a3000000000000000000000000000000",
-   "token": "642913409313996164868334434611203971127939886517315361286354571638960291840",
-   "side": "yes",
-   "outcome": "Chris Ewert",
-   "title": "UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)",
-   "event": "ufc-chr54-dam11-2026-12-12",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-13T02:51:46Z",
-   "leader_price": 0.13,
-   "leader_at": "2026-12-13T02:01:22Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0139",
    "venue": "polymarket",
    "market": "0x8e6155ee7d0475625f0e47a2da3e71c15bb582ba3f512924a42383e2e74f35be",
@@ -162,6 +108,78 @@
    "opened": "2026-12-13T02:51:46Z",
    "leader_price": 0.8095418756,
    "leader_at": "2026-12-13T02:08:19Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0140",
+   "venue": "polymarket",
+   "market": "0xcff92a6442b6710d3b59b6facfae8ef79101b838f7158eda542b7134f8ad401c",
+   "token": "33860324353308642581436881392459127708216528528688554729075373972017879317919",
+   "side": "yes",
+   "outcome": "Nuggets",
+   "title": "Nuggets vs. Jazz",
+   "event": "nba-den-uta-2026-12-12",
+   "shares": 27.3973,
+   "entry_price": 0.73,
+   "cost": 20.37,
+   "opened": "2026-12-13T03:51:57Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-13T03:23:49Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0141",
+   "venue": "polymarket",
+   "market": "0x918d485dd26943ff75a9f1771f3f8e4d04992c2292a0ff141312453d21bc1641",
+   "token": "29356826428268322539042910960561826462588765177943101544404855237431740829150",
+   "side": "yes",
+   "outcome": "Knicks",
+   "title": "Knicks vs. Heat",
+   "event": "nba-nyk-mia-2026-12-12",
+   "shares": 117.6471,
+   "entry_price": 0.17,
+   "cost": 21.0,
+   "opened": "2026-12-13T03:51:57Z",
+   "leader_price": 0.08,
+   "leader_at": "2026-12-13T03:32:19Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0142",
+   "venue": "polymarket",
+   "market": "0xe4655796de71a0eb276a38d508281862121907d6966c81128e6efac739837637",
+   "token": "93677489802041059281640311920064771036425296171261922162811978324020463184382",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Sergei Pavlovich win by KO or TKO?",
+   "event": "ufc-ser1-ale30-2026-12-12",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-13T03:51:57Z",
+   "leader_price": 0.5,
+   "leader_at": "2026-12-13T03:36:41Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0143",
+   "venue": "polymarket",
+   "market": "0x45d257f3359d9b7a1c812ad3a9539e0aafefbfd36d38b73dab38f499f968b7c5",
+   "token": "65539536586640799132863629159118563507630679601621457201202656090762092715915",
+   "side": "no",
+   "outcome": "Charles Johnson",
+   "title": "UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
+   "event": "ufc-bra2-cha15-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T03:51:58Z",
+   "leader_price": 0.18,
+   "leader_at": "2026-12-13T03:44:23Z",
    "grade": null,
    "confluences": null
   }
@@ -3177,89 +3195,78 @@
    "exit_fee": 0.0,
    "pnl": -20.75,
    "exit_reason": "resolved Over lost"
+  },
+  {
+   "id": "C0135",
+   "venue": "polymarket",
+   "market": "0x9f5a5084468676425e0a5d9c19a046b960691a6574e6a4b769168c307423b361",
+   "token": "66106460090707222927997611703188746193008918723657935559652963016262355947817",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Warriors vs. Cavaliers: O/U 233.5",
+   "event": "nba-gsw-cle-2026-12-12",
+   "shares": 41.6667,
+   "entry_price": 0.48,
+   "cost": 21.0,
+   "opened": "2026-12-13T01:51:58Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-13T01:16:55Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T03:51:51Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 20.67,
+   "exit_reason": "resolved Under won"
+  },
+  {
+   "id": "C0136",
+   "venue": "polymarket",
+   "market": "0xd64a839f8d1ce4e5948275722125bfebca61eaeb815133842a859faf93d21751",
+   "token": "26397908767315509365976954799119741359900400135728490320970951629032469771666",
+   "side": "no",
+   "outcome": "Under",
+   "title": "Warriors vs. Cavaliers: O/U 234.5",
+   "event": "nba-gsw-cle-2026-12-12",
+   "shares": 40.0,
+   "entry_price": 0.5,
+   "cost": 21.0,
+   "opened": "2026-12-13T01:51:58Z",
+   "leader_price": 0.57,
+   "leader_at": "2026-12-13T01:21:52Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T03:51:51Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 19.0,
+   "exit_reason": "resolved Under won"
+  },
+  {
+   "id": "C0138",
+   "venue": "polymarket",
+   "market": "0x016be047b8cc672d6eeb792552fbfec6a3000000000000000000000000000000",
+   "token": "642913409313996164868334434611203971127939886517315361286354571638960291840",
+   "side": "yes",
+   "outcome": "Chris Ewert",
+   "title": "UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)",
+   "event": "ufc-chr54-dam11-2026-12-12",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T02:51:46Z",
+   "leader_price": 0.13,
+   "leader_at": "2026-12-13T02:01:22Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T03:51:51Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Chris Ewert lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-10T12:51:36Z",
-   "kind": "skip",
-   "text": "skipped Natus Vincere @ 0.510 (leader fill only $28) - Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapo"
-  },
-  {
-   "at": "2026-12-10T12:51:36Z",
-   "kind": "copied",
-   "text": "C0027 bought Over 37.7 @ 0.530 (leader 0.520) for $20.89 - Al Diraiyah Saudi Club vs. Al Fayha Saudi Club: O/U 2.5",
-   "ref": "C0027",
-   "cost": 20.89
-  },
-  {
-   "at": "2026-12-10T13:51:37Z",
-   "kind": "closed",
-   "text": "C0020 resolved NIP lost: P&L $-21.00 - Counter-Strike: G2 vs NIP - Map 1 Winner",
-   "ref": "C0020",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-10T13:51:37Z",
-   "kind": "closed",
-   "text": "C0021 resolved NIP lost: P&L $-21.00 - Counter-Strike: G2 vs NIP - Map 2 Winner",
-   "ref": "C0021",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-10T13:51:38Z",
-   "kind": "closed",
-   "text": "C0023 resolved Martin Borisiouk lost: P&L $-21.00 - Trnava 2: Lui Maxted vs Martin Borisiouk",
-   "ref": "C0023",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-10T13:51:38Z",
-   "kind": "closed",
-   "text": "C0024 resolved G2 won: P&L $+4.75 - Counter-Strike: G2 vs NIP (BO3) - PGL Major Singapore Playoffs",
-   "ref": "C0024",
-   "pnl": 4.75
-  },
-  {
-   "at": "2026-12-10T13:51:38Z",
-   "kind": "closed",
-   "text": "C0026 resolved Aziz Ouakaa won: P&L $+59.00 - Monastir 3: Duje Ajdukovic vs Aziz Ouakaa",
-   "ref": "C0026",
-   "pnl": 59.0
-  },
-  {
-   "at": "2026-12-10T13:51:39Z",
-   "kind": "copied",
-   "text": "C0028 bought No 34.5 @ 0.580 (leader 0.570) for $20.72 - Will Olympique de Marseille win on 2026-12-10?",
-   "ref": "C0028",
-   "cost": 20.72
-  },
-  {
-   "at": "2026-12-10T13:51:42Z",
-   "kind": "skip",
-   "text": "skipped Natus Vincere: leader paid 0.570, ask now above 0.670; grade B (+conviction: leader holds $121,145, fill $1,516; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 187/271 won in 'cs2' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 55 min ago) - Counter-Strike: FUT Esports vs Natus Vincere - Map 1 Winner",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-10T13:51:43Z",
-   "kind": "skip",
-   "text": "skipped Natus Vincere: leader paid 0.530, ask now above 0.630; grade B (+conviction: leader holds $571,156, fill $16,510; -payoff: ask 0.860: risk 6.14R; -news: X news unavailable (URLError); +ctx record: 187/271 won in 'cs2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 54 min ago) - Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapo",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-10T13:51:43Z",
-   "kind": "copied",
-   "text": "C0029 bought Under 35.7 @ 0.560 (leader 0.530) for $20.79 - Leicester City FC vs. Sheffield Wednesday FC: O/U 3.5",
-   "ref": "C0029",
-   "cost": 20.79
-  },
-  {
-   "at": "2026-12-10T13:51:44Z",
-   "kind": "copied",
-   "text": "C0030 bought Over 29.4 @ 0.680 (leader 0.660) for $20.47 - Leicester City FC vs. Sheffield Wednesday FC: O/U 2.5",
-   "ref": "C0030",
-   "cost": 20.47
-  },
   {
    "at": "2026-12-10T13:51:44Z",
    "kind": "copied",
@@ -5662,20 +5669,96 @@
    "at": "2026-12-13T02:51:46Z",
    "kind": "skip",
    "text": "skipped Magic @ 0.710 (leader fill only $39) - Magic vs. 76ers"
+  },
+  {
+   "at": "2026-12-13T03:51:51Z",
+   "kind": "closed",
+   "text": "C0135 resolved Under won: P&L $+20.67 - Warriors vs. Cavaliers: O/U 233.5",
+   "ref": "C0135",
+   "pnl": 20.67
+  },
+  {
+   "at": "2026-12-13T03:51:51Z",
+   "kind": "closed",
+   "text": "C0136 resolved Under won: P&L $+19.00 - Warriors vs. Cavaliers: O/U 234.5",
+   "ref": "C0136",
+   "pnl": 19.0
+  },
+  {
+   "at": "2026-12-13T03:51:51Z",
+   "kind": "closed",
+   "text": "C0138 resolved Chris Ewert lost: P&L $-21.00 - UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)",
+   "ref": "C0138",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T03:51:56Z",
+   "kind": "skip",
+   "text": "skipped Over: leader paid 0.530, ask now above 0.630; grade B (+conviction: leader holds $62,570, fill $49,495; -payoff: ask 0.680: risk 2.13R; -news: X news unavailable (URLError); +ctx record: 494/667 won in 'nba' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 59 min ago) - Hawks vs. Trail Blazers: O/U 225.5",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-13T03:51:56Z",
+   "kind": "skip",
+   "text": "skipped Trail Blazers: leader paid 0.570, ask now above 0.670; grade B (+conviction: leader holds $66,073, fill $43,539; -payoff: ask 0.870: risk 6.69R; -news: X news unavailable (URLError); +ctx record: 494/667 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 58 min ago) - Spread: Hawks (-2.5)",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-13T03:51:56Z",
+   "kind": "skip",
+   "text": "skipped Jared Gordon @ 0.300 (leader fill only $15) - UFC 335: King Green vs. Jared Gordon (Catch Weight, Main Card)"
+  },
+  {
+   "at": "2026-12-13T03:51:56Z",
+   "kind": "skip",
+   "text": "skipped Jazz @ 0.010 (leader fill only $0) - Spread: Jazz (-16.5)"
+  },
+  {
+   "at": "2026-12-13T03:51:56Z",
+   "kind": "skip",
+   "text": "skipped: market closed - UFC 335: King Green vs. Jared Gordon (Catch Weight, Main Card)"
+  },
+  {
+   "at": "2026-12-13T03:51:57Z",
+   "kind": "copied",
+   "text": "C0140 bought Nuggets 27.4 @ 0.730 (leader 0.750) for $20.37 - Nuggets vs. Jazz",
+   "ref": "C0140",
+   "cost": 20.37
+  },
+  {
+   "at": "2026-12-13T03:51:57Z",
+   "kind": "copied",
+   "text": "C0141 bought Knicks 117.6 @ 0.170 (leader 0.080) for $21.00 - Knicks vs. Heat",
+   "ref": "C0141",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T03:51:57Z",
+   "kind": "copied",
+   "text": "C0142 bought No 37.7 @ 0.530 (leader 0.500) for $20.89 - Will Sergei Pavlovich win by KO or TKO?",
+   "ref": "C0142",
+   "cost": 20.89
+  },
+  {
+   "at": "2026-12-13T03:51:58Z",
+   "kind": "copied",
+   "text": "C0143 bought Charles Johnson 20,000.0 @ 0.001 (leader 0.180) for $21.00 - UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
+   "ref": "C0143",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T02:51:49Z",
+  "updated": "2026-12-13T03:52:01Z",
   "leader": "0x2c33\u20260563",
-  "cash": 101.17,
-  "equity": 245.46,
-  "total_pnl": -754.54,
-  "realized_pnl": -732.01,
-  "realized_today": -56.75,
-  "open_positions": 8,
-  "copied": 139,
-  "closed": 131,
-  "win_rate": 0.374,
-  "skipped_today": 9
+  "cash": 99.58,
+  "equity": 225.14,
+  "total_pnl": -774.86,
+  "realized_pnl": -713.34,
+  "realized_today": -38.08,
+  "open_positions": 9,
+  "copied": 143,
+  "closed": 134,
+  "win_rate": 0.381,
+  "skipped_today": 14
  }
 }
