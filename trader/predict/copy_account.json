@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 40.17289999999994,
- "next_c": 150,
- "last_seen_ts": 1797136535,
+ "cash": 46.81579999999994,
+ "next_c": 151,
+ "last_seen_ts": 1797139687,
  "positions": [
   {
    "id": "C0132",
@@ -72,24 +72,6 @@
    "opened": "2026-12-13T01:51:58Z",
    "leader_price": 0.51,
    "leader_at": "2026-12-13T01:25:37Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0140",
-   "venue": "polymarket",
-   "market": "0xcff92a6442b6710d3b59b6facfae8ef79101b838f7158eda542b7134f8ad401c",
-   "token": "33860324353308642581436881392459127708216528528688554729075373972017879317919",
-   "side": "yes",
-   "outcome": "Nuggets",
-   "title": "Nuggets vs. Jazz",
-   "event": "nba-den-uta-2026-12-12",
-   "shares": 27.3973,
-   "entry_price": 0.73,
-   "cost": 20.37,
-   "opened": "2026-12-13T03:51:57Z",
-   "leader_price": 0.75,
-   "leader_at": "2026-12-13T03:23:49Z",
    "grade": null,
    "confluences": null
   },
@@ -198,6 +180,24 @@
    "opened": "2026-12-13T04:51:56Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-13T04:26:23Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0150",
+   "venue": "polymarket",
+   "market": "0x02e869ecf212ee34839a75694da2eeefd4000300000000000000000000000200",
+   "token": "1315265287602306533148158871246346074028512626536604668240886115679671943681",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will ADO Den Haag win on 2026-12-13?",
+   "event": "ere-wii-ado-2026-12-13",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-13T05:51:55Z",
+   "leader_price": 0.58,
+   "leader_at": "2026-12-13T05:19:32Z",
    "grade": null,
    "confluences": null
   }
@@ -3397,41 +3397,32 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Charles Johnson lost"
+  },
+  {
+   "id": "C0140",
+   "venue": "polymarket",
+   "market": "0xcff92a6442b6710d3b59b6facfae8ef79101b838f7158eda542b7134f8ad401c",
+   "token": "33860324353308642581436881392459127708216528528688554729075373972017879317919",
+   "side": "yes",
+   "outcome": "Nuggets",
+   "title": "Nuggets vs. Jazz",
+   "event": "nba-den-uta-2026-12-12",
+   "shares": 27.3973,
+   "entry_price": 0.73,
+   "cost": 20.37,
+   "opened": "2026-12-13T03:51:57Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-13T03:23:49Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T05:51:52Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 7.03,
+   "exit_reason": "resolved Nuggets won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-10T19:51:34Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.670 (leader fill only $92) - Will RC Celta de Vigo win on 2026-12-10?"
-  },
-  {
-   "at": "2026-12-10T19:51:34Z",
-   "kind": "copied",
-   "text": "C0039 bought Jessica Hinojosa Gomez 48.8 @ 0.410 (leader 0.440) for $21.00 - W35 Weston, FL: Rasheeda McAdoo vs Jessica Hinojosa Gomez",
-   "ref": "C0039",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T19:51:38Z",
-   "kind": "skip",
-   "text": "skipped Kosner Baskonia: leader paid 0.350, ask now above 0.450; grade B (+conviction: leader holds $48,633, fill $17,133; -payoff: ask 0.999: risk 999.00R; -news: X news unavailable (URLError); -ctx record: no recent record here; +ctx liquidity: spread 0.011, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Zalgiris Kaunas vs. Kosner Baskonia",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-10T19:51:38Z",
-   "kind": "copied",
-   "text": "C0040 bought Yes 34.5 @ 0.580 (leader 0.570) for $20.72 - Will PFK Levski Sofia win on 2026-12-10?",
-   "ref": "C0040",
-   "cost": 20.72
-  },
-  {
-   "at": "2026-12-10T20:51:26Z",
-   "kind": "closed",
-   "text": "C0027 resolved Over lost: P&L $-20.89 - Al Diraiyah Saudi Club vs. Al Fayha Saudi Club: O/U 2.5",
-   "ref": "C0027",
-   "pnl": -20.89
-  },
   {
    "at": "2026-12-10T20:51:32Z",
    "kind": "copied",
@@ -5875,20 +5866,49 @@
    "at": "2026-12-13T04:51:56Z",
    "kind": "skip",
    "text": "skipped Jazz @ 0.020 (leader price 0.020 outside 0.03-0.97) - Nuggets vs. Jazz"
+  },
+  {
+   "at": "2026-12-13T05:51:52Z",
+   "kind": "closed",
+   "text": "C0140 resolved Nuggets won: P&L $+7.03 - Nuggets vs. Jazz",
+   "ref": "C0140",
+   "pnl": 7.03
+  },
+  {
+   "at": "2026-12-13T05:51:54Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Hawks vs. Trail Blazers"
+  },
+  {
+   "at": "2026-12-13T05:51:55Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Hawks vs. Trail Blazers"
+  },
+  {
+   "at": "2026-12-13T05:51:55Z",
+   "kind": "copied",
+   "text": "C0150 bought No 35.1 @ 0.570 (leader 0.580) for $20.75 - Will ADO Den Haag win on 2026-12-13?",
+   "ref": "C0150",
+   "cost": 20.75
+  },
+  {
+   "at": "2026-12-13T05:51:55Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.070 (leader fill only $1) - Will FC Imabari win on 2026-12-13?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T04:52:00Z",
+  "updated": "2026-12-13T05:51:59Z",
   "leader": "0x2c33\u20260563",
-  "cash": 40.17,
-  "equity": 225.19,
-  "total_pnl": -774.81,
-  "realized_pnl": -751.73,
-  "realized_today": -76.47,
+  "cash": 46.82,
+  "equity": 222.94,
+  "total_pnl": -777.06,
+  "realized_pnl": -744.7,
+  "realized_today": -69.44,
   "open_positions": 10,
-  "copied": 149,
-  "closed": 139,
-  "win_rate": 0.381,
-  "skipped_today": 18
+  "copied": 150,
+  "closed": 140,
+  "win_rate": 0.386,
+  "skipped_today": 21
  }
 }
