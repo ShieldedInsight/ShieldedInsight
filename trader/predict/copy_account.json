@@ -19,7 +19,7 @@
  },
  "cash": 19.536199999999937,
  "next_c": 154,
- "last_seen_ts": 1797151531,
+ "last_seen_ts": 1797154930,
  "positions": [
   {
    "id": "C0132",
@@ -3483,40 +3483,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-10T21:51:32Z",
-   "kind": "closed",
-   "text": "C0039 resolved Jessica Hinojosa Gomez lost: P&L $-21.00 - W35 Weston, FL: Rasheeda McAdoo vs Jessica Hinojosa Gomez",
-   "ref": "C0039",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-10T21:51:33Z",
-   "kind": "closed",
-   "text": "C0042 resolved Hanna Chang lost: P&L $-21.00 - W35 Weston, FL: Hanna Chang vs Victoria Hu",
-   "ref": "C0042",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-10T21:51:34Z",
-   "kind": "copied",
-   "text": "C0048 bought Darwin Blanch 400.0 @ 0.050 (leader 0.190) for $21.00 - Next Gen ATP Finals, Group A: Martin Landaluce vs Darwin Blanch",
-   "ref": "C0048",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T21:51:34Z",
-   "kind": "copied",
-   "text": "C0049 bought Yes 1,815.3 @ 0.011 (leader 0.270) for $21.00 - Will SC Uni\u00e3o Torreense win on 2026-12-10?",
-   "ref": "C0049",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T21:51:39Z",
-   "kind": "skip",
-   "text": "skipped No: leader paid 0.945, ask now above 0.970; grade B (+conviction: leader holds $99,017, fill $90,831; -payoff: no sellers; -news: X news unavailable (URLError); -ctx record: 5/5 won in 'uel' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 11 min ago) - Will SC Uni\u00e3o Torreense win on 2026-12-10?",
-   "grade": "B"
-  },
-  {
    "at": "2026-12-10T22:51:34Z",
    "kind": "closed",
    "text": "C0029 resolved Under won: P&L $+14.92 - Leicester City FC vs. Sheffield Wednesday FC: O/U 3.5",
@@ -5938,20 +5904,45 @@
    "at": "2026-12-13T08:51:43Z",
    "kind": "skip",
    "text": "skipped No @ 0.280 (only $19.54 cash) - Will Wellington Phoenix FC win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T09:51:52Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.400 (only $19.54 cash) - Al Dhafra SSC vs. Al-Nasr Dubai CSC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T09:51:52Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.600 (only $19.54 cash) - Al Dhafra SSC vs. Al-Nasr Dubai CSC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-13T09:51:52Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.620 (only $19.54 cash) - SK Sigma Olomouc vs. 1. FC Slov\u00e1cko: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T09:51:52Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.600 (only $19.54 cash) - KS Cracovia Krakow vs. KKS Lech Poznan: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T09:51:52Z",
+   "kind": "skip",
+   "text": "skipped Hunter Heck @ 0.340 (only $19.54 cash) - Guanzate: Martin Borisiouk vs Hunter Heck"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T08:51:47Z",
+  "updated": "2026-12-13T09:51:57Z",
   "leader": "0x2c33\u20260563",
   "cash": 19.54,
-  "equity": 241.42,
-  "total_pnl": -758.58,
+  "equity": 248.48,
+  "total_pnl": -751.52,
   "realized_pnl": -730.36,
   "realized_today": -55.1,
   "open_positions": 12,
   "copied": 153,
   "closed": 141,
   "win_rate": 0.39,
-  "skipped_today": 32
+  "skipped_today": 37
  }
 }
