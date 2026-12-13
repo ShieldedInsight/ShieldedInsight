@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 5.448499999999939,
- "next_c": 153,
- "last_seen_ts": 1797147907,
+ "cash": 19.536199999999937,
+ "next_c": 154,
+ "last_seen_ts": 1797151531,
  "positions": [
   {
    "id": "C0132",
@@ -202,24 +202,6 @@
    "confluences": null
   },
   {
-   "id": "C0151",
-   "venue": "polymarket",
-   "market": "0x014efaead054046f853cc33081562e2769000000000000000000000000000000",
-   "token": "591858686789717510818472228523159886362725773040496163653764553724726870017",
-   "side": "no",
-   "outcome": "THE ONE",
-   "title": "Counter-Strike: G2 vs THE ONE - Map 1 Winner",
-   "event": "cs2-g2-one6-2026-12-13",
-   "shares": 35.0877,
-   "entry_price": 0.57,
-   "cost": 20.75,
-   "opened": "2026-12-13T06:52:05Z",
-   "leader_price": 0.45,
-   "leader_at": "2026-12-13T06:27:55Z",
-   "grade": "A+",
-   "confluences": "+conviction: leader holds $19,778, fill $998; +payoff: ask 0.570: risk 1.33R; -news: X news unavailable (URLError); +ctx record: 183/262 won in 'cs2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 24 min ago"
-  },
-  {
    "id": "C0152",
    "venue": "polymarket",
    "market": "0x014f655ac891174552dd73d905ab4ae027000000000000000000000000000000",
@@ -234,6 +216,24 @@
    "opened": "2026-12-13T06:52:05Z",
    "leader_price": 0.69,
    "leader_at": "2026-12-13T06:38:32Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0153",
+   "venue": "polymarket",
+   "market": "0x01c3e58ada5824148c37e93ae0139449e2000000000000000000000000000000",
+   "token": "798432269595445101293987887090000421728954981996691432183806787960833048576",
+   "side": "yes",
+   "outcome": "Rosenborg BK",
+   "title": "Spread: Rosenborg BK (-2.5)",
+   "event": "nor-rbk-kfu-2026-12-13-more-markets",
+   "shares": 43.4783,
+   "entry_price": 0.46,
+   "cost": 21.0,
+   "opened": "2026-12-13T08:51:43Z",
+   "leader_price": 0.45,
+   "leader_at": "2026-12-13T08:04:32Z",
    "grade": null,
    "confluences": null
   }
@@ -3456,58 +3456,32 @@
    "exit_fee": 0.0,
    "pnl": 7.03,
    "exit_reason": "resolved Nuggets won"
+  },
+  {
+   "id": "C0151",
+   "venue": "polymarket",
+   "market": "0x014efaead054046f853cc33081562e2769000000000000000000000000000000",
+   "token": "591858686789717510818472228523159886362725773040496163653764553724726870017",
+   "side": "no",
+   "outcome": "THE ONE",
+   "title": "Counter-Strike: G2 vs THE ONE - Map 1 Winner",
+   "event": "cs2-g2-one6-2026-12-13",
+   "shares": 35.0877,
+   "entry_price": 0.57,
+   "cost": 20.75,
+   "opened": "2026-12-13T06:52:05Z",
+   "leader_price": 0.45,
+   "leader_at": "2026-12-13T06:27:55Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $19,778, fill $998; +payoff: ask 0.570: risk 1.33R; -news: X news unavailable (URLError); +ctx record: 183/262 won in 'cs2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 24 min ago",
+   "closed": "2026-12-13T08:51:38Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 14.34,
+   "exit_reason": "resolved THE ONE won"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-10T20:51:35Z",
-   "kind": "copied",
-   "text": "C0046 bought Natus Vincere 47.9 @ 0.418 (leader 0.460) for $21.00 - Dota 2: Natus Vincere vs Team Liquid (BO3) - DreamLeague Playoffs",
-   "ref": "C0046",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T20:51:35Z",
-   "kind": "copied",
-   "text": "C0047 bought Jake Fellows 58.8 @ 0.340 (leader 0.330) for $21.00 - M15 San Diego, CA: Jake Fellows vs Vincent Marysko",
-   "ref": "C0047",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-10T21:51:30Z",
-   "kind": "closed",
-   "text": "C0028 resolved No won: P&L $+13.76 - Will Olympique de Marseille win on 2026-12-10?",
-   "ref": "C0028",
-   "pnl": 13.76
-  },
-  {
-   "at": "2026-12-10T21:51:31Z",
-   "kind": "closed",
-   "text": "C0035 resolved Over lost: P&L $-21.00 - SK Brann vs. SC Braga: O/U 3.5",
-   "ref": "C0035",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-10T21:51:32Z",
-   "kind": "closed",
-   "text": "C0036 resolved Over lost: P&L $-20.61 - SK Iberia 1999 vs. FK Crvena zvezda: O/U 2.5",
-   "ref": "C0036",
-   "pnl": -20.61
-  },
-  {
-   "at": "2026-12-10T21:51:32Z",
-   "kind": "closed",
-   "text": "C0037 resolved Yes won: P&L $+12.98 - Will Javokhir Sindarov vs. Gukesh Dommaraju end in a draw on 2026-12-1",
-   "ref": "C0037",
-   "pnl": 12.98
-  },
-  {
-   "at": "2026-12-10T21:51:32Z",
-   "kind": "closed",
-   "text": "C0038 resolved Federico Cina lost: P&L $-20.43 - Next Gen ATP Finals, Group A: Federico Cina vs Joel Schwaerzler",
-   "ref": "C0038",
-   "pnl": -20.43
-  },
   {
    "at": "2026-12-10T21:51:32Z",
    "kind": "closed",
@@ -5924,20 +5898,60 @@
    "at": "2026-12-13T07:51:58Z",
    "kind": "skip",
    "text": "skipped Over @ 0.640 (only $5.45 cash) - FK Bod\u00f8/Glimt vs. Sarpsborg 08 FF: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T08:51:38Z",
+   "kind": "closed",
+   "text": "C0151 resolved THE ONE won: P&L $+14.34 - Counter-Strike: G2 vs THE ONE - Map 1 Winner",
+   "ref": "C0151",
+   "pnl": 14.34
+  },
+  {
+   "at": "2026-12-13T08:51:43Z",
+   "kind": "skip",
+   "text": "skipped Kunanan Pantaratorn: leader paid 0.690, ask now above 0.790; grade B (+conviction: leader holds $134,358, fill $390; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 189/256 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 52 min ago) - Nonthaburi 4: Kunanan Pantaratorn vs Denis Klok",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-13T08:51:43Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.520 (leader fill only $76) - \u00c7aykur Rizespor vs. Rams Ba\u015fak\u015fehir FK: O/U 3.5"
+  },
+  {
+   "at": "2026-12-13T08:51:43Z",
+   "kind": "copied",
+   "text": "C0153 bought Rosenborg BK 43.5 @ 0.460 (leader 0.450) for $21.00 - Spread: Rosenborg BK (-2.5)",
+   "ref": "C0153",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T08:51:43Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.620 (leader fill only $4) - Dubai United FC vs. Al Jazira (UAE): O/U 2.5"
+  },
+  {
+   "at": "2026-12-13T08:51:43Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.490 (only $19.54 cash) - Will Western Sydney Wanderers FC win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T08:51:43Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.280 (only $19.54 cash) - Will Wellington Phoenix FC win on 2026-12-13?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T07:52:02Z",
+  "updated": "2026-12-13T08:51:47Z",
   "leader": "0x2c33\u20260563",
-  "cash": 5.45,
-  "equity": 231.99,
-  "total_pnl": -768.01,
-  "realized_pnl": -744.7,
-  "realized_today": -69.44,
+  "cash": 19.54,
+  "equity": 241.42,
+  "total_pnl": -758.58,
+  "realized_pnl": -730.36,
+  "realized_today": -55.1,
   "open_positions": 12,
-  "copied": 152,
-  "closed": 140,
-  "win_rate": 0.386,
-  "skipped_today": 27
+  "copied": 153,
+  "closed": 141,
+  "win_rate": 0.39,
+  "skipped_today": 32
  }
 }
