@@ -19,7 +19,7 @@
  },
  "cash": 10.591599999999936,
  "next_c": 156,
- "last_seen_ts": 1797173261,
+ "last_seen_ts": 1797176288,
  "positions": [
   {
    "id": "C0132",
@@ -3524,49 +3524,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T02:51:47Z",
-   "kind": "skip",
-   "text": "skipped: market not found - Bulls vs. Magic: O/U 217.5"
-  },
-  {
-   "at": "2026-12-11T02:51:47Z",
-   "kind": "skip",
-   "text": "skipped Hornets @ 0.620 (leader fill only $3) - Knicks vs. Hornets"
-  },
-  {
-   "at": "2026-12-11T02:51:47Z",
-   "kind": "copied",
-   "text": "C0059 bought Canucks 1,041.2 @ 0.019 (leader 0.310) for $21.00 - Predators vs. Canucks",
-   "ref": "C0059",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T02:51:47Z",
-   "kind": "copied",
-   "text": "C0060 bought Patriots 30.3 @ 0.660 (leader 0.620) for $20.52 - Spread: Vikings (-4.5)",
-   "ref": "C0060",
-   "cost": 20.52
-  },
-  {
-   "at": "2026-12-11T02:51:47Z",
-   "kind": "skip",
-   "text": "skipped Nets @ 0.010 (leader fill only $4) - Spread: Nets (-13.5)"
-  },
-  {
-   "at": "2026-12-11T02:51:48Z",
-   "kind": "copied",
-   "text": "C0061 bought Under 47.8 @ 0.418 (leader 0.500) for $21.00 - Trail Blazers vs. Mavericks: O/U 234.5",
-   "ref": "C0061",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T02:51:48Z",
-   "kind": "copied",
-   "text": "C0062 bought Pelicans 111.1 @ 0.180 (leader 0.240) for $21.00 - Pelicans vs. Nets",
-   "ref": "C0062",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-11T03:51:39Z",
    "kind": "closed",
    "text": "C0032 resolved Over lost: P&L $-21.00 - Bulls vs. Magic: O/U 220.5",
@@ -5922,20 +5879,55 @@
    "at": "2026-12-13T14:51:36Z",
    "kind": "skip",
    "text": "skipped No @ 0.780 (leader fill only $42) - Will Club Atl\u00e9tico de Madrid win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T15:51:53Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.520 (only $10.59 cash) - Will FC Lorient win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T15:51:53Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.250 (only $10.59 cash) - Will Club Atl\u00e9tico de Madrid vs. Valencia CF end in a draw?"
+  },
+  {
+   "at": "2026-12-13T15:51:53Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.940 (only $10.59 cash) - Will Wolfsberger AC win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T15:51:53Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.610 (only $10.59 cash) - Will FC Internazionale Milano win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T15:51:53Z",
+   "kind": "skip",
+   "text": "skipped Joao Hinsching @ 0.460 (only $10.59 cash) - Blumenau: Joao Hinsching vs Ignacio Carou"
+  },
+  {
+   "at": "2026-12-13T15:51:53Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.174 (leader fill only $7) - Will Brighton & Hove Albion FC win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T15:51:53Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.490 (leader fill only $71) - Will Torino FC win on 2026-12-13?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T14:51:42Z",
+  "updated": "2026-12-13T15:51:58Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.59,
-  "equity": 275.05,
-  "total_pnl": -724.95,
+  "equity": 292.18,
+  "total_pnl": -707.82,
   "realized_pnl": -718.71,
   "realized_today": -43.45,
   "open_positions": 13,
   "copied": 155,
   "closed": 142,
   "win_rate": 0.394,
-  "skipped_today": 67
+  "skipped_today": 74
  }
 }
