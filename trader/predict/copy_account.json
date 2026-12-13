@@ -19,7 +19,7 @@
  },
  "cash": 10.591599999999936,
  "next_c": 156,
- "last_seen_ts": 1797169699,
+ "last_seen_ts": 1797173261,
  "positions": [
   {
    "id": "C0132",
@@ -3524,46 +3524,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T01:51:42Z",
-   "kind": "copied",
-   "text": "C0056 bought Bucks 153.8 @ 0.130 (leader 0.310) for $21.00 - Raptors vs. Bucks",
-   "ref": "C0056",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T01:51:43Z",
-   "kind": "copied",
-   "text": "C0057 bought Magic 57.1 @ 0.350 (leader 0.710) for $21.00 - Bulls vs. Magic",
-   "ref": "C0057",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T01:51:43Z",
-   "kind": "copied",
-   "text": "C0058 bought Panthers 33.9 @ 0.590 (leader 0.550) for $20.69 - Penguins vs. Panthers",
-   "ref": "C0058",
-   "cost": 20.69
-  },
-  {
-   "at": "2026-12-11T01:51:43Z",
-   "kind": "skip",
-   "text": "skipped Vikings @ 0.470 (leader fill only $25) - Spread: Vikings (-4.5)"
-  },
-  {
-   "at": "2026-12-11T02:51:45Z",
-   "kind": "closed",
-   "text": "C0034 resolved Over lost: P&L $-20.96 - Bulls vs. Magic: O/U 221.5",
-   "ref": "C0034",
-   "pnl": -20.96
-  },
-  {
-   "at": "2026-12-11T02:51:46Z",
-   "kind": "closed",
-   "text": "C0054 resolved Pacers lost: P&L $-20.67 - Pacers vs. Wizards",
-   "ref": "C0054",
-   "pnl": -20.67
-  },
-  {
    "at": "2026-12-11T02:51:47Z",
    "kind": "skip",
    "text": "skipped: market not found - Bulls vs. Magic: O/U 217.5"
@@ -5932,20 +5892,50 @@
    "at": "2026-12-13T13:51:48Z",
    "kind": "skip",
    "text": "skipped Under @ 0.540 (leader fill only $3) - VfL Bochum vs. 1. FC Heidenheim: O/U 4.5"
+  },
+  {
+   "at": "2026-12-13T14:51:36Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.390 (only $10.59 cash) - Will Arsenal FC win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T14:51:36Z",
+   "kind": "skip",
+   "text": "skipped Johannus Monday @ 0.190 (leader fill only $93) - Copenhagen: Arthur Cazaux vs Johannus Monday"
+  },
+  {
+   "at": "2026-12-13T14:51:36Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.320 (only $10.59 cash) - FC Internazionale Milano vs. Torino FC: FC Internazionale Milano O/U 3"
+  },
+  {
+   "at": "2026-12-13T14:51:36Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.210 (only $10.59 cash) - Will Wolfsberger AC win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T14:51:36Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.083 (only $10.59 cash) - Will Valencia CF win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T14:51:36Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.780 (leader fill only $42) - Will Club Atl\u00e9tico de Madrid win on 2026-12-13?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T13:51:53Z",
+  "updated": "2026-12-13T14:51:42Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.59,
-  "equity": 249.82,
-  "total_pnl": -750.18,
+  "equity": 275.05,
+  "total_pnl": -724.95,
   "realized_pnl": -718.71,
   "realized_today": -43.45,
   "open_positions": 13,
   "copied": 155,
   "closed": 142,
   "win_rate": 0.394,
-  "skipped_today": 61
+  "skipped_today": 67
  }
 }
