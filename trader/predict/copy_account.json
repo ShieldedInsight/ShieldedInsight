@@ -19,7 +19,7 @@
  },
  "cash": 10.591599999999936,
  "next_c": 156,
- "last_seen_ts": 1797165746,
+ "last_seen_ts": 1797169699,
  "positions": [
   {
    "id": "C0132",
@@ -3524,73 +3524,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T00:51:51Z",
-   "kind": "skip",
-   "text": "skipped Over: leader paid 0.510, ask now above 0.610; grade C (-conviction: leader holds $486, fill $349; -payoff: ask 0.720: risk 2.57R; -news: X news unavailable (URLError); +ctx record: 532/718 won in 'nba' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 36 min ago) - Knicks vs. Hornets: O/U 214.5",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-11T00:51:51Z",
-   "kind": "copied",
-   "text": "C0052 bought Bulls 60.6 @ 0.330 (leader 0.240) for $21.00 - Bulls vs. Magic",
-   "ref": "C0052",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T00:51:51Z",
-   "kind": "skip",
-   "text": "skipped 76ers @ 0.620 (leader fill only $40) - Pistons vs. 76ers"
-  },
-  {
-   "at": "2026-12-11T00:51:52Z",
-   "kind": "skip",
-   "text": "skipped Pacers: leader paid 0.680, ask now above 0.780; grade B (+conviction: leader holds $13,055, fill $4,717; -payoff: ask 0.820: risk 4.56R; -news: X news unavailable (URLError); +ctx record: 532/718 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 29 min ago) - Pacers vs. Wizards",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-11T00:51:52Z",
-   "kind": "skip",
-   "text": "skipped Pistons @ 0.460 (leader fill only $23) - Pistons vs. 76ers"
-  },
-  {
-   "at": "2026-12-11T00:51:52Z",
-   "kind": "skip",
-   "text": "skipped Bryant Bulldogs @ 0.010 (leader fill only $0) - Bryant Bulldogs vs. Fordham Rams"
-  },
-  {
-   "at": "2026-12-11T00:51:52Z",
-   "kind": "copied",
-   "text": "C0053 bought Over 40.8 @ 0.490 (leader 0.470) for $21.00 - Cavaliers vs. Heat: O/U 235.5",
-   "ref": "C0053",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T01:51:37Z",
-   "kind": "copied",
-   "text": "C0054 bought Pacers 33.3 @ 0.600 (leader 0.770) for $20.67 - Pacers vs. Wizards",
-   "ref": "C0054",
-   "cost": 20.67
-  },
-  {
-   "at": "2026-12-11T01:51:41Z",
-   "kind": "skip",
-   "text": "skipped Heat: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $8,689, fill $4,634; -payoff: ask 0.910: risk 10.11R; -news: X news unavailable (URLError); +ctx record: 532/718 won in 'nba' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; -ctx fresh: leader filled 62 min ago) - Spread: Heat (-7.5)",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-11T01:51:42Z",
-   "kind": "skip",
-   "text": "skipped Under: leader paid 0.550, ask now above 0.650; grade C (-conviction: leader holds $2,203, fill $1,769; -payoff: ask 0.690: risk 2.23R; -news: X news unavailable (URLError); +ctx record: 532/718 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 58 min ago) - Cavaliers vs. Heat: O/U 235.5",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-11T01:51:42Z",
-   "kind": "copied",
-   "text": "C0055 bought 76ers 880.3 @ 0.023 (leader 0.130) for $21.00 - Pistons vs. 76ers",
-   "ref": "C0055",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-11T01:51:42Z",
    "kind": "copied",
    "text": "C0056 bought Bucks 153.8 @ 0.130 (leader 0.310) for $21.00 - Raptors vs. Bucks",
@@ -5944,20 +5877,75 @@
    "at": "2026-12-13T12:51:58Z",
    "kind": "skip",
    "text": "skipped Volodymyr Iakubenko @ 0.670 (only $10.59 cash) - Nonthaburi 4: Volodymyr Iakubenko vs Daniil Sarksian"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.930 (only $10.59 cash) - Will FURIA Win the PGL Major Singapore 2026?"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped FURIA @ 0.930 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Pla"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.080 (leader fill only $22) - Will FURIA Win the PGL Major Singapore 2026?"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.080 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Pla"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.900 (only $10.59 cash) - Will Valencia CF win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.096 (leader fill only $17) - Will Natus Vincere Win the PGL Major Singapore 2026?"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.001 (leader fill only $50) - SS Lazio vs. AS Roma: O/U 5.5"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped Natus Vincere @ 0.650 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA - Map 3 Winner"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.830 (only $10.59 cash) - Will AFC Bournemouth win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped Team Liquid @ 0.540 (leader fill only $8) - Dota 2: Team Liquid vs 1win (BO3) - DreamLeague Playoffs"
+  },
+  {
+   "at": "2026-12-13T13:51:48Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.540 (leader fill only $3) - VfL Bochum vs. 1. FC Heidenheim: O/U 4.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T12:52:02Z",
+  "updated": "2026-12-13T13:51:53Z",
   "leader": "0x2c33\u20260563",
   "cash": 10.59,
-  "equity": 254.77,
-  "total_pnl": -745.23,
+  "equity": 249.82,
+  "total_pnl": -750.18,
   "realized_pnl": -718.71,
   "realized_today": -43.45,
   "open_positions": 13,
   "copied": 155,
   "closed": 142,
   "win_rate": 0.394,
-  "skipped_today": 50
+  "skipped_today": 61
  }
 }
