@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 22.679299999999927,
- "next_c": 159,
- "last_seen_ts": 1797180035,
+ "cash": 66.26269999999994,
+ "next_c": 160,
+ "last_seen_ts": 1797182350,
  "positions": [
   {
    "id": "C0132",
@@ -112,24 +112,6 @@
    "confluences": null
   },
   {
-   "id": "C0146",
-   "venue": "polymarket",
-   "market": "0x025f0efc65c7a1d724b97e84cefa7d2eb0000300000000000000000000000200",
-   "token": "1072579597394559855664802835805164225519990756509238129632726079406723826177",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will Girona FC win on 2026-12-13?",
-   "event": "es2-gra-gir-2026-12-13",
-   "shares": 32.7869,
-   "entry_price": 0.61,
-   "cost": 20.64,
-   "opened": "2026-12-13T04:51:55Z",
-   "leader_price": 0.59,
-   "leader_at": "2026-12-13T04:14:32Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0147",
    "venue": "polymarket",
    "market": "0x01da7c514c94917959346268fed51fd52f000000000000000000000000000000",
@@ -184,24 +166,6 @@
    "confluences": null
   },
   {
-   "id": "C0154",
-   "venue": "polymarket",
-   "market": "0xfd33bb051d9c316b6f1d23a53c9765ca93c91bdd1599f04760fc68d38549ab13",
-   "token": "90366116446213411229207532988919855718802084346359841621213224798618743485522",
-   "side": "no",
-   "outcome": "No",
-   "title": "Will Natus Vincere Win the PGL Major Singapore 2026?",
-   "event": "pgl-major-singapore-2026-winner-1793811600000",
-   "shares": 31.7965,
-   "entry_price": 0.629,
-   "cost": 20.59,
-   "opened": "2026-12-13T10:51:51Z",
-   "leader_price": 0.6031082149,
-   "leader_at": "2026-12-13T09:51:16Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0155",
    "venue": "polymarket",
    "market": "0x01f099de1fd99e9fe1d8bb3cd8beeef1c0000000000000000000000000000000",
@@ -216,24 +180,6 @@
    "opened": "2026-12-13T10:51:51Z",
    "leader_price": 0.61,
    "leader_at": "2026-12-13T09:52:59Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0156",
-   "venue": "polymarket",
-   "market": "0x01d7169c836a83b5bd09113cc2a25f187c000000000000000000000000000000",
-   "token": "832341025521656216161215099369494940150557160682417698842569606100997373953",
-   "side": "no",
-   "outcome": "Johannus Monday",
-   "title": "Copenhagen: Arthur Cazaux vs Johannus Monday",
-   "event": "atp-cazaux-monday-2026-12-13",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-13T16:51:44Z",
-   "leader_price": 0.31,
-   "leader_at": "2026-12-13T16:07:22Z",
    "grade": null,
    "confluences": null
   },
@@ -270,6 +216,24 @@
    "opened": "2026-12-13T16:51:49Z",
    "leader_price": 0.09,
    "leader_at": "2026-12-13T16:20:59Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0159",
+   "venue": "polymarket",
+   "market": "0x02146d2d66013b954afed9b4fccee3b4ef000300000000000000000000000200",
+   "token": "940716152753861529373753157488757699024096481000403798591661317202424889856",
+   "side": "yes",
+   "outcome": "Yes",
+   "title": "Will FC Bayern M\u00fcnchen win on 2026-12-13?",
+   "event": "bun-hof-bay-2026-12-13",
+   "shares": 57.1429,
+   "entry_price": 0.35,
+   "cost": 21.0,
+   "opened": "2026-12-13T17:51:49Z",
+   "leader_price": 0.44,
+   "leader_at": "2026-12-13T17:07:14Z",
    "grade": null,
    "confluences": null
   }
@@ -3584,61 +3548,78 @@
    "exit_fee": 0.0,
    "pnl": 14.34,
    "exit_reason": "resolved No won"
+  },
+  {
+   "id": "C0146",
+   "venue": "polymarket",
+   "market": "0x025f0efc65c7a1d724b97e84cefa7d2eb0000300000000000000000000000200",
+   "token": "1072579597394559855664802835805164225519990756509238129632726079406723826177",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Girona FC win on 2026-12-13?",
+   "event": "es2-gra-gir-2026-12-13",
+   "shares": 32.7869,
+   "entry_price": 0.61,
+   "cost": 20.64,
+   "opened": "2026-12-13T04:51:55Z",
+   "leader_price": 0.59,
+   "leader_at": "2026-12-13T04:14:32Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T17:51:41Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 12.15,
+   "exit_reason": "resolved No won"
+  },
+  {
+   "id": "C0154",
+   "venue": "polymarket",
+   "market": "0xfd33bb051d9c316b6f1d23a53c9765ca93c91bdd1599f04760fc68d38549ab13",
+   "token": "90366116446213411229207532988919855718802084346359841621213224798618743485522",
+   "side": "no",
+   "outcome": "No",
+   "title": "Will Natus Vincere Win the PGL Major Singapore 2026?",
+   "event": "pgl-major-singapore-2026-winner-1793811600000",
+   "shares": 31.7965,
+   "entry_price": 0.629,
+   "cost": 20.59,
+   "opened": "2026-12-13T10:51:51Z",
+   "leader_price": 0.6031082149,
+   "leader_at": "2026-12-13T09:51:16Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T17:51:42Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 11.21,
+   "exit_reason": "resolved No won"
+  },
+  {
+   "id": "C0156",
+   "venue": "polymarket",
+   "market": "0x01d7169c836a83b5bd09113cc2a25f187c000000000000000000000000000000",
+   "token": "832341025521656216161215099369494940150557160682417698842569606100997373953",
+   "side": "no",
+   "outcome": "Johannus Monday",
+   "title": "Copenhagen: Arthur Cazaux vs Johannus Monday",
+   "event": "atp-cazaux-monday-2026-12-13",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-13T16:51:44Z",
+   "leader_price": 0.31,
+   "leader_at": "2026-12-13T16:07:22Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-13T17:51:43Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Johannus Monday lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T03:51:41Z",
-   "kind": "skip",
-   "text": "skipped Pelicans @ 0.330 (leader fill only $28) - Pelicans vs. Nets"
-  },
-  {
-   "at": "2026-12-11T03:51:41Z",
-   "kind": "copied",
-   "text": "C0063 bought Under 39.2 @ 0.510 (leader 0.490) for $20.96 - Timberwolves vs. Kings: O/U 216.5",
-   "ref": "C0063",
-   "cost": 20.96
-  },
-  {
-   "at": "2026-12-11T03:51:46Z",
-   "kind": "skip",
-   "text": "skipped Thunder: leader paid 0.650, ask now above 0.750; grade C (-conviction: leader holds $648, fill $455; -payoff: ask 0.930: risk 13.29R; -news: X news unavailable (URLError); +ctx record: 535/722 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 40 min ago) - Thunder vs. Suns",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-11T03:51:46Z",
-   "kind": "copied",
-   "text": "C0064 bought Cheuk Ying Shek 83.3 @ 0.240 (leader 0.480) for $21.00 - W35 Singapore: Cheuk Ying Shek vs Rada Zolotareva",
-   "ref": "C0064",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T03:51:46Z",
-   "kind": "copied",
-   "text": "C0065 bought Patriots 62.5 @ 0.320 (leader 0.294) for $21.00 - Vikings vs. Patriots",
-   "ref": "C0065",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T03:51:47Z",
-   "kind": "skip",
-   "text": "skipped Lakers: leader paid 0.490, ask now above 0.590; grade C (-conviction: leader holds $696, fill $588; -payoff: ask 0.690: risk 2.23R; -news: X news unavailable (URLError); +ctx record: 535/722 won in 'nba' markets; -ctx liquidity: spread 0.120, $20 fillable within 1c; +ctx fresh: leader filled 15 min ago) - Spread: Lakers (-8.5)",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-11T03:51:47Z",
-   "kind": "copied",
-   "text": "C0066 bought Rockets 38.8 @ 0.515 (leader 0.510) for $20.94 - Spread: Rockets (-10.5)",
-   "ref": "C0066",
-   "cost": 20.94
-  },
-  {
-   "at": "2026-12-11T04:51:40Z",
-   "kind": "closed",
-   "text": "C0060 resolved Patriots won: P&L $+9.78 - Spread: Vikings (-4.5)",
-   "ref": "C0060",
-   "pnl": 9.78
-  },
   {
    "at": "2026-12-11T04:51:40Z",
    "kind": "closed",
@@ -5973,20 +5954,70 @@
    "text": "C0158 bought Darwin Blanch 900.7 @ 0.022 (leader 0.090) for $21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
    "ref": "C0158",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T17:51:41Z",
+   "kind": "closed",
+   "text": "C0146 resolved No won: P&L $+12.15 - Will Girona FC win on 2026-12-13?",
+   "ref": "C0146",
+   "pnl": 12.15
+  },
+  {
+   "at": "2026-12-13T17:51:42Z",
+   "kind": "closed",
+   "text": "C0154 resolved No won: P&L $+11.21 - Will Natus Vincere Win the PGL Major Singapore 2026?",
+   "ref": "C0154",
+   "pnl": 11.21
+  },
+  {
+   "at": "2026-12-13T17:51:43Z",
+   "kind": "closed",
+   "text": "C0156 resolved Johannus Monday lost: P&L $-21.00 - Copenhagen: Arthur Cazaux vs Johannus Monday",
+   "ref": "C0156",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-13T17:51:48Z",
+   "kind": "skip",
+   "text": "skipped Martin Landaluce: leader paid 0.970, ask now above 0.970; grade B (+conviction: leader holds $123,896, fill $120,239; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 185/248 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 60 min ago) - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-13T17:51:48Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.760 (leader fill only $46) - Will TSG 1899 Hoffenheim vs. FC Bayern M\u00fcnchen end in a draw?"
+  },
+  {
+   "at": "2026-12-13T17:51:48Z",
+   "kind": "skip",
+   "text": "skipped Breno Braga: leader paid 0.420, ask now above 0.520; grade B (-conviction: leader holds $582, fill $385; +payoff: ask 0.650: risk 1.86R; -news: X news unavailable (URLError); +ctx record: 185/248 won in 'atp' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 48 min ago) - Blumenau: Breno Braga vs Lawrence Bataljin",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-13T17:51:49Z",
+   "kind": "copied",
+   "text": "C0159 bought Yes 57.1 @ 0.350 (leader 0.440) for $21.00 - Will FC Bayern M\u00fcnchen win on 2026-12-13?",
+   "ref": "C0159",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-13T17:51:49Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.010 (leader fill only $2) - Will Trabzonspor win on 2026-12-13?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T16:51:53Z",
+  "updated": "2026-12-13T17:51:53Z",
   "leader": "0x2c33\u20260563",
-  "cash": 22.68,
-  "equity": 267.9,
-  "total_pnl": -732.1,
-  "realized_pnl": -685.37,
-  "realized_today": -10.11,
-  "open_positions": 14,
-  "copied": 158,
-  "closed": 144,
-  "win_rate": 0.403,
-  "skipped_today": 77
+  "cash": 66.26,
+  "equity": 251.05,
+  "total_pnl": -748.95,
+  "realized_pnl": -683.01,
+  "realized_today": -7.75,
+  "open_positions": 12,
+  "copied": 159,
+  "closed": 147,
+  "win_rate": 0.408,
+  "skipped_today": 81
  }
 }
