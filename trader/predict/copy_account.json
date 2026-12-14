@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797262426,
+ "last_seen_ts": 1797269524,
  "positions": [
   {
    "id": "C0132",
@@ -4111,27 +4111,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T23:51:39Z",
-   "kind": "copied",
-   "text": "C0092 bought Spurs 35.7 @ 0.560 (leader 0.550) for $20.79 - Spurs vs. Celtics",
-   "ref": "C0092",
-   "cost": 20.79
-  },
-  {
-   "at": "2026-12-12T00:51:45Z",
-   "kind": "closed",
-   "text": "C0091 resolved Zayah Baker lost: P&L $-21.00 - W15 Hamilton: Zayah Baker vs Junhan Zhang",
-   "ref": "C0091",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T00:51:45Z",
-   "kind": "copied",
-   "text": "C0093 bought Spurs 38.5 @ 0.520 (leader 0.490) for $20.92 - Spread: Spurs (-2.5)",
-   "ref": "C0093",
-   "cost": 20.92
-  },
-  {
    "at": "2026-12-12T01:51:44Z",
    "kind": "closed",
    "text": "C0073 resolved No lost: P&L $-20.32 - Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
@@ -6477,20 +6456,35 @@
    "at": "2026-12-14T15:51:36Z",
    "kind": "skip",
    "text": "skipped Abu Dhabi Knight Riders @ 0.400 (only $12.30 cash) - International League T20: Abu Dhabi Knight Riders vs Dubai Capitals"
+  },
+  {
+   "at": "2026-12-14T17:51:40Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.380 (only $12.30 cash) - FK Teplice vs. AC Sparta Praha: O/U 3.5"
+  },
+  {
+   "at": "2026-12-14T17:51:40Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.610 (only $12.30 cash) - FK Teplice vs. AC Sparta Praha: O/U 2.5"
+  },
+  {
+   "at": "2026-12-14T17:51:40Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.410 (only $12.30 cash) - Ferencvarosi Budapest vs. Puskas Akademia FC Felcsut: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T16:51:44Z",
+  "updated": "2026-12-14T17:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
-  "equity": 110.89,
-  "total_pnl": -889.11,
+  "equity": 109.61,
+  "total_pnl": -890.39,
   "realized_pnl": -862.72,
   "realized_today": -67.38,
   "open_positions": 6,
   "copied": 179,
   "closed": 173,
   "win_rate": 0.399,
-  "skipped_today": 21
+  "skipped_today": 24
  }
 }
