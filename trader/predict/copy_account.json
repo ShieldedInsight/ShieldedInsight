@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797280231,
+ "last_seen_ts": 1797284482,
  "positions": [
   {
    "id": "C0132",
@@ -4121,23 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T02:51:41Z",
-   "kind": "skip",
-   "text": "skipped Under: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $9,122, fill $5,004; -payoff: ask 0.880: risk 7.33R; -news: X news unavailable (URLError); +ctx record: 528/710 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 20 min ago) - Spurs vs. Celtics: O/U 195.5",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-12T03:51:47Z",
-   "kind": "skip",
-   "text": "skipped Under: leader paid 0.520, ask now above 0.620; grade B (+conviction: leader holds $39,823, fill $20,700; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 514/691 won in 'nba' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 64 min ago) - Spurs vs. Celtics: O/U 183.5",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-12T03:51:47Z",
-   "kind": "skip",
-   "text": "skipped Celtics @ 0.700 (leader fill only $67) - Spurs vs. Celtics"
-  },
-  {
    "at": "2026-12-12T03:51:47Z",
    "kind": "skip",
    "text": "skipped Spurs @ 0.999 (leader price 0.999 outside 0.03-0.97) - Spread: Celtics (-15.5)"
@@ -6473,10 +6456,25 @@
    "at": "2026-12-14T20:51:30Z",
    "kind": "skip",
    "text": "skipped Under @ 0.730 (only $12.30 cash) - Juventus FC vs. AC Monza: O/U 3.5"
+  },
+  {
+   "at": "2026-12-14T21:51:38Z",
+   "kind": "skip",
+   "text": "skipped Juan Sebastian Gomez @ 0.120 (leader fill only $6) - La Paz 2: Juan Pablo Ficovich vs Juan Sebastian Gomez"
+  },
+  {
+   "at": "2026-12-14T21:51:38Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.450 (only $12.30 cash) - Raptors vs. Hornets: O/U 209.5"
+  },
+  {
+   "at": "2026-12-14T21:51:38Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.220 (only $12.30 cash) - Will RCD Espanyol de Barcelona win on 2026-12-14?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T20:51:32Z",
+  "updated": "2026-12-14T21:51:40Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6487,6 +6485,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 30
+  "skipped_today": 33
  }
 }
