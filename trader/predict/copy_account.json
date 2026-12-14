@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 76.56359999999995,
- "next_c": 175,
- "last_seen_ts": 1797216308,
+ "cash": 55.83949999999995,
+ "next_c": 176,
+ "last_seen_ts": 1797220049,
  "positions": [
   {
    "id": "C0132",
@@ -94,24 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0172",
-   "venue": "polymarket",
-   "market": "0x39801c351648b08ba814d709d6651212b174520f8f3a2bb6d379ddf1e281ae15",
-   "token": "31621844600358192036387402890481603856450678511551220086275812581168325767800",
-   "side": "yes",
-   "outcome": "Clippers",
-   "title": "Clippers vs. Spurs",
-   "event": "nba-lac-sas-2026-12-13",
-   "shares": 37.7358,
-   "entry_price": 0.53,
-   "cost": 20.89,
-   "opened": "2026-12-14T00:51:53Z",
-   "leader_price": 0.32,
-   "leader_at": "2026-12-14T00:20:45Z",
-   "grade": "A+",
-   "confluences": "+conviction: leader holds $16,577, fill $6,578; +payoff: ask 0.530: risk 1.13R; -news: X news unavailable (URLError); +ctx record: 498/673 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 31 min ago"
-  },
-  {
    "id": "C0173",
    "venue": "polymarket",
    "market": "0x7fe23a38b1e315ec1c7a9a014e020d8932d242c654d7c860a1b0537791c3403a",
@@ -144,6 +126,24 @@
    "opened": "2026-12-14T02:51:43Z",
    "leader_price": 0.59,
    "leader_at": "2026-12-14T02:41:31Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0175",
+   "venue": "polymarket",
+   "market": "0x1a0f78871f68ffdc6f656cac9d20d897d2167f5dea3778141c37e4a3a1d30f4b",
+   "token": "72443974426708842751543970218855177933738367596615651478670060127283200014274",
+   "side": "no",
+   "outcome": "Packers",
+   "title": "Bills vs. Packers",
+   "event": "nfl-buf-gb-2026-12-14",
+   "shares": 34.4828,
+   "entry_price": 0.58,
+   "cost": 20.72,
+   "opened": "2026-12-14T03:51:39Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-14T03:17:13Z",
    "grade": null,
    "confluences": null
   }
@@ -3987,36 +3987,32 @@
    "exit_fee": 0.0,
    "pnl": -20.32,
    "exit_reason": "resolved Rockets lost"
+  },
+  {
+   "id": "C0172",
+   "venue": "polymarket",
+   "market": "0x39801c351648b08ba814d709d6651212b174520f8f3a2bb6d379ddf1e281ae15",
+   "token": "31621844600358192036387402890481603856450678511551220086275812581168325767800",
+   "side": "yes",
+   "outcome": "Clippers",
+   "title": "Clippers vs. Spurs",
+   "event": "nba-lac-sas-2026-12-13",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-14T00:51:53Z",
+   "leader_price": 0.32,
+   "leader_at": "2026-12-14T00:20:45Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $16,577, fill $6,578; +payoff: ask 0.530: risk 1.13R; -news: X news unavailable (URLError); +ctx record: 498/673 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 31 min ago",
+   "closed": "2026-12-14T03:51:39Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.89,
+   "exit_reason": "resolved Clippers lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T16:51:24Z",
-   "kind": "copied",
-   "text": "C0087 bought Elmer Moeller 181.8 @ 0.110 (leader 0.110) for $21.00 - Copenhagen: Elmer Moeller vs Arthur Cazaux",
-   "ref": "C0087",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T17:51:31Z",
-   "kind": "closed",
-   "text": "C0083 resolved Spirit lost: P&L $-21.00 - Counter-Strike: FURIA vs Spirit - Map 2 Winner",
-   "ref": "C0083",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-11T17:51:32Z",
-   "kind": "closed",
-   "text": "C0085 resolved FURIA won: P&L $+5.71 - Counter-Strike: FURIA vs Spirit - Map 2 Winner",
-   "ref": "C0085",
-   "pnl": 5.71
-  },
-  {
-   "at": "2026-12-11T17:51:37Z",
-   "kind": "skip",
-   "text": "skipped Denver Pioneers: leader paid 0.480, ask now above 0.580; grade B (+conviction: leader holds $66,011, fill $38,878; -payoff: ask 0.820: risk 4.56R; -news: X news unavailable (URLError); +ctx record: 21/28 won in 'cbb' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 53 min ago) - Denver Pioneers vs. UTSA Roadrunners",
-   "grade": "B"
-  },
   {
    "at": "2026-12-11T17:51:37Z",
    "kind": "copied",
@@ -6368,20 +6364,45 @@
    "text": "C0174 bought Packers 29.0 @ 0.690 (leader 0.590) for $20.45 - Spread: Packers (-5.5)",
    "ref": "C0174",
    "cost": 20.45
+  },
+  {
+   "at": "2026-12-14T03:51:39Z",
+   "kind": "closed",
+   "text": "C0172 resolved Clippers lost: P&L $-20.89 - Clippers vs. Spurs",
+   "ref": "C0172",
+   "pnl": -20.89
+  },
+  {
+   "at": "2026-12-14T03:51:39Z",
+   "kind": "copied",
+   "text": "C0175 bought Packers 34.5 @ 0.580 (leader 0.750) for $20.72 - Bills vs. Packers",
+   "ref": "C0175",
+   "cost": 20.72
+  },
+  {
+   "at": "2026-12-14T03:51:44Z",
+   "kind": "skip",
+   "text": "skipped Under: leader paid 0.530, ask now above 0.630; grade C (-conviction: leader holds $2,560, fill $1,036; -payoff: ask 0.750: risk 3.00R; -news: X news unavailable (URLError); +ctx record: 496/671 won in 'nba' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 15 min ago) - Pelicans vs. Kings: O/U 231.5",
+   "grade": "C"
+  },
+  {
+   "at": "2026-12-14T03:51:44Z",
+   "kind": "skip",
+   "text": "skipped CF Cruz Azul @ 0.410 (leader fill only $0) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T02:51:45Z",
+  "updated": "2026-12-14T03:51:47Z",
   "leader": "0x2c33\u20260563",
-  "cash": 76.56,
-  "equity": 195.8,
-  "total_pnl": -804.2,
-  "realized_pnl": -777.66,
-  "realized_today": 17.68,
+  "cash": 55.84,
+  "equity": 173.21,
+  "total_pnl": -826.79,
+  "realized_pnl": -798.55,
+  "realized_today": -3.21,
   "open_positions": 7,
-  "copied": 174,
-  "closed": 167,
-  "win_rate": 0.407,
-  "skipped_today": 6
+  "copied": 175,
+  "closed": 168,
+  "win_rate": 0.405,
+  "skipped_today": 8
  }
 }
