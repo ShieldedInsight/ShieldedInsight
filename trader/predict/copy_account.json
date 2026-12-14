@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797284482,
+ "last_seen_ts": 1797287010,
  "positions": [
   {
    "id": "C0132",
@@ -4121,25 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T03:51:47Z",
-   "kind": "skip",
-   "text": "skipped Spurs @ 0.999 (leader price 0.999 outside 0.03-0.97) - Spread: Celtics (-15.5)"
-  },
-  {
-   "at": "2026-12-12T04:51:55Z",
-   "kind": "closed",
-   "text": "C0092 resolved Spurs lost: P&L $-20.79 - Spurs vs. Celtics",
-   "ref": "C0092",
-   "pnl": -20.79
-  },
-  {
-   "at": "2026-12-12T04:51:55Z",
-   "kind": "closed",
-   "text": "C0093 resolved Spurs lost: P&L $-20.92 - Spread: Spurs (-2.5)",
-   "ref": "C0093",
-   "pnl": -20.92
-  },
-  {
    "at": "2026-12-12T04:51:56Z",
    "kind": "closed",
    "text": "C0094 resolved Wilder lost: P&L $-21.00 - Zuffa Boxing Special Event: Wilder vs. Bakole (Heavyweight, Main)",
@@ -6471,10 +6452,25 @@
    "at": "2026-12-14T21:51:38Z",
    "kind": "skip",
    "text": "skipped No @ 0.220 (only $12.30 cash) - Will RCD Espanyol de Barcelona win on 2026-12-14?"
+  },
+  {
+   "at": "2026-12-14T22:51:41Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.800 (only $12.30 cash) - Will RCD Espanyol de Barcelona vs. RC Celta de Vigo end in a draw?"
+  },
+  {
+   "at": "2026-12-14T22:51:41Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.711 (only $12.30 cash) - Will RCD Espanyol de Barcelona win on 2026-12-14?"
+  },
+  {
+   "at": "2026-12-14T22:51:41Z",
+   "kind": "skip",
+   "text": "skipped Gabriel Schenekenberg @ 0.920 (only $12.30 cash) - Blumenau: Gabriel Schenekenberg vs Ignacio Carou"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T21:51:40Z",
+  "updated": "2026-12-14T22:51:42Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6485,6 +6481,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 33
+  "skipped_today": 36
  }
 }
