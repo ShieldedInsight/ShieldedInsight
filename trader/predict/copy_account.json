@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 97.01289999999995,
- "next_c": 174,
- "last_seen_ts": 1797212990,
+ "cash": 76.56359999999995,
+ "next_c": 175,
+ "last_seen_ts": 1797216308,
  "positions": [
   {
    "id": "C0132",
@@ -126,6 +126,24 @@
    "opened": "2026-12-14T01:51:51Z",
    "leader_price": 0.58,
    "leader_at": "2026-12-14T01:28:59Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0174",
+   "venue": "polymarket",
+   "market": "0x4f2fcd9c1c46657898e79fff4cf068006f77edb171a36c6450ec23c34bea924a",
+   "token": "19736543908869905980163744421988720855173638109914421511421076797252066509443",
+   "side": "yes",
+   "outcome": "Packers",
+   "title": "Spread: Packers (-5.5)",
+   "event": "nfl-buf-gb-2026-12-14",
+   "shares": 28.9855,
+   "entry_price": 0.69,
+   "cost": 20.45,
+   "opened": "2026-12-14T02:51:43Z",
+   "leader_price": 0.59,
+   "leader_at": "2026-12-14T02:41:31Z",
    "grade": null,
    "confluences": null
   }
@@ -3973,32 +3991,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T15:51:43Z",
-   "kind": "copied",
-   "text": "C0086 bought Yes 39.2 @ 0.510 (leader 0.500) for $20.96 - Will Sevilla FC win on 2026-12-11?",
-   "ref": "C0086",
-   "cost": 20.96
-  },
-  {
-   "at": "2026-12-11T16:51:23Z",
-   "kind": "closed",
-   "text": "C0081 resolved FURIA lost: P&L $-21.00 - Counter-Strike: FURIA vs Spirit - Map 1 Winner",
-   "ref": "C0081",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-11T16:51:23Z",
-   "kind": "closed",
-   "text": "C0082 resolved Johannus Monday won: P&L $+22.48 - Copenhagen: Kenta Miyoshi vs Johannus Monday",
-   "ref": "C0082",
-   "pnl": 22.48
-  },
-  {
-   "at": "2026-12-11T16:51:24Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.440 (leader fill only $9) - Will Al Hilal Saudi Club win on 2026-12-11?"
-  },
-  {
    "at": "2026-12-11T16:51:24Z",
    "kind": "copied",
    "text": "C0087 bought Elmer Moeller 181.8 @ 0.110 (leader 0.110) for $21.00 - Copenhagen: Elmer Moeller vs Arthur Cazaux",
@@ -6353,20 +6345,43 @@
    "text": "C0173 bought Packers 44.4 @ 0.450 (leader 0.580) for $21.00 - Spread: Bills (-2.5)",
    "ref": "C0173",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-14T02:51:39Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.320 (leader fill only $67) - Clippers vs. Spurs"
+  },
+  {
+   "at": "2026-12-14T02:51:39Z",
+   "kind": "skip",
+   "text": "skipped CD Guadalajara @ 0.360 (leader fill only $30) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
+  },
+  {
+   "at": "2026-12-14T02:51:42Z",
+   "kind": "skip",
+   "text": "skipped Packers: leader paid 0.699, ask now above 0.799; grade B (+conviction: leader holds $73,648, fill $12,914; -payoff: ask 0.840: risk 5.25R; -news: X news unavailable (URLError); +ctx record: 128/178 won in 'nfl' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 16 min ago) - Bills vs. Packers",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-14T02:51:43Z",
+   "kind": "copied",
+   "text": "C0174 bought Packers 29.0 @ 0.690 (leader 0.590) for $20.45 - Spread: Packers (-5.5)",
+   "ref": "C0174",
+   "cost": 20.45
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T01:51:54Z",
+  "updated": "2026-12-14T02:51:45Z",
   "leader": "0x2c33\u20260563",
-  "cash": 97.01,
-  "equity": 196.57,
-  "total_pnl": -803.43,
+  "cash": 76.56,
+  "equity": 195.8,
+  "total_pnl": -804.2,
   "realized_pnl": -777.66,
   "realized_today": 17.68,
-  "open_positions": 6,
-  "copied": 173,
+  "open_positions": 7,
+  "copied": 174,
   "closed": 167,
   "win_rate": 0.407,
-  "skipped_today": 3
+  "skipped_today": 6
  }
 }
