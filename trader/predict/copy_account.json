@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 38.01289999999994,
- "next_c": 173,
- "last_seen_ts": 1797208965,
+ "cash": 97.01289999999995,
+ "next_c": 174,
+ "last_seen_ts": 1797212990,
  "positions": [
   {
    "id": "C0132",
@@ -94,42 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0170",
-   "venue": "polymarket",
-   "market": "0x39e228d73da5b24e48ca2d3530ec946924e84343519f984beae53cbdffc20752",
-   "token": "33314508610931151485183494705143993201849093026264108992264929180677505028016",
-   "side": "no",
-   "outcome": "Bulls",
-   "title": "Rockets vs. Bulls",
-   "event": "nba-hou-chi-2026-12-13",
-   "shares": 80.0,
-   "entry_price": 0.25,
-   "cost": 21.0,
-   "opened": "2026-12-13T23:51:36Z",
-   "leader_price": 0.22,
-   "leader_at": "2026-12-13T23:11:02Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0171",
-   "venue": "polymarket",
-   "market": "0x39e228d73da5b24e48ca2d3530ec946924e84343519f984beae53cbdffc20752",
-   "token": "112036182057531299344898332125539304175860059920845824220187955986602727390540",
-   "side": "yes",
-   "outcome": "Rockets",
-   "title": "Rockets vs. Bulls",
-   "event": "nba-hou-chi-2026-12-13",
-   "shares": 26.3158,
-   "entry_price": 0.76,
-   "cost": 20.32,
-   "opened": "2026-12-13T23:51:36Z",
-   "leader_price": 0.75,
-   "leader_at": "2026-12-13T23:13:52Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0172",
    "venue": "polymarket",
    "market": "0x39801c351648b08ba814d709d6651212b174520f8f3a2bb6d379ddf1e281ae15",
@@ -146,6 +110,24 @@
    "leader_at": "2026-12-14T00:20:45Z",
    "grade": "A+",
    "confluences": "+conviction: leader holds $16,577, fill $6,578; +payoff: ask 0.530: risk 1.13R; -news: X news unavailable (URLError); +ctx record: 498/673 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 31 min ago"
+  },
+  {
+   "id": "C0173",
+   "venue": "polymarket",
+   "market": "0x7fe23a38b1e315ec1c7a9a014e020d8932d242c654d7c860a1b0537791c3403a",
+   "token": "105952700606561645021555494130996376718967388348533336314977370871095990582779",
+   "side": "no",
+   "outcome": "Packers",
+   "title": "Spread: Bills (-2.5)",
+   "event": "nfl-buf-gb-2026-12-14",
+   "shares": 44.4444,
+   "entry_price": 0.45,
+   "cost": 21.0,
+   "opened": "2026-12-14T01:51:51Z",
+   "leader_price": 0.58,
+   "leader_at": "2026-12-14T01:28:59Z",
+   "grade": null,
+   "confluences": null
   }
  ],
  "closed": [
@@ -3941,35 +3923,55 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved Rams lost"
+  },
+  {
+   "id": "C0170",
+   "venue": "polymarket",
+   "market": "0x39e228d73da5b24e48ca2d3530ec946924e84343519f984beae53cbdffc20752",
+   "token": "33314508610931151485183494705143993201849093026264108992264929180677505028016",
+   "side": "no",
+   "outcome": "Bulls",
+   "title": "Rockets vs. Bulls",
+   "event": "nba-hou-chi-2026-12-13",
+   "shares": 80.0,
+   "entry_price": 0.25,
+   "cost": 21.0,
+   "opened": "2026-12-13T23:51:36Z",
+   "leader_price": 0.22,
+   "leader_at": "2026-12-13T23:11:02Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-14T01:51:51Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 59.0,
+   "exit_reason": "resolved Bulls won"
+  },
+  {
+   "id": "C0171",
+   "venue": "polymarket",
+   "market": "0x39e228d73da5b24e48ca2d3530ec946924e84343519f984beae53cbdffc20752",
+   "token": "112036182057531299344898332125539304175860059920845824220187955986602727390540",
+   "side": "yes",
+   "outcome": "Rockets",
+   "title": "Rockets vs. Bulls",
+   "event": "nba-hou-chi-2026-12-13",
+   "shares": 26.3158,
+   "entry_price": 0.76,
+   "cost": 20.32,
+   "opened": "2026-12-13T23:51:36Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-13T23:13:52Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-14T01:51:51Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.32,
+   "exit_reason": "resolved Rockets lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T14:51:29Z",
-   "kind": "copied",
-   "text": "C0084 bought Spirit 33.3 @ 0.600 (leader 0.680) for $20.67 - Counter-Strike: FURIA vs Spirit (BO3) - PGL Major Singapore Playoffs",
-   "ref": "C0084",
-   "cost": 20.67
-  },
-  {
-   "at": "2026-12-11T14:51:29Z",
-   "kind": "copied",
-   "text": "C0085 bought FURIA 26.0 @ 0.769 (leader 0.710) for $20.30 - Counter-Strike: FURIA vs Spirit - Map 2 Winner",
-   "ref": "C0085",
-   "cost": 20.3
-  },
-  {
-   "at": "2026-12-11T14:51:29Z",
-   "kind": "skip",
-   "text": "skipped England A Women @ 0.010 (leader fill only $0) - England A Women Tour of India Unofficial ODIs: India A Women vs Englan"
-  },
-  {
-   "at": "2026-12-11T15:51:42Z",
-   "kind": "closed",
-   "text": "C0074 resolved Al Qadisiyah Saudi Club lost: P&L $-20.72 - Spread: Al Qadisiyah Saudi Club (-1.5)",
-   "ref": "C0074",
-   "pnl": -20.72
-  },
   {
    "at": "2026-12-11T15:51:43Z",
    "kind": "copied",
@@ -6325,20 +6327,46 @@
    "at": "2026-12-14T00:51:53Z",
    "kind": "skip",
    "text": "skipped Spurs @ 0.420 (leader fill only $43) - Clippers vs. Spurs"
+  },
+  {
+   "at": "2026-12-14T01:51:51Z",
+   "kind": "closed",
+   "text": "C0170 resolved Bulls won: P&L $+59.00 - Rockets vs. Bulls",
+   "ref": "C0170",
+   "pnl": 59.0
+  },
+  {
+   "at": "2026-12-14T01:51:51Z",
+   "kind": "closed",
+   "text": "C0171 resolved Rockets lost: P&L $-20.32 - Rockets vs. Bulls",
+   "ref": "C0171",
+   "pnl": -20.32
+  },
+  {
+   "at": "2026-12-14T01:51:51Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.010 (leader fill only $82) - Independiente Santa Fe vs. CA Bucaramanga: O/U 3.5"
+  },
+  {
+   "at": "2026-12-14T01:51:51Z",
+   "kind": "copied",
+   "text": "C0173 bought Packers 44.4 @ 0.450 (leader 0.580) for $21.00 - Spread: Bills (-2.5)",
+   "ref": "C0173",
+   "cost": 21.0
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T00:51:55Z",
+  "updated": "2026-12-14T01:51:54Z",
   "leader": "0x2c33\u20260563",
-  "cash": 38.01,
-  "equity": 166.08,
-  "total_pnl": -833.92,
-  "realized_pnl": -816.34,
-  "realized_today": -21.0,
-  "open_positions": 7,
-  "copied": 172,
-  "closed": 165,
-  "win_rate": 0.406,
-  "skipped_today": 2
+  "cash": 97.01,
+  "equity": 196.57,
+  "total_pnl": -803.43,
+  "realized_pnl": -777.66,
+  "realized_today": 17.68,
+  "open_positions": 6,
+  "copied": 173,
+  "closed": 167,
+  "win_rate": 0.407,
+  "skipped_today": 3
  }
 }
