@@ -74,7 +74,8 @@ the plans read ($5,000 drawdown, no evaluation consistency), which is why it was
 
 Live sizing note: at 2026 volatility one MNQ on the overnight leg risks ~$514 (10-90%: $381-$730). Half weight on a
 $900 base is $450, which would skip many nights; the overnight script's cap must be set to about $650 (1 MNQ), i.e.
-weight ~0.7, which is inside the tested range but should be re-simulated before go-live.
+weight ~0.7. Re-simulated Dec 14 (`research/growth_r4_output.txt`): 70% pass / 13% fail, median 89 days (2018-21:
+50% / 40%), essentially the same as weight 0.5 (69% / 10%, 95 days).
 
 ## 7. Research track (one pre-registered test at a time, all counted)
 
@@ -83,7 +84,7 @@ weight ~0.7, which is inside the tested range but should be re-simulated before 
 | R1 | Uncorrelated markets via TradingView exports | Ready: Pine + analyser + protocol; waiting on exports |
 | R2 | Meta-labeling (Lopez de Prado 2018) for the NR4 and overnight legs, same walk-forward as v2.0 | Can run on existing data |
 | R3 | Pre-FOMC drift (Lucca & Moench, JF 2015) | Needs the FOMC date history 2012-2026 |
-| R4 | Re-simulate the chosen book with the overnight leg at 1 MNQ | Can run now |
+| R4 | Re-simulate the chosen book with the overnight leg at 1 MNQ | Done: 70% / 13%, 89 days |
 
 ## 8. Open items
 
