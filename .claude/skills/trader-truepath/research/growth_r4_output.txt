@@ -1,0 +1,6 @@
+Growth 150K · ORB $900 + NR4 x0.5, halve 0.5 · overnight x0.5 (~$450 risk): 2022-26 pass 69% fail 10% med 95d | 2018-21 pass 50% fail 36% med 88d
+Growth 150K · ORB $1,200, no NR4, no halve · overnight x0.5 (~$600 risk): 2022-26 pass 69% fail 29% med 74d | 2018-21 pass 46% fail 53% med 65d
+Growth 150K · ORB $900 + NR4 x0.5, halve 0.5 · overnight x0.7 (~$630 risk): 2022-26 pass 70% fail 13% med 89d | 2018-21 pass 50% fail 40% med 81d
+Growth 150K · ORB $1,200, no NR4, no halve · overnight x0.7 (~$840 risk): 2022-26 pass 67% fail 32% med 65d | 2018-21 pass 44% fail 55% med 56d
+Growth 150K · ORB $900 + NR4 x0.5, halve 0.5 · overnight x0.85 (~$765 risk): 2022-26 pass 70% fail 16% med 85d | 2018-21 pass 48% fail 44% med 74d
+Growth 150K · ORB $1,200, no NR4, no halve · overnight x0.85 (~$1,020 risk): 2022-26 pass 64% fail 36% med 58d | 2018-21 pass 43% fail 57% med 49d
