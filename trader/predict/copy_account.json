@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 53.83949999999995,
- "next_c": 178,
- "last_seen_ts": 1797246582,
+ "cash": 12.300999999999952,
+ "next_c": 180,
+ "last_seen_ts": 1797251787,
  "positions": [
   {
    "id": "C0132",
@@ -90,6 +90,42 @@
    "opened": "2026-12-13T04:51:56Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-13T04:26:23Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0178",
+   "venue": "polymarket",
+   "market": "0x01b8d08b4b59091761b2aee3f5be9f04dd000000000000000000000000000000",
+   "token": "778852027110257236976840396458023646979893258200728508197888892052929773569",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FK Teplice vs. AC Sparta Praha: O/U 2.5",
+   "event": "cze1-fkt-asp-2026-12-14-more-markets",
+   "shares": 48.7805,
+   "entry_price": 0.41,
+   "cost": 21.0,
+   "opened": "2026-12-14T12:51:48Z",
+   "leader_price": 0.3799999998,
+   "leader_at": "2026-12-14T12:36:12Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0179",
+   "venue": "polymarket",
+   "market": "0x014e40ea404279d3c13006cfcd83110e02000000000000000000000000000000",
+   "token": "590574946797028336105156759867225706805563789708996840751923634264009080833",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FK Teplice vs. AC Sparta Praha: O/U 3.5",
+   "event": "cze1-fkt-asp-2026-12-14-more-markets",
+   "shares": 30.7692,
+   "entry_price": 0.65,
+   "cost": 20.54,
+   "opened": "2026-12-14T12:51:48Z",
+   "leader_price": 0.59998584,
+   "leader_at": "2026-12-14T12:36:27Z",
    "grade": null,
    "confluences": null
   }
@@ -4075,25 +4111,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T21:51:36Z",
-   "kind": "copied",
-   "text": "C0091 bought Zayah Baker 46.5 @ 0.430 (leader 0.470) for $21.00 - W15 Hamilton: Zayah Baker vs Junhan Zhang",
-   "ref": "C0091",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T22:51:33Z",
-   "kind": "closed",
-   "text": "C0068 resolved Over lost: P&L $-20.67 - KRC Genk vs. Oud-Heverlee Leuven: O/U 2.5",
-   "ref": "C0068",
-   "pnl": -20.67
-  },
-  {
-   "at": "2026-12-11T22:51:33Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.010 (leader fill only $95) - Will Elche CF vs. Sevilla FC end in a draw?"
-  },
-  {
    "at": "2026-12-11T22:51:38Z",
    "kind": "skip",
    "text": "skipped Darwin Blanch: leader paid 0.770, ask now above 0.870; grade B (+conviction: leader holds $106,586, fill $82,104; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 192/262 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 56 min ago) - Next Gen ATP Finals, Group A: Darwin Blanch vs Joel Schwaerzler",
@@ -6445,20 +6462,40 @@
    "kind": "skip",
    "text": "skipped Maria Timofeeva: leader paid 0.650, ask now above 0.750; grade B (+conviction: leader holds $6,167, fill $4,095; -payoff: ask 0.983: risk 57.82R; -news: X news unavailable (URLError); -ctx record: 13/15 won in 'wta' markets; +ctx liquidity: spread 0.007, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Limoges: Emma Lene vs Maria Timofeeva",
    "grade": "B"
+  },
+  {
+   "at": "2026-12-14T12:51:48Z",
+   "kind": "skip",
+   "text": "skipped Jenny Lim: leader paid 0.330, ask now above 0.430; grade B (-conviction: leader holds $1,391, fill $946; +payoff: ask 0.490: risk 0.96R; -news: X news unavailable (URLError); -ctx record: 14/16 won in 'wta' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 17 min ago) - Limoges: Jenny Lim vs Lucrezia Stefanini",
+   "grade": "B"
+  },
+  {
+   "at": "2026-12-14T12:51:48Z",
+   "kind": "copied",
+   "text": "C0178 bought Under 48.8 @ 0.410 (leader 0.380) for $21.00 - FK Teplice vs. AC Sparta Praha: O/U 2.5",
+   "ref": "C0178",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-14T12:51:48Z",
+   "kind": "copied",
+   "text": "C0179 bought Under 30.8 @ 0.650 (leader 0.600) for $20.54 - FK Teplice vs. AC Sparta Praha: O/U 3.5",
+   "ref": "C0179",
+   "cost": 20.54
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T11:51:49Z",
+  "updated": "2026-12-14T12:51:50Z",
   "leader": "0x2c33\u20260563",
-  "cash": 53.84,
-  "equity": 113.84,
-  "total_pnl": -886.16,
+  "cash": 12.3,
+  "equity": 111.02,
+  "total_pnl": -888.98,
   "realized_pnl": -862.72,
   "realized_today": -67.38,
-  "open_positions": 4,
-  "copied": 177,
+  "open_positions": 6,
+  "copied": 179,
   "closed": 173,
   "win_rate": 0.399,
-  "skipped_today": 17
+  "skipped_today": 18
  }
 }
