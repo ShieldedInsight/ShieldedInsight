@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797251787,
+ "last_seen_ts": 1797262426,
  "positions": [
   {
    "id": "C0132",
@@ -4111,26 +4111,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T22:51:38Z",
-   "kind": "skip",
-   "text": "skipped Darwin Blanch: leader paid 0.770, ask now above 0.870; grade B (+conviction: leader holds $106,586, fill $82,104; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 192/262 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 56 min ago) - Next Gen ATP Finals, Group A: Darwin Blanch vs Joel Schwaerzler",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-11T23:51:38Z",
-   "kind": "closed",
-   "text": "C0072 resolved No won: P&L $+5.67 - Will Albacete Balompi\u00e9 win on 2026-12-11?",
-   "ref": "C0072",
-   "pnl": 5.67
-  },
-  {
-   "at": "2026-12-11T23:51:39Z",
-   "kind": "closed",
-   "text": "C0086 resolved Yes lost: P&L $-20.96 - Will Sevilla FC win on 2026-12-11?",
-   "ref": "C0086",
-   "pnl": -20.96
-  },
-  {
    "at": "2026-12-11T23:51:39Z",
    "kind": "copied",
    "text": "C0092 bought Spurs 35.7 @ 0.560 (leader 0.550) for $20.79 - Spurs vs. Celtics",
@@ -6482,20 +6462,35 @@
    "text": "C0179 bought Under 30.8 @ 0.650 (leader 0.600) for $20.54 - FK Teplice vs. AC Sparta Praha: O/U 3.5",
    "ref": "C0179",
    "cost": 20.54
+  },
+  {
+   "at": "2026-12-14T15:51:36Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.300 (leader fill only $2) - Will Punjab FC win on 2026-12-14?"
+  },
+  {
+   "at": "2026-12-14T15:51:36Z",
+   "kind": "skip",
+   "text": "skipped Nicolas Hollender @ 0.210 (leader fill only $46) - La Paz 2: Valentin Basel vs Nicolas Hollender"
+  },
+  {
+   "at": "2026-12-14T15:51:36Z",
+   "kind": "skip",
+   "text": "skipped Abu Dhabi Knight Riders @ 0.400 (only $12.30 cash) - International League T20: Abu Dhabi Knight Riders vs Dubai Capitals"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T14:51:41Z",
+  "updated": "2026-12-14T15:51:39Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
-  "equity": 110.4,
-  "total_pnl": -889.6,
+  "equity": 110.09,
+  "total_pnl": -889.91,
   "realized_pnl": -862.72,
   "realized_today": -67.38,
   "open_positions": 6,
   "copied": 179,
   "closed": 173,
   "win_rate": 0.399,
-  "skipped_today": 18
+  "skipped_today": 21
  }
 }
