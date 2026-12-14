@@ -6437,11 +6437,11 @@
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T07:51:37Z",
+  "updated": "2026-12-14T08:51:40Z",
   "leader": "0x2c33\u20260563",
   "cash": 13.84,
-  "equity": 114.22,
-  "total_pnl": -885.78,
+  "equity": 113.8,
+  "total_pnl": -886.2,
   "realized_pnl": -860.72,
   "realized_today": -65.38,
   "open_positions": 6,
