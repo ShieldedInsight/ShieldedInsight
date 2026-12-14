@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 13.839499999999951,
+ "cash": 53.83949999999995,
  "next_c": 178,
- "last_seen_ts": 1797244150,
+ "last_seen_ts": 1797246582,
  "positions": [
   {
    "id": "C0132",
@@ -90,42 +90,6 @@
    "opened": "2026-12-13T04:51:56Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-13T04:26:23Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0176",
-   "venue": "polymarket",
-   "market": "0x01956fed267163fbceb79cf0633a1b45d8000000000000000000000000000000",
-   "token": "716345548635612775400378407388974273458450041493996308083939146377082175489",
-   "side": "no",
-   "outcome": "CF Cruz Azul",
-   "title": "CD Guadalajara vs. CF Cruz Azul: Team to Advance",
-   "event": "mex-gua-caz-2026-12-13-more-markets",
-   "shares": 40.0,
-   "entry_price": 0.5,
-   "cost": 21.0,
-   "opened": "2026-12-14T04:51:49Z",
-   "leader_price": 0.75,
-   "leader_at": "2026-12-14T04:20:17Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0177",
-   "venue": "polymarket",
-   "market": "0x01956fed267163fbceb79cf0633a1b45d8000000000000000000000000000000",
-   "token": "716345548635612775400378407388974273458450041493996308083939146377082175488",
-   "side": "yes",
-   "outcome": "CD Guadalajara",
-   "title": "CD Guadalajara vs. CF Cruz Azul: Team to Advance",
-   "event": "mex-gua-caz-2026-12-13-more-markets",
-   "shares": 20000.0,
-   "entry_price": 0.001,
-   "cost": 21.0,
-   "opened": "2026-12-14T05:51:39Z",
-   "leader_price": 0.51,
-   "leader_at": "2026-12-14T04:52:11Z",
    "grade": null,
    "confluences": null
   }
@@ -4061,26 +4025,55 @@
    "exit_fee": 0.0,
    "pnl": -20.72,
    "exit_reason": "resolved Packers lost"
+  },
+  {
+   "id": "C0176",
+   "venue": "polymarket",
+   "market": "0x01956fed267163fbceb79cf0633a1b45d8000000000000000000000000000000",
+   "token": "716345548635612775400378407388974273458450041493996308083939146377082175489",
+   "side": "no",
+   "outcome": "CF Cruz Azul",
+   "title": "CD Guadalajara vs. CF Cruz Azul: Team to Advance",
+   "event": "mex-gua-caz-2026-12-13-more-markets",
+   "shares": 40.0,
+   "entry_price": 0.5,
+   "cost": 21.0,
+   "opened": "2026-12-14T04:51:49Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-14T04:20:17Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-14T11:51:42Z",
+   "exit_price": 1.0,
+   "exit_fee": 0.0,
+   "pnl": 19.0,
+   "exit_reason": "resolved CF Cruz Azul won"
+  },
+  {
+   "id": "C0177",
+   "venue": "polymarket",
+   "market": "0x01956fed267163fbceb79cf0633a1b45d8000000000000000000000000000000",
+   "token": "716345548635612775400378407388974273458450041493996308083939146377082175488",
+   "side": "yes",
+   "outcome": "CD Guadalajara",
+   "title": "CD Guadalajara vs. CF Cruz Azul: Team to Advance",
+   "event": "mex-gua-caz-2026-12-13-more-markets",
+   "shares": 20000.0,
+   "entry_price": 0.001,
+   "cost": 21.0,
+   "opened": "2026-12-14T05:51:39Z",
+   "leader_price": 0.51,
+   "leader_at": "2026-12-14T04:52:11Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-14T11:51:42Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved CD Guadalajara lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T21:51:36Z",
-   "kind": "closed",
-   "text": "C0089 resolved Federico Cina lost: P&L $-21.00 - Next Gen ATP Finals, Group A: Martin Landaluce vs Federico Cina",
-   "ref": "C0089",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-11T21:51:36Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.010 (leader fill only $19) - Will AJ Auxerre win on 2026-12-11?"
-  },
-  {
-   "at": "2026-12-11T21:51:36Z",
-   "kind": "skip",
-   "text": "skipped Leonardo Storck @ 0.490 (leader fill only $9) - Rio de Janeiro: Leonardo Storck vs Lorenzo Joaquin Rodriguez"
-  },
   {
    "at": "2026-12-11T21:51:36Z",
    "kind": "copied",
@@ -6432,20 +6425,40 @@
    "at": "2026-12-14T10:51:43Z",
    "kind": "skip",
    "text": "skipped Hugo Jathiere @ 0.450 (leader fill only $9) - M15 Monastir: Francisco Montana vs Hugo Jathiere"
+  },
+  {
+   "at": "2026-12-14T11:51:42Z",
+   "kind": "closed",
+   "text": "C0176 resolved CF Cruz Azul won: P&L $+19.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
+   "ref": "C0176",
+   "pnl": 19.0
+  },
+  {
+   "at": "2026-12-14T11:51:42Z",
+   "kind": "closed",
+   "text": "C0177 resolved CD Guadalajara lost: P&L $-21.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
+   "ref": "C0177",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-14T11:51:48Z",
+   "kind": "skip",
+   "text": "skipped Maria Timofeeva: leader paid 0.650, ask now above 0.750; grade B (+conviction: leader holds $6,167, fill $4,095; -payoff: ask 0.983: risk 57.82R; -news: X news unavailable (URLError); -ctx record: 13/15 won in 'wta' markets; +ctx liquidity: spread 0.007, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Limoges: Emma Lene vs Maria Timofeeva",
+   "grade": "B"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T10:51:45Z",
+  "updated": "2026-12-14T11:51:49Z",
   "leader": "0x2c33\u20260563",
-  "cash": 13.84,
-  "equity": 113.8,
-  "total_pnl": -886.2,
-  "realized_pnl": -860.72,
-  "realized_today": -65.38,
-  "open_positions": 6,
+  "cash": 53.84,
+  "equity": 113.84,
+  "total_pnl": -886.16,
+  "realized_pnl": -862.72,
+  "realized_today": -67.38,
+  "open_positions": 4,
   "copied": 177,
-  "closed": 171,
-  "win_rate": 0.398,
-  "skipped_today": 16
+  "closed": 173,
+  "win_rate": 0.399,
+  "skipped_today": 17
  }
 }
