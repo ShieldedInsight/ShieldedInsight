@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797277179,
+ "last_seen_ts": 1797280231,
  "positions": [
   {
    "id": "C0132",
@@ -90,42 +90,6 @@
    "opened": "2026-12-13T04:51:56Z",
    "leader_price": 0.47,
    "leader_at": "2026-12-13T04:26:23Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0178",
-   "venue": "polymarket",
-   "market": "0x01b8d08b4b59091761b2aee3f5be9f04dd000000000000000000000000000000",
-   "token": "778852027110257236976840396458023646979893258200728508197888892052929773569",
-   "side": "no",
-   "outcome": "Under",
-   "title": "FK Teplice vs. AC Sparta Praha: O/U 2.5",
-   "event": "cze1-fkt-asp-2026-12-14-more-markets",
-   "shares": 48.7805,
-   "entry_price": 0.41,
-   "cost": 21.0,
-   "opened": "2026-12-14T12:51:48Z",
-   "leader_price": 0.3799999998,
-   "leader_at": "2026-12-14T12:36:12Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
-   "id": "C0179",
-   "venue": "polymarket",
-   "market": "0x014e40ea404279d3c13006cfcd83110e02000000000000000000000000000000",
-   "token": "590574946797028336105156759867225706805563789708996840751923634264009080833",
-   "side": "no",
-   "outcome": "Under",
-   "title": "FK Teplice vs. AC Sparta Praha: O/U 3.5",
-   "event": "cze1-fkt-asp-2026-12-14-more-markets",
-   "shares": 30.7692,
-   "entry_price": 0.65,
-   "cost": 20.54,
-   "opened": "2026-12-14T12:51:48Z",
-   "leader_price": 0.59998584,
-   "leader_at": "2026-12-14T12:36:27Z",
    "grade": null,
    "confluences": null
   }
@@ -4107,35 +4071,55 @@
    "exit_fee": 0.0,
    "pnl": -21.0,
    "exit_reason": "resolved CD Guadalajara lost"
+  },
+  {
+   "id": "C0178",
+   "venue": "polymarket",
+   "market": "0x01b8d08b4b59091761b2aee3f5be9f04dd000000000000000000000000000000",
+   "token": "778852027110257236976840396458023646979893258200728508197888892052929773569",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FK Teplice vs. AC Sparta Praha: O/U 2.5",
+   "event": "cze1-fkt-asp-2026-12-14-more-markets",
+   "shares": 48.7805,
+   "entry_price": 0.41,
+   "cost": 21.0,
+   "opened": "2026-12-14T12:51:48Z",
+   "leader_price": 0.3799999998,
+   "leader_at": "2026-12-14T12:36:12Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-14T20:51:30Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Under lost"
+  },
+  {
+   "id": "C0179",
+   "venue": "polymarket",
+   "market": "0x014e40ea404279d3c13006cfcd83110e02000000000000000000000000000000",
+   "token": "590574946797028336105156759867225706805563789708996840751923634264009080833",
+   "side": "no",
+   "outcome": "Under",
+   "title": "FK Teplice vs. AC Sparta Praha: O/U 3.5",
+   "event": "cze1-fkt-asp-2026-12-14-more-markets",
+   "shares": 30.7692,
+   "entry_price": 0.65,
+   "cost": 20.54,
+   "opened": "2026-12-14T12:51:48Z",
+   "leader_price": 0.59998584,
+   "leader_at": "2026-12-14T12:36:27Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-14T20:51:30Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -20.54,
+   "exit_reason": "resolved Under lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-12T01:51:45Z",
-   "kind": "copied",
-   "text": "C0096 bought Under 35.7 @ 0.560 (leader 0.510) for $20.79 - Spurs vs. Celtics: O/U 207.5",
-   "ref": "C0096",
-   "cost": 20.79
-  },
-  {
-   "at": "2026-12-12T02:51:39Z",
-   "kind": "skip",
-   "text": "skipped Celtics: leader paid 0.590, ask now above 0.690; grade C (-conviction: leader holds $1,675, fill $588; -payoff: ask 0.790: risk 3.76R; -news: X news unavailable (URLError); +ctx record: 528/710 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 59 min ago) - Spurs vs. Celtics",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-12T02:51:40Z",
-   "kind": "copied",
-   "text": "C0097 bought Fury 2,222.2 @ 0.009 (leader 0.620) for $21.00 - Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
-   "ref": "C0097",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T02:51:40Z",
-   "kind": "skip",
-   "text": "skipped Joshua: leader paid 0.436, ask now above 0.536; grade B (+conviction: leader holds $206,467, fill $15,360; -payoff: ask 0.992: risk 124.00R; -news: X news unavailable (URLError); -ctx record: no recent record here; +ctx liquidity: spread 0.001, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Zuffa Boxing Special Event: Fury vs. Joshua (Heavyweight, Main)",
-   "grade": "B"
-  },
   {
    "at": "2026-12-12T02:51:41Z",
    "kind": "skip",
@@ -6465,20 +6449,44 @@
    "at": "2026-12-14T19:51:37Z",
    "kind": "skip",
    "text": "skipped No @ 0.670 (only $12.30 cash) - Will RCD Espanyol de Barcelona win on 2026-12-14?"
+  },
+  {
+   "at": "2026-12-14T20:51:30Z",
+   "kind": "closed",
+   "text": "C0178 resolved Under lost: P&L $-21.00 - FK Teplice vs. AC Sparta Praha: O/U 2.5",
+   "ref": "C0178",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-14T20:51:30Z",
+   "kind": "closed",
+   "text": "C0179 resolved Under lost: P&L $-20.54 - FK Teplice vs. AC Sparta Praha: O/U 3.5",
+   "ref": "C0179",
+   "pnl": -20.54
+  },
+  {
+   "at": "2026-12-14T20:51:30Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.300 (only $12.30 cash) - Juventus FC vs. AC Monza: O/U 3.5"
+  },
+  {
+   "at": "2026-12-14T20:51:30Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.730 (only $12.30 cash) - Juventus FC vs. AC Monza: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T19:51:40Z",
+  "updated": "2026-12-14T20:51:32Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
-  "equity": 73.95,
-  "total_pnl": -926.05,
-  "realized_pnl": -862.72,
-  "realized_today": -67.38,
-  "open_positions": 6,
+  "equity": 72.72,
+  "total_pnl": -927.28,
+  "realized_pnl": -904.26,
+  "realized_today": -108.92,
+  "open_positions": 4,
   "copied": 179,
-  "closed": 173,
-  "win_rate": 0.399,
-  "skipped_today": 28
+  "closed": 175,
+  "win_rate": 0.394,
+  "skipped_today": 30
  }
 }
