@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797273853,
+ "last_seen_ts": 1797277179,
  "positions": [
   {
    "id": "C0132",
@@ -4113,25 +4113,6 @@
   {
    "at": "2026-12-12T01:51:45Z",
    "kind": "copied",
-   "text": "C0094 bought Wilder 20,000.0 @ 0.001 (leader 0.350) for $21.00 - Zuffa Boxing Special Event: Wilder vs. Bakole (Heavyweight, Main)",
-   "ref": "C0094",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T01:51:45Z",
-   "kind": "skip",
-   "text": "skipped Celtics @ 0.570 (leader fill only $94) - Spurs vs. Celtics"
-  },
-  {
-   "at": "2026-12-12T01:51:45Z",
-   "kind": "copied",
-   "text": "C0095 bought No 26.7 @ 0.750 (leader 0.740) for $20.33 - Will Joshua win by KO/TKO?",
-   "ref": "C0095",
-   "cost": 20.33
-  },
-  {
-   "at": "2026-12-12T01:51:45Z",
-   "kind": "copied",
    "text": "C0096 bought Under 35.7 @ 0.560 (leader 0.510) for $20.79 - Spurs vs. Celtics: O/U 207.5",
    "ref": "C0096",
    "cost": 20.79
@@ -6469,20 +6450,35 @@
    "at": "2026-12-14T18:51:40Z",
    "kind": "skip",
    "text": "skipped No @ 0.070 (only $12.30 cash) - Will Atalanta BC win on 2026-12-14?"
+  },
+  {
+   "at": "2026-12-14T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.790 (only $12.30 cash) - Will Hull City AFC win on 2026-12-14?"
+  },
+  {
+   "at": "2026-12-14T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.370 (only $12.30 cash) - Will RC Celta de Vigo win on 2026-12-14?"
+  },
+  {
+   "at": "2026-12-14T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.670 (only $12.30 cash) - Will RCD Espanyol de Barcelona win on 2026-12-14?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T18:51:42Z",
+  "updated": "2026-12-14T19:51:40Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
-  "equity": 115.92,
-  "total_pnl": -884.08,
+  "equity": 73.95,
+  "total_pnl": -926.05,
   "realized_pnl": -862.72,
   "realized_today": -67.38,
   "open_positions": 6,
   "copied": 179,
   "closed": 173,
   "win_rate": 0.399,
-  "skipped_today": 25
+  "skipped_today": 28
  }
 }
