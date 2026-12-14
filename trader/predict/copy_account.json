@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 58.89969999999994,
- "next_c": 172,
- "last_seen_ts": 1797205585,
+ "cash": 38.01289999999994,
+ "next_c": 173,
+ "last_seen_ts": 1797208965,
  "positions": [
   {
    "id": "C0132",
@@ -94,24 +94,6 @@
    "confluences": null
   },
   {
-   "id": "C0168",
-   "venue": "polymarket",
-   "market": "0x7fdac51f6fe44fd5970de14a00b3af0a333ebb875cfc6d7d76cc9e36cd074769",
-   "token": "104747197761328020524060028456291505216950019740588750378826316432310896439411",
-   "side": "yes",
-   "outcome": "Rams",
-   "title": "Rams vs. 49ers",
-   "event": "nfl-la-sf-2026-12-13",
-   "shares": 83.3333,
-   "entry_price": 0.24,
-   "cost": 21.0,
-   "opened": "2026-12-13T21:51:42Z",
-   "leader_price": 0.31,
-   "leader_at": "2026-12-13T21:27:50Z",
-   "grade": null,
-   "confluences": null
-  },
-  {
    "id": "C0170",
    "venue": "polymarket",
    "market": "0x39e228d73da5b24e48ca2d3530ec946924e84343519f984beae53cbdffc20752",
@@ -146,6 +128,24 @@
    "leader_at": "2026-12-13T23:13:52Z",
    "grade": null,
    "confluences": null
+  },
+  {
+   "id": "C0172",
+   "venue": "polymarket",
+   "market": "0x39801c351648b08ba814d709d6651212b174520f8f3a2bb6d379ddf1e281ae15",
+   "token": "31621844600358192036387402890481603856450678511551220086275812581168325767800",
+   "side": "yes",
+   "outcome": "Clippers",
+   "title": "Clippers vs. Spurs",
+   "event": "nba-lac-sas-2026-12-13",
+   "shares": 37.7358,
+   "entry_price": 0.53,
+   "cost": 20.89,
+   "opened": "2026-12-14T00:51:53Z",
+   "leader_price": 0.32,
+   "leader_at": "2026-12-14T00:20:45Z",
+   "grade": "A+",
+   "confluences": "+conviction: leader holds $16,577, fill $6,578; +payoff: ask 0.530: risk 1.13R; -news: X news unavailable (URLError); +ctx record: 498/673 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 31 min ago"
   }
  ],
  "closed": [
@@ -3918,37 +3918,32 @@
    "exit_fee": 0.0,
    "pnl": 10.69,
    "exit_reason": "resolved Over won"
+  },
+  {
+   "id": "C0168",
+   "venue": "polymarket",
+   "market": "0x7fdac51f6fe44fd5970de14a00b3af0a333ebb875cfc6d7d76cc9e36cd074769",
+   "token": "104747197761328020524060028456291505216950019740588750378826316432310896439411",
+   "side": "yes",
+   "outcome": "Rams",
+   "title": "Rams vs. 49ers",
+   "event": "nfl-la-sf-2026-12-13",
+   "shares": 83.3333,
+   "entry_price": 0.24,
+   "cost": 21.0,
+   "opened": "2026-12-13T21:51:42Z",
+   "leader_price": 0.31,
+   "leader_at": "2026-12-13T21:27:50Z",
+   "grade": null,
+   "confluences": null,
+   "closed": "2026-12-14T00:51:48Z",
+   "exit_price": 0.0,
+   "exit_fee": 0.0,
+   "pnl": -21.0,
+   "exit_reason": "resolved Rams lost"
   }
  ],
  "log": [
-  {
-   "at": "2026-12-11T14:51:27Z",
-   "kind": "closed",
-   "text": "C0076 resolved Vitality lost: P&L $-20.22 - Counter-Strike: THE ONE vs Vitality (BO3) - PGL Major Singapore Playof",
-   "ref": "C0076",
-   "pnl": -20.22
-  },
-  {
-   "at": "2026-12-11T14:51:28Z",
-   "kind": "closed",
-   "text": "C0077 resolved Vitality lost: P&L $-20.35 - Counter-Strike: THE ONE vs Vitality - Map 2 Winner",
-   "ref": "C0077",
-   "pnl": -20.35
-  },
-  {
-   "at": "2026-12-11T14:51:28Z",
-   "kind": "closed",
-   "text": "C0079 resolved Yes lost: P&L $-21.00 - Will Al Fateh Saudi Club win on 2026-12-11?",
-   "ref": "C0079",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-11T14:51:29Z",
-   "kind": "copied",
-   "text": "C0083 bought Spirit 83.0 @ 0.241 (leader 0.330) for $21.00 - Counter-Strike: FURIA vs Spirit - Map 2 Winner",
-   "ref": "C0083",
-   "cost": 21.0
-  },
   {
    "at": "2026-12-11T14:51:29Z",
    "kind": "copied",
@@ -6306,20 +6301,44 @@
    "kind": "skip",
    "text": "skipped Seahawks: leader paid 0.700, ask now above 0.800; grade B (+conviction: leader holds $198,316, fill $37,299; -payoff: ask 0.930: risk 13.29R; -news: X news unavailable (URLError); +ctx record: 124/174 won in 'nfl' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 36 min ago) - Spread: Seahawks (-9.5)",
    "grade": "B"
+  },
+  {
+   "at": "2026-12-14T00:51:48Z",
+   "kind": "closed",
+   "text": "C0168 resolved Rams lost: P&L $-21.00 - Rams vs. 49ers",
+   "ref": "C0168",
+   "pnl": -21.0
+  },
+  {
+   "at": "2026-12-14T00:51:48Z",
+   "kind": "skip",
+   "text": "skipped: market closed - Spread: Seahawks (-16.5)"
+  },
+  {
+   "at": "2026-12-14T00:51:53Z",
+   "kind": "copied",
+   "text": "C0172 bought Clippers 37.7 @ 0.530 (leader 0.320, A+ override past the 10c limit) for $20.89 - Clippers vs. Spurs",
+   "ref": "C0172",
+   "cost": 20.89
+  },
+  {
+   "at": "2026-12-14T00:51:53Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.420 (leader fill only $43) - Clippers vs. Spurs"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-13T23:51:43Z",
+  "updated": "2026-12-14T00:51:55Z",
   "leader": "0x2c33\u20260563",
-  "cash": 58.9,
-  "equity": 156.5,
-  "total_pnl": -843.5,
-  "realized_pnl": -795.34,
-  "realized_today": -120.08,
+  "cash": 38.01,
+  "equity": 166.08,
+  "total_pnl": -833.92,
+  "realized_pnl": -816.34,
+  "realized_today": -21.0,
   "open_positions": 7,
-  "copied": 171,
-  "closed": 164,
-  "win_rate": 0.409,
-  "skipped_today": 106
+  "copied": 172,
+  "closed": 165,
+  "win_rate": 0.406,
+  "skipped_today": 2
  }
 }
