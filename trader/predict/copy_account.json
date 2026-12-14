@@ -17,9 +17,9 @@
   "aplus_override": true,
   "aplus_rule": "2 of 3: conviction, payoff <= 2R, X news"
  },
- "cash": 55.83949999999995,
- "next_c": 176,
- "last_seen_ts": 1797220049,
+ "cash": 34.83949999999995,
+ "next_c": 177,
+ "last_seen_ts": 1797223639,
  "positions": [
   {
    "id": "C0132",
@@ -144,6 +144,24 @@
    "opened": "2026-12-14T03:51:39Z",
    "leader_price": 0.75,
    "leader_at": "2026-12-14T03:17:13Z",
+   "grade": null,
+   "confluences": null
+  },
+  {
+   "id": "C0176",
+   "venue": "polymarket",
+   "market": "0x01956fed267163fbceb79cf0633a1b45d8000000000000000000000000000000",
+   "token": "716345548635612775400378407388974273458450041493996308083939146377082175489",
+   "side": "no",
+   "outcome": "CF Cruz Azul",
+   "title": "CD Guadalajara vs. CF Cruz Azul: Team to Advance",
+   "event": "mex-gua-caz-2026-12-13-more-markets",
+   "shares": 40.0,
+   "entry_price": 0.5,
+   "cost": 21.0,
+   "opened": "2026-12-14T04:51:49Z",
+   "leader_price": 0.75,
+   "leader_at": "2026-12-14T04:20:17Z",
    "grade": null,
    "confluences": null
   }
@@ -4014,44 +4032,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T17:51:37Z",
-   "kind": "copied",
-   "text": "C0088 bought No 43.5 @ 0.460 (leader 0.440) for $21.00 - Will FC Viktoria Cologne win on 2026-12-11?",
-   "ref": "C0088",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-11T17:51:38Z",
-   "kind": "skip",
-   "text": "skipped Team Spirit: leader paid 0.880, ask now above 0.970; grade B (+conviction: leader holds $7,275, fill $815; -payoff: ask 0.980: risk 49.00R; -news: X news unavailable (URLError); +ctx record: 35/43 won in 'dota2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 4 min ago) - Dota 2: Team Spirit vs LGD Gaming (BO3) - DreamLeague Playoffs",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-11T18:51:42Z",
-   "kind": "closed",
-   "text": "C0087 resolved Elmer Moeller lost: P&L $-21.00 - Copenhagen: Elmer Moeller vs Arthur Cazaux",
-   "ref": "C0087",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-11T18:51:45Z",
-   "kind": "skip",
-   "text": "skipped Yes: leader paid 0.150, ask now above 0.250; grade C (-conviction: leader holds $3,408, fill $686; -payoff: ask 0.750: risk 3.00R; -news: X news unavailable (URLError); -ctx record: 6/6 won in 'bl2' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 37 min ago) - Will DSC Arminia Bielefeld win on 2026-12-11?",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-11T18:51:45Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.340 (leader fill only $7) - \u00c7orum FK vs. Amed Sportif: O/U 4.5"
-  },
-  {
-   "at": "2026-12-11T19:51:40Z",
-   "kind": "closed",
-   "text": "C0080 resolved FURIA won: P&L $+12.66 - Counter-Strike: FURIA vs Spirit (BO3) - PGL Major Singapore Playoffs",
-   "ref": "C0080",
-   "pnl": 12.66
-  },
-  {
    "at": "2026-12-11T19:51:40Z",
    "kind": "closed",
    "text": "C0084 resolved Spirit lost: P&L $-20.67 - Counter-Strike: FURIA vs Spirit (BO3) - PGL Major Singapore Playoffs",
@@ -6389,20 +6369,52 @@
    "at": "2026-12-14T03:51:44Z",
    "kind": "skip",
    "text": "skipped CF Cruz Azul @ 0.410 (leader fill only $0) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
+  },
+  {
+   "at": "2026-12-14T04:51:49Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.999 (leader fill only $20) - Will CD Guadalajara win on 2026-12-13?"
+  },
+  {
+   "at": "2026-12-14T04:51:49Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.998 (leader fill only $66) - Will CD Guadalajara vs. CF Cruz Azul end in a draw?"
+  },
+  {
+   "at": "2026-12-14T04:51:49Z",
+   "kind": "copied",
+   "text": "C0176 bought CF Cruz Azul 40.0 @ 0.500 (leader 0.750) for $21.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
+   "ref": "C0176",
+   "cost": 21.0
+  },
+  {
+   "at": "2026-12-14T04:51:49Z",
+   "kind": "skip",
+   "text": "skipped Bills @ 0.580 (leader fill only $11) - Bills vs. Packers"
+  },
+  {
+   "at": "2026-12-14T04:51:49Z",
+   "kind": "skip",
+   "text": "skipped CD Guadalajara @ 0.560 (leader fill only $8) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
+  },
+  {
+   "at": "2026-12-14T04:51:49Z",
+   "kind": "skip",
+   "text": "skipped Seong-Chan Hong @ 0.610 (leader fill only $9) - Nonthaburi 4: Tai Leonard Sach vs Seong-Chan Hong"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T03:51:47Z",
+  "updated": "2026-12-14T04:51:53Z",
   "leader": "0x2c33\u20260563",
-  "cash": 55.84,
-  "equity": 173.21,
-  "total_pnl": -826.79,
+  "cash": 34.84,
+  "equity": 114.86,
+  "total_pnl": -885.14,
   "realized_pnl": -798.55,
   "realized_today": -3.21,
-  "open_positions": 7,
-  "copied": 175,
+  "open_positions": 8,
+  "copied": 176,
   "closed": 168,
   "win_rate": 0.405,
-  "skipped_today": 8
+  "skipped_today": 13
  }
 }
