@@ -19,7 +19,7 @@
  },
  "cash": 13.839499999999951,
  "next_c": 178,
- "last_seen_ts": 1797224572,
+ "last_seen_ts": 1797227553,
  "positions": [
   {
    "id": "C0132",
@@ -4067,11 +4067,6 @@
   {
    "at": "2026-12-11T20:51:35Z",
    "kind": "skip",
-   "text": "skipped Darwin Blanch @ 0.830 (leader fill only $9) - Next Gen ATP Finals, Group A: Darwin Blanch vs Joel Schwaerzler"
-  },
-  {
-   "at": "2026-12-11T20:51:35Z",
-   "kind": "skip",
    "text": "skipped Lorenzo Joaquin Rodriguez @ 0.340 (leader fill only $25) - Rio de Janeiro: Leonardo Storck vs Lorenzo Joaquin Rodriguez"
   },
   {
@@ -6434,10 +6429,15 @@
    "text": "C0177 bought CD Guadalajara 20,000.0 @ 0.001 (leader 0.510) for $21.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
    "ref": "C0177",
    "cost": 21.0
+  },
+  {
+   "at": "2026-12-14T06:51:37Z",
+   "kind": "skip",
+   "text": "skipped Ryo Minakata @ 0.400 (only $13.84 cash) - M15 Singapore: Yuichiro Inui vs Ryo Minakata"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T05:51:41Z",
+  "updated": "2026-12-14T06:51:40Z",
   "leader": "0x2c33\u20260563",
   "cash": 13.84,
   "equity": 114.22,
@@ -6448,6 +6448,6 @@
   "copied": 177,
   "closed": 171,
   "win_rate": 0.398,
-  "skipped_today": 13
+  "skipped_today": 14
  }
 }
