@@ -19,7 +19,7 @@
  },
  "cash": 13.839499999999951,
  "next_c": 178,
- "last_seen_ts": 1797227553,
+ "last_seen_ts": 1797244150,
  "positions": [
   {
    "id": "C0132",
@@ -4065,18 +4065,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-11T20:51:35Z",
-   "kind": "skip",
-   "text": "skipped Lorenzo Joaquin Rodriguez @ 0.340 (leader fill only $25) - Rio de Janeiro: Leonardo Storck vs Lorenzo Joaquin Rodriguez"
-  },
-  {
-   "at": "2026-12-11T21:51:35Z",
-   "kind": "closed",
-   "text": "C0088 resolved No lost: P&L $-21.00 - Will FC Viktoria Cologne win on 2026-12-11?",
-   "ref": "C0088",
-   "pnl": -21.0
-  },
-  {
    "at": "2026-12-11T21:51:36Z",
    "kind": "closed",
    "text": "C0089 resolved Federico Cina lost: P&L $-21.00 - Next Gen ATP Finals, Group A: Martin Landaluce vs Federico Cina",
@@ -6434,10 +6422,20 @@
    "at": "2026-12-14T06:51:37Z",
    "kind": "skip",
    "text": "skipped Ryo Minakata @ 0.400 (only $13.84 cash) - M15 Singapore: Yuichiro Inui vs Ryo Minakata"
+  },
+  {
+   "at": "2026-12-14T10:51:43Z",
+   "kind": "skip",
+   "text": "skipped Martin Borisiouk @ 0.270 (leader fill only $45) - Guanzate: Federico Iannaccone vs Martin Borisiouk"
+  },
+  {
+   "at": "2026-12-14T10:51:43Z",
+   "kind": "skip",
+   "text": "skipped Hugo Jathiere @ 0.450 (leader fill only $9) - M15 Monastir: Francisco Montana vs Hugo Jathiere"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T09:51:38Z",
+  "updated": "2026-12-14T10:51:45Z",
   "leader": "0x2c33\u20260563",
   "cash": 13.84,
   "equity": 113.8,
@@ -6448,6 +6446,6 @@
   "copied": 177,
   "closed": 171,
   "win_rate": 0.398,
-  "skipped_today": 14
+  "skipped_today": 16
  }
 }
