@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797269524,
+ "last_seen_ts": 1797273853,
  "positions": [
   {
    "id": "C0132",
@@ -4111,13 +4111,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T01:51:44Z",
-   "kind": "closed",
-   "text": "C0073 resolved No lost: P&L $-20.32 - Will UD Almer\u00eda vs. Albacete Balompi\u00e9 end in a draw?",
-   "ref": "C0073",
-   "pnl": -20.32
-  },
-  {
    "at": "2026-12-12T01:51:45Z",
    "kind": "copied",
    "text": "C0094 bought Wilder 20,000.0 @ 0.001 (leader 0.350) for $21.00 - Zuffa Boxing Special Event: Wilder vs. Bakole (Heavyweight, Main)",
@@ -6471,20 +6464,25 @@
    "at": "2026-12-14T17:51:40Z",
    "kind": "skip",
    "text": "skipped Over @ 0.410 (only $12.30 cash) - Ferencvarosi Budapest vs. Puskas Akademia FC Felcsut: O/U 3.5"
+  },
+  {
+   "at": "2026-12-14T18:51:40Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.070 (only $12.30 cash) - Will Atalanta BC win on 2026-12-14?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-14T17:51:43Z",
+  "updated": "2026-12-14T18:51:42Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
-  "equity": 109.61,
-  "total_pnl": -890.39,
+  "equity": 115.92,
+  "total_pnl": -884.08,
   "realized_pnl": -862.72,
   "realized_today": -67.38,
   "open_positions": 6,
   "copied": 179,
   "closed": 173,
   "win_rate": 0.399,
-  "skipped_today": 24
+  "skipped_today": 25
  }
 }
