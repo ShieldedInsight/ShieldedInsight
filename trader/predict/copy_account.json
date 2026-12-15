@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797341529,
+ "last_seen_ts": 1797343778,
  "positions": [
   {
    "id": "C0132",
@@ -4123,11 +4123,6 @@
   {
    "at": "2026-12-12T09:51:49Z",
    "kind": "skip",
-   "text": "skipped No @ 0.700 (only $10.96 cash) - Will Falkirk FC vs. Aberdeen FC end in a draw?"
-  },
-  {
-   "at": "2026-12-12T09:51:49Z",
-   "kind": "skip",
    "text": "skipped No @ 0.720 (only $10.96 cash) - Will Pau FC vs. AS Saint-\u00c9tienne end in a draw?"
   },
   {
@@ -6423,10 +6418,15 @@
    "at": "2026-12-15T13:51:45Z",
    "kind": "skip",
    "text": "skipped Jie Cui @ 0.750 (only $12.30 cash) - Nonthaburi 4: Jie Cui vs Kasidit Samrej"
+  },
+  {
+   "at": "2026-12-15T14:51:25Z",
+   "kind": "skip",
+   "text": "skipped Kasidit Samrej @ 0.060 (leader fill only $75) - Nonthaburi 4: Jie Cui vs Kasidit Samrej"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T13:51:47Z",
+  "updated": "2026-12-15T14:51:27Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6437,6 +6437,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 45
+  "skipped_today": 46
  }
 }
