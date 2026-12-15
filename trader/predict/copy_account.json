@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797338739,
+ "last_seen_ts": 1797341529,
  "positions": [
   {
    "id": "C0132",
@@ -4121,16 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.660 (only $10.96 cash) - Will CE Sabadell FC win on 2026-12-12?"
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.660 (only $10.96 cash) - Will C\u00e1diz CF vs. CE Sabadell FC end in a draw?"
-  },
-  {
    "at": "2026-12-12T09:51:49Z",
    "kind": "skip",
    "text": "skipped No @ 0.700 (only $10.96 cash) - Will Falkirk FC vs. Aberdeen FC end in a draw?"
@@ -6423,10 +6413,20 @@
    "at": "2026-12-15T12:51:39Z",
    "kind": "skip",
    "text": "skipped No @ 0.740 (only $12.30 cash) - Will Barnsley FC vs. Milton Keynes Dons FC end in a draw?"
+  },
+  {
+   "at": "2026-12-15T13:51:45Z",
+   "kind": "skip",
+   "text": "skipped Kasidit Samrej @ 0.350 (only $12.30 cash) - Nonthaburi 4: Jie Cui vs Kasidit Samrej"
+  },
+  {
+   "at": "2026-12-15T13:51:45Z",
+   "kind": "skip",
+   "text": "skipped Jie Cui @ 0.750 (only $12.30 cash) - Nonthaburi 4: Jie Cui vs Kasidit Samrej"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T12:51:41Z",
+  "updated": "2026-12-15T13:51:47Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6437,6 +6437,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 43
+  "skipped_today": 45
  }
 }
