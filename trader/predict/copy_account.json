@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797331085,
+ "last_seen_ts": 1797333654,
  "positions": [
   {
    "id": "C0132",
@@ -4123,16 +4123,6 @@
   {
    "at": "2026-12-12T08:51:42Z",
    "kind": "skip",
-   "text": "skipped No @ 0.770 (only $10.96 cash) - Will Panaitolikos Agrinio win on 2026-12-12?"
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.690 (only $10.96 cash) - Will PAE PS Kalamata vs. Panaitolikos Agrinio end in a draw?"
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
    "text": "skipped Under @ 0.560 (leader fill only $21) - Gamba \u014csaka vs. T\u014dky\u014d Verdy: O/U 1.5"
   },
   {
@@ -6423,10 +6413,20 @@
    "at": "2026-12-15T10:51:38Z",
    "kind": "skip",
    "text": "skipped Loann Massard @ 0.620 (leader fill only $35) - Guanzate: Georgii Kravchenko vs Loann Massard"
+  },
+  {
+   "at": "2026-12-15T11:51:43Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.520 (only $12.30 cash) - Will Milton Keynes Dons FC win on 2026-10-03?"
+  },
+  {
+   "at": "2026-12-15T11:51:43Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.740 (only $12.30 cash) - Will Barnsley FC vs. Milton Keynes Dons FC end in a draw?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T10:51:40Z",
+  "updated": "2026-12-15T11:51:45Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6437,6 +6437,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 40
+  "skipped_today": 42
  }
 }
