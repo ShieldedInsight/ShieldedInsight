@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797333654,
+ "last_seen_ts": 1797338739,
  "positions": [
   {
    "id": "C0132",
@@ -4123,11 +4123,6 @@
   {
    "at": "2026-12-12T08:51:42Z",
    "kind": "skip",
-   "text": "skipped Under @ 0.560 (leader fill only $21) - Gamba \u014csaka vs. T\u014dky\u014d Verdy: O/U 1.5"
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
    "text": "skipped No @ 0.660 (only $10.96 cash) - Will CE Sabadell FC win on 2026-12-12?"
   },
   {
@@ -6423,10 +6418,15 @@
    "at": "2026-12-15T11:51:43Z",
    "kind": "skip",
    "text": "skipped No @ 0.740 (only $12.30 cash) - Will Barnsley FC vs. Milton Keynes Dons FC end in a draw?"
+  },
+  {
+   "at": "2026-12-15T12:51:39Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.740 (only $12.30 cash) - Will Barnsley FC vs. Milton Keynes Dons FC end in a draw?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T11:51:45Z",
+  "updated": "2026-12-15T12:51:41Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6437,6 +6437,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 42
+  "skipped_today": 43
  }
 }
