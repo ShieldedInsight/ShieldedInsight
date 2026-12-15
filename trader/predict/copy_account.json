@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797299016,
+ "last_seen_ts": 1797302729,
  "positions": [
   {
    "id": "C0132",
@@ -4121,48 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T05:52:07Z",
-   "kind": "copied",
-   "text": "C0108 bought Jersey 105.3 @ 0.190 (leader 0.140) for $21.00 - ICC Cricket World Cup Qualifiers Playoff: Nepal vs Jersey",
-   "ref": "C0108",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T05:52:07Z",
-   "kind": "copied",
-   "text": "C0109 bought Under 38.5 @ 0.520 (leader 0.510) for $20.92 - Cardiff City FC vs. Southampton FC: O/U 3.5",
-   "ref": "C0109",
-   "cost": 20.92
-  },
-  {
-   "at": "2026-12-12T06:52:04Z",
-   "kind": "copied",
-   "text": "C0110 bought Under 44.4 @ 0.450 (leader 0.430) for $21.00 - FCSB vs. Sepsi OSK: O/U 2.5",
-   "ref": "C0110",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T06:52:05Z",
-   "kind": "copied",
-   "text": "C0111 bought Under 29.9 @ 0.670 (leader 0.660) for $20.49 - FCSB vs. Sepsi OSK: O/U 3.5",
-   "ref": "C0111",
-   "cost": 20.49
-  },
-  {
-   "at": "2026-12-12T06:52:05Z",
-   "kind": "copied",
-   "text": "C0112 bought Under 40.8 @ 0.490 (leader 0.480) for $21.00 - FC Corvinul 1921 Hunedoara vs. FC Boto\u015fani: O/U 2.5",
-   "ref": "C0112",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T06:52:06Z",
-   "kind": "copied",
-   "text": "C0113 bought No 29.9 @ 0.670 (leader 0.650) for $20.49 - Will Cercle Brugge win on 2026-12-12?",
-   "ref": "C0113",
-   "cost": 20.49
-  },
-  {
    "at": "2026-12-12T06:52:06Z",
    "kind": "copied",
    "text": "C0114 bought Under 37.7 @ 0.530 (leader 0.510) for $20.89 - FK Cs\u00edkszereda Miercurea Ciuc vs. FCV Farul Constan\u0163a: O/U 2.5",
@@ -6439,10 +6397,40 @@
    "at": "2026-12-15T01:51:42Z",
    "kind": "skip",
    "text": "skipped Knicks @ 0.470 (only $12.30 cash) - Knicks vs. Rockets"
+  },
+  {
+   "at": "2026-12-15T02:51:33Z",
+   "kind": "skip",
+   "text": "skipped Knicks @ 0.510 (only $12.30 cash) - Knicks vs. Rockets"
+  },
+  {
+   "at": "2026-12-15T02:51:33Z",
+   "kind": "skip",
+   "text": "skipped Rockets @ 0.460 (only $12.30 cash) - Knicks vs. Rockets"
+  },
+  {
+   "at": "2026-12-15T02:51:33Z",
+   "kind": "skip",
+   "text": "skipped Nets @ 0.400 (only $12.30 cash) - Nets vs. Pistons"
+  },
+  {
+   "at": "2026-12-15T02:51:33Z",
+   "kind": "skip",
+   "text": "skipped Pistons @ 0.010 (leader fill only $1) - Nets vs. Pistons"
+  },
+  {
+   "at": "2026-12-15T02:51:33Z",
+   "kind": "skip",
+   "text": "skipped Grizzlies @ 0.530 (only $12.30 cash) - Warriors vs. Grizzlies"
+  },
+  {
+   "at": "2026-12-15T02:51:33Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.560 (only $12.30 cash) - Bucks vs. Mavericks: O/U 217.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T01:51:44Z",
+  "updated": "2026-12-15T02:51:35Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6453,6 +6441,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 15
+  "skipped_today": 21
  }
 }
