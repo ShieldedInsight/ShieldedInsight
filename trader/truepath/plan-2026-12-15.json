@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "as_of": "2026-12-15 15:31",
+  "orders": {
+    "MNQ": {
+      "range_high": 26544.0,
+      "range_low": 26303.25,
+      "range_pts": 240.75,
+      "range_open": 26491.25,
+      "range_close": 26311.0,
+      "side": "short",
+      "side_rule": "opening-hour candle",
+      "trend_5d": "down",
+      "qty": 1,
+      "entry": 26303.25,
+      "stop": 26544.0,
+      "target": 25581.0,
+      "cancel_level": 26544.0,
+      "target_r": 3.0,
+      "risk_usd": 481.5,
+      "cost_usd": 4.1,
+      "filled": "10:00",
+      "status": "open",
+      "open_pts": 83.5,
+      "open_usd": 167.0
+    },
+    "MES": {
+      "range_high": 7105.25,
+      "range_low": 7050.25,
+      "range_pts": 55.0,
+      "range_open": 7097.5,
+      "range_close": 7052.5,
+      "side": "short",
+      "side_rule": "opening-hour candle",
+      "median_range_20d": 48.0,
+      "trend_5d": "down",
+      "qty": 1,
+      "entry": 7050.25,
+      "stop": 7105.25,
+      "target": 6885.25,
+      "cancel_level": 7105.25,
+      "target_r": 3.0,
+      "risk_usd": 275.0,
+      "cost_usd": 5.6,
+      "filled": "10:00",
+      "status": "open",
+      "open_pts": 47.0,
+      "open_usd": 235.0
+    }
+  }
+}
