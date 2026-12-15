@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797308432,
+ "last_seen_ts": 1797313193,
  "positions": [
   {
    "id": "C0132",
@@ -4121,33 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T07:51:47Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.540 (only $10.96 cash) - UD Las Palmas vs. Celta Fortuna: O/U 2.5"
-  },
-  {
-   "at": "2026-12-12T07:51:47Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.310 (only $10.96 cash) - UD Las Palmas vs. Celta Fortuna: O/U 3.5"
-  },
-  {
-   "at": "2026-12-12T08:51:39Z",
-   "kind": "closed",
-   "text": "C0098 resolved Over lost: P&L $-20.82 - Fujieda MYFC vs. Tochigi City FC: O/U 2.5",
-   "ref": "C0098",
-   "pnl": -20.82
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
-   "text": "skipped Al Ain FC @ 0.510 (only $10.96 cash) - Spread: Al Ain FC (-2.5)"
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.730 (only $10.96 cash) - Will Real Sociedad de F\u00fatbol B win on 2026-12-12?"
-  },
-  {
    "at": "2026-12-12T08:51:42Z",
    "kind": "skip",
    "text": "skipped No @ 0.710 (only $10.96 cash) - Will Real Oviedo vs. Real Sociedad de F\u00fatbol B end in a draw?"
@@ -6425,10 +6398,35 @@
    "at": "2026-12-15T04:51:32Z",
    "kind": "skip",
    "text": "skipped Jazz @ 0.110 (leader fill only $1) - Timberwolves vs. Jazz"
+  },
+  {
+   "at": "2026-12-15T05:51:42Z",
+   "kind": "skip",
+   "text": "skipped Yaroslav Demin @ 0.270 (only $12.30 cash) - Nonthaburi 4: Yaroslav Demin vs Naoya Honda"
+  },
+  {
+   "at": "2026-12-15T05:51:42Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.780 (leader fill only $8) - Pelicans vs. Lakers"
+  },
+  {
+   "at": "2026-12-15T05:51:42Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.590 (only $12.30 cash) - Spread: Lakers (-6.5)"
+  },
+  {
+   "at": "2026-12-15T05:51:42Z",
+   "kind": "skip",
+   "text": "skipped Pelicans @ 0.200 (leader fill only $1) - Spread: Lakers (-3.5)"
+  },
+  {
+   "at": "2026-12-15T05:51:42Z",
+   "kind": "skip",
+   "text": "skipped Maximus Jones @ 0.340 (only $12.30 cash) - Nonthaburi 4: Hiroki Moriya vs Maximus Jones"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T04:51:35Z",
+  "updated": "2026-12-15T05:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6439,6 +6437,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 32
+  "skipped_today": 37
  }
 }
