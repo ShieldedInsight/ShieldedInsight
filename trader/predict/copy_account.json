@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797367694,
+ "last_seen_ts": 1797371267,
  "positions": [
   {
    "id": "C0132",
@@ -4121,28 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T10:51:53Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.710 (only $10.96 cash) - Will SK Artis Brno vs. FC Ban\u00edk Ostrava end in a draw?"
-  },
-  {
-   "at": "2026-12-12T11:52:04Z",
-   "kind": "closed",
-   "text": "C0108 resolved Jersey lost: P&L $-21.00 - ICC Cricket World Cup Qualifiers Playoff: Nepal vs Jersey",
-   "ref": "C0108",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T11:52:05Z",
-   "kind": "skip",
-   "text": "skipped Karim Bennani @ 0.050 (only $10.96 cash) - Monastir 3: Karim Bennani vs Roberto Carballes Baena"
-  },
-  {
-   "at": "2026-12-12T11:52:05Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.130 (only $10.96 cash) - Will Erzurumspor FK win on 2026-12-12?"
-  },
-  {
    "at": "2026-12-12T11:52:05Z",
    "kind": "skip",
    "text": "skipped No @ 0.640 (leader fill only $88) - Will Standard Liege win on 2026-12-12?"
@@ -6423,10 +6401,30 @@
    "at": "2026-12-15T20:51:27Z",
    "kind": "skip",
    "text": "skipped No @ 0.530 (only $12.30 cash) - FC Cartagena vs. Sevilla FC: Both Teams to Score"
+  },
+  {
+   "at": "2026-12-15T21:51:35Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.520 (only $12.30 cash) - FC Cartagena vs. Sevilla FC: Both Teams to Score"
+  },
+  {
+   "at": "2026-12-15T21:51:35Z",
+   "kind": "skip",
+   "text": "skipped Santiago Lora @ 0.370 (leader fill only $2) - La Paz 2: Santiago Lora vs Adhithya Ganesan"
+  },
+  {
+   "at": "2026-12-15T21:51:35Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.920 (only $12.30 cash) - Real Zaragoza vs. FC Barcelona: O/U 4.5"
+  },
+  {
+   "at": "2026-12-15T21:51:35Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.770 (only $12.30 cash) - FC Cartagena vs. Sevilla FC: O/U 2.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T20:51:29Z",
+  "updated": "2026-12-15T21:51:37Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6437,6 +6435,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 60
+  "skipped_today": 64
  }
 }
