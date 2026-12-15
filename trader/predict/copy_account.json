@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797313193,
+ "last_seen_ts": 1797327795,
  "positions": [
   {
    "id": "C0132",
@@ -4123,16 +4123,6 @@
   {
    "at": "2026-12-12T08:51:42Z",
    "kind": "skip",
-   "text": "skipped No @ 0.710 (only $10.96 cash) - Will Real Oviedo vs. Real Sociedad de F\u00fatbol B end in a draw?"
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.610 (only $10.96 cash) - C\u00e1diz CF vs. CE Sabadell FC: O/U 2.5"
-  },
-  {
-   "at": "2026-12-12T08:51:42Z",
-   "kind": "skip",
    "text": "skipped Al Shabab Saudi Club @ 0.530 (only $10.96 cash) - Spread: Al Nassr Saudi Club (-1.5)"
   },
   {
@@ -6423,10 +6413,20 @@
    "at": "2026-12-15T05:51:42Z",
    "kind": "skip",
    "text": "skipped Maximus Jones @ 0.340 (only $12.30 cash) - Nonthaburi 4: Hiroki Moriya vs Maximus Jones"
+  },
+  {
+   "at": "2026-12-15T09:51:38Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.730 (leader fill only $67) - Will Adelaide United FC vs. Brisbane Roar FC end in a draw?"
+  },
+  {
+   "at": "2026-12-15T09:51:38Z",
+   "kind": "skip",
+   "text": "skipped Pawit Sornlaksup @ 0.435 (leader fill only $84) - Nonthaburi 4: Mitsuki Wei Kang Leong vs Pawit Sornlaksup"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-15T08:51:29Z",
+  "updated": "2026-12-15T09:51:40Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6437,6 +6437,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 37
+  "skipped_today": 39
  }
 }
