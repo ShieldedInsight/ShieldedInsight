@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797442680,
+ "last_seen_ts": 1797446974,
  "positions": [
   {
    "id": "C0132",
@@ -4121,25 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T16:51:50Z",
-   "kind": "skip",
-   "text": "skipped Luis Carlos Alvarez @ 0.810 (leader fill only $5) - La Paz: Mateus Cardoso Alves vs Luis Carlos Alvarez"
-  },
-  {
-   "at": "2026-12-12T17:51:57Z",
-   "kind": "closed",
-   "text": "C0118 resolved Yes lost: P&L $-21.00 - Will Liverpool FC win on 2026-12-12?",
-   "ref": "C0118",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T17:51:57Z",
-   "kind": "closed",
-   "text": "C0119 resolved Over lost: P&L $-21.00 - BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
-   "ref": "C0119",
-   "pnl": -21.0
-  },
-  {
    "at": "2026-12-12T17:51:57Z",
    "kind": "skip",
    "text": "skipped Team Liquid @ 0.568 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 2 Winner"
@@ -6401,10 +6382,25 @@
    "at": "2026-12-16T17:51:40Z",
    "kind": "skip",
    "text": "skipped Monte @ 0.530 (only $12.30 cash) - Counter-Strike: Monte vs Infinite (BO3) - DraculaN Group H"
+  },
+  {
+   "at": "2026-12-16T18:51:36Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.470 (only $12.30 cash) - Will CD Castell\u00f3n win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T18:51:36Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.590 (leader fill only $0) - CD Castell\u00f3n vs. Albacete Balompi\u00e9: O/U 3.5"
+  },
+  {
+   "at": "2026-12-16T18:51:36Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.430 (only $12.30 cash) - Will SSC Napoli win on 2026-12-16?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T17:51:42Z",
+  "updated": "2026-12-16T18:51:38Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6415,6 +6411,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 42
+  "skipped_today": 45
  }
 }
