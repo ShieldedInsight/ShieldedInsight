@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797431173,
+ "last_seen_ts": 1797437175,
  "positions": [
   {
    "id": "C0132",
@@ -4123,11 +4123,6 @@
   {
    "at": "2026-12-12T16:51:50Z",
    "kind": "skip",
-   "text": "skipped Bangladesh @ 0.270 (only $10.78 cash) - Bangladesh Tour of South Africa T20s: South Africa vs Bangladesh"
-  },
-  {
-   "at": "2026-12-12T16:51:50Z",
-   "kind": "skip",
    "text": "skipped Over @ 0.460 (only $10.78 cash) - 1. FC K\u00f6ln vs. RB Leipzig: O/U 5.5"
   },
   {
@@ -6401,10 +6396,15 @@
    "at": "2026-12-16T14:51:25Z",
    "kind": "skip",
    "text": "skipped Elsa Jacquemot @ 0.550 (only $12.30 cash) - Limoges: Sara Sorribes Tormo vs Elsa Jacquemot"
+  },
+  {
+   "at": "2026-12-16T16:51:41Z",
+   "kind": "skip",
+   "text": "skipped Hype Tech @ 0.316 (leader fill only $82) - Counter-Strike: B8 vs Hype Tech - Map 1 Winner"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T15:51:33Z",
+  "updated": "2026-12-16T16:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6415,6 +6415,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 37
+  "skipped_today": 38
  }
 }
