@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797415600,
+ "last_seen_ts": 1797421678,
  "positions": [
   {
    "id": "C0132",
@@ -4123,11 +4123,6 @@
   {
    "at": "2026-12-12T15:52:08Z",
    "kind": "skip",
-   "text": "skipped Under @ 0.590 (leader fill only $63) - 1. FC K\u00f6ln vs. RB Leipzig: O/U 6.5"
-  },
-  {
-   "at": "2026-12-12T15:52:08Z",
-   "kind": "skip",
    "text": "skipped Under @ 0.340 (leader fill only $0) - Paris Saint-Germain FC vs. Paris FC: O/U 2.5"
   },
   {
@@ -6401,10 +6396,15 @@
    "at": "2026-12-16T10:51:29Z",
    "kind": "skip",
    "text": "skipped Under @ 0.830 (leader fill only $42) - Persija Jakarta vs. Madura United: O/U 1.5"
+  },
+  {
+   "at": "2026-12-16T11:51:48Z",
+   "kind": "skip",
+   "text": "skipped Alaa Trifi @ 0.620 (leader fill only $68) - M25 Monastir: Alaa Trifi vs Diogo Marques"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T10:51:31Z",
+  "updated": "2026-12-16T11:51:50Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6415,6 +6415,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 34
+  "skipped_today": 35
  }
 }
