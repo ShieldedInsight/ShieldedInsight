@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797460793,
+ "last_seen_ts": 1797463649,
  "positions": [
   {
    "id": "C0132",
@@ -4121,25 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T19:51:57Z",
-   "kind": "copied",
-   "text": "C0126 bought Yes 20,000.0 @ 0.001 (leader 0.050) for $21.00 - Will Manchester City FC win on 2026-12-12?",
-   "ref": "C0126",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T19:52:02Z",
-   "kind": "skip",
-   "text": "skipped Yes: leader paid 0.250, ask now above 0.350; grade C (-conviction: leader holds $2,720, fill $297; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 47/70 won in 'epl' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 37 min ago) - Will Manchester City FC vs. Chelsea FC end in a draw?",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-12T19:52:03Z",
-   "kind": "skip",
-   "text": "skipped Martin Landaluce: leader paid 0.880, ask now above 0.970; grade B (+conviction: leader holds $79,609, fill $70,091; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 189/256 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; +ctx fresh: leader filled 18 min ago) - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
-   "grade": "B"
-  },
-  {
    "at": "2026-12-12T19:52:03Z",
    "kind": "copied",
    "text": "C0127 bought No 25.6 @ 0.780 (leader 0.770) for $20.28 - Will ES Troyes AC win on 2026-12-12?",
@@ -6366,10 +6347,25 @@
    "at": "2026-12-16T22:51:51Z",
    "kind": "skip",
    "text": "skipped Under @ 0.840 (only $12.30 cash) - Sporting CP vs. Atl\u00e9tico CP: O/U 8.5"
+  },
+  {
+   "at": "2026-12-16T23:51:48Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.470 (only $12.30 cash) - Suns vs. Pistons: O/U 213.5"
+  },
+  {
+   "at": "2026-12-16T23:51:48Z",
+   "kind": "skip",
+   "text": "skipped ABT Esports @ 0.400 (only $12.30 cash) - Counter-Strike: ABT Esports vs SemperFi Esports (BO1) - Roman Imperium"
+  },
+  {
+   "at": "2026-12-16T23:51:48Z",
+   "kind": "skip",
+   "text": "skipped Heat @ 0.581 (only $12.30 cash) - Spread: Grizzlies (-2.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T22:51:53Z",
+  "updated": "2026-12-16T23:51:50Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6380,6 +6376,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 68
+  "skipped_today": 71
  }
 }
