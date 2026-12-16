@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797457652,
+ "last_seen_ts": 1797460793,
  "positions": [
   {
    "id": "C0132",
@@ -4121,18 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T19:51:56Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.510 (leader fill only $49) - Will Manchester City FC vs. Chelsea FC end in a draw?"
-  },
-  {
-   "at": "2026-12-12T19:51:57Z",
-   "kind": "copied",
-   "text": "C0125 bought Yes 20,000.0 @ 0.001 (leader 0.480) for $21.00 - Will Chelsea FC win on 2026-12-12?",
-   "ref": "C0125",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-12T19:51:57Z",
    "kind": "copied",
    "text": "C0126 bought Yes 20,000.0 @ 0.001 (leader 0.050) for $21.00 - Will Manchester City FC win on 2026-12-12?",
@@ -6368,10 +6356,20 @@
    "at": "2026-12-16T21:51:42Z",
    "kind": "skip",
    "text": "skipped No @ 0.031 (leader fill only $1) - Will Liverpool FC win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T22:51:51Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.480 (only $12.30 cash) - Real \u00c1vila CF vs. Real Madrid CF: O/U 4.5"
+  },
+  {
+   "at": "2026-12-16T22:51:51Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.840 (only $12.30 cash) - Sporting CP vs. Atl\u00e9tico CP: O/U 8.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T21:51:44Z",
+  "updated": "2026-12-16T22:51:53Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6382,6 +6380,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 66
+  "skipped_today": 68
  }
 }
