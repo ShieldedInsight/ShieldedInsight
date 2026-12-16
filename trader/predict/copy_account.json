@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797396345,
+ "last_seen_ts": 1797399663,
  "positions": [
   {
    "id": "C0132",
@@ -4121,47 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T14:52:01Z",
-   "kind": "skip",
-   "text": "skipped THE ONE @ 0.133 (leader fill only $76) - Counter-Strike: THE ONE vs FURIA (BO3) - PGL Major Singapore Playoffs"
-  },
-  {
-   "at": "2026-12-12T14:52:01Z",
-   "kind": "copied",
-   "text": "C0117 bought No 48.8 @ 0.410 (leader 0.390) for $21.00 - Will Doncaster Rovers FC win on 2026-12-12?",
-   "ref": "C0117",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T14:52:01Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.640 (only $19.45 cash) - Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5"
-  },
-  {
-   "at": "2026-12-12T14:52:01Z",
-   "kind": "skip",
-   "text": "skipped Federico Agustin Gomez @ 0.290 (only $19.45 cash) - Rio de Janeiro: Gonzalo Villanueva vs Federico Agustin Gomez"
-  },
-  {
-   "at": "2026-12-12T15:51:59Z",
-   "kind": "closed",
-   "text": "C0106 resolved Over won: P&L $+12.66 - Preston North End FC vs. Middlesbrough FC: O/U 2.5",
-   "ref": "C0106",
-   "pnl": 12.66
-  },
-  {
-   "at": "2026-12-12T15:52:01Z",
-   "kind": "closed",
-   "text": "C0114 resolved Under lost: P&L $-20.89 - FK Cs\u00edkszereda Miercurea Ciuc vs. FCV Farul Constan\u0163a: O/U 2.5",
-   "ref": "C0114",
-   "pnl": -20.89
-  },
-  {
-   "at": "2026-12-12T15:52:02Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.460 (leader fill only $0) - Sheffield United FC vs. Burnley FC: O/U 2.5"
-  },
-  {
    "at": "2026-12-12T15:52:03Z",
    "kind": "copied",
    "text": "C0118 bought Yes 47.6 @ 0.420 (leader 0.440) for $21.00 - Will Liverpool FC win on 2026-12-12?",
@@ -6412,20 +6371,55 @@
    "at": "2026-12-16T04:51:36Z",
    "kind": "skip",
    "text": "skipped Nuggets @ 0.540 (leader fill only $64) - Nuggets vs. Trail Blazers"
+  },
+  {
+   "at": "2026-12-16T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.580 (leader fill only $5) - Nuggets vs. Trail Blazers"
+  },
+  {
+   "at": "2026-12-16T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $12.30 cash) - Will NEOM SC win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.730 (only $12.30 cash) - Will Al Shabab Saudi Club vs. NEOM SC end in a draw?"
+  },
+  {
+   "at": "2026-12-16T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.390 (only $12.30 cash) - Chennaiyin FC vs. Inter Kashi FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-16T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.610 (only $12.30 cash) - Chennaiyin FC vs. Inter Kashi FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-16T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped Trail Blazers @ 0.200 (only $12.30 cash) - Nuggets vs. Trail Blazers"
+  },
+  {
+   "at": "2026-12-16T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped Thijs Boogaard @ 0.461 (only $12.30 cash) - Nonthaburi 4: Thijs Boogaard vs Luca Castelnuovo"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T04:51:38Z",
+  "updated": "2026-12-16T05:51:53Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
-  "equity": 72.72,
-  "total_pnl": -927.28,
+  "equity": 72.3,
+  "total_pnl": -927.7,
   "realized_pnl": -904.26,
   "realized_today": 0,
   "open_positions": 4,
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 22
+  "skipped_today": 29
  }
 }
