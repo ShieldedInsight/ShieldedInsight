@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797385076,
+ "last_seen_ts": 1797389316,
  "positions": [
   {
    "id": "C0132",
@@ -4123,21 +4123,6 @@
   {
    "at": "2026-12-12T12:51:44Z",
    "kind": "skip",
-   "text": "skipped FURIA @ 0.740 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA - Map 1 Winner"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.520 (only $4.73 cash) - Will Newcastle United FC win on 2026-12-12?"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped THE ONE @ 0.200 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA - Map 1 Winner"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
    "text": "skipped Under @ 0.430 (only $4.73 cash) - Baniyas Club vs. Shabab Al Ahli Dubai: O/U 2.5"
   },
   {
@@ -6415,20 +6400,35 @@
    "at": "2026-12-16T01:51:34Z",
    "kind": "skip",
    "text": "skipped Spurs @ 0.540 (only $12.30 cash) - Spurs vs. Cavaliers"
+  },
+  {
+   "at": "2026-12-16T02:51:34Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.590 (only $12.30 cash) - Spurs vs. Cavaliers"
+  },
+  {
+   "at": "2026-12-16T02:51:34Z",
+   "kind": "skip",
+   "text": "skipped Islanders @ 0.500 (only $12.30 cash) - Islanders vs. Utah"
+  },
+  {
+   "at": "2026-12-16T02:51:34Z",
+   "kind": "skip",
+   "text": "skipped Cavaliers @ 0.390 (only $12.30 cash) - Spurs vs. Cavaliers"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T01:51:36Z",
+  "updated": "2026-12-16T02:51:35Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
-  "equity": 72.3,
-  "total_pnl": -927.7,
+  "equity": 72.72,
+  "total_pnl": -927.28,
   "realized_pnl": -904.26,
   "realized_today": 0,
   "open_positions": 4,
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 7
+  "skipped_today": 10
  }
 }
