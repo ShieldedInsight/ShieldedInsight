@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797437175,
+ "last_seen_ts": 1797442680,
  "positions": [
   {
    "id": "C0132",
@@ -4123,26 +4123,6 @@
   {
    "at": "2026-12-12T16:51:50Z",
    "kind": "skip",
-   "text": "skipped Over @ 0.460 (only $10.78 cash) - 1. FC K\u00f6ln vs. RB Leipzig: O/U 5.5"
-  },
-  {
-   "at": "2026-12-12T16:51:50Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.860 (only $10.78 cash) - Will FC Barcelona win on 2026-12-12?"
-  },
-  {
-   "at": "2026-12-12T16:51:50Z",
-   "kind": "skip",
-   "text": "skipped Team Yandex @ 0.580 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 2 Winner"
-  },
-  {
-   "at": "2026-12-12T16:51:50Z",
-   "kind": "skip",
-   "text": "skipped Indiana Hoosiers @ 0.570 (only $10.78 cash) - Spread: Indiana Hoosiers (-11.5)"
-  },
-  {
-   "at": "2026-12-12T16:51:50Z",
-   "kind": "skip",
    "text": "skipped Luis Carlos Alvarez @ 0.810 (leader fill only $5) - La Paz: Mateus Cardoso Alves vs Luis Carlos Alvarez"
   },
   {
@@ -6401,10 +6381,30 @@
    "at": "2026-12-16T16:51:41Z",
    "kind": "skip",
    "text": "skipped Hype Tech @ 0.316 (leader fill only $82) - Counter-Strike: B8 vs Hype Tech - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-16T17:51:40Z",
+   "kind": "skip",
+   "text": "skipped Bruno Fernandez @ 0.720 (only $12.30 cash) - La Paz 2: Andrey Chepelev vs Bruno Fernandez"
+  },
+  {
+   "at": "2026-12-16T17:51:40Z",
+   "kind": "skip",
+   "text": "skipped Andrey Chepelev @ 0.450 (leader fill only $69) - La Paz 2: Andrey Chepelev vs Bruno Fernandez"
+  },
+  {
+   "at": "2026-12-16T17:51:40Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.902 (only $12.30 cash) - Will Al Fayha Saudi Club vs. Al Nassr Saudi Club end in a draw?"
+  },
+  {
+   "at": "2026-12-16T17:51:40Z",
+   "kind": "skip",
+   "text": "skipped Monte @ 0.530 (only $12.30 cash) - Counter-Strike: Monte vs Infinite (BO3) - DraculaN Group H"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T16:51:43Z",
+  "updated": "2026-12-16T17:51:42Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6415,6 +6415,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 38
+  "skipped_today": 42
  }
 }
