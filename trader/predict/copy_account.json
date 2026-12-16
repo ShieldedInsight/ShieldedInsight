@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797381389,
+ "last_seen_ts": 1797385076,
  "positions": [
   {
    "id": "C0132",
@@ -4121,40 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T12:51:43Z",
-   "kind": "copied",
-   "text": "C0115 bought Under 31.2 @ 0.640 (leader 0.630) for $20.56 - LKP Motor Lublin vs. Widzew Lodz: O/U 3.5",
-   "ref": "C0115",
-   "cost": 20.56
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "copied",
-   "text": "C0116 bought Over 35.1 @ 0.570 (leader 0.550) for $20.75 - New England Revolution vs. Charlotte FC: O/U 2.5",
-   "ref": "C0116",
-   "cost": 20.75
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.640 (only $4.73 cash) - APO Levadiakos FC vs. Asteras Tripolis: O/U 1.5"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.580 (only $4.73 cash) - Vancouver Whitecaps FC vs. St. Louis City SC: O/U 2.5"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped FURIA @ 0.810 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA (BO3) - PGL Major Singapore Playoffs"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped Gabriele Pennaforti @ 0.460 (only $4.73 cash) - M15 Antalya: Gabriele Pennaforti vs Alessandro Spadola"
-  },
-  {
    "at": "2026-12-12T12:51:44Z",
    "kind": "skip",
    "text": "skipped FURIA @ 0.740 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA - Map 1 Winner"
@@ -6419,10 +6385,40 @@
    "at": "2026-12-16T00:51:34Z",
    "kind": "skip",
    "text": "skipped Cavaliers @ 0.550 (only $12.30 cash) - Spread: Spurs (-5.5)"
+  },
+  {
+   "at": "2026-12-16T01:51:34Z",
+   "kind": "skip",
+   "text": "skipped Cavaliers @ 0.540 (only $12.30 cash) - Spread: Spurs (-4.5)"
+  },
+  {
+   "at": "2026-12-16T01:51:34Z",
+   "kind": "skip",
+   "text": "skipped Cavaliers @ 0.500 (only $12.30 cash) - Spread: Spurs (-3.5)"
+  },
+  {
+   "at": "2026-12-16T01:51:34Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.540 (only $12.30 cash) - Spurs vs. Cavaliers: O/U 221.5"
+  },
+  {
+   "at": "2026-12-16T01:51:34Z",
+   "kind": "skip",
+   "text": "skipped Tulsa @ 0.580 (only $12.30 cash) - Kennesaw State vs. Tulsa"
+  },
+  {
+   "at": "2026-12-16T01:51:34Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.490 (only $12.30 cash) - Spurs vs. Cavaliers: O/U 223.5"
+  },
+  {
+   "at": "2026-12-16T01:51:34Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.540 (only $12.30 cash) - Spurs vs. Cavaliers"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T00:51:36Z",
+  "updated": "2026-12-16T01:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6433,6 +6429,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 1
+  "skipped_today": 7
  }
 }
