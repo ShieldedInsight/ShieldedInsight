@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797399663,
+ "last_seen_ts": 1797403454,
  "positions": [
   {
    "id": "C0132",
@@ -4121,19 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T15:52:03Z",
-   "kind": "copied",
-   "text": "C0118 bought Yes 47.6 @ 0.420 (leader 0.440) for $21.00 - Will Liverpool FC win on 2026-12-12?",
-   "ref": "C0118",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T15:52:08Z",
-   "kind": "skip",
-   "text": "skipped No: leader paid 0.340, ask now above 0.440; grade B (-conviction: leader holds $699, fill $534; +payoff: ask 0.450: risk 0.82R; -news: X news unavailable (URLError); -ctx record: 10/11 won in 'elc' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Will Wolverhampton Wanderers FC win on 2026-12-12?",
-   "grade": "B"
-  },
-  {
    "at": "2026-12-12T15:52:08Z",
    "kind": "copied",
    "text": "C0119 bought Over 50.0 @ 0.400 (leader 0.320) for $21.00 - BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
@@ -6406,10 +6393,20 @@
    "at": "2026-12-16T05:51:51Z",
    "kind": "skip",
    "text": "skipped Thijs Boogaard @ 0.461 (only $12.30 cash) - Nonthaburi 4: Thijs Boogaard vs Luca Castelnuovo"
+  },
+  {
+   "at": "2026-12-16T06:51:43Z",
+   "kind": "skip",
+   "text": "skipped Thijs Boogaard @ 0.420 (only $12.30 cash) - Nonthaburi 4: Thijs Boogaard vs Luca Castelnuovo"
+  },
+  {
+   "at": "2026-12-16T06:51:43Z",
+   "kind": "skip",
+   "text": "skipped Trail Blazers @ 0.007 (leader fill only $9) - Nuggets vs. Trail Blazers"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T05:51:53Z",
+  "updated": "2026-12-16T06:51:44Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6420,6 +6417,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 29
+  "skipped_today": 31
  }
 }
