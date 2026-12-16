@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797446974,
+ "last_seen_ts": 1797450563,
  "positions": [
   {
    "id": "C0132",
@@ -4121,46 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T17:51:57Z",
-   "kind": "skip",
-   "text": "skipped Team Liquid @ 0.568 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 2 Winner"
-  },
-  {
-   "at": "2026-12-12T18:51:30Z",
-   "kind": "closed",
-   "text": "C0103 resolved No won: P&L $+8.14 - Will Charlton Athletic FC win on 2026-12-12?",
-   "ref": "C0103",
-   "pnl": 8.14
-  },
-  {
-   "at": "2026-12-12T18:51:31Z",
-   "kind": "closed",
-   "text": "C0105 resolved Under won: P&L $+14.92 - Villarreal CF vs. Rayo Vallecano de Madrid: O/U 3.5",
-   "ref": "C0105",
-   "pnl": 14.92
-  },
-  {
-   "at": "2026-12-12T18:51:31Z",
-   "kind": "closed",
-   "text": "C0107 resolved West Ham United FC won: P&L $+26.62 - Spread: West Ham United FC (-1.5)",
-   "ref": "C0107",
-   "pnl": 26.62
-  },
-  {
-   "at": "2026-12-12T18:51:31Z",
-   "kind": "closed",
-   "text": "C0109 resolved Under lost: P&L $-20.92 - Cardiff City FC vs. Southampton FC: O/U 3.5",
-   "ref": "C0109",
-   "pnl": -20.92
-  },
-  {
-   "at": "2026-12-12T18:51:32Z",
-   "kind": "closed",
-   "text": "C0112 resolved Under lost: P&L $-21.00 - FC Corvinul 1921 Hunedoara vs. FC Boto\u015fani: O/U 2.5",
-   "ref": "C0112",
-   "pnl": -21.0
-  },
-  {
    "at": "2026-12-12T18:51:33Z",
    "kind": "closed",
    "text": "C0117 resolved No won: P&L $+27.78 - Will Doncaster Rovers FC win on 2026-12-12?",
@@ -6397,10 +6357,40 @@
    "at": "2026-12-16T18:51:36Z",
    "kind": "skip",
    "text": "skipped No @ 0.430 (only $12.30 cash) - Will SSC Napoli win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.550 (only $12.30 cash) - HSV Hoek vs. AZ: O/U 3.5"
+  },
+  {
+   "at": "2026-12-16T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.330 (only $12.30 cash) - HSV Hoek vs. AZ: O/U 4.5"
+  },
+  {
+   "at": "2026-12-16T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.920 (leader fill only $9) - Will Reus FC Reddis vs. Real Sociedad de F\u00fatbol end in a draw?"
+  },
+  {
+   "at": "2026-12-16T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.450 (leader fill only $76) - Will Liverpool FC win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Ksenia Efremova @ 0.984 (leader price 0.984 outside 0.03-0.97) - W50 Punta Cana: Maria Herazo vs Ksenia Efremova"
+  },
+  {
+   "at": "2026-12-16T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.700 (only $12.30 cash) - Will AFC Bournemouth win on 2026-12-16?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T18:51:38Z",
+  "updated": "2026-12-16T19:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6411,6 +6401,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 45
+  "skipped_today": 51
  }
 }
