@@ -1,0 +1,70 @@
+NQ thresholds (2012-21): {'vix70': np.float64(18.03), 'atrr70': np.float64(1.137), 'er_median': np.float64(0.228)} · share of days 2018-26: {'VOLATILE': 0.58, 'TRENDING': 0.25, 'CHOPPY': 0.17}
+ES thresholds (2012-21): {'vix70': np.float64(18.03), 'atrr70': np.float64(1.12), 'er_median': np.float64(0.22)} · share of days 2018-26: {'VOLATILE': 0.59, 'TRENDING': 0.27, 'CHOPPY': 0.15}
+
+Profit factor by regime (thresholds fixed on 2012-21; regime known before the open):
+regime                            CHOPPY         TRENDING         VOLATILE        
+period                           2018-21 2022-26  2018-21 2022-26  2018-21 2022-26
+strategy                                                                          
+MES 1 5-min ORB (Zarattini 2024)    0.58    0.99     0.83    0.82     0.92    0.85
+MES 2 15-min ORB, 2R                0.67    0.91     0.68    0.80     1.00    1.03
+MES 3 30-min ORB both sides, 3R     0.58    1.06     0.83    0.99     1.06    1.18
+MES 4 NR7 + 30-min ORB              0.72    2.61     0.95    1.40     1.02    1.46
+MES 5 Gap fade to prior close       0.70    0.90     0.65    1.05     0.64    0.88
+MES 6 Gap & go                      1.08    0.94     0.53    0.46     1.10    1.15
+MES 7 Noise-area momentum           0.48    0.65     0.50    0.92     1.03    0.94
+MES 8 RSI(2) mean reversion         0.32    0.60     0.28    0.61     0.59    0.61
+MNQ 1 5-min ORB (Zarattini 2024)    1.05    1.16     1.10    1.17     1.09    1.02
+MNQ 2 15-min ORB, 2R                1.11    1.06     1.06    1.01     1.09    1.13
+MNQ 3 30-min ORB both sides, 3R     0.97    1.13     0.88    1.15     1.08    1.22
+MNQ 4 NR7 + 30-min ORB              1.23    1.07     0.83    1.55     1.89    1.30
+MNQ 5 Gap fade to prior close       1.24    1.20     1.06    1.01     0.81    0.81
+MNQ 6 Gap & go                      1.13    1.70     0.93    0.86     0.94    1.07
+MNQ 7 Noise-area momentum           2.04    0.79     0.99    0.96     1.13    1.18
+MNQ 8 RSI(2) mean reversion         0.58    0.96     0.65    0.79     0.92    0.79
+MNQ Keltner                         1.11    1.12     0.94    1.26     1.48    1.30
+MNQ NR4 ORB                         1.52    1.35     1.10    1.50     1.45    1.17
+MNQ ORB v2.0                        0.79    1.37     1.03    1.87     1.54    1.52
+MNQ Williams                        1.42    1.04     1.06    1.03     1.25    1.36
+MNQ opening drive                   1.98    1.13     1.16    1.28     1.42    1.41
+MNQ overnight long                  1.14    1.37     1.07    1.19     1.08    1.07
+MNQ wide first bar                  1.46    1.30     1.16    1.16     1.09    1.05
+
+Trades by regime:
+regime                            CHOPPY         TRENDING         VOLATILE        
+period                           2018-21 2022-26  2018-21 2022-26  2018-21 2022-26
+strategy                                                                          
+MES 1 5-min ORB (Zarattini 2024)     138     168      271     290      570     668
+MES 2 15-min ORB, 2R                 142     166      272     290      575     666
+MES 3 30-min ORB both sides, 3R      142     169      273     290      572     662
+MES 4 NR7 + 30-min ORB                19      18       47      50       95     109
+MES 5 Gap fade to prior close         90     110      167     158      364     385
+MES 6 Gap & go                        36      41       73      64      141     167
+MES 7 Noise-area momentum            106     133      206     230      439     523
+MES 8 RSI(2) mean reversion          139     161      266     282      559     648
+MNQ 1 5-min ORB (Zarattini 2024)     141     232      272     272      579     706
+MNQ 2 15-min ORB, 2R                 136     223      270     269      570     652
+MNQ 3 30-min ORB both sides, 3R      139     205      267     258      561     580
+MNQ 4 NR7 + 30-min ORB                17      23       49      45       88      94
+MNQ 5 Gap fade to prior close         86     124      158     144      342     322
+MNQ 6 Gap & go                        36      55       63      58      147     166
+MNQ 7 Noise-area momentum             95     161      200     214      432     519
+MNQ 8 RSI(2) mean reversion          133     223      262     264      555     676
+MNQ Keltner                           84     116      152     147      289     311
+MNQ NR4 ORB                           30      44       77      74      151     151
+MNQ ORB v2.0                          39      69       84      65      190     230
+MNQ Williams                         117     188      232     236      474     519
+MNQ opening drive                     27      53       65      56       67     112
+MNQ overnight long                   141     188      274     226      554     392
+MNQ wide first bar                    55      91      122     114      177     238
+
+Consistent regime edges (PF >= 1.15 in BOTH periods, >= 40 trades each):
+  MNQ 4 NR7 + 30-min ORB                   VOLATILE  PF 1.89 / 1.30  (n 88.0 / 94.0)
+  MNQ 5 Gap fade to prior close            CHOPPY    PF 1.24 / 1.20  (n 86.0 / 124.0)
+  MNQ Keltner                              VOLATILE  PF 1.48 / 1.30  (n 289.0 / 311.0)
+  MNQ NR4 ORB                              VOLATILE  PF 1.45 / 1.17  (n 151.0 / 151.0)
+  MNQ ORB v2.0                             VOLATILE  PF 1.54 / 1.52  (n 190.0 / 230.0)
+  MNQ Williams                             VOLATILE  PF 1.25 / 1.36  (n 474.0 / 519.0)
+  MNQ opening drive                        TRENDING  PF 1.16 / 1.28  (n 65.0 / 56.0)
+  MNQ opening drive                        VOLATILE  PF 1.42 / 1.41  (n 67.0 / 112.0)
+  MNQ wide first bar                       TRENDING  PF 1.16 / 1.16  (n 122.0 / 114.0)
+  MNQ wide first bar                       CHOPPY    PF 1.46 / 1.30  (n 55.0 / 91.0)
