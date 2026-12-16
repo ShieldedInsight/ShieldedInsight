@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797403454,
+ "last_seen_ts": 1797413282,
  "positions": [
   {
    "id": "C0132",
@@ -4122,18 +4122,6 @@
  "log": [
   {
    "at": "2026-12-12T15:52:08Z",
-   "kind": "copied",
-   "text": "C0119 bought Over 50.0 @ 0.400 (leader 0.320) for $21.00 - BV Borussia 09 Dortmund vs. FC Augsburg: O/U 6.5",
-   "ref": "C0119",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T15:52:08Z",
-   "kind": "skip",
-   "text": "skipped Buvaysar Gadamauri @ 0.070 (leader fill only $6) - Copenhagen: Arthur Cazaux vs Buvaysar Gadamauri"
-  },
-  {
-   "at": "2026-12-12T15:52:08Z",
    "kind": "skip",
    "text": "skipped Team Liquid @ 0.400 (only $10.78 cash) - Dota 2: Team Yandex vs Team Liquid - Game 1 Winner"
   },
@@ -6403,10 +6391,20 @@
    "at": "2026-12-16T06:51:43Z",
    "kind": "skip",
    "text": "skipped Trail Blazers @ 0.007 (leader fill only $9) - Nuggets vs. Trail Blazers"
+  },
+  {
+   "at": "2026-12-16T09:51:33Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.550 (only $12.30 cash) - Will CA Bucaramanga win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T09:51:33Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (leader fill only $40) - Will CA Bucaramanga vs. Independiente Santa Fe end in a draw?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T08:51:40Z",
+  "updated": "2026-12-16T09:51:35Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6417,6 +6415,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 31
+  "skipped_today": 33
  }
 }
