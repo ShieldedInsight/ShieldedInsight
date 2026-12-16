@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797389316,
+ "last_seen_ts": 1797392421,
  "positions": [
   {
    "id": "C0132",
@@ -4121,41 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.430 (only $4.73 cash) - Baniyas Club vs. Shabab Al Ahli Dubai: O/U 2.5"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped Leyton Orient FC @ 0.580 (only $4.73 cash) - Spread: Huddersfield Town AFC (-1.5)"
-  },
-  {
-   "at": "2026-12-12T12:51:44Z",
-   "kind": "skip",
-   "text": "skipped Daniel Rincon @ 0.850 (only $4.73 cash) - Copenhagen: Daniel Rincon vs Johannus Monday"
-  },
-  {
-   "at": "2026-12-12T13:52:01Z",
-   "kind": "skip",
-   "text": "skipped FURIA @ 0.910 (only $4.73 cash) - Counter-Strike: THE ONE vs FURIA (BO3) - PGL Major Singapore Playoffs"
-  },
-  {
-   "at": "2026-12-12T13:52:01Z",
-   "kind": "skip",
-   "text": "skipped Max Wiskandt @ 0.100 (only $4.73 cash) - Trnava 2: Max Wiskandt vs Lui Maxted"
-  },
-  {
-   "at": "2026-12-12T13:52:01Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.720 (only $4.73 cash) - Will AZ Picerno win on 2026-12-12?"
-  },
-  {
-   "at": "2026-12-12T13:52:01Z",
-   "kind": "skip",
-   "text": "skipped FURIA @ 0.580 (leader fill only $3) - Map 2 Rounds Handicap: FURIA (-3.5) vs THE ONE (+3.5)"
-  },
-  {
    "at": "2026-12-12T13:52:01Z",
    "kind": "skip",
    "text": "skipped Pietra Rivoli @ 0.230 (leader fill only $55) - W15 Mogi das Cruzes: Miriana Tona vs Pietra Rivoli"
@@ -6415,10 +6380,45 @@
    "at": "2026-12-16T02:51:34Z",
    "kind": "skip",
    "text": "skipped Cavaliers @ 0.390 (only $12.30 cash) - Spurs vs. Cavaliers"
+  },
+  {
+   "at": "2026-12-16T03:51:39Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.570 (only $12.30 cash) - Spread: Trail Blazers (-1.5)"
+  },
+  {
+   "at": "2026-12-16T03:51:39Z",
+   "kind": "skip",
+   "text": "skipped Cavaliers @ 0.440 (only $12.30 cash) - Spurs vs. Cavaliers"
+  },
+  {
+   "at": "2026-12-16T03:51:39Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.540 (only $12.30 cash) - Nuggets vs. Trail Blazers: O/U 232.5"
+  },
+  {
+   "at": "2026-12-16T03:51:39Z",
+   "kind": "skip",
+   "text": "skipped Buffalo @ 0.540 (only $12.30 cash) - Spread: North Texas (-7.5)"
+  },
+  {
+   "at": "2026-12-16T03:51:39Z",
+   "kind": "skip",
+   "text": "skipped Trail Blazers @ 0.510 (leader fill only $14) - Spread: Nuggets (-2.5)"
+  },
+  {
+   "at": "2026-12-16T03:51:39Z",
+   "kind": "skip",
+   "text": "skipped Trail Blazers @ 0.550 (only $12.30 cash) - Spread: Nuggets (-3.5)"
+  },
+  {
+   "at": "2026-12-16T03:51:39Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.670 (only $12.30 cash) - Spurs vs. Cavaliers"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T02:51:35Z",
+  "updated": "2026-12-16T03:51:40Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.72,
@@ -6429,6 +6429,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 10
+  "skipped_today": 17
  }
 }
