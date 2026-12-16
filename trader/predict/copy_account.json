@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797454149,
+ "last_seen_ts": 1797457652,
  "positions": [
   {
    "id": "C0132",
@@ -4121,56 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T18:51:38Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.510 (leader fill only $61) - Borussia M\u00f6nchengladbach vs. Eintracht Frankfurt: O/U 3.5"
-  },
-  {
-   "at": "2026-12-12T18:51:38Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.130 (leader fill only $1) - Will US Sassuolo Calcio win on 2026-12-12?"
-  },
-  {
-   "at": "2026-12-12T19:51:53Z",
-   "kind": "closed",
-   "text": "C0099 resolved Over lost: P&L $-21.00 - Al Nassr Saudi Club vs. Al Shabab Saudi Club: O/U 3.5",
-   "ref": "C0099",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T19:51:53Z",
-   "kind": "closed",
-   "text": "C0100 resolved Over won: P&L $+19.82 - Ey\u00fcpspor vs. Galatasaray SK: O/U 3.5",
-   "ref": "C0100",
-   "pnl": 19.82
-  },
-  {
-   "at": "2026-12-12T19:51:55Z",
-   "kind": "closed",
-   "text": "C0115 resolved Under lost: P&L $-20.56 - LKP Motor Lublin vs. Widzew Lodz: O/U 3.5",
-   "ref": "C0115",
-   "pnl": -20.56
-  },
-  {
-   "at": "2026-12-12T19:51:56Z",
-   "kind": "copied",
-   "text": "C0123 bought Grizzlies 26.3 @ 0.760 (leader 0.750) for $20.32 - Bucks vs. Grizzlies",
-   "ref": "C0123",
-   "cost": 20.32
-  },
-  {
-   "at": "2026-12-12T19:51:56Z",
-   "kind": "copied",
-   "text": "C0124 bought Under 87.0 @ 0.230 (leader 0.500) for $21.00 - St. Bonaventure Bonnies vs. Temple Owls: O/U 141.5",
-   "ref": "C0124",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T19:51:56Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.190 (leader fill only $7) - Will Manchester City FC win on 2026-12-12?"
-  },
-  {
    "at": "2026-12-12T19:51:56Z",
    "kind": "skip",
    "text": "skipped No @ 0.510 (leader fill only $49) - Will Manchester City FC vs. Chelsea FC end in a draw?"
@@ -6378,10 +6328,50 @@
    "at": "2026-12-16T20:51:26Z",
    "kind": "skip",
    "text": "skipped Under @ 0.310 (only $12.30 cash) - Crystal Palace FC vs. Sunderland AFC: O/U 1.5"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.550 (only $12.30 cash) - Crystal Palace FC vs. Sunderland AFC: O/U 1.5"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.360 (only $12.30 cash) - Liverpool FC vs. AFC Bournemouth: O/U 3.5"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.850 (only $12.30 cash) - UE Sant Andreu vs. Valencia CF: O/U 1.5"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.390 (only $12.30 cash) - Will Valencia CF win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.280 (only $12.30 cash) - Liverpool FC vs. AFC Bournemouth: O/U 5.5"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.960 (only $12.30 cash) - Will Liverpool FC vs. AFC Bournemouth end in a draw?"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped Liverpool FC @ 0.810 (only $12.30 cash) - Spread: Liverpool FC (-1.5)"
+  },
+  {
+   "at": "2026-12-16T21:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.031 (leader fill only $1) - Will Liverpool FC win on 2026-12-16?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T20:51:28Z",
+  "updated": "2026-12-16T21:51:44Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6392,6 +6382,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 58
+  "skipped_today": 66
  }
 }
