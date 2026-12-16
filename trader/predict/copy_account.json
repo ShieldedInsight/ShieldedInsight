@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797450563,
+ "last_seen_ts": 1797454149,
  "positions": [
   {
    "id": "C0132",
@@ -4121,50 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T18:51:33Z",
-   "kind": "closed",
-   "text": "C0117 resolved No won: P&L $+27.78 - Will Doncaster Rovers FC win on 2026-12-12?",
-   "ref": "C0117",
-   "pnl": 27.78
-  },
-  {
-   "at": "2026-12-12T18:51:36Z",
-   "kind": "skip",
-   "text": "skipped FC Barcelona: leader paid 0.590, ask now above 0.690; grade C (-conviction: leader holds $1,298, fill $846; -payoff: ask 0.910: risk 10.11R; -news: X news unavailable (URLError); +ctx record: 39/51 won in 'lal' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 57 min ago) - Spread: FC Barcelona (-2.5)",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-12T18:51:36Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.020 (leader fill only $1) - Will FC Barcelona win on 2026-12-12?"
-  },
-  {
-   "at": "2026-12-12T18:51:37Z",
-   "kind": "copied",
-   "text": "C0120 bought Rei Sakamoto 76.9 @ 0.260 (leader 0.150, A+ override past the 10c limit) for $21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
-   "ref": "C0120",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T18:51:37Z",
-   "kind": "copied",
-   "text": "C0121 bought Barbara Gatica 133.3 @ 0.150 (leader 0.210) for $21.00 - W50 Punta Cana: Barbara Gatica vs Arantxa Rus",
-   "ref": "C0121",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T18:51:38Z",
-   "kind": "copied",
-   "text": "C0122 bought Under 78.8 @ 0.254 (leader 0.430) for $21.00 - Manchester City FC vs. Chelsea FC: O/U 2.5",
-   "ref": "C0122",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T18:51:38Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.560 (leader fill only $8) - SK Rapid vs. SV Ried: O/U 3.5"
-  },
-  {
    "at": "2026-12-12T18:51:38Z",
    "kind": "skip",
    "text": "skipped Under @ 0.510 (leader fill only $61) - Borussia M\u00f6nchengladbach vs. Eintracht Frankfurt: O/U 3.5"
@@ -6387,10 +6343,45 @@
    "at": "2026-12-16T19:51:34Z",
    "kind": "skip",
    "text": "skipped No @ 0.700 (only $12.30 cash) - Will AFC Bournemouth win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T20:51:26Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.440 (only $12.30 cash) - AS Monaco FC vs. Lincoln Red Imps FC: O/U 4.5"
+  },
+  {
+   "at": "2026-12-16T20:51:26Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.630 (only $12.30 cash) - AS Monaco FC vs. Lincoln Red Imps FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-16T20:51:26Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.230 (only $12.30 cash) - Liverpool FC vs. AFC Bournemouth: O/U 1.5"
+  },
+  {
+   "at": "2026-12-16T20:51:26Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.530 (only $12.30 cash) - Will Liverpool FC win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T20:51:26Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.570 (leader fill only $7) - Crystal Palace FC vs. Sunderland AFC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-16T20:51:26Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.710 (only $12.30 cash) - Will Liverpool FC win on 2026-12-16?"
+  },
+  {
+   "at": "2026-12-16T20:51:26Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.310 (only $12.30 cash) - Crystal Palace FC vs. Sunderland AFC: O/U 1.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T19:51:36Z",
+  "updated": "2026-12-16T20:51:28Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6401,6 +6392,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 51
+  "skipped_today": 58
  }
 }
