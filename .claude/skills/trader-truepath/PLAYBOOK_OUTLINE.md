@@ -19,6 +19,23 @@ Phase labels known BEFORE the open, thresholds fixed on 2012-21 and never refit:
 | The multi-year regime dominates | Every breakout lost in 2012-17, even on volatile days (PF 0.31-0.88) | A slow "edge alive?" monitor matters more than the daily label |
 | Multiple testing | 23 strategies x 3 phases = 69 cells; 10 passed, 1 of the surprising ones failed out of sample | Every phase rule must be pre-registered and counted |
 
+## 1b. Can a choppy session be predicted before the open? (`research/chop_predictors.py`)
+
+Choppy session = intraday efficiency |close - open| / 5-min path length in the bottom third (about 30% of days).
+Range day = inside day or closes back inside the prior day's range (41% of days since 2018).
+
+| Pre-open measure | Rank correlation with today's efficiency (NQ, 2018-21 / 2022-26) | Choppy-day rate, low vs high third |
+|---|---|---|
+| ADX14 | +0.02 / -0.01 | 33% vs 29% (2018-21), 26% vs 32% (2022-26): flips |
+| Choppiness Index 14 | +0.03 / +0.03 | ~32% vs ~29% |
+| ER20, ATR ratio, Bollinger width, NR7 | -0.04 to +0.04 | within 3 points of the base rate |
+| VIX | +0.02 / +0.05 | 34-37% when VIX is low vs 29% when high |
+| Yesterday's efficiency | -0.09 / -0.10 (ES the same) | 28% after a choppy day vs 34-39% after a trending day |
+
+Conclusion: pre-open indicators barely predict whether TODAY will be choppy (the best, yesterday's efficiency and low
+VIX, move the odds from ~30% to ~35%). They do change how breakouts pay (section 1), so they belong in SIZING, not in
+switching strategies. Detecting chop has to happen intraday (next study: does the first hour predict the rest of the day?).
+
 ## 2. Proposed structure
 
 ```
