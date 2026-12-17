@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797525996,
+ "last_seen_ts": 1797529807,
  "positions": [
   {
    "id": "C0132",
@@ -4121,25 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T04:51:54Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Will Sergei Pavlovich win by KO or TKO?"
-  },
-  {
-   "at": "2026-12-13T04:51:54Z",
-   "kind": "copied",
-   "text": "C0144 bought Over 35.7 @ 0.560 (leader 0.520) for $20.79 - Modena FC 2018 vs. US Catanzaro 1929: O/U 2.5",
-   "ref": "C0144",
-   "cost": 20.79
-  },
-  {
-   "at": "2026-12-13T04:51:55Z",
-   "kind": "copied",
-   "text": "C0145 bought FK Austria Wien 37.7 @ 0.530 (leader 0.520) for $20.89 - Spread: LASK Linz (-1.5)",
-   "ref": "C0145",
-   "cost": 20.89
-  },
-  {
    "at": "2026-12-13T04:51:55Z",
    "kind": "copied",
    "text": "C0146 bought No 32.8 @ 0.610 (leader 0.590) for $20.64 - Will Girona FC win on 2026-12-13?",
@@ -6275,10 +6256,25 @@
    "at": "2026-12-17T16:51:41Z",
    "kind": "skip",
    "text": "skipped HOTU @ 0.480 (only $12.30 cash) - Counter-Strike: PURE vs HOTU - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-17T17:51:47Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.570 (only $12.30 cash) - Panathinaik\u00f3s AO vs. Brighton & Hove Albion FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-17T17:51:47Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.430 (only $12.30 cash) - Will Al Hilal Saudi Club vs. Abha Saudi Club end in a draw?"
+  },
+  {
+   "at": "2026-12-17T17:51:47Z",
+   "kind": "skip",
+   "text": "skipped Dubai Capitals @ 0.790 (leader fill only $1) - International League T20: Mi Emirates vs Dubai Capitals"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T16:51:43Z",
+  "updated": "2026-12-17T17:51:49Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6289,6 +6285,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 60
+  "skipped_today": 63
  }
 }
