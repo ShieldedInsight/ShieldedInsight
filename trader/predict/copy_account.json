@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797532579,
+ "last_seen_ts": 1797536710,
  "positions": [
   {
    "id": "C0132",
@@ -4121,37 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T04:51:55Z",
-   "kind": "copied",
-   "text": "C0147 bought Over 47.6 @ 0.420 (leader 0.410) for $21.00 - Dubai United FC vs. Al Jazira (UAE): O/U 3.5",
-   "ref": "C0147",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T04:51:55Z",
-   "kind": "skip",
-   "text": "skipped: market closed - UFC 335: Sergei Pavlovich vs. Alex Pereira (Heavyweight, Main Card)"
-  },
-  {
-   "at": "2026-12-13T04:51:56Z",
-   "kind": "copied",
-   "text": "C0148 bought Over 40.0 @ 0.500 (leader 0.520) for $21.00 - 1. FSV Mainz 05 vs. SC Freiburg: O/U 2.5",
-   "ref": "C0148",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T04:51:56Z",
-   "kind": "copied",
-   "text": "C0149 bought Under 41.7 @ 0.480 (leader 0.470) for $21.00 - FK Jablonec vs. Bohemians Praha 1905: O/U 2.5",
-   "ref": "C0149",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T04:51:56Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.750 (leader fill only $8) - Will Diego Lopes win by KO or TKO?"
-  },
-  {
    "at": "2026-12-13T04:51:56Z",
    "kind": "skip",
    "text": "skipped Jazz @ 0.020 (leader price 0.020 outside 0.03-0.97) - Nuggets vs. Jazz"
@@ -6269,10 +6238,35 @@
    "at": "2026-12-17T18:51:33Z",
    "kind": "skip",
    "text": "skipped HULIGANI @ 0.570 (only $12.30 cash) - Dota 2: HULIGANI vs Zero Tenacity - Game 2 Winner"
+  },
+  {
+   "at": "2026-12-17T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped Indiana @ 0.520 (only $12.30 cash) - Indiana vs. BYU"
+  },
+  {
+   "at": "2026-12-17T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.420 (only $12.30 cash) - C\u00e1diz CF vs. Real Sporting de Gij\u00f3n: O/U 1.5"
+  },
+  {
+   "at": "2026-12-17T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.350 (only $12.30 cash) - C\u00e1diz CF vs. Real Sporting de Gij\u00f3n: O/U 1.5"
+  },
+  {
+   "at": "2026-12-17T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.730 (leader fill only $17) - Will C\u00e1diz CF vs. Real Sporting de Gij\u00f3n end in a draw?"
+  },
+  {
+   "at": "2026-12-17T19:51:37Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.930 (only $12.30 cash) - FC Andorra vs. CD Tenerife: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T18:51:35Z",
+  "updated": "2026-12-17T19:51:39Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6283,6 +6277,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 64
+  "skipped_today": 69
  }
 }
