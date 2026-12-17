@@ -1,7 +1,8 @@
 """Prop sim with the Tradeify drawdown mechanics from the user's Dec 17 2026 screenshots (Google AI summary citing the
 Tradeify Help Center; unverified against the help center itself, which blocks this container):
   * Floor = highest END-OF-DAY balance - drawdown; it never moves down.
-  * LOCK: once the EOD balance exceeds start + drawdown + $100, the floor locks at start + $100.
+  * LOCK: funded accounts only (official help article 10495897, pasted by the user Dec 17 2026): EVALUATIONS DO NOT LOCK.
+    Set LOCK=1 to see the effect of a lock (funded behaviour).
   * REAL-TIME BREACH: touching the floor intraday fails the account, even if price recovers.
   * Daily loss limit = SOFT pause: trading stops for the day at -DLL (the loss is capped there), the account lives.
 We only have daily P&L per leg, so the intraday low is bracketed:
@@ -46,7 +47,8 @@ def sim(X, Rk, plan, R, hk, mode):
     bal = np.zeros(runs); peak = np.zeros(runs); floor = np.full(runs, -float(plan["dd"])); best = np.zeros(runs)
     state = np.zeros(runs, dtype=int); day = np.full(runs, -1)
     thr = hk * plan["dd"] if hk else -1e18
-    lock_at, lock_floor = plan["dd"] + 100.0, 100.0
+    lock_at = plan["dd"] + 100.0 if os.environ.get("LOCK") == "1" else 1e18
+    lock_floor = 100.0
     for t in range(H):
         a = state == 0
         if not a.any():
@@ -74,7 +76,7 @@ def sim(X, Rk, plan, R, hk, mode):
 def main():
     P, K = legs()
     H = 250
-    print("Tradeify 150K evaluations with EOD high-water floor, $100 lock, real-time breach, soft DLL.")
+    print("Tradeify 150K evaluations: EOD high-water floor, real-time breach, soft DLL, lock " + ("ON" if os.environ.get("LOCK") == "1" else "OFF (evaluations never lock)") + ".")
     print("EOD = floor checked on closes only (optimistic) · WORST = every open trade touches its stop first (pessimistic)\n")
     for pn, plan in PLANS.items():
         print(f"==== {pn}: ${plan['target']:,} target, ${plan['dd']:,} drawdown" + (f", ${plan['dll']:,} DLL (soft)" if plan["dll"] else "") +

@@ -39,3 +39,19 @@ Still unknown: whether the drawdown locks at the start balance, whether a DLL br
 - **DLL is a soft pause** for the rest of the session, not a fail. Slippage can still push the account into a drawdown breach.
 - Requesting a payout before the EOD lock or reconciliation can leave a higher anchored floor.
 These rules are modelled in `research/prop_rules_v2.py`.
+
+## Dec 17 2026: OFFICIAL Tradeify help article "Rules: Trailing Max Drawdowns" (10495897), text pasted by the user
+- Applies to all accounts (Growth, Select, Lightning). All use an EOD trailing drawdown.
+- The limit trails the highest EOD balance and updates only at the end of the day. It is ENFORCED in real time against net liquidation value (balance plus open P&L). Touching it fails the account permanently; recovering before the close does not undo it.
+- **Evaluations never lock.** Sim Funded accounts lock when profit exceeds the drawdown by $100, or immediately on a payout request, whichever comes first. The floor then becomes start + $100 permanently.
+- 150K lock balances, which imply the funded drawdowns:
+
+| Plan | Lock balance | Funded drawdown |
+|---|---|---|
+| Growth | $155,100 | $5,000 |
+| Lightning | $155,350 | $5,250 |
+| Select Flex | $154,600 | $4,500 |
+| Select Daily | $153,600 | $3,500 |
+
+- The DLL is a soft breach: it pauses trading and does not fail the account.
+- This supersedes the AI-summary addenda above wherever they differ (they implied evaluations lock).

@@ -1,34 +1,33 @@
-  idx = idx[(idx.year >= 2018) & (idx.dayofweek < 5)]
-Tradeify 150K evaluations with EOD high-water floor, $100 lock, real-time breach, soft DLL.
+Tradeify 150K evaluations: EOD high-water floor, real-time breach, soft DLL, lock OFF (evaluations never lock).
 EOD = floor checked on closes only (optimistic) · WORST = every open trade touches its stop first (pessimistic)
 
 ==== Growth 150K: $9,000 target, $5,000 drawdown, $3,750 DLL (soft) ====
-  ORB $600   NR4 x0.5 ON x0.5 halve 0.5  -> 2022-26 EOD:  66/  2%  148d | 2022-26 WORST:  66/  5%  148d | 2018-21 EOD:  51/ 15%  139d | 2018-21 WORST:  50/ 23%  137d
-  ORB $600   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  57/  2%  159d | 2022-26 WORST:  57/  3%  159d | 2018-21 EOD:  44/ 12%  150d | 2018-21 WORST:  44/ 16%  149d
-  ORB $600   NR4 x0 ON x0.5 halve 0.5  -> 2022-26 EOD:  59/  2%  162d | 2022-26 WORST:  59/  3%  162d | 2018-21 EOD:  38/ 15%  154d | 2018-21 WORST:  38/ 21%  154d
-  ORB $600   NR4 x0.5 ON x0 halve off  -> 2022-26 EOD:  60/  7%  161d | 2022-26 WORST:  59/ 12%  160d | 2018-21 EOD:  50/ 22%  156d | 2018-21 WORST:  48/ 30%  152d
-  ORB $600   NR4 x0.5 ON x0.5 halve off  -> 2022-26 EOD:  70/  8%  150d | 2022-26 WORST:  67/ 15%  147d | 2018-21 EOD:  56/ 27%  140d | 2018-21 WORST:  51/ 39%  132d
-  ORB $900   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  71/ 11%  118d | 2022-26 WORST:  69/ 18%  114d | 2018-21 EOD:  56/ 31%  106d | 2018-21 WORST:  52/ 40%  101d
-  ORB $600   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  46/  1%  176d | 2022-26 WORST:  46/  2%  176d | 2018-21 EOD:  29/  9%  171d | 2018-21 WORST:  29/ 13%  171d
-  ORB $900   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  67/  9%  130d | 2022-26 WORST:  66/ 14%  129d | 2018-21 EOD:  46/ 29%  126d | 2018-21 WORST:  45/ 38%  122d
+  ORB $600   NR4 x0.5 ON x0.5 halve 0.5  -> 2022-26 EOD:  64/  3%  147d | 2022-26 WORST:  64/  6%  147d | 2018-21 EOD:  48/ 18%  139d | 2018-21 WORST:  47/ 27%  136d
+  ORB $600   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  55/  2%  158d | 2022-26 WORST:  55/  4%  158d | 2018-21 EOD:  41/ 13%  148d | 2018-21 WORST:  41/ 18%  147d
+  ORB $600   NR4 x0 ON x0.5 halve 0.5  -> 2022-26 EOD:  58/  2%  161d | 2022-26 WORST:  57/  4%  161d | 2018-21 EOD:  36/ 17%  152d | 2018-21 WORST:  36/ 25%  152d
+  ORB $600   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  45/  1%  175d | 2022-26 WORST:  45/  2%  175d | 2018-21 EOD:  27/ 10%  170d | 2018-21 WORST:  27/ 15%  169d
+  ORB $600   NR4 x0.5 ON x0 halve off  -> 2022-26 EOD:  60/  9%  161d | 2022-26 WORST:  59/ 15%  159d | 2018-21 EOD:  49/ 26%  154d | 2018-21 WORST:  46/ 37%  149d
+  ORB $600   NR4 x0.5 ON x0.5 halve off  -> 2022-26 EOD:  69/ 10%  149d | 2022-26 WORST:  66/ 19%  146d | 2018-21 EOD:  54/ 33%  137d | 2018-21 WORST:  47/ 48%  128d
+  ORB $900   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  63/ 10%  128d | 2022-26 WORST:  62/ 17%  127d | 2018-21 EOD:  43/ 33%  122d | 2018-21 WORST:  41/ 44%  119d
+  ORB $900   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  68/ 14%  116d | 2022-26 WORST:  65/ 23%  112d | 2018-21 EOD:  51/ 36%  104d | 2018-21 WORST:  47/ 47%   96d
 
 ==== Select 150K, 40% consistency: $9,000 target, $4,500 drawdown, 40% consistency ====
-  ORB $600   NR4 x0.5 ON x0.5 halve 0.5  -> 2022-26 EOD:  65/  4%  148d | 2022-26 WORST:  65/  7%  148d | 2018-21 EOD:  50/ 20%  138d | 2018-21 WORST:  48/ 30%  135d
-  ORB $600   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  56/  3%  159d | 2022-26 WORST:  56/  5%  159d | 2018-21 EOD:  43/ 16%  149d | 2018-21 WORST:  43/ 21%  149d
-  ORB $600   NR4 x0 ON x0.5 halve 0.5  -> 2022-26 EOD:  58/  3%  163d | 2022-26 WORST:  58/  6%  162d | 2018-21 EOD:  38/ 20%  154d | 2018-21 WORST:  38/ 28%  154d
-  ORB $600   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  46/  2%  175d | 2022-26 WORST:  45/  3%  175d | 2018-21 EOD:  29/ 14%  170d | 2018-21 WORST:  28/ 19%  170d
-  ORB $600   NR4 x0.5 ON x0 halve off  -> 2022-26 EOD:  60/ 10%  161d | 2022-26 WORST:  58/ 16%  159d | 2018-21 EOD:  48/ 27%  152d | 2018-21 WORST:  46/ 37%  148d
-  ORB $600   NR4 x0.5 ON x0.5 halve off  -> 2022-26 EOD:  69/ 11%  149d | 2022-26 WORST:  64/ 21%  146d | 2018-21 EOD:  54/ 32%  137d | 2018-21 WORST:  47/ 46%  129d
-  ORB $900   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  69/ 16%  117d | 2022-26 WORST:  66/ 24%  113d | 2018-21 EOD:  53/ 37%  105d | 2018-21 WORST:  48/ 47%   98d
-  ORB $900   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  65/ 13%  130d | 2022-26 WORST:  64/ 20%  128d | 2018-21 EOD:  44/ 35%  126d | 2018-21 WORST:  42/ 46%  121d
+  ORB $600   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  53/  4%  157d | 2022-26 WORST:  53/  7%  157d | 2018-21 EOD:  39/ 19%  148d | 2018-21 WORST:  38/ 26%  147d
+  ORB $600   NR4 x0.5 ON x0.5 halve 0.5  -> 2022-26 EOD:  62/  5%  146d | 2022-26 WORST:  62/  9%  146d | 2018-21 EOD:  45/ 25%  137d | 2018-21 WORST:  43/ 37%  132d
+  ORB $600   NR4 x0 ON x0.5 halve 0.5  -> 2022-26 EOD:  56/  4%  162d | 2022-26 WORST:  56/  7%  162d | 2018-21 EOD:  35/ 24%  152d | 2018-21 WORST:  34/ 35%  150d
+  ORB $600   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  44/  2%  175d | 2022-26 WORST:  44/  4%  174d | 2018-21 EOD:  26/ 16%  169d | 2018-21 WORST:  26/ 22%  169d
+  ORB $600   NR4 x0.5 ON x0 halve off  -> 2022-26 EOD:  59/ 13%  160d | 2022-26 WORST:  57/ 22%  157d | 2018-21 EOD:  47/ 34%  150d | 2018-21 WORST:  42/ 47%  144d
+  ORB $600   NR4 x0 ON x0 halve off  -> 2022-26 EOD:  48/  9%  176d | 2022-26 WORST:  47/ 17%  176d | 2018-21 EOD:  31/ 32%  172d | 2018-21 WORST:  30/ 43%  170d
+  ORB $600   NR4 x0.5 ON x0.5 halve off  -> 2022-26 EOD:  68/ 15%  148d | 2022-26 WORST:  61/ 28%  142d | 2018-21 EOD:  50/ 41%  131d | 2018-21 WORST:  40/ 57%  120d
+  ORB $900   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  61/ 16%  128d | 2022-26 WORST:  59/ 25%  126d | 2018-21 EOD:  39/ 42%  122d | 2018-21 WORST:  36/ 55%  115d
 
 ==== Select 150K, 30% consistency: $9,000 target, $4,500 drawdown, 30% consistency ====
-  ORB $600   NR4 x0.5 ON x0.5 halve 0.5  -> 2022-26 EOD:  65/  4%  148d | 2022-26 WORST:  65/  7%  148d | 2018-21 EOD:  50/ 20%  139d | 2018-21 WORST:  48/ 30%  136d
-  ORB $600   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  56/  3%  159d | 2022-26 WORST:  56/  5%  159d | 2018-21 EOD:  43/ 16%  149d | 2018-21 WORST:  43/ 21%  149d
-  ORB $600   NR4 x0 ON x0.5 halve 0.5  -> 2022-26 EOD:  58/  3%  163d | 2022-26 WORST:  58/  6%  162d | 2018-21 EOD:  38/ 20%  156d | 2018-21 WORST:  38/ 28%  155d
-  ORB $600   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  46/  2%  175d | 2022-26 WORST:  45/  3%  175d | 2018-21 EOD:  29/ 14%  170d | 2018-21 WORST:  28/ 19%  170d
-  ORB $600   NR4 x0.5 ON x0 halve off  -> 2022-26 EOD:  60/ 10%  161d | 2022-26 WORST:  58/ 16%  159d | 2018-21 EOD:  48/ 27%  152d | 2018-21 WORST:  46/ 37%  148d
-  ORB $600   NR4 x0.5 ON x0.5 halve off  -> 2022-26 EOD:  69/ 11%  149d | 2022-26 WORST:  64/ 21%  146d | 2018-21 EOD:  54/ 32%  138d | 2018-21 WORST:  47/ 46%  129d
-  ORB $900   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  67/ 16%  124d | 2022-26 WORST:  64/ 25%  121d | 2018-21 EOD:  50/ 37%  115d | 2018-21 WORST:  45/ 48%  108d
-  ORB $900   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  63/ 13%  135d | 2022-26 WORST:  62/ 20%  133d | 2018-21 EOD:  41/ 35%  132d | 2018-21 WORST:  39/ 46%  127d
+  ORB $600   NR4 x0.5 ON x0 halve 0.5  -> 2022-26 EOD:  53/  4%  157d | 2022-26 WORST:  53/  7%  157d | 2018-21 EOD:  39/ 19%  148d | 2018-21 WORST:  38/ 26%  147d
+  ORB $600   NR4 x0.5 ON x0.5 halve 0.5  -> 2022-26 EOD:  62/  5%  146d | 2022-26 WORST:  62/  9%  146d | 2018-21 EOD:  45/ 25%  138d | 2018-21 WORST:  43/ 37%  133d
+  ORB $600   NR4 x0 ON x0.5 halve 0.5  -> 2022-26 EOD:  56/  4%  162d | 2022-26 WORST:  56/  7%  162d | 2018-21 EOD:  34/ 24%  153d | 2018-21 WORST:  34/ 35%  152d
+  ORB $600   NR4 x0 ON x0 halve 0.5  -> 2022-26 EOD:  44/  2%  175d | 2022-26 WORST:  44/  4%  174d | 2018-21 EOD:  26/ 16%  169d | 2018-21 WORST:  26/ 22%  169d
+  ORB $600   NR4 x0.5 ON x0 halve off  -> 2022-26 EOD:  59/ 13%  160d | 2022-26 WORST:  57/ 22%  157d | 2018-21 EOD:  47/ 34%  150d | 2018-21 WORST:  42/ 47%  144d
+  ORB $600   NR4 x0 ON x0 halve off  -> 2022-26 EOD:  48/  9%  176d | 2022-26 WORST:  47/ 17%  176d | 2018-21 EOD:  31/ 32%  172d | 2018-21 WORST:  30/ 43%  170d
+  ORB $600   NR4 x0.5 ON x0.5 halve off  -> 2022-26 EOD:  68/ 15%  148d | 2022-26 WORST:  61/ 28%  142d | 2018-21 EOD:  50/ 41%  132d | 2018-21 WORST:  40/ 57%  121d
+  ORB $600   NR4 x0 ON x0.5 halve off  -> 2022-26 EOD:  61/ 13%  163d | 2022-26 WORST:  58/ 24%  159d | 2018-21 EOD:  40/ 42%  153d | 2018-21 WORST:  34/ 57%  144d
 
