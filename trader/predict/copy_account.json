@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797529807,
+ "last_seen_ts": 1797532579,
  "positions": [
   {
    "id": "C0132",
@@ -4123,13 +4123,6 @@
   {
    "at": "2026-12-13T04:51:55Z",
    "kind": "copied",
-   "text": "C0146 bought No 32.8 @ 0.610 (leader 0.590) for $20.64 - Will Girona FC win on 2026-12-13?",
-   "ref": "C0146",
-   "cost": 20.64
-  },
-  {
-   "at": "2026-12-13T04:51:55Z",
-   "kind": "copied",
    "text": "C0147 bought Over 47.6 @ 0.420 (leader 0.410) for $21.00 - Dubai United FC vs. Al Jazira (UAE): O/U 3.5",
    "ref": "C0147",
    "cost": 21.0
@@ -6271,10 +6264,15 @@
    "at": "2026-12-17T17:51:47Z",
    "kind": "skip",
    "text": "skipped Dubai Capitals @ 0.790 (leader fill only $1) - International League T20: Mi Emirates vs Dubai Capitals"
+  },
+  {
+   "at": "2026-12-17T18:51:33Z",
+   "kind": "skip",
+   "text": "skipped HULIGANI @ 0.570 (only $12.30 cash) - Dota 2: HULIGANI vs Zero Tenacity - Game 2 Winner"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T17:51:49Z",
+  "updated": "2026-12-17T18:51:35Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6285,6 +6283,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 63
+  "skipped_today": 64
  }
 }
