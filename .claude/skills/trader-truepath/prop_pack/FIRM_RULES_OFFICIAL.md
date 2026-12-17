@@ -31,3 +31,11 @@ Select 150K:
 
 Sizing check (NQ 09:00-10:00 range, 2022-26, ORB at $900 risk): median 3 MNQ, 95th percentile 8, max 26, so it never exceeds 30 micros. At $1,200 risk, 4 of 1,266 days exceed 30 micros; at $1,500, 6 days do. Funded accounts must clamp to the current contract limit.
 Still unknown: whether the drawdown locks at the start balance, whether a DLL breach fails the account or pauses the day, the winning-day rules, and the Lucid 150K rules.
+
+## Dec 17 2026: Tradeify drawdown mechanics (second screenshot from the user; Google AI summary citing the Tradeify Help Center, unverified)
+- The floor trails the highest END-OF-DAY balance and never moves down.
+- **Real-time breach:** touching the floor intraday (net liquidation value) fails the account for good, even if price recovers.
+- **Lock:** once the EOD balance exceeds start + drawdown + $100, the floor locks at start + $100.
+- **DLL is a soft pause** for the rest of the session, not a fail. Slippage can still push the account into a drawdown breach.
+- Requesting a payout before the EOD lock or reconciliation can leave a higher anchored floor.
+These rules are modelled in `research/prop_rules_v2.py`.
