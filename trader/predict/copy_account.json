@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797510932,
+ "last_seen_ts": 1797514698,
  "positions": [
   {
    "id": "C0132",
@@ -4121,25 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T03:51:56Z",
-   "kind": "skip",
-   "text": "skipped: market closed - UFC 335: King Green vs. Jared Gordon (Catch Weight, Main Card)"
-  },
-  {
-   "at": "2026-12-13T03:51:57Z",
-   "kind": "copied",
-   "text": "C0140 bought Nuggets 27.4 @ 0.730 (leader 0.750) for $20.37 - Nuggets vs. Jazz",
-   "ref": "C0140",
-   "cost": 20.37
-  },
-  {
-   "at": "2026-12-13T03:51:57Z",
-   "kind": "copied",
-   "text": "C0141 bought Knicks 117.6 @ 0.170 (leader 0.080) for $21.00 - Knicks vs. Heat",
-   "ref": "C0141",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-13T03:51:57Z",
    "kind": "copied",
    "text": "C0142 bought No 37.7 @ 0.530 (leader 0.500) for $20.89 - Will Sergei Pavlovich win by KO or TKO?",
@@ -6293,10 +6274,25 @@
    "at": "2026-12-17T12:51:42Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.480 (leader fill only $93) - Will Mumbai City FC win on 2026-12-17?"
+  },
+  {
+   "at": "2026-12-17T13:51:40Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.350 (only $12.30 cash) - FK Jablonec vs. SK Iberia 1999: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T13:51:40Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.570 (only $12.30 cash) - FK Jablonec vs. SK Iberia 1999: O/U 2.5"
+  },
+  {
+   "at": "2026-12-17T13:51:40Z",
+   "kind": "skip",
+   "text": "skipped Stefano Travaglia @ 0.900 (only $12.30 cash) - Guanzate: Stefano Travaglia vs Oliver Bonding"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T12:51:43Z",
+  "updated": "2026-12-17T13:51:42Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6307,6 +6303,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 50
+  "skipped_today": 53
  }
 }
