@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797482442,
+ "last_seen_ts": 1797485723,
  "positions": [
   {
    "id": "C0132",
@@ -4121,18 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T02:51:44Z",
-   "kind": "closed",
-   "text": "C0116 resolved Over lost: P&L $-20.75 - New England Revolution vs. Charlotte FC: O/U 2.5",
-   "ref": "C0116",
-   "pnl": -20.75
-  },
-  {
-   "at": "2026-12-13T02:51:45Z",
-   "kind": "skip",
-   "text": "skipped: market closed - UFC 335: Kyler Phillips vs. Ethyn Ewing (Bantamweight, Main Card)"
-  },
-  {
    "at": "2026-12-13T02:51:45Z",
    "kind": "skip",
    "text": "skipped Knicks @ 0.480 (leader fill only $2) - Knicks vs. Heat"
@@ -6307,10 +6295,20 @@
    "at": "2026-12-17T04:51:35Z",
    "kind": "skip",
    "text": "skipped Over @ 0.530 (only $12.30 cash) - Al Hilal Saudi Club vs. Abha Saudi Club: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T05:51:48Z",
+   "kind": "skip",
+   "text": "skipped Timberwolves @ 0.419 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-17T05:51:48Z",
+   "kind": "skip",
+   "text": "skipped Sharks @ 0.460 (leader fill only $12) - Sharks vs. Golden Knights"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T04:51:36Z",
+  "updated": "2026-12-17T05:51:49Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6321,6 +6319,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 35
+  "skipped_today": 37
  }
 }
