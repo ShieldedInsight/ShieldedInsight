@@ -55,3 +55,8 @@ These rules are modelled in `research/prop_rules_v2.py`.
 
 - The DLL is a soft breach: it pauses trading and does not fail the account.
 - This supersedes the AI-summary addenda above wherever they differ (they implied evaluations lock).
+
+## Dec 17 2026: user's account and payout decisions
+- **Path:** Select 150K evaluation, then Select Daily funded. Funded drawdown $3,500 EOD; locks at $153,600, floor $150,100; DLL $1,750.
+- **First payout:** request only once Select Daily's payout criteria are met AND $2,000 sits on top of them. With the $3,600 buffer (AI summary, unverified), request at a balance of $155,600 or more. After a $2,500 maximum withdrawal: about $153,100 against a $150,100 floor.
+- **Bot limits:** max 3 trades a day; $2,000 daily loss limit ($1,750 on Select Daily funded). No opposite-direction trades on like index instruments (MNQ/MES/NQ/ES). 1 micro on CPI/NFP/FOMC days.
