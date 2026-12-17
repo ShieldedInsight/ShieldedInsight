@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797489383,
+ "last_seen_ts": 1797492704,
  "positions": [
   {
    "id": "C0132",
@@ -4123,11 +4123,6 @@
   {
    "at": "2026-12-13T02:51:46Z",
    "kind": "skip",
-   "text": "skipped: market not found - Hornets vs. Wizards"
-  },
-  {
-   "at": "2026-12-13T02:51:46Z",
-   "kind": "skip",
    "text": "skipped Hornets @ 0.130 (leader fill only $88) - Hornets vs. Wizards"
   },
   {
@@ -6303,10 +6298,15 @@
    "at": "2026-12-17T06:51:44Z",
    "kind": "skip",
    "text": "skipped Over @ 0.380 (only $12.30 cash) - KAA Gent vs. SK Brann: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T07:51:39Z",
+   "kind": "skip",
+   "text": "skipped Ognjen Milic @ 0.510 (only $12.30 cash) - Nonthaburi 4: Billy Harris vs Ognjen Milic"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T06:51:46Z",
+  "updated": "2026-12-17T07:51:41Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6317,6 +6317,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 39
+  "skipped_today": 40
  }
 }
