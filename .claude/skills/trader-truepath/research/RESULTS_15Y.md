@@ -782,3 +782,9 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
 - After costs every version fails on MNQ and MES, 1/3/5-minute: MNQ 1m A PF 0.66 (2022-24) / 0.93 (2025-26); MNQ 5m A 0.32 / 0.48 / 0.98; MES 0.15-0.91.
 - Before costs (since 2018): MNQ 1m A +0.18R/trade, PF 1.36 (154 trades); MES 5m B PF 1.21; others ~1.0 or below. The 0.1% x sqrt(tf) accumulation range makes stops tiny, so costs dominate; a 10%-of-risk cost floor leaves almost no trades.
 - Pine: prop_pack/AMD_POC_Strategy_v1.0.pine (research only).
+
+## Dec 17 2026: playbook tests (`playbook_tests.py`, pre-registered; output in `playbook_tests_output.txt`)
+- **A. First-hour chop detection fails.** First-hour efficiency, VWAP crosses, first-hour range / ATR and a failed 30-minute ORB do not predict a choppy rest of day. AUC is 0.51–0.52 out of sample on NQ and ES, and the flagged days' choppy rate is only 0–4 points above the base rate.
+- **B. Range fade at the first-hour extreme fails.** It loses in every period on MNQ (PF 0.68 / 0.73 / 0.81) and MES (0.48 / 0.56 / 0.67), flagged or not.
+- **C. Phase size tilt fails.** The model (ADX14, VIX, ATR14/100, ER20, prior-day ER) gave 2022-26 Sharpe 1.32 vs 1.33 always-on, with a $7,384 vs $7,213 max DD. Phase PFs flip between periods; ORB v2.0 on choppy days went from 0.84 to 1.46.
+- **D. Overnight at a fixed 1 MNQ is worse than vol-sized.** PF 0.94 / 1.15 / 1.06, and 2022-26 max DD was $9,714. On Growth 150K at $900 ORB risk, fail rate rises from 10% to 26% (pass 63% either way). Keep vol-sized at $400 base with the cap.
