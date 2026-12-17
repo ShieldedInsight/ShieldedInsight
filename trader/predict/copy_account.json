@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797469814,
+ "last_seen_ts": 1797475578,
  "positions": [
   {
    "id": "C0132",
@@ -4121,89 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T21:51:48Z",
-   "kind": "skip",
-   "text": "skipped Luciano Emanuel Ambrogi @ 0.220 (only $12.53 cash) - La Paz: Lucas Da Silva vs Luciano Emanuel Ambrogi"
-  },
-  {
-   "at": "2026-12-12T22:51:51Z",
-   "kind": "closed",
-   "text": "C0127 resolved No lost: P&L $-20.28 - Will ES Troyes AC win on 2026-12-12?",
-   "ref": "C0127",
-   "pnl": -20.28
-  },
-  {
-   "at": "2026-12-12T22:51:52Z",
-   "kind": "skip",
-   "text": "skipped Navy @ 0.730 (only $12.53 cash) - Navy vs. Army"
-  },
-  {
-   "at": "2026-12-12T22:51:52Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.199 (only $12.53 cash) - Gil Vicente FC vs. Sporting CP: O/U 4.5"
-  },
-  {
-   "at": "2026-12-12T23:51:46Z",
-   "kind": "closed",
-   "text": "C0113 resolved No won: P&L $+9.36 - Will Cercle Brugge win on 2026-12-12?",
-   "ref": "C0113",
-   "pnl": 9.36
-  },
-  {
-   "at": "2026-12-12T23:51:47Z",
-   "kind": "closed",
-   "text": "C0121 resolved Barbara Gatica won: P&L $+112.33 - W50 Punta Cana: Barbara Gatica vs Arantxa Rus",
-   "ref": "C0121",
-   "pnl": 112.33
-  },
-  {
-   "at": "2026-12-12T23:51:47Z",
-   "kind": "closed",
-   "text": "C0124 resolved Under won: P&L $+65.96 - St. Bonaventure Bonnies vs. Temple Owls: O/U 141.5",
-   "ref": "C0124",
-   "pnl": 65.96
-  },
-  {
-   "at": "2026-12-12T23:51:47Z",
-   "kind": "closed",
-   "text": "C0128 resolved Over lost: P&L $-21.00 - Real Betis Balompi\u00e9 vs. Real Racing Club: O/U 3.5",
-   "ref": "C0128",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T23:51:48Z",
-   "kind": "closed",
-   "text": "C0130 resolved No lost: P&L $-21.00 - Will Real Betis Balompi\u00e9 vs. Real Racing Club end in a draw?",
-   "ref": "C0130",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T00:51:35Z",
-   "kind": "closed",
-   "text": "C0123 resolved Grizzlies won: P&L $+6.00 - Bucks vs. Grizzlies",
-   "ref": "C0123",
-   "pnl": 6.0
-  },
-  {
-   "at": "2026-12-13T00:51:35Z",
-   "kind": "closed",
-   "text": "C0129 resolved St. Johns Red Storm lost: P&L $-21.00 - St. John's Red Storm vs. Alabama Crimson Tide",
-   "ref": "C0129",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T00:51:35Z",
-   "kind": "skip",
-   "text": "skipped Hornets @ 0.450 (leader fill only $2) - Hornets vs. Wizards"
-  },
-  {
-   "at": "2026-12-13T00:51:35Z",
-   "kind": "copied",
-   "text": "C0131 bought Brandon Moreno 28.2 @ 0.710 (leader 0.700) for $20.41 - UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
-   "ref": "C0131",
-   "cost": 20.41
-  },
-  {
    "at": "2026-12-13T00:51:35Z",
    "kind": "skip",
    "text": "skipped Chris Ewert @ 0.120 (leader fill only $6) - UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)"
@@ -6340,10 +6257,75 @@
    "at": "2026-12-17T01:51:37Z",
    "kind": "skip",
    "text": "skipped Raptors @ 0.490 (leader fill only $49) - Spurs vs. Raptors"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.510 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.540 (only $12.30 cash) - Spread: Timberwolves (-1.5)"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.570 (only $12.30 cash) - Spread: Timberwolves (-2.5)"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Jazz @ 0.130 (only $12.30 cash) - Jazz vs. Bulls"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.490 (only $12.30 cash) - Spread: Lakers (-1.5)"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.430 (only $12.30 cash) - Spurs vs. Raptors: O/U 213.5"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Kings @ 0.540 (only $12.30 cash) - Spread: Thunder (-15.5)"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Kings @ 0.580 (leader fill only $73) - Spread: Thunder (-16.5)"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Kings @ 0.470 (only $12.30 cash) - Spread: Thunder (-13.5)"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Celtics @ 0.500 (leader fill only $25) - Wizards vs. Celtics"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Knicks @ 0.650 (only $12.30 cash) - Knicks vs. Pelicans"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Wizards @ 0.050 (only $12.30 cash) - Wizards vs. Celtics"
+  },
+  {
+   "at": "2026-12-17T02:51:40Z",
+   "kind": "skip",
+   "text": "skipped Wizards @ 0.999 (leader fill only $5) - Spread: Celtics (-5.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T01:51:38Z",
+  "updated": "2026-12-17T02:51:42Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6354,6 +6336,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 12
+  "skipped_today": 25
  }
 }
