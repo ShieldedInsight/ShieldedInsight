@@ -1,0 +1,54 @@
+
+######## NQ -> 1 MNQ per trade, after costs
+  Calendar check (08:30 bar volume vs normal days; FOMC: 14:00 bar vs normal Wednesdays):
+    CPI  170 days, median spike x3.4, days under x2: 53
+    NFP  166 days (5 moved a week later by the volume check), median x6.7, under x2: 2
+    FOMC 39 days (2022-26), median x3.4, under x2: ['2024-07-31', '2024-11-07', '2024-12-18', '2025-05-07', '2025-06-18', '2025-07-30', '2026-01-28', '2026-03-18', '2026-04-29']
+  Q1 Volatility (median):            RTH range / ATR14      08:30-10:00 range / ATR14
+    CPI    n  168                       0.91                  0.58
+    NFP    n  166                       1.01                  0.70
+    FOMC   n   39                       1.19                  0.38
+    other  n 3329                       0.92                  0.46
+  Q2 Follow the 08:30-10:00 direction from 10:00 to 15:55 (continuation); reversal = the mirror:
+    CPI    2012-17 n   66 PF  1.17 avg $   +2.7 win  64% t +0.45 | 2018-21 n   47 PF  0.60 avg $  -31.1 win  51% t -1.27 | 2022-26 n   55 PF  0.76 avg $  -35.4 win  51% t -0.71
+    NFP    2012-17 n   66 PF  0.84 avg $   -3.8 win  39% t -0.50 | 2018-21 n   47 PF  0.76 avg $  -18.8 win  55% t -0.72 | 2022-26 n   53 PF  0.63 avg $  -70.3 win  47% t -1.19
+    other  2012-17 n 1345 PF  0.89 avg $   -2.1 win  45% t -1.47 | 2018-21 n  898 PF  1.08 avg $   +5.1 win  51% t +0.79 | 2022-26 n 1070 PF  1.02 avg $   +3.1 win  52% t +0.27
+  Q3 FOMC (2022-26 only):
+    14:00-14:30 direction, held 14:30->15:55:  FOMC n   39 PF  0.69 avg $  -57.6 win  46% t -0.91 | other days n 1070 PF  0.96 avg $   -2.2 win  49% t -0.50
+    Pre-FOMC drift, long 18:00 prior evening -> 13:55:  FOMC n   39 PF  4.59 avg $ +177.8 win  69% t +3.24 | other days n  823 PF  0.93 avg $  -13.1 win  50% t -0.77
+  Q4 Our setups, 1 contract:
+    ORB (candle side, 3R)        CPI    2012-17 n   49 PF  0.82 avg $   -3.1 win  43% t -0.55 | 2018-21 n   32 PF  0.88 avg $   -7.7 win  53% t -0.27 | 2022-26 n   41 PF  1.25 avg $  +30.9 win  49% t +0.49
+    ORB (candle side, 3R)        NFP    2012-17 n   47 PF  0.97 avg $   -0.5 win  36% t -0.07 | 2018-21 n   33 PF  1.28 avg $  +15.0 win  64% t +0.51 | 2022-26 n   41 PF  1.33 avg $  +37.5 win  46% t +0.67
+    ORB (candle side, 3R)        FOMC   2022-26 n   31 PF  0.47 avg $  -76.4 win  26% t -1.78
+    ORB (candle side, 3R)        other  2012-17 n 1009 PF  0.80 avg $   -3.9 win  40% t -2.78 | 2018-21 n  663 PF  1.10 avg $   +5.9 win  45% t +0.96 | 2022-26 n  792 PF  1.27 avg $  +27.3 win  51% t +2.52
+    Overnight long 18:00->09:25  CPI    2012-17 n   66 PF  1.09 avg $   +1.0 win  55% t +0.24 | 2018-21 n   47 PF  1.25 avg $  +11.4 win  60% t +0.57 | 2022-26 n   55 PF  1.27 avg $  +41.6 win  65% t +0.70
+    Overnight long 18:00->09:25  NFP    2012-17 n   66 PF  1.21 avg $   +2.7 win  65% t +0.56 | 2018-21 n   47 PF  1.02 avg $   +1.2 win  57% t +0.05 | 2022-26 n   53 PF  0.94 avg $   -8.9 win  55% t -0.16
+    Overnight long 18:00->09:25  FOMC   2022-26 n   39 PF  8.94 avg $ +168.7 win  77% t +4.09
+    Overnight long 18:00->09:25  other  2012-17 n 1045 PF  0.91 avg $   -1.3 win  51% t -1.01 | 2018-21 n  697 PF  1.28 avg $  +12.3 win  56% t +2.22 | 2022-26 n  823 PF  0.95 avg $   -5.1 win  51% t -0.50
+
+######## ES -> 1 MES per trade, after costs
+  Calendar check (08:30 bar volume vs normal days; FOMC: 14:00 bar vs normal Wednesdays):
+    CPI  167 days, median spike x4.3, days under x2: 43
+    NFP  164 days (8 moved a week later by the volume check), median x8.9, under x2: 2
+    FOMC 37 days (2022-26), median x3.6, under x2: ['2023-07-26', '2024-11-07', '2025-05-07', '2025-06-18', '2025-07-30', '2026-01-28', '2026-03-18', '2026-04-29']
+  Q1 Volatility (median):            RTH range / ATR14      08:30-10:00 range / ATR14
+    CPI    n  164                       1.03                  0.59
+    NFP    n  164                       1.01                  0.72
+    FOMC   n   37                       1.44                  0.31
+    other  n 3268                       0.91                  0.43
+  Q2 Follow the 08:30-10:00 direction from 10:00 to 15:55 (continuation); reversal = the mirror:
+    CPI    2012-17 n   65 PF  1.22 avg $   +3.2 win  54% t +0.58 | 2018-21 n   46 PF  0.56 avg $  -22.6 win  43% t -1.29 | 2022-26 n   51 PF  0.73 avg $  -23.5 win  49% t -0.78
+    NFP    2012-17 n   67 PF  0.75 avg $   -5.5 win  43% t -0.80 | 2018-21 n   47 PF  1.35 avg $  +12.5 win  70% t +0.74 | 2022-26 n   50 PF  0.93 avg $   -5.7 win  46% t -0.18
+    other  2012-17 n 1328 PF  0.79 avg $   -4.1 win  46% t -3.07 | 2018-21 n  897 PF  1.02 avg $   +0.9 win  49% t +0.22 | 2022-26 n  994 PF  0.95 avg $   -3.9 win  51% t -0.60
+  Q3 FOMC (2022-26 only):
+    14:00-14:30 direction, held 14:30->15:55:  FOMC n   37 PF  0.75 avg $  -27.7 win  43% t -0.70 | other days n  987 PF  0.88 avg $   -3.7 win  47% t -1.38
+    Pre-FOMC drift, long 18:00 prior evening -> 13:55:  FOMC n   37 PF  2.71 avg $  +53.8 win  59% t +2.01 | other days n  768 PF  0.98 avg $   -1.9 win  50% t -0.23
+  Q4 Our setups, 1 contract:
+    ORB (candle side, 3R)        CPI    2012-17 n   50 PF  0.59 avg $   -7.2 win  42% t -1.42 | 2018-21 n   29 PF  1.09 avg $   +3.3 win  41% t +0.17 | 2022-26 n   41 PF  0.69 avg $  -26.7 win  41% t -0.91
+    ORB (candle side, 3R)        NFP    2012-17 n   50 PF  0.72 avg $   -6.0 win  38% t -0.92 | 2018-21 n   35 PF  1.58 avg $  +16.6 win  60% t +1.00 | 2022-26 n   36 PF  2.03 avg $  +47.8 win  47% t +1.46
+    ORB (candle side, 3R)        FOMC   2022-26 n   25 PF  0.59 avg $  -32.3 win  28% t -1.19
+    ORB (candle side, 3R)        other  2012-17 n 1019 PF  0.62 avg $   -7.9 win  37% t -6.24 | 2018-21 n  683 PF  0.89 avg $   -4.0 win  39% t -1.11 | 2022-26 n  736 PF  1.16 avg $   +9.0 win  46% t +1.55
+    Overnight long 18:00->09:25  CPI    2012-17 n   66 PF  0.69 avg $   -4.2 win  47% t -1.01 | 2018-21 n   47 PF  0.88 avg $   -4.2 win  55% t -0.33 | 2022-26 n   51 PF  1.19 avg $  +15.8 win  65% t +0.46
+    Overnight long 18:00->09:25  NFP    2012-17 n   67 PF  0.99 avg $   -0.2 win  63% t -0.03 | 2018-21 n   47 PF  1.37 avg $  +13.4 win  64% t +0.71 | 2022-26 n   50 PF  0.74 avg $  -23.9 win  48% t -0.84
+    Overnight long 18:00->09:25  FOMC   2022-26 n   37 PF  4.65 avg $  +54.6 win  62% t +2.66
+    Overnight long 18:00->09:25  other  2012-17 n 1056 PF  0.76 avg $   -3.9 win  48% t -2.88 | 2018-21 n  697 PF  1.12 avg $   +3.7 win  55% t +0.99 | 2022-26 n  768 PF  0.89 avg $   -5.8 win  50% t -1.16

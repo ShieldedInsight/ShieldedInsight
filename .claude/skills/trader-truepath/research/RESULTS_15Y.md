@@ -788,3 +788,17 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
 - **B. Range fade at the first-hour extreme fails.** It loses in every period on MNQ (PF 0.68 / 0.73 / 0.81) and MES (0.48 / 0.56 / 0.67), flagged or not.
 - **C. Phase size tilt fails.** The model (ADX14, VIX, ATR14/100, ER20, prior-day ER) gave 2022-26 Sharpe 1.32 vs 1.33 always-on, with a $7,384 vs $7,213 max DD. Phase PFs flip between periods; ORB v2.0 on choppy days went from 0.84 to 1.46.
 - **D. Overnight at a fixed 1 MNQ is worse than vol-sized.** PF 0.94 / 1.15 / 1.06, and 2022-26 max DD was $9,714. On Growth 150K at $900 ORB risk, fail rate rises from 10% to 26% (pass 63% either way). Keep vol-sized at $400 base with the cap.
+
+## Dec 17 2026: economic-data days (`data_days/data_day_study.py`, pre-registered; output in `data_days/data_day_output.txt`)
+**Calendars:**
+- CPI dates come from first-publication vintages (Tauric/ALFRED, 173 days).
+- NFP dates use the BLS rule, checked against the 08:30 volume spike (5 NQ / 8 ES dates moved a week).
+- FOMC dates cover 2022-26 only (39 days). The list is unverified, and 8-9 dates show a weak 14:00 volume spike.
+
+**Results** (1 contract, after costs):
+- **Volatility:** FOMC days run 1.19 (NQ) / 1.44 (ES) x ATR against 0.91-0.92 on other days. On CPI and NFP the morning is wider (0.58-0.72 x ATR vs 0.43-0.46) but the full day is about normal.
+- **No 08:30 reaction edge.** Following the 08:30-10:00 direction from 10:00 to 15:55 gives PF 0.56-1.35 with mixed signs across periods.
+- **The FOMC 14:00-14:30 move does not continue** (PF 0.69 NQ / 0.75 ES).
+- **ORB on FOMC days loses:** PF 0.47 (NQ, n 31, t -1.78) and 0.59 (ES). On CPI and NFP days the ORB is about the same as on other days (NQ 2022-26: 1.25 / 1.33 vs 1.27).
+- **CANDIDATE, the pre-FOMC drift** (Lucca & Moench 2015): long from the 18:00 open the evening before to 13:55 makes NQ PF 4.59 (+$178 per MNQ, win 69%, t 3.24, n 39) and ES PF 2.71 (t 2.01). The same window on other days: PF 0.93 / 0.98. This is 2022-26 only, so a verified 2012-21 FOMC calendar is needed for an out-of-sample check.
+- **The overnight leg's recent profit sits on FOMC mornings.** At 1 contract, 2022-26 non-event nights run PF 0.95 (NQ).
