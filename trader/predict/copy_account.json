@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797508049,
+ "last_seen_ts": 1797510932,
  "positions": [
   {
    "id": "C0132",
@@ -4121,49 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T03:51:51Z",
-   "kind": "closed",
-   "text": "C0135 resolved Under won: P&L $+20.67 - Warriors vs. Cavaliers: O/U 233.5",
-   "ref": "C0135",
-   "pnl": 20.67
-  },
-  {
-   "at": "2026-12-13T03:51:51Z",
-   "kind": "closed",
-   "text": "C0136 resolved Under won: P&L $+19.00 - Warriors vs. Cavaliers: O/U 234.5",
-   "ref": "C0136",
-   "pnl": 19.0
-  },
-  {
-   "at": "2026-12-13T03:51:51Z",
-   "kind": "closed",
-   "text": "C0138 resolved Chris Ewert lost: P&L $-21.00 - UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)",
-   "ref": "C0138",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T03:51:56Z",
-   "kind": "skip",
-   "text": "skipped Over: leader paid 0.530, ask now above 0.630; grade B (+conviction: leader holds $62,570, fill $49,495; -payoff: ask 0.680: risk 2.13R; -news: X news unavailable (URLError); +ctx record: 494/667 won in 'nba' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 59 min ago) - Hawks vs. Trail Blazers: O/U 225.5",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-13T03:51:56Z",
-   "kind": "skip",
-   "text": "skipped Trail Blazers: leader paid 0.570, ask now above 0.670; grade B (+conviction: leader holds $66,073, fill $43,539; -payoff: ask 0.870: risk 6.69R; -news: X news unavailable (URLError); +ctx record: 494/667 won in 'nba' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 58 min ago) - Spread: Hawks (-2.5)",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-13T03:51:56Z",
-   "kind": "skip",
-   "text": "skipped Jared Gordon @ 0.300 (leader fill only $15) - UFC 335: King Green vs. Jared Gordon (Catch Weight, Main Card)"
-  },
-  {
-   "at": "2026-12-13T03:51:56Z",
-   "kind": "skip",
-   "text": "skipped Jazz @ 0.010 (leader fill only $0) - Spread: Jazz (-16.5)"
-  },
-  {
    "at": "2026-12-13T03:51:56Z",
    "kind": "skip",
    "text": "skipped: market closed - UFC 335: King Green vs. Jared Gordon (Catch Weight, Main Card)"
@@ -6301,10 +6258,45 @@
    "at": "2026-12-17T11:51:41Z",
    "kind": "skip",
    "text": "skipped Over @ 0.390 (only $12.30 cash) - SC Freiburg vs. VfB Stuttgart: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T12:51:42Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.470 (only $12.30 cash) - RB Leipzig vs. BV Borussia 09 Dortmund: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T12:51:42Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.550 (only $12.30 cash) - Bengaluru FC vs. East Bengal FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-17T12:51:42Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.720 (only $12.30 cash) - Will AS Roma vs. Juventus FC end in a draw?"
+  },
+  {
+   "at": "2026-12-17T12:51:42Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.320 (only $12.30 cash) - Bengaluru FC vs. East Bengal FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T12:51:42Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.290 (only $12.30 cash) - SV Excelsior'31 vs. NEC: O/U 5.5"
+  },
+  {
+   "at": "2026-12-17T12:51:42Z",
+   "kind": "skip",
+   "text": "skipped Ustiniya Lekomtseva @ 0.350 (leader fill only $31) - W15 Antalya: Kaat Coppez vs Ustiniya Lekomtseva"
+  },
+  {
+   "at": "2026-12-17T12:51:42Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.480 (leader fill only $93) - Will Mumbai City FC win on 2026-12-17?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T11:51:43Z",
+  "updated": "2026-12-17T12:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6315,6 +6307,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 43
+  "skipped_today": 50
  }
 }
