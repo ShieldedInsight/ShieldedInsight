@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797463649,
+ "last_seen_ts": 1797468149,
  "positions": [
   {
    "id": "C0132",
@@ -4121,69 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-12T19:52:03Z",
-   "kind": "copied",
-   "text": "C0127 bought No 25.6 @ 0.780 (leader 0.770) for $20.28 - Will ES Troyes AC win on 2026-12-12?",
-   "ref": "C0127",
-   "cost": 20.28
-  },
-  {
-   "at": "2026-12-12T20:51:42Z",
-   "kind": "closed",
-   "text": "C0120 resolved Rei Sakamoto lost: P&L $-21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Rei Sakamoto",
-   "ref": "C0120",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T20:51:43Z",
-   "kind": "closed",
-   "text": "C0122 resolved Under lost: P&L $-21.00 - Manchester City FC vs. Chelsea FC: O/U 2.5",
-   "ref": "C0122",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T20:51:43Z",
-   "kind": "closed",
-   "text": "C0125 resolved Yes lost: P&L $-21.00 - Will Chelsea FC win on 2026-12-12?",
-   "ref": "C0125",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T20:51:43Z",
-   "kind": "closed",
-   "text": "C0126 resolved Yes lost: P&L $-21.00 - Will Manchester City FC win on 2026-12-12?",
-   "ref": "C0126",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T20:51:44Z",
-   "kind": "copied",
-   "text": "C0128 bought Over 46.5 @ 0.430 (leader 0.340) for $21.00 - Real Betis Balompi\u00e9 vs. Real Racing Club: O/U 3.5",
-   "ref": "C0128",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T21:51:46Z",
-   "kind": "closed",
-   "text": "C0104 resolved No lost: P&L $-20.39 - Will Charlton Athletic FC vs. Swansea City AFC end in a draw?",
-   "ref": "C0104",
-   "pnl": -20.39
-  },
-  {
-   "at": "2026-12-12T21:51:46Z",
-   "kind": "closed",
-   "text": "C0110 resolved Under lost: P&L $-21.00 - FCSB vs. Sepsi OSK: O/U 2.5",
-   "ref": "C0110",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-12T21:51:47Z",
-   "kind": "closed",
-   "text": "C0111 resolved Under won: P&L $+9.36 - FCSB vs. Sepsi OSK: O/U 3.5",
-   "ref": "C0111",
-   "pnl": 9.36
-  },
-  {
    "at": "2026-12-12T21:51:48Z",
    "kind": "copied",
    "text": "C0129 bought St. Johns Red Storm 45.5 @ 0.440 (leader 0.380) for $21.00 - St. John's Red Storm vs. Alabama Crimson Tide",
@@ -6362,10 +6299,55 @@
    "at": "2026-12-16T23:51:48Z",
    "kind": "skip",
    "text": "skipped Heat @ 0.581 (only $12.30 cash) - Spread: Grizzlies (-2.5)"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Bulls @ 0.510 (only $12.30 cash) - Jazz vs. Bulls"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.620 (only $12.30 cash) - Cavaliers vs. Magic: O/U 219.5"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.540 (only $12.30 cash) - Cavaliers vs. Magic: O/U 215.5"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Pistons @ 0.700 (only $12.30 cash) - Suns vs. Pistons"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.480 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Celtics @ 0.500 (only $12.30 cash) - Spread: Celtics (-11.5)"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Cavaliers @ 0.740 (only $12.30 cash) - Cavaliers vs. Magic"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Clippers @ 0.250 (leader fill only $22) - Clippers vs. Hornets"
+  },
+  {
+   "at": "2026-12-17T00:51:38Z",
+   "kind": "skip",
+   "text": "skipped Magic @ 0.200 (only $12.30 cash) - Cavaliers vs. Magic"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-16T23:51:50Z",
+  "updated": "2026-12-17T00:51:40Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6376,6 +6358,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 71
+  "skipped_today": 9
  }
 }
