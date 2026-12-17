@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797492704,
+ "last_seen_ts": 1797508049,
  "positions": [
   {
    "id": "C0132",
@@ -4121,23 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T02:51:46Z",
-   "kind": "skip",
-   "text": "skipped Hornets @ 0.130 (leader fill only $88) - Hornets vs. Wizards"
-  },
-  {
-   "at": "2026-12-13T02:51:46Z",
-   "kind": "copied",
-   "text": "C0139 bought Missouri Tigers 20,000.0 @ 0.001 (leader 0.810) for $21.00 - Nebraska Cornhuskers vs. Missouri Tigers",
-   "ref": "C0139",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T02:51:46Z",
-   "kind": "skip",
-   "text": "skipped Magic @ 0.710 (leader fill only $39) - Magic vs. 76ers"
-  },
-  {
    "at": "2026-12-13T03:51:51Z",
    "kind": "closed",
    "text": "C0135 resolved Under won: P&L $+20.67 - Warriors vs. Cavaliers: O/U 233.5",
@@ -6303,10 +6286,25 @@
    "at": "2026-12-17T07:51:39Z",
    "kind": "skip",
    "text": "skipped Ognjen Milic @ 0.510 (only $12.30 cash) - Nonthaburi 4: Billy Harris vs Ognjen Milic"
+  },
+  {
+   "at": "2026-12-17T11:51:41Z",
+   "kind": "skip",
+   "text": "skipped Brisbane Heat @ 0.670 (leader fill only $62) - Big Bash League: Hobart Hurricanes vs Brisbane Heat"
+  },
+  {
+   "at": "2026-12-17T11:51:41Z",
+   "kind": "skip",
+   "text": "skipped Al Hilal Saudi Club @ 0.560 (only $12.30 cash) - Spread: Al Hilal Saudi Club (-2.5)"
+  },
+  {
+   "at": "2026-12-17T11:51:41Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.390 (only $12.30 cash) - SC Freiburg vs. VfB Stuttgart: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T10:51:38Z",
+  "updated": "2026-12-17T11:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6317,6 +6315,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 40
+  "skipped_today": 43
  }
 }
