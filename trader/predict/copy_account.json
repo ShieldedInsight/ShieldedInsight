@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797475578,
+ "last_seen_ts": 1797479327,
  "positions": [
   {
    "id": "C0132",
@@ -4121,39 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T00:51:35Z",
-   "kind": "skip",
-   "text": "skipped Chris Ewert @ 0.120 (leader fill only $6) - UFC 335: Chris Ewert vs. Damian Pinas (Middleweight, Main Card)"
-  },
-  {
-   "at": "2026-12-13T00:51:36Z",
-   "kind": "copied",
-   "text": "C0132 bought Chase Hooper 47.6 @ 0.420 (leader 0.400) for $21.00 - UFC 335: Chris Padilla vs. Chase Hooper (Lightweight, Early Prelims)",
-   "ref": "C0132",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T00:51:36Z",
-   "kind": "copied",
-   "text": "C0133 bought Chris Gutierrez 20,000.0 @ 0.001 (leader 0.280) for $21.00 - UFC 335: Chris Gutierrez vs. Cody Haddon (Bantamweight, Early Prelims)",
-   "ref": "C0133",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T00:51:36Z",
-   "kind": "copied",
-   "text": "C0134 bought No 29.0 @ 0.690 (leader 0.670) for $20.45 - Will Chris Padilla win by KO or TKO?",
-   "ref": "C0134",
-   "cost": 20.45
-  },
-  {
-   "at": "2026-12-13T01:51:57Z",
-   "kind": "closed",
-   "text": "C0133 resolved Chris Gutierrez lost: P&L $-21.00 - UFC 335: Chris Gutierrez vs. Cody Haddon (Bantamweight, Early Prelims)",
-   "ref": "C0133",
-   "pnl": -21.0
-  },
-  {
    "at": "2026-12-13T01:51:58Z",
    "kind": "copied",
    "text": "C0135 bought Under 41.7 @ 0.480 (leader 0.510) for $21.00 - Warriors vs. Cavaliers: O/U 233.5",
@@ -6322,10 +6289,35 @@
    "at": "2026-12-17T02:51:40Z",
    "kind": "skip",
    "text": "skipped Wizards @ 0.999 (leader fill only $5) - Spread: Celtics (-5.5)"
+  },
+  {
+   "at": "2026-12-17T03:51:33Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.480 (only $12.30 cash) - Spread: Lakers (-7.5)"
+  },
+  {
+   "at": "2026-12-17T03:51:33Z",
+   "kind": "skip",
+   "text": "skipped Heat @ 0.490 (only $12.30 cash) - Heat vs. Grizzlies"
+  },
+  {
+   "at": "2026-12-17T03:51:33Z",
+   "kind": "skip",
+   "text": "skipped Knicks @ 0.270 (only $12.30 cash) - Knicks vs. Pelicans"
+  },
+  {
+   "at": "2026-12-17T03:51:33Z",
+   "kind": "skip",
+   "text": "skipped Grizzlies @ 0.987 (leader price 0.987 outside 0.03-0.97) - Heat vs. Grizzlies"
+  },
+  {
+   "at": "2026-12-17T03:51:33Z",
+   "kind": "skip",
+   "text": "skipped Pelicans @ 0.400 (only $12.30 cash) - Knicks vs. Pelicans"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T02:51:42Z",
+  "updated": "2026-12-17T03:51:34Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6336,6 +6328,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 25
+  "skipped_today": 30
  }
 }
