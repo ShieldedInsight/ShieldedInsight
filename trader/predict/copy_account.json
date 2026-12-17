@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797479327,
+ "last_seen_ts": 1797482442,
  "positions": [
   {
    "id": "C0132",
@@ -4121,38 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T01:51:58Z",
-   "kind": "copied",
-   "text": "C0135 bought Under 41.7 @ 0.480 (leader 0.510) for $21.00 - Warriors vs. Cavaliers: O/U 233.5",
-   "ref": "C0135",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T01:51:58Z",
-   "kind": "copied",
-   "text": "C0136 bought Under 40.0 @ 0.500 (leader 0.570) for $21.00 - Warriors vs. Cavaliers: O/U 234.5",
-   "ref": "C0136",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T01:51:58Z",
-   "kind": "copied",
-   "text": "C0137 bought Chris Padilla 39.2 @ 0.510 (leader 0.510) for $20.96 - UFC 335: Chris Padilla vs. Chase Hooper (Lightweight, Early Prelims)",
-   "ref": "C0137",
-   "cost": 20.96
-  },
-  {
-   "at": "2026-12-13T01:51:58Z",
-   "kind": "skip",
-   "text": "skipped Magic @ 0.770 (leader fill only $12) - Magic vs. 76ers"
-  },
-  {
-   "at": "2026-12-13T01:52:03Z",
-   "kind": "skip",
-   "text": "skipped Yes: leader paid 0.440, ask now above 0.540; grade B (-conviction: leader holds $232, fill $220; +payoff: ask 0.490: risk 0.96R; -news: X news unavailable (URLError); +ctx record: 32/48 won in 'ufc' markets; -ctx liquidity: spread 0.050, $0 fillable within 1c; +ctx fresh: leader filled 11 min ago) - Fight to Go the Distance?",
-   "grade": "B"
-  },
-  {
    "at": "2026-12-13T02:51:44Z",
    "kind": "closed",
    "text": "C0116 resolved Over lost: P&L $-20.75 - New England Revolution vs. Charlotte FC: O/U 2.5",
@@ -6314,10 +6282,35 @@
    "at": "2026-12-17T03:51:33Z",
    "kind": "skip",
    "text": "skipped Pelicans @ 0.400 (only $12.30 cash) - Knicks vs. Pelicans"
+  },
+  {
+   "at": "2026-12-17T04:51:35Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.770 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-17T04:51:35Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.510 (only $12.30 cash) - Real \u00c1vila CF vs. Real Madrid CF: O/U 4.5"
+  },
+  {
+   "at": "2026-12-17T04:51:35Z",
+   "kind": "skip",
+   "text": "skipped Timberwolves @ 0.300 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-17T04:51:35Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.550 (leader fill only $71) - Lakers vs. Timberwolves: O/U 241.5"
+  },
+  {
+   "at": "2026-12-17T04:51:35Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.530 (only $12.30 cash) - Al Hilal Saudi Club vs. Abha Saudi Club: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T03:51:34Z",
+  "updated": "2026-12-17T04:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6328,6 +6321,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 30
+  "skipped_today": 35
  }
 }
