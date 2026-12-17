@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797521371,
+ "last_seen_ts": 1797525996,
  "positions": [
   {
    "id": "C0132",
@@ -4121,20 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T04:51:53Z",
-   "kind": "closed",
-   "text": "C0142 resolved No won: P&L $+16.85 - Will Sergei Pavlovich win by KO or TKO?",
-   "ref": "C0142",
-   "pnl": 16.85
-  },
-  {
-   "at": "2026-12-13T04:51:54Z",
-   "kind": "closed",
-   "text": "C0143 resolved Charles Johnson lost: P&L $-21.00 - UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
-   "ref": "C0143",
-   "pnl": -21.0
-  },
-  {
    "at": "2026-12-13T04:51:54Z",
    "kind": "skip",
    "text": "skipped: market closed - Will Sergei Pavlovich win by KO or TKO?"
@@ -6279,10 +6265,20 @@
    "at": "2026-12-17T15:51:37Z",
    "kind": "skip",
    "text": "skipped Santiago Rodriguez Taverna @ 0.670 (only $12.30 cash) - Blumenau: Santiago Rodriguez Taverna vs Federico Aguilar"
+  },
+  {
+   "at": "2026-12-17T16:51:41Z",
+   "kind": "skip",
+   "text": "skipped Bianca Jolie Fernandez @ 0.270 (only $12.30 cash) - W35 Lima: Bianca Jolie Fernandez vs Allegra Korpanec Davies"
+  },
+  {
+   "at": "2026-12-17T16:51:41Z",
+   "kind": "skip",
+   "text": "skipped HOTU @ 0.480 (only $12.30 cash) - Counter-Strike: PURE vs HOTU - Map 1 Winner"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T15:51:39Z",
+  "updated": "2026-12-17T16:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6293,6 +6289,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 58
+  "skipped_today": 60
  }
 }
