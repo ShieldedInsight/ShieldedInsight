@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797518679,
+ "last_seen_ts": 1797521371,
  "positions": [
   {
    "id": "C0132",
@@ -4121,27 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T04:51:52Z",
-   "kind": "closed",
-   "text": "C0131 resolved Brandon Moreno won: P&L $+7.76 - UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
-   "ref": "C0131",
-   "pnl": 7.76
-  },
-  {
-   "at": "2026-12-13T04:51:53Z",
-   "kind": "closed",
-   "text": "C0139 resolved Missouri Tigers lost: P&L $-21.00 - Nebraska Cornhuskers vs. Missouri Tigers",
-   "ref": "C0139",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T04:51:53Z",
-   "kind": "closed",
-   "text": "C0141 resolved Knicks lost: P&L $-21.00 - Knicks vs. Heat",
-   "ref": "C0141",
-   "pnl": -21.0
-  },
-  {
    "at": "2026-12-13T04:51:53Z",
    "kind": "closed",
    "text": "C0142 resolved No won: P&L $+16.85 - Will Sergei Pavlovich win by KO or TKO?",
@@ -6285,10 +6264,25 @@
    "at": "2026-12-17T14:51:31Z",
    "kind": "skip",
    "text": "skipped fnatic @ 0.500 (only $12.30 cash) - Counter-Strike: fnatic vs magic (BO3) - ESL Challenger League Europe F"
+  },
+  {
+   "at": "2026-12-17T15:51:37Z",
+   "kind": "skip",
+   "text": "skipped magic @ 0.220 (only $12.30 cash) - Counter-Strike: fnatic vs magic (BO3) - ESL Challenger League Europe F"
+  },
+  {
+   "at": "2026-12-17T15:51:37Z",
+   "kind": "skip",
+   "text": "skipped magic @ 0.430 (only $12.30 cash) - Counter-Strike: fnatic vs magic - Map 2 Winner"
+  },
+  {
+   "at": "2026-12-17T15:51:37Z",
+   "kind": "skip",
+   "text": "skipped Santiago Rodriguez Taverna @ 0.670 (only $12.30 cash) - Blumenau: Santiago Rodriguez Taverna vs Federico Aguilar"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T14:51:32Z",
+  "updated": "2026-12-17T15:51:39Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6299,6 +6293,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 55
+  "skipped_today": 58
  }
 }
