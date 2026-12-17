@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797536710,
+ "last_seen_ts": 1797540055,
  "positions": [
   {
    "id": "C0132",
@@ -4121,54 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T04:51:56Z",
-   "kind": "skip",
-   "text": "skipped Jazz @ 0.020 (leader price 0.020 outside 0.03-0.97) - Nuggets vs. Jazz"
-  },
-  {
-   "at": "2026-12-13T05:51:52Z",
-   "kind": "closed",
-   "text": "C0140 resolved Nuggets won: P&L $+7.03 - Nuggets vs. Jazz",
-   "ref": "C0140",
-   "pnl": 7.03
-  },
-  {
-   "at": "2026-12-13T05:51:54Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Hawks vs. Trail Blazers"
-  },
-  {
-   "at": "2026-12-13T05:51:55Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Hawks vs. Trail Blazers"
-  },
-  {
-   "at": "2026-12-13T05:51:55Z",
-   "kind": "copied",
-   "text": "C0150 bought No 35.1 @ 0.570 (leader 0.580) for $20.75 - Will ADO Den Haag win on 2026-12-13?",
-   "ref": "C0150",
-   "cost": 20.75
-  },
-  {
-   "at": "2026-12-13T05:51:55Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.070 (leader fill only $1) - Will FC Imabari win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T06:52:05Z",
-   "kind": "copied",
-   "text": "C0151 bought THE ONE 35.1 @ 0.570 (leader 0.450, A+ override past the 10c limit) for $20.75 - Counter-Strike: G2 vs THE ONE - Map 1 Winner",
-   "ref": "C0151",
-   "cost": 20.75
-  },
-  {
-   "at": "2026-12-13T06:52:05Z",
-   "kind": "copied",
-   "text": "C0152 bought G2 32.3 @ 0.620 (leader 0.690) for $20.61 - Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
-   "ref": "C0152",
-   "cost": 20.61
-  },
-  {
    "at": "2026-12-13T06:52:05Z",
    "kind": "skip",
    "text": "skipped Under @ 0.370 (only $5.45 cash) - SK Brann vs. Aalesunds FK: O/U 3.5"
@@ -6263,10 +6215,50 @@
    "at": "2026-12-17T19:51:37Z",
    "kind": "skip",
    "text": "skipped Under @ 0.930 (only $12.30 cash) - FC Andorra vs. CD Tenerife: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.050 (only $12.30 cash) - C\u00e1diz CF vs. Real Sporting de Gij\u00f3n: O/U 2.5"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.570 (only $12.30 cash) - PFK CSKA Sofia vs. FC Thun: O/U 3.5"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.410 (only $12.30 cash) - Real \u00c1vila CF vs. Real Madrid CF: O/U 5.5"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped Real \u00c1vila CF @ 0.450 (only $12.30 cash) - Spread: Real Madrid CF (-3.5)"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped Real Madrid CF @ 0.510 (only $12.30 cash) - Spread: Real Madrid CF (-3.5)"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped Aurora Zantedeschi @ 0.280 (only $12.30 cash) - W50 Punta Cana: Dune Vaissaud vs Aurora Zantedeschi"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.640 (only $12.30 cash) - Real \u00c1vila CF vs. Real Madrid CF: Both Teams to Score"
+  },
+  {
+   "at": "2026-12-17T20:51:32Z",
+   "kind": "skip",
+   "text": "skipped Real Madrid CF @ 0.670 (only $12.30 cash) - Spread: Real Madrid CF (-2.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T19:51:39Z",
+  "updated": "2026-12-17T20:51:33Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6277,6 +6269,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 69
+  "skipped_today": 77
  }
 }
