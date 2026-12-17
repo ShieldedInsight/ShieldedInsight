@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797514698,
+ "last_seen_ts": 1797518679,
  "positions": [
   {
    "id": "C0132",
@@ -4121,20 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T03:51:57Z",
-   "kind": "copied",
-   "text": "C0142 bought No 37.7 @ 0.530 (leader 0.500) for $20.89 - Will Sergei Pavlovich win by KO or TKO?",
-   "ref": "C0142",
-   "cost": 20.89
-  },
-  {
-   "at": "2026-12-13T03:51:58Z",
-   "kind": "copied",
-   "text": "C0143 bought Charles Johnson 20,000.0 @ 0.001 (leader 0.180) for $21.00 - UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
-   "ref": "C0143",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-13T04:51:52Z",
    "kind": "closed",
    "text": "C0131 resolved Brandon Moreno won: P&L $+7.76 - UFC 335: Brandon Moreno vs. Charles Johnson (Flyweight, Main Card)",
@@ -6289,10 +6275,20 @@
    "at": "2026-12-17T13:51:40Z",
    "kind": "skip",
    "text": "skipped Stefano Travaglia @ 0.900 (only $12.30 cash) - Guanzate: Stefano Travaglia vs Oliver Bonding"
+  },
+  {
+   "at": "2026-12-17T14:51:31Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.570 (only $12.30 cash) - Bengaluru FC vs. East Bengal FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-17T14:51:31Z",
+   "kind": "skip",
+   "text": "skipped fnatic @ 0.500 (only $12.30 cash) - Counter-Strike: fnatic vs magic (BO3) - ESL Challenger League Europe F"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T13:51:42Z",
+  "updated": "2026-12-17T14:51:32Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6303,6 +6299,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 53
+  "skipped_today": 55
  }
 }
