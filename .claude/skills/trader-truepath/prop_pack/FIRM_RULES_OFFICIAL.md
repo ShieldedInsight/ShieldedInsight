@@ -20,3 +20,14 @@ help.tradeify.co could not be read (Cloudflare bot check).
 ## Lucid Trading: lucidtrading.com
 
 Not read: the site serves a Cloudflare bot check that automated browsers here cannot pass. Rules needed from the user.
+
+## Dec 17 2026 addendum: Google AI Overview screenshot from the user (UNVERIFIED, not an official page)
+Select 150K:
+- Evaluation: $9,000 target, $4,500 EOD trailing drawdown ("enforced in real time if touched"), no DLL.
+- Consistency: 40% or 30% (50% add-on available) in the evaluation, none funded.
+- Funded DLL: $1,750 (Select Daily/Flex).
+- Contracts: up to 12 minis / 120 micros. Select Daily/Flex funded accounts start at 3 minis / 30 micros and scale up.
+- Payouts: 90% profit split. The Daily path needs a $3,600 buffer above the starting balance; withdrawals are capped at 2x the cycle's profit, up to $2,500. The Flex cap is shown as up to $4,500.
+
+Sizing check (NQ 09:00-10:00 range, 2022-26, ORB at $900 risk): median 3 MNQ, 95th percentile 8, max 26, so it never exceeds 30 micros. At $1,200 risk, 4 of 1,266 days exceed 30 micros; at $1,500, 6 days do. Funded accounts must clamp to the current contract limit.
+Still unknown: whether the drawdown locks at the start balance, whether a DLL breach fails the account or pauses the day, the winning-day rules, and the Lucid 150K rules.
