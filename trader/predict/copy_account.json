@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797468149,
+ "last_seen_ts": 1797469814,
  "positions": [
   {
    "id": "C0132",
@@ -4122,25 +4122,6 @@
  "log": [
   {
    "at": "2026-12-12T21:51:48Z",
-   "kind": "copied",
-   "text": "C0129 bought St. Johns Red Storm 45.5 @ 0.440 (leader 0.380) for $21.00 - St. John's Red Storm vs. Alabama Crimson Tide",
-   "ref": "C0129",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T21:51:48Z",
-   "kind": "copied",
-   "text": "C0130 bought No 117.6 @ 0.170 (leader 0.650) for $21.00 - Will Real Betis Balompi\u00e9 vs. Real Racing Club end in a draw?",
-   "ref": "C0130",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-12T21:51:48Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.190 (only $12.53 cash) - Como 1907 vs. Bologna FC 1909: O/U 3.5"
-  },
-  {
-   "at": "2026-12-12T21:51:48Z",
    "kind": "skip",
    "text": "skipped Luciano Emanuel Ambrogi @ 0.220 (only $12.53 cash) - La Paz: Lucas Da Silva vs Luciano Emanuel Ambrogi"
   },
@@ -6344,10 +6325,25 @@
    "at": "2026-12-17T00:51:38Z",
    "kind": "skip",
    "text": "skipped Magic @ 0.200 (only $12.30 cash) - Cavaliers vs. Magic"
+  },
+  {
+   "at": "2026-12-17T01:51:37Z",
+   "kind": "skip",
+   "text": "skipped Celtics @ 0.510 (only $12.30 cash) - Spread: Celtics (-11.5)"
+  },
+  {
+   "at": "2026-12-17T01:51:37Z",
+   "kind": "skip",
+   "text": "skipped South Alabama @ 0.280 (only $12.30 cash) - South Alabama vs. Fresno State"
+  },
+  {
+   "at": "2026-12-17T01:51:37Z",
+   "kind": "skip",
+   "text": "skipped Raptors @ 0.490 (leader fill only $49) - Spurs vs. Raptors"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T00:51:40Z",
+  "updated": "2026-12-17T01:51:38Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6358,6 +6354,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 9
+  "skipped_today": 12
  }
 }
