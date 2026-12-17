@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797544048,
+ "last_seen_ts": 1797546637,
  "positions": [
   {
    "id": "C0132",
@@ -4121,11 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T07:51:58Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.640 (only $5.45 cash) - FK Bod\u00f8/Glimt vs. Sarpsborg 08 FF: O/U 3.5"
-  },
-  {
    "at": "2026-12-13T08:51:38Z",
    "kind": "closed",
    "text": "C0151 resolved THE ONE won: P&L $+14.34 - Counter-Strike: G2 vs THE ONE - Map 1 Winner",
@@ -6255,10 +6250,15 @@
    "at": "2026-12-17T21:51:33Z",
    "kind": "skip",
    "text": "skipped Under @ 0.920 (only $12.30 cash) - Real \u00c1vila CF vs. Real Madrid CF: Real \u00c1vila CF O/U 0.5"
+  },
+  {
+   "at": "2026-12-17T22:51:42Z",
+   "kind": "skip",
+   "text": "skipped Nicholls Colonels @ 0.190 (only $12.30 cash) - Nicholls Colonels vs. Houston Christian Huskies"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-17T21:51:35Z",
+  "updated": "2026-12-17T22:51:44Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6269,6 +6269,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 82
+  "skipped_today": 83
  }
 }
