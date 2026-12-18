@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797587355,
+ "last_seen_ts": 1797589605,
  "positions": [
   {
    "id": "C0132",
@@ -4123,21 +4123,6 @@
   {
    "at": "2026-12-13T14:51:36Z",
    "kind": "skip",
-   "text": "skipped No @ 0.390 (only $10.59 cash) - Will Arsenal FC win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T14:51:36Z",
-   "kind": "skip",
-   "text": "skipped Johannus Monday @ 0.190 (leader fill only $93) - Copenhagen: Arthur Cazaux vs Johannus Monday"
-  },
-  {
-   "at": "2026-12-13T14:51:36Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.320 (only $10.59 cash) - FC Internazionale Milano vs. Torino FC: FC Internazionale Milano O/U 3"
-  },
-  {
-   "at": "2026-12-13T14:51:36Z",
-   "kind": "skip",
    "text": "skipped Yes @ 0.210 (only $10.59 cash) - Will Wolfsberger AC win on 2026-12-13?"
   },
   {
@@ -6244,10 +6229,25 @@
    "at": "2026-12-18T09:51:39Z",
    "kind": "skip",
    "text": "skipped Ognjen Milic @ 0.700 (only $12.30 cash) - Nonthaburi 4: Ognjen Milic vs Jie Cui"
+  },
+  {
+   "at": "2026-12-18T10:51:51Z",
+   "kind": "skip",
+   "text": "skipped Luca Castelnuovo @ 0.070 (only $12.30 cash) - Nonthaburi 4: Luca Castelnuovo vs Marat Sharipov"
+  },
+  {
+   "at": "2026-12-18T10:51:51Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.280 (only $12.30 cash) - RKC Waalwijk vs. Jong Ajax Amsterdam: O/U 4.5"
+  },
+  {
+   "at": "2026-12-18T10:51:51Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.070 (only $12.30 cash) - Will Perth Glory FC win on 2026-12-18?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T09:51:41Z",
+  "updated": "2026-12-18T10:51:53Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6258,6 +6258,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 39
+  "skipped_today": 42
  }
 }
