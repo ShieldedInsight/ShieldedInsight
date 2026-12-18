@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797629202,
+ "last_seen_ts": 1797635836,
  "positions": [
   {
    "id": "C0132",
@@ -4122,11 +4122,6 @@
  "log": [
   {
    "at": "2026-12-13T19:51:44Z",
-   "kind": "skip",
-   "text": "skipped Titans @ 0.140 (leader fill only $98) - Titans vs. Lions"
-  },
-  {
-   "at": "2026-12-13T19:51:44Z",
    "kind": "copied",
    "text": "C0166 bought Panthers 23.0 @ 0.870 (leader 0.900) for $20.15 - Saints vs. Panthers",
    "ref": "C0166",
@@ -6196,10 +6191,15 @@
    "at": "2026-12-18T21:51:49Z",
    "kind": "skip",
    "text": "skipped Alabama @ 0.480 (only $12.30 cash) - Spread: Alabama (-16.5)"
+  },
+  {
+   "at": "2026-12-18T23:51:47Z",
+   "kind": "skip",
+   "text": "skipped Baylor Bears @ 0.530 (only $12.30 cash) - Baylor Bears vs. Tennessee Volunteers (W)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T22:51:39Z",
+  "updated": "2026-12-18T23:51:49Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6210,6 +6210,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 87
+  "skipped_today": 88
  }
 }
