@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797604524,
+ "last_seen_ts": 1797611413,
  "positions": [
   {
    "id": "C0132",
@@ -4121,31 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T16:51:44Z",
-   "kind": "copied",
-   "text": "C0156 bought Johannus Monday 20,000.0 @ 0.001 (leader 0.310) for $21.00 - Copenhagen: Arthur Cazaux vs Johannus Monday",
-   "ref": "C0156",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T16:51:44Z",
-   "kind": "copied",
-   "text": "C0157 bought Over 40.8 @ 0.490 (leader 0.480) for $21.00 - Panthers Team Total: O/U 26.5",
-   "ref": "C0157",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T16:51:48Z",
-   "kind": "skip",
-   "text": "skipped No: leader paid 0.510, ask now above 0.610; grade B (+conviction: leader holds $29,170, fill $3,279; -payoff: ask 0.720: risk 2.57R; -news: X news unavailable (URLError); -ctx record: 12/15 won in 'bun' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 38 min ago) - Will FC Bayern M\u00fcnchen win on 2026-12-13?",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-13T16:51:48Z",
-   "kind": "skip",
-   "text": "skipped Joao Hinsching @ 0.740 (leader fill only $17) - Blumenau: Joao Hinsching vs Ignacio Carou"
-  },
-  {
    "at": "2026-12-13T16:51:48Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.400 (leader fill only $54) - Will Stade Rennais FC 1901 win on 2026-12-13?"
@@ -6240,10 +6215,30 @@
    "at": "2026-12-18T14:51:24Z",
    "kind": "skip",
    "text": "skipped Over @ 0.510 (only $12.30 cash) - Alcione Milano vs. Juventus Next Gen: O/U 2.5"
+  },
+  {
+   "at": "2026-12-18T16:51:41Z",
+   "kind": "skip",
+   "text": "skipped Marie Mettraux @ 0.190 (only $12.30 cash) - W50 Punta Cana: Ksenia Efremova vs Marie Mettraux"
+  },
+  {
+   "at": "2026-12-18T16:51:41Z",
+   "kind": "skip",
+   "text": "skipped TYLOO @ 0.210 (only $12.30 cash) - Counter-Strike: ex-Alter Ego vs TYLOO (BO5) - ESL Challenger League As"
+  },
+  {
+   "at": "2026-12-18T16:51:41Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.520 (leader fill only $13) - UConn vs. Florida Atlantic: O/U 69.5"
+  },
+  {
+   "at": "2026-12-18T16:51:41Z",
+   "kind": "skip",
+   "text": "skipped UConn @ 0.620 (only $12.30 cash) - Spread: UConn (-2.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T15:51:37Z",
+  "updated": "2026-12-18T16:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6254,6 +6249,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 54
+  "skipped_today": 58
  }
 }
