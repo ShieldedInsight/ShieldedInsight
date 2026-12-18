@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797580221,
+ "last_seen_ts": 1797581950,
  "positions": [
   {
    "id": "C0132",
@@ -4123,11 +4123,6 @@
   {
    "at": "2026-12-13T13:51:48Z",
    "kind": "skip",
-   "text": "skipped No @ 0.830 (only $10.59 cash) - Will AFC Bournemouth win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T13:51:48Z",
-   "kind": "skip",
    "text": "skipped Team Liquid @ 0.540 (leader fill only $8) - Dota 2: Team Liquid vs 1win (BO3) - DreamLeague Playoffs"
   },
   {
@@ -6244,10 +6239,15 @@
    "at": "2026-12-18T07:51:43Z",
    "kind": "skip",
    "text": "skipped Jie Cui @ 0.410 (only $12.30 cash) - Nonthaburi 4: Ognjen Milic vs Jie Cui"
+  },
+  {
+   "at": "2026-12-18T08:51:30Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.740 (only $12.30 cash) - Will 1. FC N\u00fcrnberg vs. VfL Osnabr\u00fcck end in a draw?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T07:51:45Z",
+  "updated": "2026-12-18T08:51:32Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6258,6 +6258,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 36
+  "skipped_today": 37
  }
 }
