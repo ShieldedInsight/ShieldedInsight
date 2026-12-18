@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797623394,
+ "last_seen_ts": 1797625807,
  "positions": [
   {
    "id": "C0132",
@@ -4121,25 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T18:51:42Z",
-   "kind": "copied",
-   "text": "C0162 bought Over 31.2 @ 0.640 (leader 0.620) for $20.56 - FC Porto vs. CF Estrela da Amadora: O/U 2.5",
-   "ref": "C0162",
-   "cost": 20.56
-  },
-  {
-   "at": "2026-12-13T19:51:38Z",
-   "kind": "closed",
-   "text": "C0157 resolved Over won: P&L $+19.82 - Panthers Team Total: O/U 26.5",
-   "ref": "C0157",
-   "pnl": 19.82
-  },
-  {
-   "at": "2026-12-13T19:51:39Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Parma Calcio 1913 vs. ACF Fiorentina: O/U 1.5"
-  },
-  {
    "at": "2026-12-13T19:51:43Z",
    "kind": "skip",
    "text": "skipped Colts: leader paid 0.650, ask now above 0.750; grade B (+conviction: leader holds $15,824, fill $10,555; -payoff: ask 0.979: risk 46.62R; -news: X news unavailable (URLError); +ctx record: 120/169 won in 'nfl' markets; +ctx liquidity: spread 0.009, $20 fillable within 1c; -ctx fresh: leader filled 62 min ago) - Spread: Eagles (-2.5)",
@@ -6207,10 +6188,25 @@
    "at": "2026-12-18T19:51:34Z",
    "kind": "skip",
    "text": "skipped FC Bayern M\u00fcnchen @ 0.570 (only $12.30 cash) - Spread: FC Bayern M\u00fcnchen (-2.5)"
+  },
+  {
+   "at": "2026-12-18T20:51:45Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.380 (only $12.30 cash) - US Lecce vs. FC Internazionale Milano: O/U 2.5"
+  },
+  {
+   "at": "2026-12-18T20:51:45Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.020 (leader price 0.020 outside 0.03-0.97) - Will SV Werder Bremen win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T20:51:45Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.990 (leader price 0.990 outside 0.03-0.97) - Will FC Internazionale Milano win on 2026-12-18?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T19:51:36Z",
+  "updated": "2026-12-18T20:51:47Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6221,6 +6217,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 80
+  "skipped_today": 83
  }
 }
