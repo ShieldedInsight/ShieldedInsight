@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797558033,
+ "last_seen_ts": 1797561589,
  "positions": [
   {
    "id": "C0132",
@@ -4121,56 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T10:51:51Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.560 (only $10.59 cash) - Heart of Midlothian FC vs. Motherwell FC: O/U 3.5"
-  },
-  {
-   "at": "2026-12-13T10:51:51Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.800 (leader fill only $20) - Will Gen\u00e7lerbirli\u011fi SK win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T10:51:51Z",
-   "kind": "skip",
-   "text": "skipped Sri Lanka @ 0.070 (leader fill only $46) - Sri Lanka Tour of India ODIs: India vs Sri Lanka"
-  },
-  {
-   "at": "2026-12-13T11:51:44Z",
-   "kind": "skip",
-   "text": "skipped FURIA @ 0.780 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA - Map 1 Winner"
-  },
-  {
-   "at": "2026-12-13T11:51:44Z",
-   "kind": "skip",
-   "text": "skipped Natus Vincere @ 0.500 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA - Map 2 Winner"
-  },
-  {
-   "at": "2026-12-13T12:51:58Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.760 (leader fill only $61) - Will FURIA Win the PGL Major Singapore 2026?"
-  },
-  {
-   "at": "2026-12-13T12:51:58Z",
-   "kind": "skip",
-   "text": "skipped FURIA @ 0.760 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Pla"
-  },
-  {
-   "at": "2026-12-13T12:51:58Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.870 (only $10.59 cash) - Will Real Madrid CF win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T12:51:58Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.220 (leader fill only $0) - Will FURIA Win the PGL Major Singapore 2026?"
-  },
-  {
-   "at": "2026-12-13T12:51:58Z",
-   "kind": "skip",
-   "text": "skipped FURIA @ 0.620 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA - Map 2 Winner"
-  },
-  {
    "at": "2026-12-13T12:51:58Z",
    "kind": "skip",
    "text": "skipped Natus Vincere @ 0.120 (only $10.59 cash) - Counter-Strike: Natus Vincere vs FURIA - Map 2 Winner"
@@ -6244,10 +6194,60 @@
    "at": "2026-12-18T01:51:43Z",
    "kind": "skip",
    "text": "skipped Over @ 0.470 (only $12.30 cash) - 49ers vs. Chargers: O/U 58.5"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.480 (only $12.30 cash) - Spread: Nuggets (-4.5)"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.590 (leader fill only $21) - Hawks vs. Nuggets"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Mavericks @ 0.225 (only $12.30 cash) - Mavericks vs. 76ers"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped 76ers @ 0.720 (only $12.30 cash) - Mavericks vs. 76ers"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Valentina Ivanov @ 0.430 (only $12.30 cash) - W50 Tauranga: Tahlia Kokkinis vs Valentina Ivanov"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.580 (only $12.30 cash) - Spread: Nuggets (-5.5)"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.750 (only $12.30 cash) - Mavericks vs. 76ers: O/U 218.5"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.530 (leader fill only $26) - Spread: Nuggets (-7.5)"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.540 (leader fill only $27) - Spread: Nuggets (-10.5)"
+  },
+  {
+   "at": "2026-12-18T02:51:43Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.500 (only $12.30 cash) - Hawks vs. Nuggets: O/U 232.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T01:51:46Z",
+  "updated": "2026-12-18T02:51:45Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6258,6 +6258,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 15
+  "skipped_today": 25
  }
 }
