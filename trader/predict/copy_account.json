@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797555037,
+ "last_seen_ts": 1797558033,
  "positions": [
   {
    "id": "C0132",
@@ -4121,27 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T10:51:50Z",
-   "kind": "closed",
-   "text": "C0152 resolved G2 won: P&L $+11.65 - Counter-Strike: G2 vs THE ONE (BO3) - PGL Major Singapore Playoffs",
-   "ref": "C0152",
-   "pnl": 11.65
-  },
-  {
-   "at": "2026-12-13T10:51:51Z",
-   "kind": "copied",
-   "text": "C0154 bought No 31.8 @ 0.629 (leader 0.603) for $20.59 - Will Natus Vincere Win the PGL Major Singapore 2026?",
-   "ref": "C0154",
-   "cost": 20.59
-  },
-  {
-   "at": "2026-12-13T10:51:51Z",
-   "kind": "copied",
-   "text": "C0155 bought US Catanzaro 1929 32.3 @ 0.620 (leader 0.610) for $20.61 - Spread: Modena FC 2018 (-1.5)",
-   "ref": "C0155",
-   "cost": 20.61
-  },
-  {
    "at": "2026-12-13T10:51:51Z",
    "kind": "skip",
    "text": "skipped Under @ 0.560 (only $10.59 cash) - Heart of Midlothian FC vs. Motherwell FC: O/U 3.5"
@@ -6250,10 +6229,25 @@
    "at": "2026-12-18T00:51:54Z",
    "kind": "skip",
    "text": "skipped Chargers @ 0.190 (only $12.30 cash) - 49ers vs. Chargers"
+  },
+  {
+   "at": "2026-12-18T01:51:43Z",
+   "kind": "skip",
+   "text": "skipped Pacers @ 0.260 (only $12.30 cash) - Trail Blazers vs. Pacers"
+  },
+  {
+   "at": "2026-12-18T01:51:43Z",
+   "kind": "skip",
+   "text": "skipped Nuggets @ 0.620 (only $12.30 cash) - Spread: Hawks (-1.5)"
+  },
+  {
+   "at": "2026-12-18T01:51:43Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.470 (only $12.30 cash) - 49ers vs. Chargers: O/U 58.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T00:51:55Z",
+  "updated": "2026-12-18T01:51:46Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6264,6 +6258,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 12
+  "skipped_today": 15
  }
 }
