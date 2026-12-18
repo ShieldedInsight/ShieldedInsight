@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797625807,
+ "last_seen_ts": 1797629202,
  "positions": [
   {
    "id": "C0132",
@@ -4121,33 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T19:51:43Z",
-   "kind": "skip",
-   "text": "skipped Colts: leader paid 0.650, ask now above 0.750; grade B (+conviction: leader holds $15,824, fill $10,555; -payoff: ask 0.979: risk 46.62R; -news: X news unavailable (URLError); +ctx record: 120/169 won in 'nfl' markets; +ctx liquidity: spread 0.009, $20 fillable within 1c; -ctx fresh: leader filled 62 min ago) - Spread: Eagles (-2.5)",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-13T19:51:43Z",
-   "kind": "copied",
-   "text": "C0163 bought No 20,000.0 @ 0.001 (leader 0.340) for $21.00 - Will CD Castell\u00f3n win on 2026-12-13?",
-   "ref": "C0163",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T19:51:44Z",
-   "kind": "copied",
-   "text": "C0164 bought Under 44.4 @ 0.450 (leader 0.390) for $21.00 - Crystal Palace FC vs. Manchester United FC: O/U 2.5",
-   "ref": "C0164",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T19:51:44Z",
-   "kind": "copied",
-   "text": "C0165 bought Ravens 43.5 @ 0.460 (leader 0.630) for $21.00 - Spread: Ravens (-2.5)",
-   "ref": "C0165",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-13T19:51:44Z",
    "kind": "skip",
    "text": "skipped Titans @ 0.140 (leader fill only $98) - Titans vs. Lions"
@@ -6203,10 +6176,30 @@
    "at": "2026-12-18T20:51:45Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.990 (leader price 0.990 outside 0.03-0.97) - Will FC Internazionale Milano win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T21:51:49Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.960 (only $12.30 cash) - Will FC Bayern M\u00fcnchen win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T21:51:49Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.620 (only $12.30 cash) - FC Bayern M\u00fcnchen vs. SV Werder Bremen: O/U 3.5"
+  },
+  {
+   "at": "2026-12-18T21:51:49Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.510 (only $12.30 cash) - US Lecce vs. FC Internazionale Milano: O/U 5.5"
+  },
+  {
+   "at": "2026-12-18T21:51:49Z",
+   "kind": "skip",
+   "text": "skipped Alabama @ 0.480 (only $12.30 cash) - Spread: Alabama (-16.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T20:51:47Z",
+  "updated": "2026-12-18T21:51:51Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6217,6 +6210,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 83
+  "skipped_today": 87
  }
 }
