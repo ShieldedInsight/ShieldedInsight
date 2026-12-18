@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797592438,
+ "last_seen_ts": 1797597918,
  "positions": [
   {
    "id": "C0132",
@@ -4121,21 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T14:51:36Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.083 (only $10.59 cash) - Will Valencia CF win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T14:51:36Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.780 (leader fill only $42) - Will Club Atl\u00e9tico de Madrid win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T15:51:53Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.520 (only $10.59 cash) - Will FC Lorient win on 2026-12-13?"
-  },
-  {
    "at": "2026-12-13T15:51:53Z",
    "kind": "skip",
    "text": "skipped No @ 0.250 (only $10.59 cash) - Will Club Atl\u00e9tico de Madrid vs. Valencia CF end in a draw?"
@@ -6244,10 +6229,25 @@
    "at": "2026-12-18T11:51:37Z",
    "kind": "skip",
    "text": "skipped Buvaysar Gadamauri @ 0.440 (leader fill only $2) - Guanzate: Svyatoslav Gulin vs Buvaysar Gadamauri"
+  },
+  {
+   "at": "2026-12-18T12:51:39Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.070 (only $12.30 cash) - Will Psim Yogyakarta win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T12:51:39Z",
+   "kind": "skip",
+   "text": "skipped Luminosity @ 0.322 (only $12.30 cash) - Counter-Strike: Luminosity vs HOTU - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-18T12:51:39Z",
+   "kind": "skip",
+   "text": "skipped Jessika Ponchet @ 0.500 (only $12.30 cash) - Limoges: Joanna Garland vs Jessika Ponchet"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T11:51:39Z",
+  "updated": "2026-12-18T12:51:41Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6258,6 +6258,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 43
+  "skipped_today": 46
  }
 }
