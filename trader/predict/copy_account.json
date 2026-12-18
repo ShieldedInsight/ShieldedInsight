@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797616063,
+ "last_seen_ts": 1797619312,
  "positions": [
   {
    "id": "C0132",
@@ -4121,45 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T17:51:48Z",
-   "kind": "skip",
-   "text": "skipped Breno Braga: leader paid 0.420, ask now above 0.520; grade B (-conviction: leader holds $582, fill $385; +payoff: ask 0.650: risk 1.86R; -news: X news unavailable (URLError); +ctx record: 185/248 won in 'atp' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 48 min ago) - Blumenau: Breno Braga vs Lawrence Bataljin",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-13T17:51:49Z",
-   "kind": "copied",
-   "text": "C0159 bought Yes 57.1 @ 0.350 (leader 0.440) for $21.00 - Will FC Bayern M\u00fcnchen win on 2026-12-13?",
-   "ref": "C0159",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T17:51:49Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.010 (leader fill only $2) - Will Trabzonspor win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T18:51:34Z",
-   "kind": "closed",
-   "text": "C0145 resolved FK Austria Wien lost: P&L $-20.89 - Spread: LASK Linz (-1.5)",
-   "ref": "C0145",
-   "pnl": -20.89
-  },
-  {
-   "at": "2026-12-13T18:51:34Z",
-   "kind": "closed",
-   "text": "C0147 resolved Over lost: P&L $-21.00 - Dubai United FC vs. Al Jazira (UAE): O/U 3.5",
-   "ref": "C0147",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T18:51:35Z",
-   "kind": "closed",
-   "text": "C0153 resolved Rosenborg BK won: P&L $+22.48 - Spread: Rosenborg BK (-2.5)",
-   "ref": "C0153",
-   "pnl": 22.48
-  },
-  {
    "at": "2026-12-13T18:51:35Z",
    "kind": "closed",
    "text": "C0158 resolved Darwin Blanch lost: P&L $-21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
@@ -6226,10 +6187,40 @@
    "at": "2026-12-18T17:51:43Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.400 (only $12.30 cash) - Will SS Lazio win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T18:51:35Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.600 (leader fill only $29) - Frosinone Calcio vs. SS Lazio: O/U 3.5"
+  },
+  {
+   "at": "2026-12-18T18:51:35Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.610 (only $12.30 cash) - Will SS Lazio win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T18:51:35Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.820 (only $12.30 cash) - Will Frosinone Calcio win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T18:51:35Z",
+   "kind": "skip",
+   "text": "skipped Allegra Korpanec Davies @ 0.180 (only $12.30 cash) - W35 Lima: Lan Mi vs Allegra Korpanec Davies"
+  },
+  {
+   "at": "2026-12-18T18:51:35Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.770 (only $12.30 cash) - Will FC Bayern M\u00fcnchen win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T18:51:35Z",
+   "kind": "skip",
+   "text": "skipped Cincinnati @ 0.470 (only $12.30 cash) - Spread: Alabama (-13.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T17:51:44Z",
+  "updated": "2026-12-18T18:51:37Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6240,6 +6231,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 65
+  "skipped_today": 71
  }
 }
