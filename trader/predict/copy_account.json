@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797619312,
+ "last_seen_ts": 1797623394,
  "positions": [
   {
    "id": "C0132",
@@ -4121,61 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T18:51:35Z",
-   "kind": "closed",
-   "text": "C0158 resolved Darwin Blanch lost: P&L $-21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
-   "ref": "C0158",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T18:51:35Z",
-   "kind": "closed",
-   "text": "C0159 resolved Yes lost: P&L $-21.00 - Will FC Bayern M\u00fcnchen win on 2026-12-13?",
-   "ref": "C0159",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T18:51:40Z",
-   "kind": "skip",
-   "text": "skipped Yes: leader paid 0.662, ask now above 0.762; grade C (-conviction: leader holds $187, fill $160; -payoff: ask 0.780: risk 3.55R; -news: X news unavailable (URLError); +ctx record: 42/55 won in 'lal' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 56 min ago) - Will Real Sociedad de F\u00fatbol win on 2026-12-13?",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-13T18:51:40Z",
-   "kind": "copied",
-   "text": "C0160 bought No 20.9 @ 0.956 (leader 0.890) for $20.05 - Will Getafe CF win on 2026-12-13?",
-   "ref": "C0160",
-   "cost": 20.05
-  },
-  {
-   "at": "2026-12-13T18:51:40Z",
-   "kind": "skip",
-   "text": "skipped Benjamin Pietri @ 0.460 (leader fill only $5) - Guanzate: Andrea Colombo vs Benjamin Pietri"
-  },
-  {
-   "at": "2026-12-13T18:51:41Z",
-   "kind": "skip",
-   "text": "skipped No: leader paid 0.720, ask now above 0.820; grade C (-conviction: leader holds $3,931, fill $3,431; -payoff: ask 0.830: risk 4.88R; -news: X news unavailable (URLError); +ctx record: 42/55 won in 'lal' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 46 min ago) - Will Real Sociedad de F\u00fatbol vs. Getafe CF end in a draw?",
-   "grade": "C"
-  },
-  {
-   "at": "2026-12-13T18:51:41Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.400 (leader fill only $40) - TSG 1899 Hoffenheim vs. FC Bayern M\u00fcnchen: O/U 3.5"
-  },
-  {
-   "at": "2026-12-13T18:51:41Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Coventry City FC vs. Aston Villa FC: O/U 4.5"
-  },
-  {
-   "at": "2026-12-13T18:51:42Z",
-   "kind": "copied",
-   "text": "C0161 bought Over 50.0 @ 0.400 (leader 0.390) for $21.00 - FC Porto vs. CF Estrela da Amadora: O/U 3.5",
-   "ref": "C0161",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-13T18:51:42Z",
    "kind": "copied",
    "text": "C0162 bought Over 31.2 @ 0.640 (leader 0.620) for $20.56 - FC Porto vs. CF Estrela da Amadora: O/U 2.5",
@@ -6217,10 +6162,55 @@
    "at": "2026-12-18T18:51:35Z",
    "kind": "skip",
    "text": "skipped Cincinnati @ 0.470 (only $12.30 cash) - Spread: Alabama (-13.5)"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.540 (only $12.30 cash) - Cincinnati vs. Alabama: O/U 54.5"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Cincinnati @ 0.470 (only $12.30 cash) - Spread: Alabama (-13.5)"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.780 (only $12.30 cash) - Will FC Bayern M\u00fcnchen win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.910 (only $12.30 cash) - Will SV Werder Bremen win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.642 (only $12.30 cash) - Frosinone Calcio vs. SS Lazio: O/U 7.5"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.999 (leader price 0.999 outside 0.03-0.97) - Frosinone Calcio vs. SS Lazio: O/U 7.5"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.750 (only $12.30 cash) - Frosinone Calcio vs. SS Lazio: O/U 8.5"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.940 (only $12.30 cash) - Will 1. FC N\u00fcrnberg win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T19:51:34Z",
+   "kind": "skip",
+   "text": "skipped FC Bayern M\u00fcnchen @ 0.570 (only $12.30 cash) - Spread: FC Bayern M\u00fcnchen (-2.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T18:51:37Z",
+  "updated": "2026-12-18T19:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6231,6 +6221,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 71
+  "skipped_today": 80
  }
 }
