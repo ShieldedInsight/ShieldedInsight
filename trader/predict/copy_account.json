@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797597918,
+ "last_seen_ts": 1797600835,
  "positions": [
   {
    "id": "C0132",
@@ -4123,31 +4123,6 @@
   {
    "at": "2026-12-13T15:51:53Z",
    "kind": "skip",
-   "text": "skipped No @ 0.250 (only $10.59 cash) - Will Club Atl\u00e9tico de Madrid vs. Valencia CF end in a draw?"
-  },
-  {
-   "at": "2026-12-13T15:51:53Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.940 (only $10.59 cash) - Will Wolfsberger AC win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T15:51:53Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.610 (only $10.59 cash) - Will FC Internazionale Milano win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T15:51:53Z",
-   "kind": "skip",
-   "text": "skipped Joao Hinsching @ 0.460 (only $10.59 cash) - Blumenau: Joao Hinsching vs Ignacio Carou"
-  },
-  {
-   "at": "2026-12-13T15:51:53Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.174 (leader fill only $7) - Will Brighton & Hove Albion FC win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T15:51:53Z",
-   "kind": "skip",
    "text": "skipped No @ 0.490 (leader fill only $71) - Will Torino FC win on 2026-12-13?"
   },
   {
@@ -6244,10 +6219,35 @@
    "at": "2026-12-18T12:51:39Z",
    "kind": "skip",
    "text": "skipped Jessika Ponchet @ 0.500 (only $12.30 cash) - Limoges: Joanna Garland vs Jessika Ponchet"
+  },
+  {
+   "at": "2026-12-18T13:51:49Z",
+   "kind": "skip",
+   "text": "skipped Luminosity @ 0.170 (leader fill only $24) - Counter-Strike: Luminosity vs HOTU - Map 1 Winner"
+  },
+  {
+   "at": "2026-12-18T13:51:49Z",
+   "kind": "skip",
+   "text": "skipped ex-Alter Ego @ 0.120 (only $12.30 cash) - Counter-Strike: ex-Alter Ego vs TYLOO - Map 3 Winner"
+  },
+  {
+   "at": "2026-12-18T13:51:49Z",
+   "kind": "skip",
+   "text": "skipped BBL @ 0.950 (only $12.30 cash) - Counter-Strike: BBL vs Monte - Map 2 Winner"
+  },
+  {
+   "at": "2026-12-18T13:51:49Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.410 (only $12.30 cash) - FC Dordrecht vs. FC Den Bosch: O/U 3.5"
+  },
+  {
+   "at": "2026-12-18T13:51:49Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.610 (only $12.30 cash) - FC Dordrecht vs. FC Den Bosch: O/U 2.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T12:51:41Z",
+  "updated": "2026-12-18T13:51:51Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6258,6 +6258,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 46
+  "skipped_today": 51
  }
 }
