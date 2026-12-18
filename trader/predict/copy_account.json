@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797611413,
+ "last_seen_ts": 1797616063,
  "positions": [
   {
    "id": "C0132",
@@ -4121,50 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T16:51:48Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.400 (leader fill only $54) - Will Stade Rennais FC 1901 win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T16:51:49Z",
-   "kind": "copied",
-   "text": "C0158 bought Darwin Blanch 900.7 @ 0.022 (leader 0.090) for $21.00 - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
-   "ref": "C0158",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T17:51:41Z",
-   "kind": "closed",
-   "text": "C0146 resolved No won: P&L $+12.15 - Will Girona FC win on 2026-12-13?",
-   "ref": "C0146",
-   "pnl": 12.15
-  },
-  {
-   "at": "2026-12-13T17:51:42Z",
-   "kind": "closed",
-   "text": "C0154 resolved No won: P&L $+11.21 - Will Natus Vincere Win the PGL Major Singapore 2026?",
-   "ref": "C0154",
-   "pnl": 11.21
-  },
-  {
-   "at": "2026-12-13T17:51:43Z",
-   "kind": "closed",
-   "text": "C0156 resolved Johannus Monday lost: P&L $-21.00 - Copenhagen: Arthur Cazaux vs Johannus Monday",
-   "ref": "C0156",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T17:51:48Z",
-   "kind": "skip",
-   "text": "skipped Martin Landaluce: leader paid 0.970, ask now above 0.970; grade B (+conviction: leader holds $123,896, fill $120,239; -payoff: no sellers; -news: X news unavailable (URLError); +ctx record: 185/248 won in 'atp' markets; -ctx liquidity: spread 0.001, $0 fillable within 1c; -ctx fresh: leader filled 60 min ago) - Next Gen ATP Finals, Final Stage: Martin Landaluce vs Darwin Blanch",
-   "grade": "B"
-  },
-  {
-   "at": "2026-12-13T17:51:48Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.760 (leader fill only $46) - Will TSG 1899 Hoffenheim vs. FC Bayern M\u00fcnchen end in a draw?"
-  },
-  {
    "at": "2026-12-13T17:51:48Z",
    "kind": "skip",
    "text": "skipped Breno Braga: leader paid 0.420, ask now above 0.520; grade B (-conviction: leader holds $582, fill $385; +payoff: ask 0.650: risk 1.86R; -news: X news unavailable (URLError); +ctx record: 185/248 won in 'atp' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 48 min ago) - Blumenau: Breno Braga vs Lawrence Bataljin",
@@ -6235,10 +6191,45 @@
    "at": "2026-12-18T16:51:41Z",
    "kind": "skip",
    "text": "skipped UConn @ 0.620 (only $12.30 cash) - Spread: UConn (-2.5)"
+  },
+  {
+   "at": "2026-12-18T17:51:43Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.720 (only $12.30 cash) - Frosinone Calcio vs. SS Lazio: O/U 2.5"
+  },
+  {
+   "at": "2026-12-18T17:51:43Z",
+   "kind": "skip",
+   "text": "skipped Ksenia Efremova @ 0.440 (only $12.30 cash) - W50 Punta Cana: Ksenia Efremova vs Marie Mettraux"
+  },
+  {
+   "at": "2026-12-18T17:51:43Z",
+   "kind": "skip",
+   "text": "skipped Lan Mi @ 0.380 (only $12.30 cash) - W35 Lima: Lan Mi vs Allegra Korpanec Davies"
+  },
+  {
+   "at": "2026-12-18T17:51:43Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.500 (only $12.30 cash) - Frosinone Calcio vs. SS Lazio: O/U 3.5"
+  },
+  {
+   "at": "2026-12-18T17:51:43Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.660 (only $12.30 cash) - Will Frosinone Calcio win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T17:51:43Z",
+   "kind": "skip",
+   "text": "skipped Gulf Giants @ 0.880 (leader fill only $18) - International League T20: Gulf Giants vs Dubai Capitals"
+  },
+  {
+   "at": "2026-12-18T17:51:43Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.400 (only $12.30 cash) - Will SS Lazio win on 2026-12-18?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T16:51:43Z",
+  "updated": "2026-12-18T17:51:44Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6249,6 +6240,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 58
+  "skipped_today": 65
  }
 }
