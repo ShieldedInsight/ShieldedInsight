@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797589605,
+ "last_seen_ts": 1797592438,
  "positions": [
   {
    "id": "C0132",
@@ -4123,11 +4123,6 @@
   {
    "at": "2026-12-13T14:51:36Z",
    "kind": "skip",
-   "text": "skipped Yes @ 0.210 (only $10.59 cash) - Will Wolfsberger AC win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T14:51:36Z",
-   "kind": "skip",
    "text": "skipped Yes @ 0.083 (only $10.59 cash) - Will Valencia CF win on 2026-12-13?"
   },
   {
@@ -6244,10 +6239,15 @@
    "at": "2026-12-18T10:51:51Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.070 (only $12.30 cash) - Will Perth Glory FC win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-18T11:51:37Z",
+   "kind": "skip",
+   "text": "skipped Buvaysar Gadamauri @ 0.440 (leader fill only $2) - Guanzate: Svyatoslav Gulin vs Buvaysar Gadamauri"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T10:51:53Z",
+  "updated": "2026-12-18T11:51:39Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6258,6 +6258,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 42
+  "skipped_today": 43
  }
 }
