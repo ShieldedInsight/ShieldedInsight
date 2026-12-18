@@ -1,0 +1,59 @@
+
+=== Phases v2.0 (as built) · MNQ · account OFF ===
+  2012-17: trades  1760 (293/yr) PF 0.90 win 44% net $   -23,946 max DD $  -32,322 Sharpe -0.51
+  2018-21: trades  1401 (350/yr) PF 1.38 win 50% net $   +58,333 max DD $   -7,104 Sharpe 1.55
+  2022-26: trades  1416 (283/yr) PF 1.48 win 51% net $   +75,497 max DD $   -5,043 Sharpe 1.76
+  2012-26: trades  4577 (305/yr) PF 1.20 win 48% net $  +109,884 max DD $  -32,322 Sharpe 0.86
+  By setup (2012-17 / 2018-21 / 2022-26: trades, PF):
+    A:  116  0.94 |  158  1.85 |  204  1.89  net $+52,096
+    B:  222  0.83 |  159  1.30 |  131  1.11  net $-59
+    D:  167  1.06 |  129  1.06 |  147  1.43  net $+5,860
+    E:  339  0.71 |  155  1.34 |  155  1.20  net $-7,014
+    G:  226  0.73 |   86  1.37 |  109  1.33  net $-208
+    K:  202  1.25 |  204  1.56 |  201  1.45  net $+20,234
+    N:   81  0.80 |   74  1.66 |   65  1.32  net $+1,298
+    W:  407  0.95 |  436  1.16 |  404  1.46  net $+17,770
+  By phase (2012-17 / 2018-21 / 2022-26: trades, PF):
+    CHOPPY   :  421  0.72 |  144  1.66 |  203  1.25
+    TRENDING :  328  0.84 |  183  1.05 |  145  1.18
+    VOLATILE : 1011  0.98 | 1074  1.42 | 1068  1.56
+
+=== Phases v2.0 (as built) · MNQ · account EVAL ===
+  2012-17: trades  1745 (291/yr) PF 0.90 win 44% net $   -20,128 max DD $  -26,101 Sharpe -0.50
+  2018-21: trades  1346 (336/yr) PF 1.35 win 49% net $   +45,479 max DD $   -4,757 Sharpe 1.42
+  2022-26: trades  1234 (247/yr) PF 1.43 win 50% net $   +56,869 max DD $   -5,806 Sharpe 1.50
+  2012-26: trades  4325 (288/yr) PF 1.18 win 47% net $   +82,220 max DD $  -26,101 Sharpe 0.74
+  Select 150K evaluations started 2012-17: passed 1, failed 13 (pass rate 7%), median 314 trading days to pass
+  Select 150K evaluations started 2018-21: passed 5, failed 1 (pass rate 83%), median 140 trading days to pass
+  Select 150K evaluations started 2022-26: passed 5, failed 1 (pass rate 83%), median 180 trading days to pass
+  Select 150K evaluations started 2012-26: passed 11, failed 15 (pass rate 42%), median 180 trading days to pass
+
+=== Phases v2.0 (as built) · MES · account OFF ===
+  no trades (stand aside in every phase)
+
+=== Phases v2.0 (as built) · MES · account EVAL ===
+  no trades (stand aside in every phase)
+
+=== Always-on book (A + B + C every day) · MNQ · account OFF ===
+  2012-17: trades  2260 (377/yr) PF 0.87 win 48% net $   -44,822 max DD $  -58,172 Sharpe -0.89
+  2018-21: trades  1565 (391/yr) PF 1.21 win 53% net $   +45,085 max DD $   -7,802 Sharpe 1.35
+  2022-26: trades  1748 (350/yr) PF 1.25 win 53% net $   +59,712 max DD $   -6,310 Sharpe 1.54
+  2012-26: trades  5573 (372/yr) PF 1.08 win 51% net $   +59,975 max DD $  -58,172 Sharpe 0.49
+  By setup (2012-17 / 2018-21 / 2022-26: trades, PF):
+    A:  341  0.88 |  278  1.55 |  347  1.74  net $+63,495
+    B:  391  0.72 |  253  1.23 |  208  1.31  net $-4,075
+    C: 1528  0.90 | 1034  1.08 | 1193  1.05  net $-15,517
+  By phase (2012-17 / 2018-21 / 2022-26: trades, PF):
+    CHOPPY   :  620  0.76 |  211  1.18 |  347  1.39
+    TRENDING :  840  0.75 |  438  1.11 |  424  1.22
+    VOLATILE :  800  1.11 |  916  1.27 |  977  1.22
+
+=== Always-on book (A + B + C every day) · MNQ · account EVAL ===
+  2012-17: trades  2253 (376/yr) PF 0.86 win 48% net $   -36,488 max DD $  -46,361 Sharpe -0.92
+  2018-21: trades  1522 (380/yr) PF 1.20 win 53% net $   +34,987 max DD $   -5,952 Sharpe 1.23
+  2022-26: trades  1431 (286/yr) PF 1.33 win 54% net $   +56,778 max DD $   -4,989 Sharpe 1.72
+  2012-26: trades  5206 (347/yr) PF 1.09 win 51% net $   +55,278 max DD $  -46,361 Sharpe 0.55
+  Select 150K evaluations started 2012-17: passed 1, failed 18 (pass rate 5%), median 48 trading days to pass
+  Select 150K evaluations started 2018-21: passed 4, failed 2 (pass rate 67%), median 166 trading days to pass
+  Select 150K evaluations started 2022-26: passed 5, failed 1 (pass rate 83%), median 135 trading days to pass
+  Select 150K evaluations started 2012-26: passed 10, failed 21 (pass rate 32%), median 122 trading days to pass

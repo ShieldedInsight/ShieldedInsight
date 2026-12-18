@@ -1,0 +1,29 @@
+
+=== Phase playbooks chosen on 2018-21 only (CHOPPY adds W; noise-area momentum not built) · MNQ · account OFF ===
+  2012-17: trades  1999 (333/yr) PF 0.88 win 43% net $   -32,562 max DD $  -39,482 Sharpe -0.66
+  2018-21: trades  1485 (371/yr) PF 1.40 win 50% net $   +64,903 max DD $   -7,104 Sharpe 1.68
+  2022-26: trades  1558 (312/yr) PF 1.44 win 50% net $   +75,740 max DD $   -5,386 Sharpe 1.72
+  2012-26: trades  5042 (336/yr) PF 1.18 win 47% net $  +108,081 max DD $  -39,482 Sharpe 0.81
+  By setup (2012-17 / 2018-21 / 2022-26: trades, PF):
+    A:  116  0.94 |  158  1.85 |  204  1.89  net $+52,096
+    B:  208  0.82 |  154  1.29 |  125  1.12  net $-110
+    D:  167  1.06 |  129  1.06 |  147  1.43  net $+5,860
+    E:  338  0.71 |  155  1.34 |  155  1.20  net $-7,071
+    G:  226  0.73 |   86  1.37 |  109  1.33  net $-208
+    K:  202  1.25 |  204  1.56 |  201  1.45  net $+20,234
+    N:   81  0.80 |   74  1.66 |   65  1.32  net $+1,298
+    W:  661  0.87 |  525  1.25 |  552  1.33  net $+14,449
+  By phase (2012-17 / 2018-21 / 2022-26: trades, PF):
+    CHOPPY   :  660  0.73 |  228  1.70 |  345  1.14
+    TRENDING :  328  0.84 |  183  1.05 |  145  1.18
+    VOLATILE : 1011  0.98 | 1074  1.42 | 1068  1.56
+
+=== Phase playbooks chosen on 2018-21 only (CHOPPY adds W; noise-area momentum not built) · MNQ · account EVAL ===
+  2012-17: trades  1985 (331/yr) PF 0.89 win 43% net $   -23,756 max DD $  -26,421 Sharpe -0.56
+  2018-21: trades  1430 (358/yr) PF 1.37 win 49% net $   +54,303 max DD $   -4,757 Sharpe 1.57
+  2022-26: trades  1349 (270/yr) PF 1.34 win 49% net $   +49,204 max DD $   -5,806 Sharpe 1.30
+  2012-26: trades  4764 (318/yr) PF 1.15 win 46% net $   +79,751 max DD $  -26,421 Sharpe 0.69
+  Select 150K evaluations started 2012-17: passed 0, failed 18 (pass rate 0%), median nan trading days to pass
+  Select 150K evaluations started 2018-21: passed 7, failed 2 (pass rate 78%), median 107 trading days to pass
+  Select 150K evaluations started 2022-26: passed 4, failed 1 (pass rate 80%), median 248 trading days to pass
+  Select 150K evaluations started 2012-26: passed 11, failed 21 (pass rate 34%), median 131 trading days to pass

@@ -812,3 +812,25 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
   - Choppy: B, E, G.
   - 2022-26: Sharpe 1.50, +$82.3K, -$8.0K.
 - **ES:** no setup qualifies in any phase, on either basis.
+
+## Dec 18 2026: 15-year Python backtest of TruePath_Playbook_Phases_v2.0 (`phases_backtest.py` -> `phases_backtest_output.txt`, `phases_backtest_honest_output.txt`)
+Bar-by-bar with every book rule: 3 trades/day, $2,000 daily limit with open trades, committed-risk sizing, no hedging, 1 micro on data days, halving, flat 15:55. MNQ, after costs.
+
+| Book (account rules off) | 2012-17 PF / net / DD | 2018-21 PF / Sharpe / DD | 2022-26 PF / Sharpe / DD |
+|---|---|---|---|
+| Phases v2.0 defaults | 0.90 / -$23.9K / -$32.3K | 1.38 / 1.55 / -$7.1K | 1.48 / 1.76 / -$5.0K |
+| Phases chosen on 2018-21 only | 0.88 / -$32.6K / -$39.5K | 1.40 / 1.68 / -$7.1K | 1.44 / 1.72 / -$5.4K |
+| Always-on A + B + C | 0.87 / -$44.8K / -$58.2K | 1.21 / 1.35 / -$7.8K | 1.25 / 1.54 / -$6.3K |
+
+- **With the book rules, the phase playbooks beat the always-on book in 2018-26**, including when chosen on 2018-21 only. The earlier summed-daily check (Sharpe 0.92) had no 3-trade cap or daily limit, and those rules stop the setups from stacking.
+- **All versions lose in 2012-17.**
+- **Select 150K evaluations, run back to back (defaults):** 2012-17 1 pass / 13 fails; 2018-21 5 / 1; 2022-26 5 / 1. Median 140-180 trading days to pass.
+- **By setup, 2012-17 / 2018-21 / 2022-26 PF:** A 0.94 / 1.85 / 1.89 and K 1.25 / 1.56 / 1.45 are strongest. B 0.83 / 1.30 / 1.11 and E 0.71 / 1.34 / 1.20 are weakest.
+- **Caveats:**
+  - Setup A uses the final ML fit (in-sample in every year).
+  - Fills are bar-level.
+  - Half days are skipped.
+- **Pine fixes found:**
+  - The phase is now set at 09:00 (it was using a VIX close two days old).
+  - A's ATR history is recorded on blocked days too.
+  - An account stuck within $100 of floor + buffer now counts as failed.

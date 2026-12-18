@@ -5,7 +5,7 @@
 // One strategy, three markets, three phases. Put it on a 5-minute chart of MNQ1!, MES1! or MGC1!: it detects the
 // market from the symbol and runs that market's playbook for today's phase.
 //
-// PHASE (decided before the open from completed sessions; thresholds fixed on 2012-21 data, never refit):
+// PHASE (set at 09:00 from completed sessions and the previous day's VIX close; thresholds fixed on 2012-21 data):
 //   VOLATILE  prior VIX close >= 18.03, or ATR14 / ATR100 of the 09:30-16:00 range >= 1.137 (NQ) / 1.12 (ES)
 //   TRENDING  not volatile, and the 20-day efficiency ratio of 16:00 closes >= 0.228 (NQ) / 0.22 (ES)
 //   CHOPPY    neither
@@ -20,8 +20,14 @@
 //   ES (all)     stand aside: no MES setup passed in any phase
 //   GC (all)     X gold ORB: HYPOTHESIS, off until the TradingView test on MGC1! passes
 //   C overnight long is in no playbook by default (PF under 1.15 in some phase); add "C" to a phase to use it.
+//   (C opens at 18:00, before that day's phase exists, so it follows the latest phase: the previous day's.)
 //
-// HONEST CHECK (research/phase_book_check.py): choosing the playbooks on 2018-21 alone and trading 2022-26 gave
+// PYTHON BACKTEST, 15 years, all book rules, bar by bar (research/phases_backtest.py), account rules off:
+//   2012-17 PF 0.90, -$23.9K, max DD -$32.3K · 2018-21 PF 1.38, +$58.3K, DD -$7.1K, Sharpe 1.55 ·
+//   2022-26 PF 1.48, +$75.5K, DD -$5.0K, Sharpe 1.76. Always-on book (A+B+C) in the same engine: 0.87 / 1.21 / 1.25,
+//   Sharpe 1.35 / 1.54. Playbooks chosen on 2018-21 only: 2022-26 PF 1.44, Sharpe 1.72, DD -$5.4K.
+//   Select 150K evaluations (sequential): 2012-17 1 pass / 13 fails; 2018-21 5 / 1; 2022-26 5 / 1; median 140-180 days.
+// EARLIER ROUGH CHECK (research/phase_book_check.py, summed daily P&L, no book rules): choosing the playbooks on 2018-21 alone and trading 2022-26 gave
 // Sharpe 0.92, net +$67.0K, max drawdown -$14.4K, against the always-on book (ORB v2.0 + NR4 + overnight)
 // Sharpe 1.71, +$46.2K, -$4.3K. The defaults above use both periods (2022-26 Sharpe 1.50, +$82.3K, -$8.0K), so a
 // 2018-26 TradingView backtest of this script is IN-SAMPLE and will look better than live trading is likely to be.
@@ -323,6 +329,8 @@ if newDay
                 mn4 := math.min(mn4, r)
         nr4 := last <= mn4
         nr7 := last <= mn7
+if mi == 540 and barstate.isconfirmed
+    int n = array.size(mlC)
     phase := "n/a"
     if n >= 101
         float a14 = 0.0
@@ -423,6 +431,8 @@ if newDay
         if dayRes >= i_winThr
             winDays += 1
     evDays += 1
+    if propOn and not failed and not passed and closedBal - floorBal - i_buffer < 100
+        failed := true                                  // too close to the floor to fund any trade
     if propOn and not failed and not passed
         eodPeak := math.max(eodPeak, closedBal)
         if not locked
@@ -640,7 +650,7 @@ if newDay
     aDir := 0
     aVoid := false
     mlP := na
-if okNew and mi == 595 and not na(mOrH)
+if mi == 595 and not na(mOrH) and barstate.isconfirmed
     aH := mOrH
     aL := mOrL
     aDir := mOrC > mOrO ? 1 : mOrC < mOrO ? -1 : 0
@@ -655,7 +665,7 @@ if okNew and mi == 595 and not na(mOrH)
         if array.size(mlAtr) > 47
             array.shift(mlAtr)
     // A: ORB v2.0 (NQ model only)
-    if MKT == "NQ" and f_on("A") and aDir != 0 and (dayDir == 0 or dayDir == aDir) and nD >= 21 and not na(atr) and not na(rthO) and not na(r30C) and not na(onO) and fDen > 0 and not na(vixD1) and not na(vixD6) and not na(vx3D1) and array.size(mlAtr) >= 20
+    if okNew and MKT == "NQ" and f_on("A") and aDir != 0 and (dayDir == 0 or dayDir == aDir) and nD >= 21 and not na(atr) and not na(rthO) and not na(r30C) and not na(onO) and fDen > 0 and not na(vixD1) and not na(vixD6) and not na(vx3D1) and array.size(mlAtr) >= 20
         float atr60 = array.median(mlAtr)
         float w0 = mOrH - mOrL
         float medW = array.median(f_lastN(mlW, 20))
@@ -704,13 +714,13 @@ if okNew and mi == 595 and not na(mOrH)
                 if capPts >= 4 * syminfo.mintick
                     f_one("A", aDir, want, ref, ref, aDir == 1 ? aH - capPts : aL + capPts, 1.5)
     // B and N: NR4 / NR7 30-minute ORB, both sides
-    if idx and r30N == 6 and r30H > r30L
+    if okNew and idx and r30N == 6 and r30H > r30L
         if f_on("B") and nr4 and not map.contains(aDirM, "B")
             f_two("B", r_B, r30H, r30L, r30L, r30H, 2.0, dayDir)
         if f_on("N") and nr7 and not map.contains(aDirM, "N")
             f_two("N", r_N, r30H, r30L, r30L, r30H, 3.0, dayDir)
     // D: opening drive at market
-    if idx and f_on("D") and not map.contains(aDirM, "D") and r30N == 6 and not na(adr) and not na(rthO)
+    if okNew and idx and f_on("D") and not map.contains(aDirM, "D") and r30N == 6 and not na(adr) and not na(rthO)
         float mv = close - rthO
         float mid = (r30H + r30L) / 2
         if math.abs(mv) >= 0.4 * adr and ((mv > 0 and close > mid) or (mv < 0 and close < mid))
@@ -718,7 +728,7 @@ if okNew and mi == 595 and not na(mOrH)
             if dayDir == 0 or dayDir == s
                 f_one("D", s, r_D, close, na, mid, na)
     // X: gold ORB
-    if MKT == "GC" and f_on("X") and aDir != 0 and (dayDir == 0 or dayDir == aDir) and aH > aL
+    if okNew and MKT == "GC" and f_on("X") and aDir != 0 and (dayDir == 0 or dayDir == aDir) and aH > aL
         float ref = aDir == 1 ? aH : aL
         f_one("X", aDir, r_X, ref, ref, aDir == 1 ? aL : aH, 3.0)
 
