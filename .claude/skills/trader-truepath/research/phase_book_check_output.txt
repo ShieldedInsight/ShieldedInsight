@@ -1,0 +1,29 @@
+  idx = idx[(idx.year >= 2018) & (idx.dayofweek < 5)]
+
+########## NQ
+  Assignment chosen on 2018-21 only (honest):
+    VOLATILE  MNQ ORB v2.0, MNQ NR4 ORB, MNQ opening drive, MNQ Keltner, MNQ Williams, MNQ 4 NR7 + 30-min ORB
+    TRENDING  MNQ opening drive, MNQ wide first bar
+    CHOPPY    MNQ NR4 ORB, MNQ wide first bar, MNQ Williams, MNQ 5 Gap fade to prior close, MNQ 7 Noise-area momentum
+    -> 2022-26 phase book: Sharpe 0.92, net $+66,986, max DD $-14,426
+  Assignment chosen on 2018-21 AND 2022-26 (in-sample):
+    VOLATILE  MNQ ORB v2.0, MNQ NR4 ORB, MNQ opening drive, MNQ Keltner, MNQ Williams, MNQ 4 NR7 + 30-min ORB
+    TRENDING  MNQ opening drive, MNQ wide first bar
+    CHOPPY    MNQ NR4 ORB, MNQ wide first bar, MNQ 5 Gap fade to prior close
+    -> 2022-26 phase book: Sharpe 1.50, net $+82,307, max DD $-8,016
+  Always-on book (ORB v2.0 + NR4 + overnight) 2022-26: Sharpe 1.71, net $+46,227, max DD $-4,285
+  Always-on book 2018-21: Sharpe 1.24, net $+32,214, max DD $-4,925
+  idx = idx[(idx.year >= 2018) & (idx.dayofweek < 5)]
+
+########## ES
+  Assignment chosen on 2018-21 only (honest):
+    VOLATILE  stand aside
+    TRENDING  stand aside
+    CHOPPY    stand aside
+  return x.mean() / x.std() * np.sqrt(252), x.sum(), (eq - eq.cummax()).min()
+    -> 2022-26 phase book: Sharpe nan, net $+0, max DD $0
+  Assignment chosen on 2018-21 AND 2022-26 (in-sample):
+    VOLATILE  stand aside
+    TRENDING  stand aside
+    CHOPPY    stand aside
+    -> 2022-26 phase book: Sharpe nan, net $+0, max DD $0

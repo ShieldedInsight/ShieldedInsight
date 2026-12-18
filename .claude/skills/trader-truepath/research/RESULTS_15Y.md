@@ -802,3 +802,13 @@ $9K target; EOD trailing drawdown $4.5K / $5K / $6K / $7.5K; risk $400-3,000; ha
 - **ORB on FOMC days loses:** PF 0.47 (NQ, n 31, t -1.78) and 0.59 (ES). On CPI and NFP days the ORB is about the same as on other days (NQ 2022-26: 1.25 / 1.33 vs 1.27).
 - **CANDIDATE, the pre-FOMC drift** (Lucca & Moench 2015): long from the 18:00 open the evening before to 13:55 makes NQ PF 4.59 (+$178 per MNQ, win 69%, t 3.24, n 39) and ES PF 2.71 (t 2.01). The same window on other days: PF 0.93 / 0.98. This is 2022-26 only, so a verified 2012-21 FOMC calendar is needed for an out-of-sample check.
 - **The overnight leg's recent profit sits on FOMC mornings.** At 1 contract, 2022-26 non-event nights run PF 0.95 (NQ).
+
+## Dec 18 2026: phase-playbook check before building (`phase_book_check.py` -> `phase_book_check_output.txt`)
+**Rule:** a setup is in a phase's playbook if its PF in that phase is >= 1.15 with >= 30 trades.
+- **Chosen on 2018-21 only, tested on 2022-26 (NQ):** Sharpe 0.92, +$67.0K, max DD -$14.4K. The always-on ORB v2.0 + NR4 + overnight book: Sharpe 1.71, +$46.2K, -$4.3K.
+- **Chosen on both periods (in-sample; the defaults in TruePath_Playbook_Phases_v2.0):**
+  - Volatile: A, B, N, D, K, W.
+  - Trending: D, E.
+  - Choppy: B, E, G.
+  - 2022-26: Sharpe 1.50, +$82.3K, -$8.0K.
+- **ES:** no setup qualifies in any phase, on either basis.
