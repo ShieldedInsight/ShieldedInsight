@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797666364,
+ "last_seen_ts": 1797670212,
  "positions": [
   {
    "id": "C0132",
@@ -4121,33 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-14T02:51:43Z",
-   "kind": "copied",
-   "text": "C0174 bought Packers 29.0 @ 0.690 (leader 0.590) for $20.45 - Spread: Packers (-5.5)",
-   "ref": "C0174",
-   "cost": 20.45
-  },
-  {
-   "at": "2026-12-14T03:51:39Z",
-   "kind": "closed",
-   "text": "C0172 resolved Clippers lost: P&L $-20.89 - Clippers vs. Spurs",
-   "ref": "C0172",
-   "pnl": -20.89
-  },
-  {
-   "at": "2026-12-14T03:51:39Z",
-   "kind": "copied",
-   "text": "C0175 bought Packers 34.5 @ 0.580 (leader 0.750) for $20.72 - Bills vs. Packers",
-   "ref": "C0175",
-   "cost": 20.72
-  },
-  {
-   "at": "2026-12-14T03:51:44Z",
-   "kind": "skip",
-   "text": "skipped Under: leader paid 0.530, ask now above 0.630; grade C (-conviction: leader holds $2,560, fill $1,036; -payoff: ask 0.750: risk 3.00R; -news: X news unavailable (URLError); +ctx record: 496/671 won in 'nba' markets; +ctx liquidity: spread 0.020, $20 fillable within 1c; +ctx fresh: leader filled 15 min ago) - Pelicans vs. Kings: O/U 231.5",
-   "grade": "C"
-  },
-  {
    "at": "2026-12-14T03:51:44Z",
    "kind": "skip",
    "text": "skipped CF Cruz Azul @ 0.410 (leader fill only $0) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
@@ -6150,10 +6123,30 @@
    "at": "2026-12-19T07:51:51Z",
    "kind": "skip",
    "text": "skipped Yes @ 0.150 (only $12.30 cash) - Will Vissel K\u014dbe vs. Yokohama F\u00b7Marinos end in a draw?"
+  },
+  {
+   "at": "2026-12-19T08:51:37Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.560 (only $12.30 cash) - Will Luton Town FC win on 2026-12-19?"
+  },
+  {
+   "at": "2026-12-19T08:51:37Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.750 (only $12.30 cash) - Will Dundee United FC vs. Kilmarnock FC end in a draw?"
+  },
+  {
+   "at": "2026-12-19T08:51:37Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.730 (leader fill only $0) - Will VfL Wolfsburg vs. DSC Arminia Bielefeld end in a draw?"
+  },
+  {
+   "at": "2026-12-19T08:51:37Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.120 (leader fill only $1) - Will Gamba \u014csaka win on 2026-12-19?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T07:51:53Z",
+  "updated": "2026-12-19T08:51:39Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6164,6 +6157,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 45
+  "skipped_today": 49
  }
 }
