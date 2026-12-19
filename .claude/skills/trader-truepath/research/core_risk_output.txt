@@ -1,0 +1,20 @@
+
+=== Core A+K VOLATILE only, risk x1.5 (A $900, K $450) · MNQ · account EVAL ===
+  2012-17: trades   443 (74/yr) PF 1.16 win 51% net $   +13,327 max DD $   -9,137 Sharpe 0.37
+  2018-21: trades   455 (114/yr) PF 1.47 win 54% net $   +33,778 max DD $   -6,968 Sharpe 1.17
+  2022-26: trades   496 (99/yr) PF 1.64 win 55% net $   +52,398 max DD $   -7,983 Sharpe 1.42
+  2012-26: trades  1394 (93/yr) PF 1.42 win 53% net $   +99,503 max DD $   -9,137 Sharpe 0.97
+  Select 150K evaluations started 2012-17: passed 2, failed 6 (pass rate 25%), median 130 trading days to pass
+  Select 150K evaluations started 2018-21: passed 4, failed 1 (pass rate 80%), median 150 trading days to pass
+  Select 150K evaluations started 2022-26: passed 5, failed 3 (pass rate 62%), median 159 trading days to pass
+  Select 150K evaluations started 2012-26: passed 11, failed 10 (pass rate 52%), median 155 trading days to pass
+
+=== Core A+K VOLATILE only, risk x2.0 (A $1200, K $600) · MNQ · account EVAL ===
+  2012-17: trades   426 (71/yr) PF 1.11 win 50% net $   +11,149 max DD $  -13,980 Sharpe 0.25
+  2018-21: trades   454 (114/yr) PF 1.55 win 53% net $   +55,226 max DD $   -7,625 Sharpe 1.36
+  2022-26: trades   534 (107/yr) PF 1.59 win 55% net $   +67,800 max DD $   -9,236 Sharpe 1.41
+  2012-26: trades  1414 (94/yr) PF 1.42 win 53% net $  +134,175 max DD $  -13,980 Sharpe 1.00
+  Select 150K evaluations started 2012-17: passed 2, failed 12 (pass rate 14%), median 96 trading days to pass
+  Select 150K evaluations started 2018-21: passed 5, failed 4 (pass rate 56%), median 85 trading days to pass
+  Select 150K evaluations started 2022-26: passed 6, failed 5 (pass rate 55%), median 112 trading days to pass
+  Select 150K evaluations started 2012-26: passed 13, failed 21 (pass rate 38%), median 100 trading days to pass

@@ -1,0 +1,18 @@
+
+### wf_daily_phases_default.csv
+  2018-21: days 1034, Sharpe 1.49, PSR(SR>0) 0.9995, min track record 257 days (1.0 yrs), skew +1.98, kurt 9.9 | deflated Sharpe: N=100 0.704 (bar 1.25), N=300 0.554 (bar 1.43), N=1000 0.398 (bar 1.61)
+  2022-26: days 1266, Sharpe 1.70, PSR(SR>0) 1.0000, min track record 189 days (0.8 yrs), skew +2.31, kurt 15.4 | deflated Sharpe: N=100 0.923 (bar 1.13), N=300 0.845 (bar 1.29), N=1000 0.730 (bar 1.45)
+  2018-26: days 2300, Sharpe 1.60, PSR(SR>0) 1.0000, min track record 218 days (0.9 yrs), skew +2.14, kurt 12.5 | deflated Sharpe: N=100 0.995 (bar 0.84), N=300 0.984 (bar 0.96), N=1000 0.959 (bar 1.08)
+  2012-26 (incl. losing 2012-17): days 3834, Sharpe 0.86, PSR(SR>0) 0.9998, min track record 835 days (3.3 yrs), skew +2.12, kurt 12.9 | deflated Sharpe: N=100 0.803 (bar 0.65), N=300 0.679 (bar 0.74), N=1000 0.534 (bar 0.83)
+
+### wf_daily_phases_honest.csv
+  2018-21: days 1034, Sharpe 1.62, PSR(SR>0) 0.9998, min track record 217 days (0.9 yrs), skew +1.90, kurt 9.2 | deflated Sharpe: N=100 0.793 (bar 1.25), N=300 0.662 (bar 1.43), N=1000 0.509 (bar 1.61)
+  2022-26: days 1266, Sharpe 1.66, PSR(SR>0) 1.0000, min track record 201 days (0.8 yrs), skew +2.20, kurt 14.0 | deflated Sharpe: N=100 0.905 (bar 1.13), N=300 0.818 (bar 1.29), N=1000 0.694 (bar 1.45)
+  2018-26: days 2300, Sharpe 1.64, PSR(SR>0) 1.0000, min track record 209 days (0.8 yrs), skew +2.05, kurt 11.5 | deflated Sharpe: N=100 0.996 (bar 0.84), N=300 0.988 (bar 0.96), N=1000 0.969 (bar 1.08)
+  2012-26 (incl. losing 2012-17): days 3834, Sharpe 0.81, PSR(SR>0) 0.9996, min track record 930 days (3.7 yrs), skew +2.01, kurt 11.6 | deflated Sharpe: N=100 0.752 (bar 0.65), N=300 0.616 (bar 0.74), N=1000 0.467 (bar 0.83)
+
+### wf_daily_always-on_default.csv
+  2018-21: days 1034, Sharpe 0.94, PSR(SR>0) 0.9742, min track record 739 days (2.9 yrs), skew +0.90, kurt 7.0 | deflated Sharpe: N=100 0.259 (bar 1.25), N=300 0.154 (bar 1.43), N=1000 0.082 (bar 1.61)
+  2022-26: days 1266, Sharpe 1.47, PSR(SR>0) 0.9997, min track record 297 days (1.2 yrs), skew +0.74, kurt 5.3 | deflated Sharpe: N=100 0.785 (bar 1.13), N=300 0.660 (bar 1.29), N=1000 0.517 (bar 1.45)
+  2018-26: days 2300, Sharpe 1.22, PSR(SR>0) 0.9999, min track record 434 days (1.7 yrs), skew +0.82, kurt 6.2 | deflated Sharpe: N=100 0.882 (bar 0.84), N=300 0.791 (bar 0.96), N=1000 0.670 (bar 1.08)
+  2012-26 (incl. losing 2012-17): days 3834, Sharpe 0.47, PSR(SR>0) 0.9685, min track record 3002 days (11.9 yrs), skew +0.86, kurt 6.8 | deflated Sharpe: N=100 0.241 (bar 0.65), N=300 0.142 (bar 0.74), N=1000 0.075 (bar 0.83)

@@ -41,6 +41,10 @@ FOMC = set("2022-01-26 2022-03-16 2022-05-04 2022-06-15 2022-07-27 2022-09-21 20
            "2023-05-03 2023-06-14 2023-07-26 2023-09-20 2023-11-01 2023-12-13 2024-01-31 2024-03-20 2024-05-01 2024-06-12 "
            "2024-07-31 2024-09-18 2024-11-07 2024-12-18 2025-01-29 2025-03-19 2025-05-07 2025-06-18 2025-07-30 2025-09-17 "
            "2025-10-29 2025-12-10 2026-01-28 2026-03-18 2026-04-29 2026-06-17 2026-07-29 2026-09-16 2026-10-28 2026-12-09".split())
+WF = None
+if os.environ.get("ML_MODE") == "wf":     # walk-forward ORB-filter decisions from wf_scores.py (refit yearly on prior data)
+    _w = pd.read_csv(os.path.join(HERE, "wf_scores_nq.csv"), parse_dates=["day"])
+    WF = {d.date(): bool(k) for d, k in zip(_w.day, _w.keep)}
 PER = (("2012-17", 2012, 2017), ("2018-21", 2018, 2021), ("2022-26", 2022, 2026))
 
 
@@ -403,7 +407,8 @@ def run(mkt, books, acct_mode, data, cal):
                     zz += z(s, 0.08811, 0.99611, 0.11416)
                     p_ml = 1 / (1 + np.exp(-zz))
                     aH, aL = mor[1], mor[2]
-                    if p_ml >= 0.475 and aH > aL:
+                    ml_ok = (WF.get(day, False) if WF is not None else p_ml >= 0.475)
+                    if ml_ok and aH > aL:
                         disp = abs(mor[3] - mor[0]) / atr >= 0.28
                         lvls = [x for x in (pdH, pdL, klOnH, klOnL, pw[0] if pw else None, pw[1] if pw else None) if x is not None]
                         ahead = [x for x in lvls if (x > aH if aDir == 1 else x < aL)]
@@ -420,7 +425,7 @@ def run(mkt, books, acct_mode, data, cal):
                         if "A" in committed:
                             state["armed"].add("A")
                 if ok and mkt != "GC" and r30[3] == 6 and r30[0] > r30[1]:
-                    for k, flag, R in (("B", nr4, 2.0), ("N", nr7, 3.0)):
+                    for k, flag, R in (("B", nr4, float(os.environ.get("B_R", "2.0"))), ("N", nr7, 3.0)):
                         if k in book and flag and k not in state["armed"]:
                             pts = r30[0] - r30[1]
                             q = qty(allow(RISK[k]), pts)

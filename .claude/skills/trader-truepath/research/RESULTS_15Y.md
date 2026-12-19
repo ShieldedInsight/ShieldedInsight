@@ -834,3 +834,36 @@ Bar-by-bar with every book rule: 3 trades/day, $2,000 daily limit with open trad
   - The phase is now set at 09:00 (it was using a VIX close two days old).
   - A's ATR history is recorded on blocked days too.
   - An account stuck within $100 of floor + buffer now counts as failed.
+
+## Dec 19 2026: applying the book review (`BOOK_NOTES.md`; trial ledger `TRIALS.md`)
+**T1, walk-forward ML for setup A** (`wf_scores.py`, `run_wf_phases.py` -> `wf_phases_output.txt`):
+- The research numbers for v2.0 were already walk-forward (`ml_orb.walk`).
+- The Pine script and `phases_backtest.py` used the final fit, which is in-sample. With walk-forward decisions:
+  - A: PF 1.14 / 1.65 / 1.73 (it was 0.94 / 1.85 / 1.89 with the final fit).
+  - Phase book: Sharpe 1.49 / 1.70 (was 1.55 / 1.76).
+  - Always-on A+B+C: 0.94 / 1.47.
+- **The phase result survives.**
+
+**T2, honest statistics** (`honest_stats.py` -> `honest_stats_output.txt`), walk-forward phase book:
+- PSR(SR > 0) is above 0.999 in every window.
+- Minimum track record: about 0.8-1 year.
+- Deflated Sharpe over 2018-26: 0.995 / 0.984 / 0.959 at N = 100 / 300 / 1000 trials. **It passes.**
+- Single periods do not pass at N = 300 (2018-21 0.55, 2022-26 0.85).
+- Over 2012-26, including the losing years, the Sharpe is 0.86 and the deflated Sharpe 0.68 at N = 300.
+
+**T5, TDA** (`tda_test.py` -> `tda_test_output.txt`): Gidea-Katz L1 norm of H1 persistence landscapes, 4 US indices, w = 50.
+- Correlation with VIX is unstable (+0.08 / +0.50 / -0.04).
+- The crash filter cuts winners (skipped days earned +$18K and +$34K in 2018-21 / 2022-26). Sharpe 1.51 -> 1.29 and 1.72 -> 1.12. It loses to the VIX filter.
+- The tercile effect flips.
+- **REJECTED.**
+
+**NR4 target** (`nr4_target_test.py`): 1.5 / 2 / 2.5 / 3R give the same book Sharpe (1.69-1.70). Keep 2R.
+
+**Robust core** (`core_book_test.py`, `core_risk_test.py`):
+- Only A (1.14 / 1.65 / 1.73) and K (1.15 / 1.59 / 1.48) had PF > 1 in all three periods.
+- **A+K on VOLATILE days only:**
+  - PF 1.11 / 1.64 / 1.61, net +$7.9K / +$37.1K / +$38.7K.
+  - Max drawdown about $6K in every period.
+  - Sharpe 1.04 over 2012-26 (the phase defaults: 0.86).
+- Select 150K evaluations: 78% pass, median 274 trading days. At x1.5 risk: 52% and 155 days. At x2: 38% and 100 days.
+- The A/K choice used all three periods, so it is a robustness screen, not an out-of-sample result.

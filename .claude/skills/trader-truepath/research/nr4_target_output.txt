@@ -1,0 +1,5 @@
+B target 1.5R: 2012-17: B PF 0.77 (n 222), book Sharpe -0.40 | 2018-21: B PF 1.40 (n 159), book Sharpe 1.53 | 2022-26: B PF 1.10 (n 131), book Sharpe 1.70
+B target 2.0R: 2012-17: B PF 0.83 (n 222), book Sharpe -0.37 | 2018-21: B PF 1.30 (n 159), book Sharpe 1.49 | 2022-26: B PF 1.11 (n 131), book Sharpe 1.70
+B target 2.5R: 2012-17: B PF 0.89 (n 222), book Sharpe -0.33 | 2018-21: B PF 1.34 (n 159), book Sharpe 1.50 | 2022-26: B PF 1.13 (n 131), book Sharpe 1.70
+B target 3.0R: 2012-17: B PF 0.85 (n 222), book Sharpe -0.36 | 2018-21: B PF 1.35 (n 159), book Sharpe 1.50 | 2022-26: B PF 1.11 (n 131), book Sharpe 1.69
+Chosen on 2018-21: 1.5R -> KEEP 2R (2022-26 B PF 1.10 vs 2R 1.11; book Sharpe 1.70 vs 1.70)

@@ -1,0 +1,18 @@
+TDA index: 8754 days (1992-03-13 to 2026-12-18); book days matched: 4138
+
+Q1 Redundancy (Spearman rho, by period):
+  2012-17: TDA vs VIX +0.08 | TDA vs ATR14/100 +0.01
+  2018-21: TDA vs VIX +0.50 | TDA vs ATR14/100 +0.01
+  2022-26: TDA vs VIX -0.04 | TDA vs ATR14/100 +0.34
+
+Q2 Crash filter: skip days in the top 20% of the trailing-252-day distribution (known before the open)
+  2012-17: book Sharpe -0.37 PF 0.92 DD $-28,934 | TDA filter Sharpe -0.23 PF 0.94 DD $-20,811 (skips 21%) | VIX filter Sharpe -0.42 PF 0.90 DD $-25,563 (skips 12%) | P&L on skipped TDA days $-8,960
+  2018-21: book Sharpe 1.51 PF 1.38 DD $-6,442 | TDA filter Sharpe 1.29 PF 1.40 DD $-6,666 (skips 27%) | VIX filter Sharpe 1.50 PF 1.45 DD $-6,075 (skips 21%) | P&L on skipped TDA days $+18,054
+  2022-26: book Sharpe 1.72 PF 1.49 DD $-5,446 | TDA filter Sharpe 1.12 PF 1.32 DD $-5,284 (skips 21%) | VIX filter Sharpe 1.41 PF 1.47 DD $-5,284 (skips 22%) | P&L on skipped TDA days $+33,934
+  Q2 verdict: FAIL (improves all periods: False; beats VIX filter in 1/3)
+
+Q3 VOLATILE days: book P&L per day by TDA tercile (cut points fixed on 2012-21)
+  2012-17: low $ +37.1 ± 49.3 (n 212, Sharpe 0.82) | mid $ +21.7 ± 61.2 (n 200, Sharpe 0.40) | high $ -80.8 ± 80.2 (n 113, Sharpe -1.50)
+  2018-21: low $ +52.1 ± 102.6 (n 35, Sharpe 1.36) | mid $ +89.0 ± 70.3 (n 133, Sharpe 1.74) | high $ +90.0 ± 37.4 (n 414, Sharpe 1.88)
+  2022-26: low $+165.1 ± 172.3 (n 36, Sharpe 2.54) | mid $ +56.1 ± 56.4 (n 130, Sharpe 1.39) | high $ +98.2 ± 29.4 (n 546, Sharpe 2.27)
+  Q3 verdict: FAIL (best tercile 2018-21: high, 2022-26: low; clear margin: False, False)
