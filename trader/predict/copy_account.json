@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797677282,
+ "last_seen_ts": 1797679610,
  "positions": [
   {
    "id": "C0132",
@@ -4121,26 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-14T11:51:42Z",
-   "kind": "closed",
-   "text": "C0176 resolved CF Cruz Azul won: P&L $+19.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
-   "ref": "C0176",
-   "pnl": 19.0
-  },
-  {
-   "at": "2026-12-14T11:51:42Z",
-   "kind": "closed",
-   "text": "C0177 resolved CD Guadalajara lost: P&L $-21.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
-   "ref": "C0177",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-14T11:51:48Z",
-   "kind": "skip",
-   "text": "skipped Maria Timofeeva: leader paid 0.650, ask now above 0.750; grade B (+conviction: leader holds $6,167, fill $4,095; -payoff: ask 0.983: risk 57.82R; -news: X news unavailable (URLError); -ctx record: 13/15 won in 'wta' markets; +ctx liquidity: spread 0.007, $20 fillable within 1c; +ctx fresh: leader filled 42 min ago) - Limoges: Emma Lene vs Maria Timofeeva",
-   "grade": "B"
-  },
-  {
    "at": "2026-12-14T12:51:48Z",
    "kind": "skip",
    "text": "skipped Jenny Lim: leader paid 0.330, ask now above 0.430; grade B (-conviction: leader holds $1,391, fill $946; +payoff: ask 0.490: risk 0.96R; -news: X news unavailable (URLError); -ctx record: 14/16 won in 'wta' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 17 min ago) - Limoges: Jenny Lim vs Lucrezia Stefanini",
@@ -6133,10 +6113,25 @@
    "at": "2026-12-19T10:51:41Z",
    "kind": "skip",
    "text": "skipped Bromley FC @ 0.690 (only $12.30 cash) - Spread: Bradford City AFC (-1.5)"
+  },
+  {
+   "at": "2026-12-19T11:51:46Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.700 (only $12.30 cash) - Will Peterborough United FC win on 2026-12-19?"
+  },
+  {
+   "at": "2026-12-19T11:51:46Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.610 (only $12.30 cash) - Stockport County FC vs. Milton Keynes Dons FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-19T11:51:46Z",
+   "kind": "skip",
+   "text": "skipped Sydney Thunder @ 0.680 (only $12.30 cash) - Big Bash League: Sydney Thunder vs Sydney Sixers"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T10:51:43Z",
+  "updated": "2026-12-19T11:51:47Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6147,6 +6142,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 63
+  "skipped_today": 66
  }
 }
