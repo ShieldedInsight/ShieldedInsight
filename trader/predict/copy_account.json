@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797644538,
+ "last_seen_ts": 1797648280,
  "positions": [
   {
    "id": "C0132",
@@ -4121,20 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T21:51:42Z",
-   "kind": "copied",
-   "text": "C0168 bought Rams 83.3 @ 0.240 (leader 0.310) for $21.00 - Rams vs. 49ers",
-   "ref": "C0168",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T21:51:42Z",
-   "kind": "copied",
-   "text": "C0169 bought Under 20,000.0 @ 0.001 (leader 0.660) for $21.00 - Real Madrid CF vs. CA Osasuna: Real Madrid CF O/U 4.5",
-   "ref": "C0169",
-   "cost": 21.0
-  },
-  {
    "at": "2026-12-13T22:51:38Z",
    "kind": "closed",
    "text": "C0163 resolved No lost: P&L $-21.00 - Will CD Castell\u00f3n win on 2026-12-13?",
@@ -6180,10 +6166,20 @@
    "at": "2026-12-19T01:51:53Z",
    "kind": "skip",
    "text": "skipped Over @ 0.720 (only $12.30 cash) - Warriors vs. Raptors: O/U 216.5"
+  },
+  {
+   "at": "2026-12-19T02:51:39Z",
+   "kind": "skip",
+   "text": "skipped Knicks @ 0.380 (leader fill only $19) - Knicks vs. Wizards"
+  },
+  {
+   "at": "2026-12-19T02:51:39Z",
+   "kind": "skip",
+   "text": "skipped Raptors @ 0.419 (only $12.30 cash) - Warriors vs. Raptors"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T01:51:54Z",
+  "updated": "2026-12-19T02:51:41Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6194,6 +6190,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 17
+  "skipped_today": 19
  }
 }
