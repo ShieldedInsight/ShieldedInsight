@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797658561,
+ "last_seen_ts": 1797663090,
  "positions": [
   {
    "id": "C0132",
@@ -4121,30 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-14T00:51:48Z",
-   "kind": "closed",
-   "text": "C0168 resolved Rams lost: P&L $-21.00 - Rams vs. 49ers",
-   "ref": "C0168",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-14T00:51:48Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Spread: Seahawks (-16.5)"
-  },
-  {
-   "at": "2026-12-14T00:51:53Z",
-   "kind": "copied",
-   "text": "C0172 bought Clippers 37.7 @ 0.530 (leader 0.320, A+ override past the 10c limit) for $20.89 - Clippers vs. Spurs",
-   "ref": "C0172",
-   "cost": 20.89
-  },
-  {
-   "at": "2026-12-14T00:51:53Z",
-   "kind": "skip",
-   "text": "skipped Spurs @ 0.420 (leader fill only $43) - Clippers vs. Spurs"
-  },
-  {
    "at": "2026-12-14T01:51:51Z",
    "kind": "closed",
    "text": "C0170 resolved Bulls won: P&L $+59.00 - Rockets vs. Bulls",
@@ -6161,10 +6137,30 @@
    "at": "2026-12-19T05:51:51Z",
    "kind": "skip",
    "text": "skipped 6yuBoJlbl @ 0.260 (leader fill only $65) - Counter-Strike: BC.Game Esports vs 6yuBoJlbl (BO1) - eXTREMESLAND Stag"
+  },
+  {
+   "at": "2026-12-19T06:51:51Z",
+   "kind": "skip",
+   "text": "skipped Real Racing Club @ 0.550 (only $12.30 cash) - Spread: Sevilla FC (-1.5)"
+  },
+  {
+   "at": "2026-12-19T06:51:51Z",
+   "kind": "skip",
+   "text": "skipped SBV Excelsior @ 0.660 (only $12.30 cash) - Spread: AZ (-1.5)"
+  },
+  {
+   "at": "2026-12-19T06:51:51Z",
+   "kind": "skip",
+   "text": "skipped Ognjen Milic @ 0.380 (only $12.30 cash) - Nonthaburi 4: Ognjen Milic vs Hiroki Moriya"
+  },
+  {
+   "at": "2026-12-19T06:51:51Z",
+   "kind": "skip",
+   "text": "skipped Hiroki Moriya @ 0.590 (only $12.30 cash) - Nonthaburi 4: Ognjen Milic vs Hiroki Moriya"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T05:51:53Z",
+  "updated": "2026-12-19T06:51:52Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6175,6 +6171,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 34
+  "skipped_today": 38
  }
 }
