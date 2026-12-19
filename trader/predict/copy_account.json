@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797635836,
+ "last_seen_ts": 1797640474,
  "positions": [
   {
    "id": "C0132",
@@ -4121,52 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T19:51:44Z",
-   "kind": "copied",
-   "text": "C0166 bought Panthers 23.0 @ 0.870 (leader 0.900) for $20.15 - Saints vs. Panthers",
-   "ref": "C0166",
-   "cost": 20.15
-  },
-  {
-   "at": "2026-12-13T20:51:41Z",
-   "kind": "closed",
-   "text": "C0160 resolved No won: P&L $+0.87 - Will Getafe CF win on 2026-12-13?",
-   "ref": "C0160",
-   "pnl": 0.87
-  },
-  {
-   "at": "2026-12-13T20:51:42Z",
-   "kind": "skip",
-   "text": "skipped Bengals @ 0.520 (leader fill only $3) - Chiefs vs. Bengals"
-  },
-  {
-   "at": "2026-12-13T20:51:42Z",
-   "kind": "copied",
-   "text": "C0167 bought Yes 1,881.5 @ 0.011 (leader 0.039) for $21.00 - Will CA Osasuna win on 2026-12-13?",
-   "ref": "C0167",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T20:51:42Z",
-   "kind": "skip",
-   "text": "skipped Chiefs @ 0.690 (only $5.72 cash) - Spread: Bengals (-3.5)"
-  },
-  {
-   "at": "2026-12-13T20:51:42Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.050 (only $5.72 cash) - Will Real Madrid CF win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-13T20:51:42Z",
-   "kind": "skip",
-   "text": "skipped Real Madrid CF @ 0.580 (only $5.72 cash) - Spread: Real Madrid CF (-2.5)"
-  },
-  {
-   "at": "2026-12-13T20:51:42Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.770 (only $5.72 cash) - Will Crystal Palace FC win on 2026-12-13?"
-  },
-  {
    "at": "2026-12-13T20:51:42Z",
    "kind": "skip",
    "text": "skipped Raptors @ 0.470 (leader fill only $0) - Raptors vs. Thunder"
@@ -6196,10 +6150,50 @@
    "at": "2026-12-18T23:51:47Z",
    "kind": "skip",
    "text": "skipped Baylor Bears @ 0.530 (only $12.30 cash) - Baylor Bears vs. Tennessee Volunteers (W)"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Thunder @ 0.610 (leader fill only $3) - Thunder vs. Hornets"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Raptors @ 0.440 (only $12.30 cash) - Warriors vs. Raptors"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.560 (only $12.30 cash) - Magic vs. Nets: O/U 211.5"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.540 (only $12.30 cash) - Magic vs. Nets: O/U 212.5"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.520 (leader fill only $59) - Magic vs. Nets: O/U 213.5"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.490 (only $12.30 cash) - Magic vs. Nets: O/U 214.5"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Clippers @ 0.220 (only $12.30 cash) - Clippers vs. Heat"
+  },
+  {
+   "at": "2026-12-19T00:51:50Z",
+   "kind": "skip",
+   "text": "skipped Clippers @ 0.520 (only $12.30 cash) - Spread: Heat (-10.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-18T23:51:49Z",
+  "updated": "2026-12-19T00:51:52Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6210,6 +6204,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 88
+  "skipped_today": 8
  }
 }
