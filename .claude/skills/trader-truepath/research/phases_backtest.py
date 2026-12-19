@@ -53,8 +53,10 @@ def z(x, mu, sd, w):
 
 
 def sessions(path):
-    d = pd.read_parquet(path)
-    ts = pd.to_datetime(d.ts)
+    if not os.path.exists(path) and os.path.exists(path.replace(".parquet", ".csv.gz")):
+        path = path.replace(".parquet", ".csv.gz")
+    d = pd.read_csv(path) if path.endswith(".csv.gz") else pd.read_parquet(path)
+    ts = pd.to_datetime(d.ts, utc=True).dt.tz_convert("America/New_York") if path.endswith(".csv.gz") else pd.to_datetime(d.ts)
     m = (ts.dt.hour * 60 + ts.dt.minute).values
     sd = (ts + pd.to_timedelta((ts.dt.hour >= 18).astype(int), unit="D")).dt.date.values
     arr = {k: d[k].values.astype(float) for k in ("open", "high", "low", "close", "volume")}
@@ -128,7 +130,12 @@ def run(mkt, books, acct_mode, data, cal):
     week_hl = {}
     C_pos = None                                             # overnight position carried into the session
     ema20 = atr15 = pc15 = None
+    pstart = os.environ.get("PAPER_START")
     for (day, m, o, h, l, c, v) in S:
+        if pstart and str(day) == pstart:          # paper account opens here: earlier sessions are warm-up only
+            acc.mode, acc.eq = "EVAL", 150000.0
+            acc.reset(); acc.npass = acc.nfail = 0; acc.log = []; acc.start_day = None
+            trades.clear(); daily.clear()
         wk = day.isocalendar()[:2]
         prev_wk = (day - dt.timedelta(days=7)).isocalendar()[:2]
         rth = (m >= 570) & (m < 960)
