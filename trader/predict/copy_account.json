@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797663090,
+ "last_seen_ts": 1797666364,
  "positions": [
   {
    "id": "C0132",
@@ -4121,48 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-14T01:51:51Z",
-   "kind": "closed",
-   "text": "C0170 resolved Bulls won: P&L $+59.00 - Rockets vs. Bulls",
-   "ref": "C0170",
-   "pnl": 59.0
-  },
-  {
-   "at": "2026-12-14T01:51:51Z",
-   "kind": "closed",
-   "text": "C0171 resolved Rockets lost: P&L $-20.32 - Rockets vs. Bulls",
-   "ref": "C0171",
-   "pnl": -20.32
-  },
-  {
-   "at": "2026-12-14T01:51:51Z",
-   "kind": "skip",
-   "text": "skipped Over @ 0.010 (leader fill only $82) - Independiente Santa Fe vs. CA Bucaramanga: O/U 3.5"
-  },
-  {
-   "at": "2026-12-14T01:51:51Z",
-   "kind": "copied",
-   "text": "C0173 bought Packers 44.4 @ 0.450 (leader 0.580) for $21.00 - Spread: Bills (-2.5)",
-   "ref": "C0173",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-14T02:51:39Z",
-   "kind": "skip",
-   "text": "skipped Spurs @ 0.320 (leader fill only $67) - Clippers vs. Spurs"
-  },
-  {
-   "at": "2026-12-14T02:51:39Z",
-   "kind": "skip",
-   "text": "skipped CD Guadalajara @ 0.360 (leader fill only $30) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
-  },
-  {
-   "at": "2026-12-14T02:51:42Z",
-   "kind": "skip",
-   "text": "skipped Packers: leader paid 0.699, ask now above 0.799; grade B (+conviction: leader holds $73,648, fill $12,914; -payoff: ask 0.840: risk 5.25R; -news: X news unavailable (URLError); +ctx record: 128/178 won in 'nfl' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 16 min ago) - Bills vs. Packers",
-   "grade": "B"
-  },
-  {
    "at": "2026-12-14T02:51:43Z",
    "kind": "copied",
    "text": "C0174 bought Packers 29.0 @ 0.690 (leader 0.590) for $20.45 - Spread: Packers (-5.5)",
@@ -6157,10 +6115,45 @@
    "at": "2026-12-19T06:51:51Z",
    "kind": "skip",
    "text": "skipped Hiroki Moriya @ 0.590 (only $12.30 cash) - Nonthaburi 4: Ognjen Milic vs Hiroki Moriya"
+  },
+  {
+   "at": "2026-12-19T07:51:51Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.580 (only $12.30 cash) - Lausanne-Sport vs. FC St. Gallen 1879: O/U 3.5"
+  },
+  {
+   "at": "2026-12-19T07:51:51Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.540 (only $12.30 cash) - Kashima Antlers vs. T\u014dky\u014d Verdy: O/U 3.5"
+  },
+  {
+   "at": "2026-12-19T07:51:51Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $12.30 cash) - Will FC Arouca vs. Casa Pia AC end in a draw?"
+  },
+  {
+   "at": "2026-12-19T07:51:51Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.420 (only $12.30 cash) - Will FC Luzern win on 2026-12-19?"
+  },
+  {
+   "at": "2026-12-19T07:51:51Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.570 (only $12.30 cash) - Wycombe Wanderers FC vs. Doncaster Rovers FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-19T07:51:51Z",
+   "kind": "skip",
+   "text": "skipped Blackburn Rovers FC @ 0.600 (only $12.30 cash) - Spread: Southampton FC (-1.5)"
+  },
+  {
+   "at": "2026-12-19T07:51:51Z",
+   "kind": "skip",
+   "text": "skipped Yes @ 0.150 (only $12.30 cash) - Will Vissel K\u014dbe vs. Yokohama F\u00b7Marinos end in a draw?"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T06:51:52Z",
+  "updated": "2026-12-19T07:51:53Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6171,6 +6164,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 38
+  "skipped_today": 45
  }
 }
