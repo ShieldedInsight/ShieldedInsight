@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797651695,
+ "last_seen_ts": 1797655888,
  "positions": [
   {
    "id": "C0132",
@@ -4121,33 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "skip",
-   "text": "skipped Seahawks @ 0.820 (leader fill only $1) - Giants vs. Seahawks"
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "skip",
-   "text": "skipped Pacers @ 0.490 (only $18.97 cash) - Spread: Pacers (-3.5)"
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "skip",
-   "text": "skipped Seahawks @ 0.570 (only $18.97 cash) - Spread: Seahawks (-9.5)"
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "skip",
-   "text": "skipped Thunder @ 0.650 (only $18.97 cash) - Raptors vs. Thunder"
-  },
-  {
-   "at": "2026-12-13T23:51:35Z",
-   "kind": "closed",
-   "text": "C0161 resolved Over won: P&L $+29.00 - FC Porto vs. CF Estrela da Amadora: O/U 3.5",
-   "ref": "C0161",
-   "pnl": 29.0
-  },
-  {
    "at": "2026-12-13T23:51:35Z",
    "kind": "closed",
    "text": "C0162 resolved Over won: P&L $+10.69 - FC Porto vs. CF Estrela da Amadora: O/U 2.5",
@@ -6170,10 +6143,35 @@
    "at": "2026-12-19T03:52:46Z",
    "kind": "skip",
    "text": "skipped Ducks @ 0.010 (leader fill only $8) - Ducks vs. Wild"
+  },
+  {
+   "at": "2026-12-19T04:51:52Z",
+   "kind": "skip",
+   "text": "skipped Indiana @ 0.020 (leader fill only $3) - Indiana vs. BYU"
+  },
+  {
+   "at": "2026-12-19T04:51:52Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.640 (only $12.30 cash) - Will Fagiano Okayama win on 2026-12-18?"
+  },
+  {
+   "at": "2026-12-19T04:51:52Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.680 (only $12.30 cash) - Will Ky\u014dto Sanga FC vs. Fagiano Okayama end in a draw?"
+  },
+  {
+   "at": "2026-12-19T04:51:52Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $12.30 cash) - Will Wellington Phoenix FC vs. Auckland FC end in a draw?"
+  },
+  {
+   "at": "2026-12-19T04:51:52Z",
+   "kind": "skip",
+   "text": "skipped Avalanche @ 0.461 (leader fill only $54) - Hurricanes vs. Avalanche"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T03:52:48Z",
+  "updated": "2026-12-19T04:51:54Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6184,6 +6182,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 25
+  "skipped_today": 30
  }
 }
