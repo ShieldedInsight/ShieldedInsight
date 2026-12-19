@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797655888,
+ "last_seen_ts": 1797658561,
  "positions": [
   {
    "id": "C0132",
@@ -4121,33 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T23:51:35Z",
-   "kind": "closed",
-   "text": "C0162 resolved Over won: P&L $+10.69 - FC Porto vs. CF Estrela da Amadora: O/U 2.5",
-   "ref": "C0162",
-   "pnl": 10.69
-  },
-  {
-   "at": "2026-12-13T23:51:36Z",
-   "kind": "copied",
-   "text": "C0170 bought Bulls 80.0 @ 0.250 (leader 0.220) for $21.00 - Rockets vs. Bulls",
-   "ref": "C0170",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-13T23:51:36Z",
-   "kind": "copied",
-   "text": "C0171 bought Rockets 26.3 @ 0.760 (leader 0.750) for $20.32 - Rockets vs. Bulls",
-   "ref": "C0171",
-   "cost": 20.32
-  },
-  {
-   "at": "2026-12-13T23:51:41Z",
-   "kind": "skip",
-   "text": "skipped Seahawks: leader paid 0.700, ask now above 0.800; grade B (+conviction: leader holds $198,316, fill $37,299; -payoff: ask 0.930: risk 13.29R; -news: X news unavailable (URLError); +ctx record: 124/174 won in 'nfl' markets; +ctx liquidity: spread 0.010, $20 fillable within 1c; +ctx fresh: leader filled 36 min ago) - Spread: Seahawks (-9.5)",
-   "grade": "B"
-  },
-  {
    "at": "2026-12-14T00:51:48Z",
    "kind": "closed",
    "text": "C0168 resolved Rams lost: P&L $-21.00 - Rams vs. 49ers",
@@ -6168,10 +6141,30 @@
    "at": "2026-12-19T04:51:52Z",
    "kind": "skip",
    "text": "skipped Avalanche @ 0.461 (leader fill only $54) - Hurricanes vs. Avalanche"
+  },
+  {
+   "at": "2026-12-19T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.640 (only $12.30 cash) - CA Osasuna vs. Villarreal CF: O/U 3.5"
+  },
+  {
+   "at": "2026-12-19T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.730 (leader fill only $9) - Will Wellington Phoenix FC vs. Auckland FC end in a draw?"
+  },
+  {
+   "at": "2026-12-19T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.600 (only $12.30 cash) - FC Utrecht vs. SC Heerenveen: O/U 2.5"
+  },
+  {
+   "at": "2026-12-19T05:51:51Z",
+   "kind": "skip",
+   "text": "skipped 6yuBoJlbl @ 0.260 (leader fill only $65) - Counter-Strike: BC.Game Esports vs 6yuBoJlbl (BO1) - eXTREMESLAND Stag"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T04:51:54Z",
+  "updated": "2026-12-19T05:51:53Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6182,6 +6175,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 30
+  "skipped_today": 34
  }
 }
