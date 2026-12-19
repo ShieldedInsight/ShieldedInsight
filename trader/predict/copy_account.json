@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797673294,
+ "last_seen_ts": 1797677282,
  "positions": [
   {
    "id": "C0132",
@@ -4121,42 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-14T05:51:39Z",
-   "kind": "closed",
-   "text": "C0174 resolved Packers lost: P&L $-20.45 - Spread: Packers (-5.5)",
-   "ref": "C0174",
-   "pnl": -20.45
-  },
-  {
-   "at": "2026-12-14T05:51:39Z",
-   "kind": "closed",
-   "text": "C0175 resolved Packers lost: P&L $-20.72 - Bills vs. Packers",
-   "ref": "C0175",
-   "pnl": -20.72
-  },
-  {
-   "at": "2026-12-14T05:51:39Z",
-   "kind": "copied",
-   "text": "C0177 bought CD Guadalajara 20,000.0 @ 0.001 (leader 0.510) for $21.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
-   "ref": "C0177",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-14T06:51:37Z",
-   "kind": "skip",
-   "text": "skipped Ryo Minakata @ 0.400 (only $13.84 cash) - M15 Singapore: Yuichiro Inui vs Ryo Minakata"
-  },
-  {
-   "at": "2026-12-14T10:51:43Z",
-   "kind": "skip",
-   "text": "skipped Martin Borisiouk @ 0.270 (leader fill only $45) - Guanzate: Federico Iannaccone vs Martin Borisiouk"
-  },
-  {
-   "at": "2026-12-14T10:51:43Z",
-   "kind": "skip",
-   "text": "skipped Hugo Jathiere @ 0.450 (leader fill only $9) - M15 Monastir: Francisco Montana vs Hugo Jathiere"
-  },
-  {
    "at": "2026-12-14T11:51:42Z",
    "kind": "closed",
    "text": "C0176 resolved CF Cruz Azul won: P&L $+19.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
@@ -6139,10 +6103,40 @@
    "at": "2026-12-19T09:51:34Z",
    "kind": "skip",
    "text": "skipped Under @ 0.640 (only $12.30 cash) - Cercle Brugge vs. SV Zulte Waregem: O/U 3.5"
+  },
+  {
+   "at": "2026-12-19T10:51:41Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.530 (only $12.30 cash) - St Mirren FC vs. Falkirk FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-19T10:51:41Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.510 (only $12.30 cash) - Bromley FC vs. Bradford City AFC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-19T10:51:41Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.690 (only $12.30 cash) - Will AE Kifisia FC vs. Atromitos Athinon end in a draw?"
+  },
+  {
+   "at": "2026-12-19T10:51:41Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.750 (only $12.30 cash) - Will Asteras Tripolis vs. PAOK Thessaloniki end in a draw?"
+  },
+  {
+   "at": "2026-12-19T10:51:41Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.570 (only $12.30 cash) - Reading FC vs. Leicester City FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-19T10:51:41Z",
+   "kind": "skip",
+   "text": "skipped Bromley FC @ 0.690 (only $12.30 cash) - Spread: Bradford City AFC (-1.5)"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T09:51:36Z",
+  "updated": "2026-12-19T10:51:43Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6153,6 +6147,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 57
+  "skipped_today": 63
  }
 }
