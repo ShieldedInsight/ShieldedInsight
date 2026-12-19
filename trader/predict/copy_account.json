@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797640474,
+ "last_seen_ts": 1797644538,
  "positions": [
   {
    "id": "C0132",
@@ -4121,61 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T20:51:42Z",
-   "kind": "skip",
-   "text": "skipped Raptors @ 0.470 (leader fill only $0) - Raptors vs. Thunder"
-  },
-  {
-   "at": "2026-12-13T21:51:39Z",
-   "kind": "closed",
-   "text": "C0144 resolved Over lost: P&L $-20.79 - Modena FC 2018 vs. US Catanzaro 1929: O/U 2.5",
-   "ref": "C0144",
-   "pnl": -20.79
-  },
-  {
-   "at": "2026-12-13T21:51:40Z",
-   "kind": "closed",
-   "text": "C0155 resolved US Catanzaro 1929 won: P&L $+11.65 - Spread: Modena FC 2018 (-1.5)",
-   "ref": "C0155",
-   "pnl": 11.65
-  },
-  {
-   "at": "2026-12-13T21:51:41Z",
-   "kind": "closed",
-   "text": "C0164 resolved Under lost: P&L $-21.00 - Crystal Palace FC vs. Manchester United FC: O/U 2.5",
-   "ref": "C0164",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T21:51:41Z",
-   "kind": "closed",
-   "text": "C0165 resolved Ravens lost: P&L $-21.00 - Spread: Ravens (-2.5)",
-   "ref": "C0165",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T21:51:41Z",
-   "kind": "closed",
-   "text": "C0166 resolved Panthers won: P&L $+2.84 - Saints vs. Panthers",
-   "ref": "C0166",
-   "pnl": 2.84
-  },
-  {
-   "at": "2026-12-13T21:51:41Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Spread: Bengals (-3.5)"
-  },
-  {
-   "at": "2026-12-13T21:51:42Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Texans vs. Commanders"
-  },
-  {
-   "at": "2026-12-13T21:51:42Z",
-   "kind": "skip",
-   "text": "skipped: market closed - Broncos vs. Jets"
-  },
-  {
    "at": "2026-12-13T21:51:42Z",
    "kind": "copied",
    "text": "C0168 bought Rams 83.3 @ 0.240 (leader 0.310) for $21.00 - Rams vs. 49ers",
@@ -6190,10 +6135,55 @@
    "at": "2026-12-19T00:51:50Z",
    "kind": "skip",
    "text": "skipped Clippers @ 0.520 (only $12.30 cash) - Spread: Heat (-10.5)"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.530 (only $12.30 cash) - Cavaliers vs. Pistons: O/U 221.5"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.490 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.530 (only $12.30 cash) - Warriors vs. Raptors: O/U 224.5"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.510 (only $12.30 cash) - Spread: Timberwolves (-1.5)"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Nets @ 0.550 (leader fill only $0) - Magic vs. Nets"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Pistons @ 0.560 (only $12.30 cash) - Cavaliers vs. Pistons"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.500 (only $12.30 cash) - Bulls vs. Spurs: O/U 224.5"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Timberwolves @ 0.560 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-19T01:51:53Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.720 (only $12.30 cash) - Warriors vs. Raptors: O/U 216.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T00:51:52Z",
+  "updated": "2026-12-19T01:51:54Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6204,6 +6194,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 8
+  "skipped_today": 17
  }
 }
