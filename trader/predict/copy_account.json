@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797648280,
+ "last_seen_ts": 1797651695,
  "positions": [
   {
    "id": "C0132",
@@ -4121,42 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-13T22:51:38Z",
-   "kind": "closed",
-   "text": "C0163 resolved No lost: P&L $-21.00 - Will CD Castell\u00f3n win on 2026-12-13?",
-   "ref": "C0163",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "closed",
-   "text": "C0167 resolved Yes lost: P&L $-21.00 - Will CA Osasuna win on 2026-12-13?",
-   "ref": "C0167",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "closed",
-   "text": "C0169 resolved Under lost: P&L $-21.00 - Real Madrid CF vs. CA Osasuna: Real Madrid CF O/U 4.5",
-   "ref": "C0169",
-   "pnl": -21.0
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "skip",
-   "text": "skipped Under @ 0.290 (only $18.97 cash) - Real Madrid CF vs. CA Osasuna: O/U 4.5"
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "skip",
-   "text": "skipped Pistons @ 0.520 (only $18.97 cash) - Pistons vs. Pacers"
-  },
-  {
-   "at": "2026-12-13T22:51:39Z",
-   "kind": "skip",
-   "text": "skipped Pacers @ 0.500 (leader fill only $1) - Pistons vs. Pacers"
-  },
-  {
    "at": "2026-12-13T22:51:39Z",
    "kind": "skip",
    "text": "skipped Seahawks @ 0.820 (leader fill only $1) - Giants vs. Seahawks"
@@ -6176,10 +6140,40 @@
    "at": "2026-12-19T02:51:39Z",
    "kind": "skip",
    "text": "skipped Raptors @ 0.419 (only $12.30 cash) - Warriors vs. Raptors"
+  },
+  {
+   "at": "2026-12-19T03:52:46Z",
+   "kind": "skip",
+   "text": "skipped Warriors @ 0.110 (leader fill only $44) - Warriors vs. Raptors"
+  },
+  {
+   "at": "2026-12-19T03:52:46Z",
+   "kind": "skip",
+   "text": "skipped Lakers @ 0.460 (only $12.30 cash) - Lakers vs. Timberwolves"
+  },
+  {
+   "at": "2026-12-19T03:52:46Z",
+   "kind": "skip",
+   "text": "skipped Timberwolves @ 0.430 (leader fill only $22) - Spread: Lakers (-3.5)"
+  },
+  {
+   "at": "2026-12-19T03:52:46Z",
+   "kind": "skip",
+   "text": "skipped Spurs @ 0.250 (only $12.30 cash) - Bulls vs. Spurs"
+  },
+  {
+   "at": "2026-12-19T03:52:46Z",
+   "kind": "skip",
+   "text": "skipped Bulls @ 0.780 (only $12.30 cash) - Bulls vs. Spurs"
+  },
+  {
+   "at": "2026-12-19T03:52:46Z",
+   "kind": "skip",
+   "text": "skipped Ducks @ 0.010 (leader fill only $8) - Ducks vs. Wild"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T02:51:41Z",
+  "updated": "2026-12-19T03:52:48Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6190,6 +6184,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 19
+  "skipped_today": 25
  }
 }
