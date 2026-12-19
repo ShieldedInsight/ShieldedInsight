@@ -19,7 +19,7 @@
  },
  "cash": 12.300999999999952,
  "next_c": 180,
- "last_seen_ts": 1797670212,
+ "last_seen_ts": 1797673294,
  "positions": [
   {
    "id": "C0132",
@@ -4121,50 +4121,6 @@
  ],
  "log": [
   {
-   "at": "2026-12-14T03:51:44Z",
-   "kind": "skip",
-   "text": "skipped CF Cruz Azul @ 0.410 (leader fill only $0) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
-  },
-  {
-   "at": "2026-12-14T04:51:49Z",
-   "kind": "skip",
-   "text": "skipped Yes @ 0.999 (leader fill only $20) - Will CD Guadalajara win on 2026-12-13?"
-  },
-  {
-   "at": "2026-12-14T04:51:49Z",
-   "kind": "skip",
-   "text": "skipped No @ 0.998 (leader fill only $66) - Will CD Guadalajara vs. CF Cruz Azul end in a draw?"
-  },
-  {
-   "at": "2026-12-14T04:51:49Z",
-   "kind": "copied",
-   "text": "C0176 bought CF Cruz Azul 40.0 @ 0.500 (leader 0.750) for $21.00 - CD Guadalajara vs. CF Cruz Azul: Team to Advance",
-   "ref": "C0176",
-   "cost": 21.0
-  },
-  {
-   "at": "2026-12-14T04:51:49Z",
-   "kind": "skip",
-   "text": "skipped Bills @ 0.580 (leader fill only $11) - Bills vs. Packers"
-  },
-  {
-   "at": "2026-12-14T04:51:49Z",
-   "kind": "skip",
-   "text": "skipped CD Guadalajara @ 0.560 (leader fill only $8) - CD Guadalajara vs. CF Cruz Azul: Team to Advance"
-  },
-  {
-   "at": "2026-12-14T04:51:49Z",
-   "kind": "skip",
-   "text": "skipped Seong-Chan Hong @ 0.610 (leader fill only $9) - Nonthaburi 4: Tai Leonard Sach vs Seong-Chan Hong"
-  },
-  {
-   "at": "2026-12-14T05:51:38Z",
-   "kind": "closed",
-   "text": "C0173 resolved Packers lost: P&L $-21.00 - Spread: Bills (-2.5)",
-   "ref": "C0173",
-   "pnl": -21.0
-  },
-  {
    "at": "2026-12-14T05:51:39Z",
    "kind": "closed",
    "text": "C0174 resolved Packers lost: P&L $-20.45 - Spread: Packers (-5.5)",
@@ -6143,10 +6099,50 @@
    "at": "2026-12-19T08:51:37Z",
    "kind": "skip",
    "text": "skipped No @ 0.120 (leader fill only $1) - Will Gamba \u014csaka win on 2026-12-19?"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.480 (only $12.30 cash) - Leyton Orient FC vs. Notts County FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.450 (only $12.30 cash) - AFC Wimbledon vs. Oxford United FC: O/U 2.5"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.650 (only $12.30 cash) - AFC Wimbledon vs. Oxford United FC: O/U 3.5"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped Over @ 0.550 (only $12.30 cash) - SK Beveren vs. Yellow-Red KV Mechelen: O/U 2.5"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.750 (only $12.30 cash) - Will Lausanne-Sport vs. FC St. Gallen 1879 end in a draw?"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped Milton Keynes Dons FC @ 0.650 (only $12.30 cash) - Spread: Stockport County FC (-1.5)"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped No @ 0.710 (only $12.30 cash) - Will Cercle Brugge vs. SV Zulte Waregem end in a draw?"
+  },
+  {
+   "at": "2026-12-19T09:51:34Z",
+   "kind": "skip",
+   "text": "skipped Under @ 0.640 (only $12.30 cash) - Cercle Brugge vs. SV Zulte Waregem: O/U 3.5"
   }
  ],
  "last_summary": {
-  "updated": "2026-12-19T08:51:39Z",
+  "updated": "2026-12-19T09:51:36Z",
   "leader": "0x2c33\u20260563",
   "cash": 12.3,
   "equity": 72.3,
@@ -6157,6 +6153,6 @@
   "copied": 179,
   "closed": 175,
   "win_rate": 0.394,
-  "skipped_today": 49
+  "skipped_today": 57
  }
 }
