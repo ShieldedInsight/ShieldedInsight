@@ -19,3 +19,5 @@ count.
 | 11 | Dec 19 | **Core A+K, VOLATILE days only** | same | PF **1.11 / 1.64 / 1.61**, max DD -$6.1K across 2012-26, Sharpe 1.04 over 2012-26 | **candidate** |
 | 12 | Dec 19 | Phases + A,K in every phase | same | PF 0.90 / 1.26 / 1.41 | no |
 | 13-14 | Dec 19 | Core VOLATILE-only at risk x1.5 / x2.0 (Select 150K) | same | pass 52% / 38%, median 155 / 100 days (x1.0: 78%, 274 days) | open |
+| 15-27 | Dec 19 | Reward-to-risk study (`rr_study.py`): E target 2 / 3R; D, K, W targets 2 / 3R vs time exit; G only when the gap target is >= 1R / 2R | NQ 5m 2012-26, walk-forward ML | Passed the pre-registered rule: E 3R, D 3R. Kept as is: K, W (time exit), G (no filter) | E 3R, D 3R candidates |
+| 28 | Dec 19 | PHASES with E 3R + D 3R combined (`rr_combined.py`) | same | Sharpe -0.49 / 1.63 / 1.77 (current -0.37 / 1.49 / 1.70); Select 150K pass 31% (current 33%), median 2018-21 97 days (current 121) | candidate for after the paper window |

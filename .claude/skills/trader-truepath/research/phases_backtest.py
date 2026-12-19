@@ -35,6 +35,8 @@ PLAYBOOKS = {
     "Always-on book (A + B + C every day)": {"NQ": {"VOLATILE": "ABC", "TRENDING": "ABC", "CHOPPY": "ABC"},
                                              "ES": {"VOLATILE": "", "TRENDING": "", "CHOPPY": ""}},
 }
+_xr = lambda k, d: (None if os.environ.get(k, d) in ("none", "") else float(os.environ.get(k, d)))
+XR = dict(E=_xr("E_R", "1.5"), D=_xr("D_R", "none"), K=_xr("K_R", "none"), W=_xr("W_R", "none"), G_MIN=float(os.environ.get("G_MINR", "0")))
 RISK = dict(A=600, B=300, N=300, D=300, E=300, K=300, W=300, G=300, C=650)
 TGT = dict(B=2.0, N=3.0, E=1.5)
 FOMC = set("2022-01-26 2022-03-16 2022-05-04 2022-06-15 2022-07-27 2022-09-21 2022-11-02 2022-12-14 2023-02-01 2023-03-22 "
@@ -250,7 +252,8 @@ def run(mkt, books, acct_mode, data, cal):
                 tgt = p["tgt"]
                 if p.get("tgt_from_fill"):
                     tgt = px + p["d"] * p["tgt_from_fill"] * abs(px - p["stop"])
-                open_pos.append(dict(k=p["k"], d=p["d"], e=px, stop=p["stop"], tgt=tgt, q=p["q"], j=j, ph=state["phase"]))
+                open_pos.append(dict(k=p["k"], d=p["d"], e=px, stop=p["stop"], tgt=tgt, q=p["q"], j=j, ph=state["phase"],
+                                     risk=p["q"] * (abs(px - p["stop"]) * pv + cost)))
                 trades_today += 1
             # ---- exits ----
             keep = []
@@ -265,7 +268,7 @@ def run(mkt, books, acct_mode, data, cal):
                 else:
                     pnl = ps["q"] * (ps["d"] * (x - ps["e"]) * pv - cost)
                     acc.eq += pnl
-                    trades.append(dict(day=day, k=ps["k"], d=ps["d"], q=ps["q"], pnl=pnl, phase=ps["ph"]))
+                    trades.append(dict(day=day, k=ps["k"], d=ps["d"], q=ps["q"], pnl=pnl, phase=ps["ph"], risk=ps.get("risk", np.nan)))
                     committed.pop(ps["k"], None)
             open_pos = keep
             # ---- no hedging, trade cap ----
@@ -321,7 +324,7 @@ def run(mkt, books, acct_mode, data, cal):
                 for ps in open_pos:
                     pnl = ps["q"] * (ps["d"] * (c[j] - ps["e"]) * pv - cost)
                     acc.eq += pnl
-                    trades.append(dict(day=day, k=ps["k"], d=ps["d"], q=ps["q"], pnl=pnl, phase=ps["ph"]))
+                    trades.append(dict(day=day, k=ps["k"], d=ps["d"], q=ps["q"], pnl=pnl, phase=ps["ph"], risk=ps.get("risk", np.nan)))
                 open_pos, pending, committed = [], [], {}
             blockNew = halt or trades_today >= 3 or (acc.mode == "EVAL" and (acc.failed or acc.passed))
             ok = (not blockNew) and full
@@ -333,7 +336,7 @@ def run(mkt, books, acct_mode, data, cal):
                 for ps in [ps for ps in open_pos if ps["k"] == "C"]:
                     pnl = ps["q"] * ((c[j] - ps["e"]) * pv - cost)
                     acc.eq += pnl
-                    trades.append(dict(day=day, k="C", d=1, q=ps["q"], pnl=pnl, phase=ps["ph"]))
+                    trades.append(dict(day=day, k="C", d=1, q=ps["q"], pnl=pnl, phase=ps["ph"], risk=ps.get("risk", np.nan)))
                     committed.pop("C", None)
                 open_pos = [ps for ps in open_pos if ps["k"] != "C"]
             if mi == 540:
@@ -352,14 +355,14 @@ def run(mkt, books, acct_mode, data, cal):
                             state["armed"].add("W")
                             for d_, lv in ((1, up), (-1, dn)):
                                 if dayDir in (0, d_):
-                                    pending.append(dict(k="W", d=d_, lvl=lv, stop=o0, tgt=None, q=q, oca="W"))
+                                    pending.append(dict(k="W", d=d_, lvl=lv, stop=o0, tgt=(None if XR["W"] is None else lv + d_ * XR["W"] * abs(lv - o0)), q=q, oca="W"))
                     if "G" in book and "G" not in state["armed"]:
                         g = o0 - pC
                         if 0.2 * adr <= abs(g) <= adr:
                             s = -1 if g > 0 else 1
                             if (pC - c[j]) * s > 0 and dayDir in (0, s):
                                 stp = c[j] - s * 0.5 * adr
-                                q = arm("G", s, RISK["G"], c[j], None, stp, abs(pC - c[j]) / abs(c[j] - stp))
+                                q = arm("G", s, RISK["G"], c[j], None, stp, abs(pC - c[j]) / abs(c[j] - stp)) if abs(pC - c[j]) / abs(c[j] - stp) >= XR["G_MIN"] else 0
                                 if q >= 1:
                                     state["armed"].add("G")
                                     pending[-1]["tgt"] = pC
@@ -367,10 +370,10 @@ def run(mkt, books, acct_mode, data, cal):
                     pos = (c[j] - f15[1]) / (f15[0] - f15[1])
                     for s, stp in ((1, f15[1]), (-1, f15[0])):
                         if ((s == 1 and pos >= 0.75) or (s == -1 and pos <= 0.25)) and dayDir in (0, s):
-                            if arm("E", s, RISK["E"], c[j], None, stp, 1.5) >= 1:
+                            if arm("E", s, RISK["E"], c[j], None, stp, XR["E"]) >= 1:
                                 state["armed"].add("E")
                                 pending[-1]["tgt"] = None
-                                pending[-1]["tgt_from_fill"] = 1.5
+                                pending[-1]["tgt_from_fill"] = XR["E"]
             if mi == 595 and mor[0] is not None:
                 state["aH"], state["aL"] = mor[1], mor[2]
                 aDir = 1 if mor[3] > mor[0] else (-1 if mor[3] < mor[0] else 0)
@@ -448,12 +451,12 @@ def run(mkt, books, acct_mode, data, cal):
                         mid = (r30[0] + r30[1]) / 2
                         if abs(mv) >= 0.4 * adr and ((mv > 0 and c[j] > mid) or (mv < 0 and c[j] < mid)):
                             s = 1 if mv > 0 else -1
-                            if dayDir in (0, s) and arm("D", s, RISK["D"], c[j], None, mid, None) >= 1:
+                            if dayDir in (0, s) and arm("D", s, RISK["D"], c[j], None, mid, XR["D"]) >= 1:
                                 state["armed"].add("D")
             if ok and mkt != "GC" and "K" in book and "K" not in state["armed"] and (mi + 5) % 15 == 0 and 600 <= mi < 900 and atr15:
                 for s in (1, -1):
                     if (s == 1 and c[j] > ema20 + 2.5 * atr15) or (s == -1 and c[j] < ema20 - 2.5 * atr15):
-                        if dayDir in (0, s) and arm("K", s, RISK["K"], c[j], None, ema20, None) >= 1:
+                        if dayDir in (0, s) and arm("K", s, RISK["K"], c[j], None, ema20, XR["K"]) >= 1:
                             state["armed"].add("K")
                         break
             # first break for A
@@ -476,7 +479,7 @@ def run(mkt, books, acct_mode, data, cal):
                         continue
                     pnl = ps["q"] * (ps["d"] * (c[j] - ps["e"]) * pv - cost)
                     acc.eq += pnl
-                    trades.append(dict(day=day, k=ps["k"], d=ps["d"], q=ps["q"], pnl=pnl, phase=ps["ph"]))
+                    trades.append(dict(day=day, k=ps["k"], d=ps["d"], q=ps["q"], pnl=pnl, phase=ps["ph"], risk=ps.get("risk", np.nan)))
                     committed.pop(ps["k"], None)
                 open_pos = [ps for ps in open_pos if ps["k"] == "C" and j != len(m) - 1]
         # ---------- end of session ----------

@@ -867,3 +867,26 @@ Bar-by-bar with every book rule: 3 trades/day, $2,000 daily limit with open trad
   - Sharpe 1.04 over 2012-26 (the phase defaults: 0.86).
 - Select 150K evaluations: 78% pass, median 274 trading days. At x1.5 risk: 52% and 155 days. At x2: 38% and 100 days.
 - The A/K choice used all three periods, so it is a robustness screen, not an out-of-sample result.
+
+## Dec 19 2026: reward-to-risk study (`rr_study.py` -> `rr_study_output.txt`, `rr_combined.py` -> `rr_combined_output.txt`)
+**Planned targets are not realised reward-to-risk.** Realised payoff = average win / average loss in R, 2012-17 / 2018-21 / 2022-26, walk-forward phase book:
+
+| Setup | Planned target | Realised payoff | Win rate | Trades reaching 2R or more |
+|---|---|---|---|---|
+| A ORB v2.0 | 3R | 1.10 / 1.29 / 1.25 | 52-56% | 5-8% |
+| B NR4 | 2R | 1.14 / 1.30 / 1.32 | 42-50% | 0% |
+| N NR7 | 3R | 1.11 / 1.36 / 1.37 | 41-58% | 2-9% |
+| **D opening drive** | none (15:55) | **2.27 / 2.02 / 2.11** | 33-40% | 15-18% |
+| E wide first bar | 1.5R | 1.07 / 1.20 / 1.34 | 40-52% | 0% |
+| K Keltner | none | 1.23 / 1.28 / 1.13 | 50-56% | 4-7% |
+| W Williams | none | 1.24 / 1.48 / 1.47 | 43-49% | 5-11% |
+| G gap fade | yesterday's close | 0.71 / 0.79 / 0.83 | 50-61% | 0% |
+
+- The ORB's edge comes from win rate (about 53-56%) with about 1.25:1 payoff. Most trades end at 15:55 before 3R.
+- Only D realises about 2:1.
+- **Changes that passed** (chosen on 2018-21, checked on 2022-26):
+  - E 1.5R -> 3R: 2022-26 +0.142R vs +0.079R.
+  - D time exit -> 3R: +0.260R vs +0.233R.
+  - Together, PHASES Sharpe moves -0.37 / 1.49 / 1.70 -> -0.49 / 1.63 / 1.77. The gain is small and 2012-17 is worse.
+- K and W: targets did not help (keep the time exit).
+- G: a minimum-reward filter leaves too few trades (keep as is).

@@ -1,0 +1,32 @@
+
+=== PHASES, current · MNQ · account OFF ===
+  2012-17: trades  1793 (299/yr) PF 0.92 win 44% net $   -18,510 max DD $  -28,934 Sharpe -0.37
+  2018-21: trades  1414 (354/yr) PF 1.36 win 49% net $   +58,856 max DD $   -6,442 Sharpe 1.49
+  2022-26: trades  1437 (287/yr) PF 1.45 win 51% net $   +74,092 max DD $   -5,446 Sharpe 1.70
+  2012-26: trades  4644 (310/yr) PF 1.20 win 48% net $  +114,439 max DD $  -28,934 Sharpe 0.86
+
+=== PHASES, current · MNQ · account EVAL ===
+  2012-17: trades  1783 (297/yr) PF 0.90 win 44% net $   -20,388 max DD $  -25,873 Sharpe -0.49
+  2018-21: trades  1366 (342/yr) PF 1.35 win 49% net $   +49,254 max DD $   -5,880 Sharpe 1.40
+  2022-26: trades  1200 (240/yr) PF 1.41 win 50% net $   +53,280 max DD $   -4,996 Sharpe 1.43
+  2012-26: trades  4349 (290/yr) PF 1.17 win 47% net $   +82,147 max DD $  -25,873 Sharpe 0.72
+  Select 150K evaluations started 2012-17: passed 0, failed 16 (pass rate 0%), median nan trading days to pass
+  Select 150K evaluations started 2018-21: passed 5, failed 3 (pass rate 62%), median 121 trading days to pass
+  Select 150K evaluations started 2022-26: passed 5, failed 1 (pass rate 83%), median 183 trading days to pass
+  Select 150K evaluations started 2012-26: passed 10, failed 20 (pass rate 33%), median 152 trading days to pass
+
+=== PHASES, E 3R + D 3R · MNQ · account OFF ===
+  2012-17: trades  1793 (299/yr) PF 0.90 win 43% net $   -24,247 max DD $  -32,671 Sharpe -0.49
+  2018-21: trades  1414 (354/yr) PF 1.40 win 49% net $   +64,488 max DD $   -7,078 Sharpe 1.63
+  2022-26: trades  1437 (287/yr) PF 1.47 win 50% net $   +77,416 max DD $   -5,515 Sharpe 1.77
+  2012-26: trades  4644 (310/yr) PF 1.20 win 47% net $  +117,657 max DD $  -32,671 Sharpe 0.88
+
+=== PHASES, E 3R + D 3R · MNQ · account EVAL ===
+  2012-17: trades  1781 (297/yr) PF 0.91 win 43% net $   -17,934 max DD $  -22,952 Sharpe -0.42
+  2018-21: trades  1354 (338/yr) PF 1.39 win 49% net $   +54,943 max DD $   -5,771 Sharpe 1.55
+  2022-26: trades  1258 (252/yr) PF 1.45 win 49% net $   +61,705 max DD $   -4,996 Sharpe 1.59
+  2012-26: trades  4393 (293/yr) PF 1.20 win 47% net $   +98,715 max DD $  -22,952 Sharpe 0.84
+  Select 150K evaluations started 2012-17: passed 0, failed 19 (pass rate 0%), median nan trading days to pass
+  Select 150K evaluations started 2018-21: passed 5, failed 3 (pass rate 62%), median 97 trading days to pass
+  Select 150K evaluations started 2022-26: passed 6, failed 2 (pass rate 75%), median 161 trading days to pass
+  Select 150K evaluations started 2012-26: passed 11, failed 24 (pass rate 31%), median 159 trading days to pass

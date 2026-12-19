@@ -1,0 +1,56 @@
+PART 1 - current book, per setup (R = P&L / dollars at risk at entry). Planned target: A 3R (1.5R on capped wide days),
+B 2R, N 3R, E 1.5R, G = yesterday's close (variable), D / K / W = no target (exit 15:55).
+  A:
+    2012-17: n  162 win 52% avg win +0.96R avg loss -0.88R payoff 1.10:1 exp +0.078R (breakeven win 48%) >=2R 8%
+    2018-21: n  186 win 53% avg win +1.00R avg loss -0.78R payoff 1.29:1 exp +0.170R (breakeven win 44%) >=2R 5%
+    2022-26: n  225 win 56% avg win +1.00R avg loss -0.79R payoff 1.25:1 exp +0.216R (breakeven win 44%) >=2R 7%
+  B:
+    2012-17: n  222 win 42% avg win +0.90R avg loss -0.79R payoff 1.14:1 exp -0.075R (breakeven win 47%) >=2R 0%
+    2018-21: n  159 win 50% avg win +1.02R avg loss -0.79R payoff 1.30:1 exp +0.123R (breakeven win 44%) >=2R 0%
+    2022-26: n  131 win 45% avg win +1.19R avg loss -0.90R payoff 1.32:1 exp +0.039R (breakeven win 43%) >=2R 0%
+  D:
+    2012-17: n  168 win 33% avg win +2.11R avg loss -0.93R payoff 2.27:1 exp +0.066R (breakeven win 31%) >=2R 18%
+    2018-21: n  129 win 33% avg win +1.96R avg loss -0.97R payoff 2.02:1 exp +0.006R (breakeven win 33%) >=2R 15%
+    2022-26: n  147 win 40% avg win +1.99R avg loss -0.94R payoff 2.11:1 exp +0.233R (breakeven win 32%) >=2R 18%
+  E:
+    2012-17: n  339 win 40% avg win +0.93R avg loss -0.87R payoff 1.07:1 exp -0.145R (breakeven win 48%) >=2R 0%
+    2018-21: n  155 win 52% avg win +1.02R avg loss -0.85R payoff 1.20:1 exp +0.128R (breakeven win 45%) >=2R 0%
+    2022-26: n  155 win 46% avg win +1.22R avg loss -0.91R payoff 1.34:1 exp +0.079R (breakeven win 43%) >=2R 0%
+  G:
+    2012-17: n  226 win 50% avg win +0.58R avg loss -0.82R payoff 0.71:1 exp -0.114R (breakeven win 59%) >=2R 0%
+    2018-21: n   86 win 60% avg win +0.68R avg loss -0.86R payoff 0.79:1 exp +0.071R (breakeven win 56%) >=2R 0%
+    2022-26: n  109 win 61% avg win +0.73R avg loss -0.87R payoff 0.83:1 exp +0.096R (breakeven win 55%) >=2R 0%
+  K:
+    2012-17: n  189 win 50% avg win +0.91R avg loss -0.74R payoff 1.23:1 exp +0.080R (breakeven win 45%) >=2R 4%
+    2018-21: n  193 win 54% avg win +1.01R avg loss -0.79R payoff 1.28:1 exp +0.180R (breakeven win 44%) >=2R 7%
+    2022-26: n  200 win 56% avg win +0.85R avg loss -0.76R payoff 1.13:1 exp +0.144R (breakeven win 47%) >=2R 4%
+  N:
+    2012-17: n   81 win 41% avg win +0.87R avg loss -0.78R payoff 1.11:1 exp -0.109R (breakeven win 47%) >=2R 2%
+    2018-21: n   74 win 58% avg win +1.11R avg loss -0.81R payoff 1.36:1 exp +0.302R (breakeven win 42%) >=2R 8%
+    2022-26: n   65 win 48% avg win +1.30R avg loss -0.95R payoff 1.37:1 exp +0.123R (breakeven win 42%) >=2R 9%
+  W:
+    2012-17: n  406 win 43% avg win +1.05R avg loss -0.84R payoff 1.24:1 exp -0.028R (breakeven win 45%) >=2R 5%
+    2018-21: n  432 win 45% avg win +1.27R avg loss -0.86R payoff 1.48:1 exp +0.108R (breakeven win 40%) >=2R 10%
+    2022-26: n  405 win 49% avg win +1.33R avg loss -0.90R payoff 1.47:1 exp +0.198R (breakeven win 40%) >=2R 11%
+
+PART 2 - target variants (setup expectancy in R and book Sharpe, 2012-17 / 2018-21 / 2022-26)
+  E E_R=1.5 : 2012-17 exp -0.145R payoff 1.07 PF 0.71 n 339 book Sharpe -0.37 | 2018-21 exp +0.128R payoff 1.20 PF 1.34 n 155 book Sharpe 1.49 | 2022-26 exp +0.079R payoff 1.34 PF 1.20 n 155 book Sharpe 1.70
+  E E_R=2   : 2012-17 exp -0.155R payoff 1.21 PF 0.71 n 339 book Sharpe -0.38 | 2018-21 exp +0.195R payoff 1.41 PF 1.50 n 155 book Sharpe 1.55 | 2022-26 exp +0.162R payoff 1.65 PF 1.37 n 155 book Sharpe 1.76
+  E E_R=3   : 2012-17 exp -0.182R payoff 1.31 PF 0.66 n 339 book Sharpe -0.44 | 2018-21 exp +0.264R payoff 1.63 PF 1.65 n 155 book Sharpe 1.60 | 2022-26 exp +0.142R payoff 1.86 PF 1.32 n 155 book Sharpe 1.73
+  -> E: chosen on 2018-21 = 3; ADOPT
+  D D_R=none: 2012-17 exp +0.066R payoff 2.27 PF 1.05 n 168 book Sharpe -0.37 | 2018-21 exp +0.006R payoff 2.02 PF 1.06 n 129 book Sharpe 1.49 | 2022-26 exp +0.233R payoff 2.11 PF 1.43 n 147 book Sharpe 1.70
+  D D_R=2   : 2012-17 exp -0.072R payoff 1.38 PF 0.82 n 168 book Sharpe -0.52 | 2018-21 exp -0.018R payoff 1.53 PF 0.95 n 129 book Sharpe 1.48 | 2022-26 exp +0.156R payoff 1.71 PF 1.27 n 147 book Sharpe 1.68
+  D D_R=3   : 2012-17 exp +0.022R payoff 1.92 PF 0.99 n 168 book Sharpe -0.42 | 2018-21 exp +0.042R payoff 1.92 PF 1.08 n 129 book Sharpe 1.52 | 2022-26 exp +0.260R payoff 2.13 PF 1.48 n 147 book Sharpe 1.74
+  -> D: chosen on 2018-21 = 3; ADOPT
+  K K_R=none: 2012-17 exp +0.080R payoff 1.23 PF 1.15 n 189 book Sharpe -0.37 | 2018-21 exp +0.180R payoff 1.28 PF 1.59 n 193 book Sharpe 1.49 | 2022-26 exp +0.144R payoff 1.13 PF 1.48 n 200 book Sharpe 1.70
+  K K_R=2   : 2012-17 exp +0.082R payoff 1.21 PF 1.18 n 189 book Sharpe -0.36 | 2018-21 exp +0.167R payoff 1.22 PF 1.53 n 193 book Sharpe 1.48 | 2022-26 exp +0.153R payoff 1.13 PF 1.51 n 200 book Sharpe 1.71
+  K K_R=3   : 2012-17 exp +0.078R payoff 1.22 PF 1.14 n 189 book Sharpe -0.37 | 2018-21 exp +0.170R payoff 1.25 PF 1.56 n 193 book Sharpe 1.49 | 2022-26 exp +0.152R payoff 1.14 PF 1.51 n 200 book Sharpe 1.71
+  -> K: chosen on 2018-21 = none; KEEP current (none)
+  W W_R=none: 2012-17 exp -0.028R payoff 1.24 PF 0.95 n 406 book Sharpe -0.37 | 2018-21 exp +0.108R payoff 1.48 PF 1.18 n 432 book Sharpe 1.49 | 2022-26 exp +0.198R payoff 1.47 PF 1.45 n 405 book Sharpe 1.70
+  W W_R=2   : 2012-17 exp -0.027R payoff 1.16 PF 0.95 n 406 book Sharpe -0.38 | 2018-21 exp +0.057R payoff 1.29 PF 1.07 n 432 book Sharpe 1.42 | 2022-26 exp +0.173R payoff 1.32 PF 1.42 n 405 book Sharpe 1.75
+  W W_R=3   : 2012-17 exp -0.001R payoff 1.26 PF 1.01 n 406 book Sharpe -0.31 | 2018-21 exp +0.099R payoff 1.43 PF 1.17 n 432 book Sharpe 1.49 | 2022-26 exp +0.199R payoff 1.47 PF 1.46 n 405 book Sharpe 1.73
+  -> W: chosen on 2018-21 = none; KEEP current (none)
+  G G_MINR=0   : 2012-17 exp -0.114R payoff 0.71 PF 0.73 n 226 book Sharpe -0.37 | 2018-21 exp +0.071R payoff 0.79 PF 1.37 n 86 book Sharpe 1.49 | 2022-26 exp +0.096R payoff 0.83 PF 1.33 n 109 book Sharpe 1.70
+  G G_MINR=1   : 2012-17 exp -0.101R payoff 1.09 PF 0.83 n 93 book Sharpe -0.25 | 2018-21 exp +0.090R payoff 1.15 PF 1.34 n 35 book Sharpe 1.45 | 2022-26 exp +0.091R payoff 1.26 PF 1.24 n 47 book Sharpe 1.66
+  G G_MINR=2   : 2012-17 exp +0.144R payoff 1.40 PF 1.32 n 4 book Sharpe -0.27 | 2018-21 exp -1.000R payoff nan PF 0.00 n 1 book Sharpe 1.39 | 2022-26 exp +0.175R payoff 2.07 PF 1.17 n 5 book Sharpe 1.66
+  -> G: chosen on 2018-21 = 1; KEEP current (0)
